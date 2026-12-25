@@ -1,30 +1,30 @@
 {
-  "updatedAt": "2026-12-24T13:58:37.460Z",
+  "updatedAt": "2026-12-25T13:54:32.421Z",
   "source": "scripts/update-prices.mjs",
   "prices": {
     "ASUS Dual GeForce RTX 5060 Ti OC 8GB Graphics Card|Sabrent": {
       "price": 499.99,
-      "fetchedAt": "2026-12-24T13:58:10.757Z"
+      "fetchedAt": "2026-12-25T13:54:09.408Z"
     },
     "ASUS Dual GeForce RTX 5060 Ti OC 8GB Graphics Card|Ivory": {
       "price": 497.3,
-      "fetchedAt": "2026-12-24T13:58:13.549Z"
+      "fetchedAt": "2026-12-25T13:54:10.492Z"
     },
     "ASUS Dual GeForce RTX 5060 Ti OC 8GB Graphics Card|Bug": {
       "price": 2675.41,
-      "fetchedAt": "2026-12-24T13:58:13.023Z"
-    },
-    "Razer Blade 16 Gaming Laptop|Razer": {
-      "price": 2399.99,
-      "fetchedAt": "2026-12-24T13:58:14.612Z"
-    },
-    "Apple MacBook Air 15 M3 Laptop|Apple": {
-      "price": 1299,
-      "fetchedAt": "2026-12-24T13:58:14.964Z"
+      "fetchedAt": "2026-12-25T13:54:10.081Z"
     },
     "Apple MacBook Pro 14 M4 Pro Laptop|Apple": {
       "price": 1999,
-      "fetchedAt": "2026-12-24T13:58:15.996Z"
+      "fetchedAt": "2026-12-25T13:54:10.364Z"
+    },
+    "Razer Blade 16 Gaming Laptop|Razer": {
+      "price": 2399.99,
+      "fetchedAt": "2026-12-25T13:54:10.373Z"
+    },
+    "Apple MacBook Air 15 M3 Laptop|Apple": {
+      "price": 1299,
+      "fetchedAt": "2026-12-25T13:54:10.408Z"
     }
   }
 }
