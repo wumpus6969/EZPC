@@ -188,6 +188,17 @@ test("filters: whole card opens the product, back and refresh keep the state", a
   await page.goBack();
   await expect(page.locator(".count")).toHaveText(all);
 });
+test("stock: only products that the store says are in stock", async ({ page, isMobile }) => {
+  const unsure = selling.find((product) => product.offers.every((offer) => offer.price.availability !== "in-stock"));
+  test.skip(!unsure, "every product is in stock today");
+  await ready(page, `/product/?id=${unsure.id}`);
+  await page.locator("#crumbs a").last().click();
+  if (isMobile) await page.locator(".filter-open").click();
+  const all = await page.locator(".count").textContent();
+  await page.locator("#flag-stock").check();
+  await expect(page.locator(".count")).not.toHaveText(all);
+  await expect(page).toHaveURL(/stock=1/);
+});
 test("search: suggestions with the keyboard, results, nothing found", async ({ page }) => {
   await ready(page, "/");
   await page.locator("#q").fill("9800x3d");

@@ -434,7 +434,7 @@ export default {
   "home.guides.all": "לכל המדריכים",
   "cat.networking.one": "ציוד רשת", "cat.accessories.one": "מאוורר",
   "lead.networking": "נתבים, מערכות Mesh, נקודות גישה ומתגים.", "lead.accessories": "מאווררים למארז, לפי גודל וצבע.",
-  "filter.price": "מחיר, ₪", "filter.price.min": "ממחיר", "filter.price.max": "עד מחיר", "filter.active": "סינון פעיל", "filter.remove": "הסרת הסינון: {name}", "filter.verified": "מפרט שאומת מול היצרן",
+  "filter.stock": "רק מה שבמלאי", "filter.price": "מחיר, ₪", "filter.price.min": "ממחיר", "filter.price.max": "עד מחיר", "filter.active": "סינון פעיל", "filter.remove": "הסרת הסינון: {name}", "filter.verified": "מפרט שאומת מול היצרן",
   "stale.title": "המחירים בקטגוריה הזאת לא עודכנו ביממה האחרונה", "stale.text": "הבדיקה האחרונה הייתה ב־{time}. כדי לא להציג מחיר ישן כאילו הוא עדכני, המוצרים מוסתרים עד לבדיקה הבאה.", "stale.show": "להציג עם המחיר האחרון שנצפה", "stale.shown": "אלה המחירים האחרונים שנצפו, ולא מחירים עדכניים. התאריך מופיע ליד כל אחד.",
   "card.versions": "ועוד {count} גרסאות", "card.versions.one": "ועוד גרסה אחת", "card.buy": "לקנייה ב־{store}", "card.buy.label": "לקנייה ב־{store}: {name} (נפתח באתר החנות)", "card.view": "לפרטי המוצר",
   "price.stores": "ב־{count} חנויות", "price.plus": "ועוד {amount} משלוח",

@@ -11,7 +11,7 @@ const amount = (text) => { const number = Math.round(Number(text)); return numbe
 
 export function readState(params, definition) {
   const list = (key) => [...new Set(params.getAll(key).filter((value) => value.length <= 80))];
-  const state = { q: (params.get("q") ?? "").slice(0, 80), sort: params.get("sort") ?? "", page: Math.max(1, Number.parseInt(params.get("page"), 10) || 1), verified: params.get("verified") === "1", seen: params.get("seen") === "1", min: amount(params.get("min")), max: amount(params.get("max")), values: {}, limits: {} };
+  const state = { q: (params.get("q") ?? "").slice(0, 80), sort: params.get("sort") ?? "", page: Math.max(1, Number.parseInt(params.get("page"), 10) || 1), verified: params.get("verified") === "1", stock: params.get("stock") === "1", seen: params.get("seen") === "1", min: amount(params.get("min")), max: amount(params.get("max")), values: {}, limits: {} };
   for (const key of LISTS) state.values[key] = list(key);
   for (const filter of definition.filters) {
     if (filter.type === "enum") state.values[filter.key] = list(filter.key);
@@ -29,6 +29,7 @@ export function writeState(state) {
   for (const [key, values] of Object.entries(state.values)) for (const value of values) params.append(key, value);
   for (const [key, limit] of Object.entries(state.limits)) if (limit) params.set(key, limit);
   if (state.verified) params.set("verified", "1");
+  if (state.stock) params.set("stock", "1");
   if (state.seen) params.set("seen", "1");
   if (state.min) params.set("min", state.min);
   if (state.max) params.set("max", state.max);
@@ -46,6 +47,7 @@ export function apply(products, state, definition, { except = null, searchFn = n
   const base = state.q && searchFn ? searchFn(products, state.q) : products;
   return base.filter((product) => {
     if (state.verified && !definition.key.some((key) => isVerified(product.specs[key]))) return false;
+    if (state.stock && !inStock(product)) return false;
     if (state.min || state.max) {
       const price = priceOf(product);
       if (price === null || price < (state.min ?? 0) || price > (state.max ?? Infinity)) return false;
@@ -64,6 +66,8 @@ export function apply(products, state, definition, { except = null, searchFn = n
   });
 }
 
+// The store said that it is in stock. "Unknown" does not count.
+export const inStock = (product) => product.offers.some(({ price }) => price.state === "fresh" && price.availability === "in-stock");
 const natural = new Intl.Collator("en", { numeric: true }).compare;
 
 // Options with the number of products each would leave, given the other filters.

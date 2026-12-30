@@ -1,6 +1,6 @@
 import { CATEGORIES, VIEWS } from "../categories.js";
 import { h } from "../dom.js";
-import { apply, facets, PAGE_SIZE, readState, sortProducts, writeState } from "../filters.js";
+import { inStock, apply, facets, PAGE_SIZE, readState, sortProducts, writeState } from "../filters.js";
 import { formatOne } from "../format.js";
 import { formatDateTime, formatMoney, plural, t } from "../i18n.js";
 import { bestOffer, seenOffer } from "../pricing.js";
@@ -45,7 +45,7 @@ export default async function category(root, { category: name, view }) {
     paint();
   };
   const choose = (key, value, on) => commit({ values: { ...state.values, [key]: on ? [...state.values[key], value] : state.values[key].filter((item) => item !== value) } });
-  const clear = () => commit({ q: "", verified: false, min: null, max: null, values: Object.fromEntries(Object.keys(state.values).map((key) => [key, []])), limits: {} });
+  const clear = () => commit({ q: "", verified: false, stock: false, min: null, max: null, values: Object.fromEntries(Object.keys(state.values).map((key) => [key, []])), limits: {} });
 
   const label = (key, value) => {
     if (key === "brand" || key === "modelName") return value;
@@ -76,6 +76,7 @@ export default async function category(root, { category: name, view }) {
       field(t("filter.search"), h("input", { type: "search", id: "filter-q", value: state.q, autocomplete: "off", oninput: (event) => commit({ q: event.target.value }, { replace: true }) })),
       ...(current.length ? [h("fieldset", { class: "price-range" }, h("legend", {}, t("filter.price")), price("min"), price("max"))] : []),
       ...groups,
+      ...(pool().some((product) => !inStock(product)) ? [h("div", { class: "check" }, h("input", { type: "checkbox", id: "flag-stock", checked: state.stock, onchange: (event) => commit({ stock: event.target.checked }) }), h("label", { for: "flag-stock" }, t("filter.stock")))] : []),
       ...(pool().some((product) => share(product) > 0) ? [h("div", { class: "check" }, h("input", { type: "checkbox", id: "flag-verified", checked: state.verified, onchange: (event) => commit({ verified: event.target.checked }) }), h("label", { for: "flag-verified" }, t("filter.verified")))] : []),
       button(t("filter.clear"), clear, { id: "clear-filters" }));
     sorter.replaceChildren(h("label", { for: "sort" }, t("sort.label")), select([["", t("sort.default")], ...(current.length ? [["price-asc", t("sort.price-asc")], ["price-desc", t("sort.price-desc")]] : []), ...(definition.sort ? [["spec", t("sort.spec", { label: t(`spec.${definition.sort}`) })]] : []), ["name", t("sort.name")]], state.sort, { id: "sort", onchange: (event) => commit({ sort: event.target.value }) }));
@@ -89,6 +90,7 @@ export default async function category(root, { category: name, view }) {
       ...Object.entries(state.limits).filter(([, limit]) => limit).map(([key, limit]) => chip(`${t(`filter.${definition.filters.find((filter) => filter.key === key).type}`, { label: groupName(key) })}: ${formatOne(key, limit)}`, () => commit({ limits: { ...state.limits, [key]: null } }))),
       ...(state.min ? [chip(`${t("filter.price.min")}: ${formatMoney(state.min, "ILS")}`, () => commit({ min: null }))] : []),
       ...(state.max ? [chip(`${t("filter.price.max")}: ${formatMoney(state.max, "ILS")}`, () => commit({ max: null }))] : []),
+      ...(state.stock ? [chip(t("filter.stock"), () => commit({ stock: false }))] : []),
       ...(state.verified ? [chip(t("filter.verified"), () => commit({ verified: false }))] : []),
     ];
     active.hidden = !chips.length;
