@@ -82,7 +82,9 @@ Affiliate links are off for every shop. After an agreement is approved, add this
 
 Used, refurbished and surplus goods, bundles and changed computers are left out. The record is held for a person when the storage differs, when two products fit, when the price moved by more than 35%, or when a match by name costs over 40% less than elsewhere. The dashboard lists held records.
 
-1PC and אבי סופר add products to the catalogue. For the other shops a product is added when two of them state the same barcode or part number; TechTalk and Mobile Point also add phones and tablets. Facts count as "stated by the store", not as verified by the maker.
+1PC and אבי סופר add products to the catalogue. For the other shops a product is added when two of them state the same barcode or part number, or use the same words at a similar price; TechTalk and Mobile Point also add phones and tablets. Facts count as "stated by the store", not as verified by the maker.
+
+Which products are then shown is decided in [CATALOG-QUALITY.md](CATALOG-QUALITY.md).
 
 Shop photos are not copied. No shop gave permission.
 

@@ -173,7 +173,7 @@ test("the dashboard says what needs a person", async () => {
 });
 test("scan reports and other owner files are not public", async () => {
   const site = await listen(createApp(base));
-  for (const name of ["status", "prices", "quarantine", "price-history", "update-policy", "../server/index"]) assert.equal((await fetch(`${site}/data/${name}.json`)).status, 404, name);
+  for (const name of ["status", "prices", "quarantine", "price-history", "update-policy", "archive", "quality", "quality-decisions", "../server/index"]) assert.equal((await fetch(`${site}/data/${name}.json`)).status, 404, name);
   for (const name of ["shop/cpu", "home", "retailers", "search-index", "cost-rules", "features"]) assert.equal((await fetch(`${site}/data/${name}.json`)).status, 200, name);
   const { headers } = await fetch(`${site}/data/home.json`);
   assert.equal((await fetch(`${site}/data/home.json`, { headers: { "if-none-match": headers.get("etag") } })).status, 304, "an unchanged file is not sent again");

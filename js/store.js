@@ -45,9 +45,11 @@ export async function loadByIds(ids, category) {
     const store = await loadCategories([category]);
     if (ids.every((id) => store.byId.has(id))) return { ...store, found: ids.map((id) => store.byId.get(id)) };
   }
-  const { items } = await loadIndex();
-  const wanted = new Set(ids);
+  // A product that was listed twice keeps one address; links to the other one still work.
+  const { items, moved = {} } = await loadIndex();
+  const now = ids.map((id) => moved[id] ?? id);
+  const wanted = new Set(now);
   const rows = items.filter((item) => wanted.has(item[0]));
   const store = await loadCategories([...new Set(rows.map((item) => item[1]))], { all: rows.some((item) => !item[5]) });
-  return { ...store, found: ids.map((id) => store.byId.get(id)).filter(Boolean) };
+  return { ...store, found: now.map((id) => store.byId.get(id)).filter(Boolean) };
 }

@@ -42,7 +42,8 @@ const codes = (name) => name.split(/[\s,()"]+/).filter((word) => word.length >= 
 // Shops write some part numbers without the maker's own prefix or with the market at the end.
 export const partNumber = (brand, mpn) => {
   if (/corsair/i.test(brand)) return key(String(mpn).replace(/-(?:NA|EU|UK|WW|AM)$/i, ""));
-  if (/gigabyte/i.test(brand)) return key(String(mpn).replace(/^GV-/i, ""));
+  // GZ790DAX and "Z790 D AX", GB760DS3HWIFI6EGEN5 and "B760 DS3H WF6E GEN5" are one board each.
+  if (/gigabyte/i.test(brand)) return key(String(mpn).replace(/^GV-/i, "")).replace(/^g(?=[abhxz]\d{3})/, "").replace(/wf(?=\d)/, "wifi");
   if (/cudy/i.test(brand)) return key(String(mpn).replace(/^Cudy /i, "").replace(/-IL$/i, ""));
   return key(mpn);
 };
@@ -137,6 +138,8 @@ export function createMatcher(files, offers = []) {
   }
   // V2 and V3 are later versions with the same model name.
   const revision = (...texts) => [...new Set(texts.join(" ").toUpperCase().match(/(?<![A-Z\d])V[2-9](?![\dA-Z.])/g))].sort().join();
+  // One part number is one product, also when only one side writes the version in the name.
+  const sameRevision = (by, a, b) => a === b || (by === "mpn" && (!a || !b));
   // "Sony PULSE" is a family. For a shop that is read by names, a model without a number in its name is not enough.
   const named = (record) => !record.fullName || /\d/.test(record.name);
   function find(record, retailerId) {
@@ -157,7 +160,7 @@ export function createMatcher(files, offers = []) {
       const unique = [...new Map(found.map((entry) => [entry.variant.id, entry])).values()];
       if (unique.length > 1) return { by, ambiguous: unique.map((entry) => entry.variant.id) };
       if (unique.length === 1) {
-        const conflict = differs(unique[0], record.specs, ["storageGb", "ramGb", "capacityGb", "vramGb"]) ?? (["item", "gtin"].includes(by) || revision(record.fullName ?? record.name, record.mpn) === revision(unique[0].model.name, unique[0].variant.label, unique[0].variant.mpn) ? undefined : "version");
+        const conflict = differs(unique[0], record.specs, ["storageGb", "ramGb", "capacityGb", "vramGb"]) ?? (["item", "gtin"].includes(by) || sameRevision(by, revision(record.fullName ?? record.name, record.mpn), revision(unique[0].model.name, unique[0].variant.label, unique[0].variant.mpn)) ? undefined : "version");
         return conflict ? { by, conflict } : { by, entry: unique[0], id: unique[0].variant.id };
       }
     }
@@ -212,7 +215,33 @@ export function createMatcher(files, offers = []) {
     else if (record.gtin) put(index.gtin, `${entry.category}|${record.gtin}`, entry);
   }
   const byId = (id) => index.variant.get(id) ?? null;
-  return { find, add, enrich, claim, byId };
+  // Models of the same maker that the record may be, although nothing proves it. A person decides about such a record.
+  const near = ({ category, brand, name, fullName }) => {
+    const own = signature(`${fullName ?? name}`);
+    return files[category].products.filter((model) => {
+      if (key(model.manufacturer) !== key(brand)) return false;
+      const all = [model.name, ...model.variants.map((variant) => variant.mpn ?? "")].join(" ");
+      const other = signature(model.name);
+      const [a, b] = [key(all), key(fullName ?? name)];
+      if ((own.numbers.length && own.numbers.every((word) => a.includes(word))) || (other.numbers.length && other.numbers.every((word) => b.includes(word)))) return true;
+      const shared = own.words.filter((word) => other.words.includes(word)).length;
+      return shared > 0 && shared / new Set([...own.words, ...other.words]).size >= 0.5;
+    });
+  };
+  return { find, add, enrich, claim, byId, near };
+}
+
+// The words of a shop's full name, whatever their order. Israeli shops that buy from one importer often use its exact name.
+export const nameKey = ({ category, brand, name, fullName }) => {
+  const said = [...new Set((fullName ?? name).toLowerCase().replace(/(\d) +(?=(?:gb|tb|w|hz|mm)\b)/g, "$1").replace(/[^a-z0-9.+]+/g, " ").trim().split(" "))].sort();
+  return said.length >= 4 && said.some((word) => /\d/.test(word)) ? `${category}|${key(brand)}|${said.join(" ")}` : null;
+};
+
+// What tells one model of a maker from another: its words with a number (RX 9070, 2800X), and its other words.
+const COMMON = /^(?:\d+|\d+(?:gb?|tb|w|watt|hz|mm|ms|mbs|mhz|dpi|rpm|port|x\w*)|rev|80plus|plus|gold|bronze|platinum|titanium|silver|white|black|gray|grey|blue|red|green|pink|silent|fans?|gaming|rgb|argb|usbc?|typec|type|pcie\d*|atx\d*|matx|micro|mini|mid|tower|full|fully|semi|modular|ddr\d|gddr\d\w?|sata\w*|nvme|m2|ssd|hdd|ips|va|oled|qhd|fhd|uhd|2k|4k|hdr\d*|wifi\d*|aio|liquid|air|cooler|cooling|case|psu|power|supply|cache|intel|amd|geforce|radeon|nvidia|wireless|wired|mouse|keyboard|headset|with|and|for|inch|gen\d*|c\d\d|cl\d\d|be\d+|ax\d+|ac\d+|\dx\w*)$/;
+function signature(name) {
+  const all = name.toLowerCase().replace(/\b(rtx|gtx|gt|rx) ?(\d{3,4})\b/g, "$1$2").split(/[^a-z0-9]+/).filter((word) => word && !COMMON.test(word));
+  return { numbers: all.filter((word) => /\d/.test(word) && word.length >= 3), words: all };
 }
 
 const warranty = (value) => (typeof value === "string" ? { months: null, text: value } : value ?? null);

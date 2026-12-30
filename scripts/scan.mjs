@@ -6,7 +6,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { appendHistory, carryOver, createMatcher, mergePrice, problem, toPrice } from "./lib/offers.mjs";
+import { appendHistory, carryOver, createMatcher, mergePrice, nameKey, partNumber, problem, toPrice } from "./lib/offers.mjs";
 import { readCatalog, readJson, writeJson } from "./lib/catalog.mjs";
 import { ADAPTERS } from "./retailers/index.mjs";
 
@@ -14,10 +14,14 @@ const { values: options } = parseArgs({ options: { retailer: { type: "string" },
 const [files, { retailers }, prices, history, status, rules] = await Promise.all([readCatalog(), readJson("retailers"), readJson("prices"), readJson("price-history", { schemaVersion: 1, offers: {} }), readJson("status", { schemaVersion: 1, retailers: {} }), readJson("cost-rules")]);
 const links = await readJson("link-status", { schemaVersion: 1, offers: {} });
 const matcher = createMatcher(files, Object.values(prices.offers));
+// Names that a person already matched to a product, for the records that no part number connects.
+const { names: decided = {} } = await readJson("quality-decisions", {});
 const policy = await readJson("update-policy", { popularCategories: [], popularProducts: [] });
 
 // Makers in the catalogue, by category. A shop's product by any other maker is not guessed.
 const brands = Object.fromEntries(Object.entries(files).map(([category, file]) => [category, [...new Set(file.products.map((model) => model.manufacturer))]]));
+
+const isNew = (record) => decided[nameKey(record)] === "new";
 
 async function savedPages(folder) {
   const text = await readFile(join(folder, "manifest.json"), "utf8").catch(() => null);
@@ -52,7 +56,7 @@ async function run(retailer) {
   const report = { lastAttempt: startedAt, result: "failed", mode: options.pages ? "saved-pages" : "live", scope: short ?? "full", discovered: 0, read: 0, published: 0, newProducts: 0, matched: 0, newFacts: 0, skipped: 0, held: [], rejected: [], failed: [], error: null };
   const context = { files, products: short ? wantedProducts(retailer.id) : null, discovered: 0, failed: report.failed, limit: options.limit ? Number(options.limit) : undefined, retailer, wanted: short ? wantedItems(retailer.id) : null, known: new Set(Object.values(prices.offers).filter((offer) => offer.retailerId === retailer.id).map((offer) => offer.itemId)), brands, paths: short ? Object.values(prices.offers).filter((offer) => offer.retailerId === retailer.id).map((offer) => [offer.itemId, new URL(offer.url).pathname]) : null, categories: short === "popular" ? policy.popularCategories : null, details: options.details ? Number(options.details) : undefined };
   const seen = new Set();
-  const accept = (record, shared = false) => {
+  const accept = (record, shared = false, known = null) => {
     if (!shared) report.read += 1;
     if (!record) return;
     const offerId = `${retailer.id}-${record.itemId}`;
@@ -61,17 +65,23 @@ async function run(retailer) {
     const reason = problem(record, retailer, { rates: rules.exchangeRates });
     if (reason) return report.rejected.push({ itemId: record.itemId, name: record.name, reason });
     const previous = prices.offers[offerId];
-    let productId = previous?.productId;
-    if (productId) { if (record.method === "product-page") { const entry = matcher.byId(productId); if (entry) report.newFacts += matcher.enrich(entry, record, retailer.id); } }
+    let productId = previous?.productId ?? known;
+    if (known && !previous) { report.matched += 1; matcher.claim({ by: "name", entry: matcher.byId(known) }, record, retailer.id); report.newFacts += matcher.enrich(matcher.byId(known), record, retailer.id); }
+    else if (productId) { if (record.method === "product-page") { const entry = matcher.byId(productId); if (entry) report.newFacts += matcher.enrich(entry, record, retailer.id); } }
     else {
-      const match = matcher.find(record, retailer.id);
+      let match = matcher.find(record, retailer.id);
+      if (!match?.id && !isNew(record)) {
+        const entry = matcher.byId(decided[nameKey(record)]);
+        const taken = entry && Object.values(prices.offers).some((offer) => offer.retailerId === retailer.id && offer.productId === entry.variant.id);
+        if (entry && !taken) match = { by: "name", entry, id: entry.variant.id };
+      }
       if (match?.ambiguous || match?.conflict) return report.held.push({ itemId: record.itemId, name: record.name, reason: match.conflict ? `matched by ${match.by} but ${match.conflict} differs` : `matches ${match.ambiguous.length} products` });
       if (match && record.fullName && far(match, record)) return report.held.push({ itemId: record.itemId, name: record.name, reason: `matched by ${match.by} but the price is far from the other shops` });
       if (match && record.fullName && record.availability === "out-of-stock") return void (report.skipped += 1);
       if (match) { productId = match.id; report.matched += 1; matcher.claim(match, record, retailer.id); report.newFacts += matcher.enrich(match.entry, record, retailer.id); }
       // Something a shop no longer has is not a new product.
       else if (record.fullName && record.availability === "out-of-stock" && !shared) return void (report.skipped += 1);
-      else if (record.matchOnly && !shared) { waiting.push({ retailerId: retailer.id, record, accept: (again = true) => { seen.delete(offerId); report.skipped -= 1; accept(record, again); } }); return void (report.skipped += 1); }
+      else if (record.matchOnly && !shared) { waiting.push({ retailerId: retailer.id, record, accept: (again = true, id = null) => { seen.delete(offerId); report.skipped -= 1; accept(record, again, id); return prices.offers[offerId]?.productId; } }); return void (report.skipped += 1); }
       else { productId = matcher.add(record, retailer.id).variant.id; report.newProducts += 1; }
     }
     const merged = mergePrice(previous, carryOver(toPrice(record, retailer.id, productId), previous));
@@ -146,12 +156,35 @@ function addShared() {
   }
   // A shop that names one of the new products without its part number can be matched now.
   if (added) for (const row of waiting.splice(0)) if (!taken.has(row)) row.accept(false);
+  return added + addNamed();
+}
+// Shops that give no part number: at least two of them use exactly the same words, at a similar price. One shop with two
+// items under one name, two part numbers, or a model the catalogue may already have is left alone.
+const unsure = [];
+function addNamed() {
+  let added = 0;
+  const groups = Map.groupBy(waiting.splice(0).filter(({ record }) => !["phone", "tablet"].includes(record.category) && nameKey(record)), ({ record }) => nameKey(record));
+  for (const rows of groups.values()) {
+    const amounts = rows.map(({ record }) => record.price);
+    // Two computers under one name can differ inside, so a computer needs a part number.
+    if (["laptop", "desktop"].includes(rows[0].record.category) && !rows.some(({ record }) => record.mpn || record.gtin)) continue;
+    const several = (read) => new Set(rows.map(({ record }) => read(record)).filter(Boolean)).size > 1;
+    if (rows.length < 2 || new Set(rows.map((row) => row.retailerId)).size < rows.length || Math.max(...amounts) > Math.min(...amounts) * 1.6) continue;
+    if (several((record) => record.mpn && partNumber(record.brand, record.mpn)) || several((record) => record.gtin) || several((record) => record.specs.color) || (!isNew(rows[0].record) && rows.some(({ record }) => !record.mpn && matcher.near(record).length))) { unsure.push(`${rows[0].record.category}: ${rows[0].record.fullName.trim()} (${rows.map((row) => `${row.retailerId} ${row.record.price}`).join(", ")})`); continue; }
+    rows.sort((a, b) => Boolean(b.record.mpn || b.record.gtin) - Boolean(a.record.mpn || a.record.gtin) || Object.keys(b.record.specs).length - Object.keys(a.record.specs).length);
+    const id = rows[0].accept();
+    if (!id) continue;
+    for (const row of rows.slice(1)) row.accept(true, id);
+    added += 1;
+  }
   return added;
 }
 
 const reports = await Promise.all(chosen.map(run));
 const shared = addShared();
 if (shared) console.log(`${shared} products were added because at least two shops sell them.`);
+// Each line can be settled once in data/quality-decisions.json.
+if (unsure.length) console.log(`${unsure.length} products of at least two shops may already be in the catalogue:\n  ${unsure.join("\n  ")}`);
 status.generatedAt = new Date().toISOString();
 await writeJson("status", status);
 if (reports.some((report) => report.published)) {

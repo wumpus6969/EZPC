@@ -1,6 +1,6 @@
 // Writes every HTML page in Hebrew and English, the files the shop pages read, the search index and sitemap.xml.   npm run build
 // --check fails when a committed file is out of date.
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GUIDES as GUIDES_HE } from "../content/guides.mjs";
@@ -13,6 +13,7 @@ import { drawing, toMarkup } from "../js/art.js";
 import { CATEGORIES, VIEWS } from "../js/categories.js";
 import { DIR, formatDate, LANG, LANGS, path, plural, setLang, t } from "../js/i18n.js";
 import { dataDir, readJson, readStore } from "./lib/catalog.mjs";
+import { report } from "./lib/quality.mjs";
 import { shopFiles, shopText } from "./lib/shop.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -146,6 +147,7 @@ function pages() {
 }
 
 const addresses = [];
+const moved = (address, target, label) => ({ path: address, title: t("moved.title"), description: t("moved.text"), noindex: true, single: true, body: `<p>${label}</p><p><a class="button primary" href="${target}">${label}</a></p>` });
 for (const lang of Object.keys(LANGS)) {
   await setLang(lang);
   for (const item of pages()) {
@@ -153,12 +155,13 @@ for (const lang of Object.keys(LANGS)) {
     files.set(`${path(item.path).slice(1)}index.html`, item.after ? html.replace("\n</main>", `\n${item.after}</main>`) : html);
     if (!item.noindex && item.canonical !== false) addresses.push(path(item.path));
   }
+  // A category that has nothing to show keeps its address and leads on, until products return.
+  for (const name of Object.keys(CATEGORIES)) if (!names.includes(name)) files.set(`${path(CATEGORIES[name].path).slice(1)}index.html`, page(moved(CATEGORIES[name].path, path("/components/"), t("nav.components"))));
   addresses.push(...[...onSale].sort().map((id) => path(`/product/?id=${id}`)));
 }
 // Hebrew only: the error page, which a static host serves for every address, and the addresses of the old site.
 await setLang("he");
 files.set("404.html", page({ path: "/404.html", title: t("notfound.title"), description: t("notfound.text"), lead: t("notfound.text"), noindex: true, single: true, body: `<p class="row"><a class="button primary" href="/">${t("nav.home")}</a><a class="button" href="/components/">${t("nav.components")}</a></p><p lang="en" dir="ltr"><a class="button" href="/en/">Page not found. Go to the English home page.</a></p>` }));
-const moved = (address, target, label) => ({ path: address, title: t("moved.title"), description: t("moved.text"), noindex: true, single: true, body: `<p>${label}</p><p><a class="button primary" href="${target}">${label}</a></p>` });
 files.set("product.html", page({ ...moved("/product.html", "/components/", t("nav.components")), view: "moved", body: `<div id="app" data-short><p>${t("moved.text")}</p><p><a class="button primary" href="/components/">${t("nav.components")}</a></p></div>` }));
 for (const name of ["privacy", "terms", "accessibility"]) files.set(`${name}.html`, page(moved(`/${name}.html`, `/${name}/`, LEGAL_HE[name].title)));
 
@@ -169,7 +172,9 @@ const extra = (product) => {
   const words = [product.mpn, product.gtin, product.category === "monitor" && value("sizeIn"), product.category === "monitor" && value("refreshHz") && `${value("refreshHz")}hz`, product.category === "monitor" && resolution, value("chip"), value("socket"), value("kind"), value("memoryType"), product.category === "memory" && value("capacityGb") && `${value("capacityGb")}gb`, value("color"), product.category === "phone" && "smartphone"];
   return words.filter((word) => word && !product.name.toLowerCase().includes(String(word).toLowerCase())).join(" ");
 };
-files.set("data/search-index.json", `${JSON.stringify({ items: products.map((product) => [product.id, product.category, product.name, product.manufacturer, extra(product), onSale.has(product.id) ? new Set(product.offers.filter((offer) => offer.record && !offer.record.missingSince && offer.record.availability !== "out-of-stock").map((offer) => offer.retailerId)).size || 1 : 0]) }).replace(/\],\[/g, "],\n[")}\n`);
+const quality = report(store.all, store.quality, store.held);
+files.set("data/quality.json", `${JSON.stringify(quality, null, 1)}\n`);
+files.set("data/search-index.json", `${JSON.stringify({ moved: store.moved, items: products.map((product) => [product.id, product.category, product.name, product.manufacturer, extra(product), onSale.has(product.id) ? new Set(product.offers.filter((offer) => offer.record && !offer.record.missingSince && offer.record.availability !== "out-of-stock").map((offer) => offer.retailerId)).size || 1 : 0]) }).replace(/\],\[/g, "],\n[")}\n`);
 for (const [category, file] of Object.entries(shop)) files.set(`data/shop/${category}.json`, shopText(file));
 files.set("data/home.json", `${JSON.stringify(home)}\n`);
 files.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${addresses.map((address) => `<url><loc>${SITE}${address}</loc></url>`).join("\n")}\n</urlset>\n`);
@@ -193,3 +198,6 @@ if (stale.length) {
   process.exit(1);
 }
 console.log(`${files.size} files ${check ? "are current" : "written"}; ${products.length} products, ${onSale.size} on sale.`);
+const summary = `Catalogue quality: ${quality.onSale} products on sale, ${quality.severalShops} of them in at least two shops. ${quality.left.length} of ${quality.total} are left out: ${Object.entries(quality.reasons).map(([reason, number]) => `${reason} ${number}`).join(", ")}. ${store.held.size} offers are held for their price.`;
+console.log(summary);
+if (!check && process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, `\n${summary}\n`);

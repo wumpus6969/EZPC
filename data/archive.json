@@ -1,0 +1,6647 @@
+{
+ "schemaVersion": 1,
+ "note": "Full records taken out of the catalogue, with the reason. Not published on the site. To bring one back, move product to its catalogue file and offers to prices.json.",
+ "records": [
+  {
+   "id": "powercolor-alphyn-am10-devil-spectral-rx-9070-xt-16gb-gddr6-red",
+   "category": "gpu",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "powercolor-alphyn-am10-devil-spectral-rx-9070-xt-16gb-gddr6",
+    "manufacturer": "PowerColor",
+    "name": "PowerColor ALPHYN AM10 Devil Spectral RX 9070 XT 16GB GDDR6",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/203376"
+    },
+    "sources": {
+     "onepc-203376": {
+      "url": "https://1pc.co.il/web/item/203376",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     },
+     "opendb-dc210426": {
+      "url": "https://github.com/buildcores/buildcores-open-db/blob/2ec94628fa91bcd175742da900b89d56ddcb810d/open-db/GPU/dc210426-fb66-495e-b754-eab7b3723a2d.json",
+      "checkedOn": "2026-12-30",
+      "kind": "database"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "powercolor-alphyn-am10-devil-spectral-rx-9070-xt-16gb-gddr6-red",
+      "label": "Red",
+      "mpn": "RX9070XT16G-EOCWHITE",
+      "mpnSource": "https://1pc.co.il/web/item/203376",
+      "specs": {
+       "color": [
+        "red",
+        "onepc-203376"
+       ],
+       "chip": [
+        "RX 9070 XT",
+        "onepc-203376"
+       ],
+       "vramType": [
+        "GDDR6",
+        "onepc-203376"
+       ],
+       "lengthMm": [
+        352,
+        "onepc-203376"
+       ],
+       "vramGb": [
+        16,
+        "onepc-203376"
+       ],
+       "slots": [
+        3,
+        "opendb-dc210426"
+       ],
+       "chipPowerW": [
+        304,
+        "opendb-dc210426"
+       ],
+       "powerConnectors": [
+        {
+         "8-pin": 3
+        },
+        "opendb-dc210426"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-203376",
+     "productId": "powercolor-alphyn-am10-devil-spectral-rx-9070-xt-16gb-gddr6-red",
+     "retailerId": "onepc",
+     "itemId": "203376",
+     "url": "https://1pc.co.il/web/item/203376",
+     "price": 5361,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 0,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 36,
+      "text": "CD-LOG"
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:23.542Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "powercolor-alphyn-am10-hellhound-spectral-rx-9060-xt-16gb-gddr6-white",
+   "category": "gpu",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "powercolor-alphyn-am10-hellhound-spectral-rx-9060-xt-16gb-gddr6",
+    "manufacturer": "PowerColor",
+    "name": "PowerColor ALPHYN AM10 Hellhound Spectral RX 9060 XT 16GB GDDR6",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/203375"
+    },
+    "sources": {
+     "onepc-203375": {
+      "url": "https://1pc.co.il/web/item/203375",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     },
+     "opendb-3247647b": {
+      "url": "https://github.com/buildcores/buildcores-open-db/blob/2ec94628fa91bcd175742da900b89d56ddcb810d/open-db/GPU/3247647b-4812-406f-a7e9-ec0a8984ad57.json",
+      "checkedOn": "2026-12-30",
+      "kind": "database"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "powercolor-alphyn-am10-hellhound-spectral-rx-9060-xt-16gb-gddr6-white",
+      "label": "White",
+      "mpn": "RX9060XT16G-LOCWHITE",
+      "mpnSource": "https://1pc.co.il/web/item/203375",
+      "specs": {
+       "color": [
+        "white",
+        "onepc-203375"
+       ],
+       "chip": [
+        "RX 9060 XT",
+        "onepc-203375"
+       ],
+       "vramType": [
+        "GDDR6",
+        "onepc-203375"
+       ],
+       "lengthMm": [
+        330,
+        "onepc-203375"
+       ],
+       "vramGb": [
+        16,
+        "onepc-203375"
+       ],
+       "slots": [
+        2,
+        "opendb-3247647b"
+       ],
+       "chipPowerW": [
+        160,
+        "opendb-3247647b"
+       ],
+       "powerConnectors": [
+        {
+         "8-pin": 1
+        },
+        "opendb-3247647b"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-203375",
+     "productId": "powercolor-alphyn-am10-hellhound-spectral-rx-9060-xt-16gb-gddr6-white",
+     "retailerId": "onepc",
+     "itemId": "203375",
+     "url": "https://1pc.co.il/web/item/203375",
+     "price": 3466,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 0,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 36,
+      "text": "CD-LOG"
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:23.542Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lenovo-thinksystem-rdimm-32gb-truddr5-4800mhz-black",
+   "category": "memory",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "lenovo-thinksystem-rdimm-32gb-truddr5-4800mhz",
+    "manufacturer": "Lenovo",
+    "name": "Lenovo ThinkSystem RDIMM 32GB TruDDR5 4800MHz",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/206013"
+    },
+    "sources": {
+     "onepc-206013": {
+      "url": "https://1pc.co.il/web/item/206013",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "lenovo-thinksystem-rdimm-32gb-truddr5-4800mhz-black",
+      "label": "Black",
+      "mpn": "4X77A77030",
+      "mpnSource": "https://1pc.co.il/web/item/206013",
+      "specs": {
+       "color": [
+        "black",
+        "onepc-206013"
+       ],
+       "memoryType": [
+        "DDR5",
+        "onepc-206013"
+       ],
+       "capacityGb": [
+        32,
+        "onepc-206013"
+       ],
+       "speedMtps": [
+        4800,
+        "onepc-206013"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-206013",
+     "productId": "lenovo-thinksystem-rdimm-32gb-truddr5-4800mhz-black",
+     "retailerId": "onepc",
+     "itemId": "206013",
+     "url": "https://1pc.co.il/web/item/206013",
+     "price": 6064,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 0,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:03:35.943Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "western-digital-ssd-wd-ultrastar-dc-sn840-7-68tb-nvme-2-5-wus4ba176dsp3x3",
+   "category": "storage",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "western-digital-ssd-wd-ultrastar-dc-sn840-7-68tb-nvme-2-5",
+    "manufacturer": "Western Digital",
+    "name": "Western Digital SSD WD Ultrastar DC SN840 7.68TB NVMe 2.5\"",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/208583"
+    },
+    "sources": {
+     "onepc-208583": {
+      "url": "https://1pc.co.il/web/item/208583",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "western-digital-ssd-wd-ultrastar-dc-sn840-7-68tb-nvme-2-5-wus4ba176dsp3x3",
+      "label": "WUS4BA176DSP3X3",
+      "mpn": "WUS4BA176DSP3X3",
+      "mpnSource": "https://1pc.co.il/web/item/208583",
+      "specs": {
+       "capacityGb": [
+        7680,
+        "onepc-208583"
+       ],
+       "placement": [
+        "2.5\"",
+        "onepc-208583"
+       ],
+       "interface": [
+        "NVMe",
+        "onepc-208583"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-208583",
+     "productId": "western-digital-ssd-wd-ultrastar-dc-sn840-7-68tb-nvme-2-5-wus4ba176dsp3x3",
+     "retailerId": "onepc",
+     "itemId": "208583",
+     "url": "https://1pc.co.il/web/item/208583",
+     "price": 9382,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 0,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 24,
+      "text": "CD-LOG"
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:07:23.978Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "micron-ssd-7300-pro-7-68tb-u-2-pcie-3-0-x4-nvme-mtfdhbe7t6tdf-1aw12aby",
+   "category": "storage",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "micron-ssd-7300-pro-7-68tb-u-2-pcie-3-0-x4-nvme",
+    "manufacturer": "Micron",
+    "name": "Micron SSD 7300 PRO 7.68TB U.2 PCIe 3.0 x4 NVMe",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/179054"
+    },
+    "sources": {
+     "onepc-179054": {
+      "url": "https://1pc.co.il/web/item/179054",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "micron-ssd-7300-pro-7-68tb-u-2-pcie-3-0-x4-nvme-mtfdhbe7t6tdf-1aw12aby",
+      "label": "MTFDHBE7T6TDF-1AW12ABY",
+      "mpn": "MTFDHBE7T6TDF-1AW12ABY",
+      "mpnSource": "https://1pc.co.il/web/item/179054",
+      "specs": {
+       "capacityGb": [
+        7680,
+        "onepc-179054"
+       ],
+       "placement": [
+        "2.5\"",
+        "onepc-179054"
+       ],
+       "interface": [
+        "NVMe",
+        "onepc-179054"
+       ],
+       "pcieGen": [
+        3,
+        "onepc-179054"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-179054",
+     "productId": "micron-ssd-7300-pro-7-68tb-u-2-pcie-3-0-x4-nvme-mtfdhbe7t6tdf-1aw12aby",
+     "retailerId": "onepc",
+     "itemId": "179054",
+     "url": "https://1pc.co.il/web/item/179054",
+     "price": 9382,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 0,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 36,
+      "text": "CD-LOG"
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:07:26.975Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "micron-7-68tb-7400-pro-nvme-u-3-ssd-mtfdkcb7t6tdz-2az18abyy-158782",
+   "category": "storage",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "micron-7-68tb-7400-pro-nvme-u-3-ssd-mtfdkcb7t6tdz-2az18abyy",
+    "manufacturer": "Micron",
+    "name": "Micron 7.68TB 7400 PRO NVMe U.3 SSD MTFDKCB7T6TDZ-2AZ18ABYY",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/158782"
+    },
+    "sources": {
+     "onepc-158782": {
+      "url": "https://1pc.co.il/web/item/158782",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "micron-7-68tb-7400-pro-nvme-u-3-ssd-mtfdkcb7t6tdz-2az18abyy-158782",
+      "mpn": "MTFDKCB7T6TDZ",
+      "mpnSource": "https://1pc.co.il/web/item/158782",
+      "specs": {
+       "capacityGb": [
+        7680,
+        "onepc-158782"
+       ],
+       "interface": [
+        "NVMe",
+        "onepc-158782"
+       ],
+       "placement": [
+        "M.2",
+        "onepc-158782"
+       ],
+       "m2Size": [
+        "2280",
+        "onepc-158782"
+       ],
+       "pcieGen": [
+        4,
+        "onepc-158782"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-158782",
+     "productId": "micron-7-68tb-7400-pro-nvme-u-3-ssd-mtfdkcb7t6tdz-2az18abyy-158782",
+     "retailerId": "onepc",
+     "itemId": "158782",
+     "url": "https://1pc.co.il/web/item/158782",
+     "price": 9611,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 0,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 36,
+      "text": "CD-LOG"
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:07:26.975Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seasonic-600w-2u-ss-600h2u-black",
+   "category": "psu",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "seasonic-600w-2u-ss-600h2u",
+    "manufacturer": "Seasonic",
+    "name": "Seasonic 600W 2U SS-600H2U",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/77772"
+    },
+    "sources": {
+     "onepc-77772": {
+      "url": "https://1pc.co.il/web/item/77772",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "seasonic-600w-2u-ss-600h2u-black",
+      "label": "Black",
+      "mpn": "SS-600H2U",
+      "mpnSource": "https://1pc.co.il/web/item/77772",
+      "specs": {
+       "wattageW": [
+        600,
+        "onepc-77772"
+       ],
+       "color": [
+        "black",
+        "onepc-77772"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-77772",
+     "productId": "seasonic-600w-2u-ss-600h2u-black",
+     "retailerId": "onepc",
+     "itemId": "77772",
+     "url": "https://1pc.co.il/web/item/77772",
+     "price": 534,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:03:56.955Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "oem-istarusa-1u-rackmount-mini-itx-d-118v2-itx",
+   "category": "case",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "oem-istarusa-1u-rackmount-mini-itx",
+    "manufacturer": "OEM",
+    "name": "OEM iStarUSA 1U Rackmount Mini-ITX",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/62346"
+    },
+    "sources": {},
+    "specs": {},
+    "variants": [
+     {
+      "id": "oem-istarusa-1u-rackmount-mini-itx-d-118v2-itx",
+      "label": "D-118V2-ITX",
+      "mpn": "D-118V2-ITX",
+      "mpnSource": "https://1pc.co.il/web/item/62346",
+      "specs": {},
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-62346",
+     "productId": "oem-istarusa-1u-rackmount-mini-itx-d-118v2-itx",
+     "retailerId": "onepc",
+     "itemId": "62346",
+     "url": "https://1pc.co.il/web/item/62346",
+     "price": 449,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": null,
+      "text": "אחריות בהתאם לתעודת אחריות"
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:04:25.439Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "thermaltake-1u-775-low-profile-passive-black",
+   "category": "cooler",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "thermaltake-1u-775-low-profile-passive",
+    "manufacturer": "Thermaltake",
+    "name": "Thermaltake 1U 775 LOW PROFILE PASSIVE",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/50038"
+    },
+    "sources": {
+     "onepc-50038": {
+      "url": "https://1pc.co.il/web/item/50038",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "thermaltake-1u-775-low-profile-passive-black",
+      "label": "Black",
+      "mpn": "CL-P0172",
+      "mpnSource": "https://1pc.co.il/web/item/50038",
+      "specs": {
+       "color": [
+        "black",
+        "onepc-50038"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-50038",
+     "productId": "thermaltake-1u-775-low-profile-passive-black",
+     "retailerId": "onepc",
+     "itemId": "50038",
+     "url": "https://1pc.co.il/web/item/50038",
+     "price": 257,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": "CD-LOG"
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:08:37.479Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "iiyama-ops-slot-pc-opc51103bc",
+   "category": "desktop",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "iiyama-ops-slot-pc",
+    "manufacturer": "iiyama",
+    "name": "iiyama OPS Slot PC",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/133260"
+    },
+    "sources": {
+     "onepc-133260": {
+      "url": "https://1pc.co.il/web/item/133260",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "iiyama-ops-slot-pc-opc51103bc",
+      "label": "OPC51103BC",
+      "mpn": "OPC51103BC",
+      "mpnSource": "https://1pc.co.il/web/item/133260",
+      "specs": {
+       "graphics": [
+        "integrated",
+        "onepc-133260"
+       ],
+       "kind": [
+        "mini",
+        "onepc-133260"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-133260",
+     "productId": "iiyama-ops-slot-pc-opc51103bc",
+     "retailerId": "onepc",
+     "itemId": "133260",
+     "url": "https://1pc.co.il/web/item/133260",
+     "price": 3909,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 0,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 24,
+      "text": "CD-LOG"
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:04:04.452Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "iiyama-ops-iiyama-intel-core-i5-8265u-opc5801bc",
+   "category": "desktop",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "iiyama-ops-iiyama-intel-core-i5-8265u",
+    "manufacturer": "iiyama",
+    "name": "iiyama OPS iiyama, Intel Core i5-8265U",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/104416"
+    },
+    "sources": {
+     "onepc-104416": {
+      "url": "https://1pc.co.il/web/item/104416",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "iiyama-ops-iiyama-intel-core-i5-8265u-opc5801bc",
+      "label": "OPC5801BC",
+      "mpn": "OPC5801BC",
+      "mpnSource": "https://1pc.co.il/web/item/104416",
+      "specs": {
+       "ramGb": [
+        8,
+        "onepc-104416"
+       ],
+       "storageGb": [
+        256,
+        "onepc-104416"
+       ],
+       "cpu": [
+        "Core i5-8265U",
+        "onepc-104416"
+       ],
+       "color": [
+        "black",
+        "onepc-104416"
+       ],
+       "kind": [
+        "mini",
+        "onepc-104416"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-104416",
+     "productId": "iiyama-ops-iiyama-intel-core-i5-8265u-opc5801bc",
+     "retailerId": "onepc",
+     "itemId": "104416",
+     "url": "https://1pc.co.il/web/item/104416",
+     "price": 3585,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 0,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 24,
+      "text": "CD-LOG"
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:04:04.452Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aten-kvm-19-lcd-usb-ps-2-black",
+   "category": "monitor",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "aten-kvm-19-lcd-usb-ps-2",
+    "manufacturer": "ATEN",
+    "name": "ATEN KVM 19\" LCD USB PS/2",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/208843"
+    },
+    "sources": {
+     "onepc-208843": {
+      "url": "https://1pc.co.il/web/item/208843",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "aten-kvm-19-lcd-usb-ps-2-black",
+      "label": "Black",
+      "gtin": "4719264642463",
+      "specs": {
+       "color": [
+        "black",
+        "onepc-208843"
+       ],
+       "sizeIn": [
+        19,
+        "onepc-208843"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-208843",
+     "productId": "aten-kvm-19-lcd-usb-ps-2-black",
+     "retailerId": "onepc",
+     "itemId": "208843",
+     "url": "https://1pc.co.il/web/item/208843",
+     "price": 4103,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 0,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:08:05.985Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "oem-connect2-2cexs14-14-full-hd-gray",
+   "category": "monitor",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "oem-connect2-2cexs14-14-full-hd",
+    "manufacturer": "OEM",
+    "name": "OEM Connect2 2CEXS14 14\" Full HD",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/217382"
+    },
+    "sources": {
+     "onepc-217382": {
+      "url": "https://1pc.co.il/web/item/217382",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "oem-connect2-2cexs14-14-full-hd-gray",
+      "label": "Gray",
+      "mpn": "2CEXS14",
+      "mpnSource": "https://1pc.co.il/web/item/217382",
+      "specs": {
+       "color": [
+        "gray",
+        "onepc-217382"
+       ],
+       "sizeIn": [
+        14,
+        "onepc-217382"
+       ],
+       "resolution": [
+        "1920x1080",
+        "onepc-217382"
+       ],
+       "refreshHz": [
+        60,
+        "onepc-217382"
+       ],
+       "panel": [
+        "IPS",
+        "onepc-217382"
+       ],
+       "portable": [
+        true,
+        "onepc-217382"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-217382",
+     "productId": "oem-connect2-2cexs14-14-full-hd-gray",
+     "retailerId": "onepc",
+     "itemId": "217382",
+     "url": "https://1pc.co.il/web/item/217382",
+     "price": 990,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:07:58.511Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aten-vk320-8-1280x800-ips-black",
+   "category": "monitor",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "aten-vk320-8-1280x800-ips",
+    "manufacturer": "ATEN",
+    "name": "ATEN VK320 \"8\" 1280x800 IPS",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/213665"
+    },
+    "sources": {
+     "onepc-213665": {
+      "url": "https://1pc.co.il/web/item/213665",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "aten-vk320-8-1280x800-ips-black",
+      "label": "Black",
+      "gtin": "4710469349171",
+      "specs": {
+       "color": [
+        "black",
+        "onepc-213665"
+       ],
+       "resolution": [
+        "1280x800",
+        "onepc-213665"
+       ],
+       "panel": [
+        "IPS",
+        "onepc-213665"
+       ],
+       "sizeIn": [
+        20,
+        "onepc-213665"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-213665",
+     "productId": "aten-vk320-8-1280x800-ips-black",
+     "retailerId": "onepc",
+     "itemId": "213665",
+     "url": "https://1pc.co.il/web/item/213665",
+     "price": 5559,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 0,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:08:02.980Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "genius-g-wp187-black",
+   "category": "keyboards",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "genius-g-wp187",
+    "manufacturer": "Genius",
+    "name": "Genius G-WP187",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/222510"
+    },
+    "sources": {
+     "onepc-222510": {
+      "url": "https://1pc.co.il/web/item/222510",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "genius-g-wp187-black",
+      "label": "Black",
+      "specs": {
+       "color": [
+        "black",
+        "onepc-222510"
+       ],
+       "kind": [
+        "keyboard",
+        "onepc-222510"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-222510",
+     "productId": "genius-g-wp187-black",
+     "retailerId": "onepc",
+     "itemId": "222510",
+     "url": "https://1pc.co.il/web/item/222510",
+     "price": 59,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 35,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:04:46.309Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "1stplayer-kw1-black",
+   "category": "keyboards",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "1stplayer-kw1",
+    "manufacturer": "1stPlayer",
+    "name": "1stPlayer KW1",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/218249"
+    },
+    "sources": {
+     "onepc-218249": {
+      "url": "https://1pc.co.il/web/item/218249",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "1stplayer-kw1-black",
+      "label": "Black",
+      "mpn": "KW-PR-108",
+      "mpnSource": "https://1pc.co.il/web/item/218249",
+      "specs": {
+       "color": [
+        "black",
+        "onepc-218249"
+       ],
+       "kind": [
+        "mouse",
+        "onepc-218249"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-218249",
+     "productId": "1stplayer-kw1-black",
+     "retailerId": "onepc",
+     "itemId": "218249",
+     "url": "https://1pc.co.il/web/item/218249",
+     "price": 48,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 35,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": null,
+      "text": "ללא אחריות, CD-LOG"
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:04:47.946Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "1stplayer-kw1-tenkeyless-black",
+   "category": "keyboards",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "1stplayer-kw1-tenkeyless",
+    "manufacturer": "1stPlayer",
+    "name": "1stPlayer KW1 Tenkeyless",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/218248"
+    },
+    "sources": {
+     "onepc-218248": {
+      "url": "https://1pc.co.il/web/item/218248",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "1stplayer-kw1-tenkeyless-black",
+      "label": "Black",
+      "mpn": "KW-PR-87",
+      "mpnSource": "https://1pc.co.il/web/item/218248",
+      "specs": {
+       "color": [
+        "black",
+        "onepc-218248"
+       ],
+       "kind": [
+        "mouse",
+        "onepc-218248"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-218248",
+     "productId": "1stplayer-kw1-tenkeyless-black",
+     "retailerId": "onepc",
+     "itemId": "218248",
+     "url": "https://1pc.co.il/web/item/218248",
+     "price": 48,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 35,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": null,
+      "text": "ללא אחריות, CD-LOG"
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:04:47.946Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lenovo-go-wireless-numeric-keypad-gray",
+   "category": "keyboards",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "lenovo-go-wireless-numeric-keypad",
+    "manufacturer": "Lenovo",
+    "name": "Lenovo Go Wireless Numeric Keypad",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/168180"
+    },
+    "sources": {
+     "onepc-168180": {
+      "url": "https://1pc.co.il/web/item/168180",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "lenovo-go-wireless-numeric-keypad-gray",
+      "label": "Gray",
+      "mpn": "GY41C33979",
+      "mpnSource": "https://1pc.co.il/web/item/168180",
+      "specs": {
+       "color": [
+        "gray",
+        "onepc-168180"
+       ],
+       "connection": [
+        "wireless",
+        "onepc-168180"
+       ],
+       "kind": [
+        "mouse",
+        "onepc-168180"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-168180",
+     "productId": "lenovo-go-wireless-numeric-keypad-gray",
+     "retailerId": "onepc",
+     "itemId": "168180",
+     "url": "https://1pc.co.il/web/item/168180",
+     "price": 139,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 35,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 12,
+      "text": "12 חודשים , שנה אחריות"
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:04:56.960Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cooler-master-wr531-black",
+   "category": "keyboards",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "cooler-master-wr531",
+    "manufacturer": "Cooler Master",
+    "name": "Cooler Master WR531",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/98812"
+    },
+    "sources": {
+     "onepc-98812": {
+      "url": "https://1pc.co.il/web/item/98812",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "cooler-master-wr531-black",
+      "label": "Black",
+      "mpn": "WR-531-CRFC1",
+      "mpnSource": "https://1pc.co.il/web/item/98812",
+      "specs": {
+       "color": [
+        "black",
+        "onepc-98812"
+       ],
+       "kind": [
+        "mouse",
+        "onepc-98812"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-98812",
+     "productId": "cooler-master-wr531-black",
+     "retailerId": "onepc",
+     "itemId": "98812",
+     "url": "https://1pc.co.il/web/item/98812",
+     "price": 58,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 35,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": null,
+      "text": "אחריות בהתאם לתעודת אחריות, CD-LOG"
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:04:59.972Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gold-touch-touch-ky-num-gold",
+   "category": "keyboards",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "gold-touch-touch-ky-num",
+    "manufacturer": "Gold Touch",
+    "name": "Gold Touch Touch KY-NUM",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/88448"
+    },
+    "sources": {
+     "onepc-88448": {
+      "url": "https://1pc.co.il/web/item/88448",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "gold-touch-touch-ky-num-gold",
+      "label": "Gold",
+      "mpn": "KY-NUM",
+      "mpnSource": "https://1pc.co.il/web/item/88448",
+      "specs": {
+       "kind": [
+        "mouse",
+        "onepc-88448"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-88448",
+     "productId": "gold-touch-touch-ky-num-gold",
+     "retailerId": "onepc",
+     "itemId": "88448",
+     "url": "https://1pc.co.il/web/item/88448",
+     "price": 55,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 35,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:05:01.470Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "coral-bluetooth-vibe-5-red",
+   "category": "headphones",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "coral-bluetooth-vibe-5",
+    "manufacturer": "Coral",
+    "name": "Coral Bluetooth VIBE 5",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/206080"
+    },
+    "sources": {
+     "onepc-206080": {
+      "url": "https://1pc.co.il/web/item/206080",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "coral-bluetooth-vibe-5-red",
+      "label": "Red",
+      "gtin": "7290119349593",
+      "specs": {
+       "color": [
+        "red",
+        "onepc-206080"
+       ],
+       "connection": [
+        "wireless",
+        "onepc-206080"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-206080",
+     "productId": "coral-bluetooth-vibe-5-red",
+     "retailerId": "onepc",
+     "itemId": "206080",
+     "url": "https://1pc.co.il/web/item/206080",
+     "price": 139,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:05:22.463Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "razer-blackshark-v2-hyperspeed-barracuda-x-v4-x-black",
+   "category": "headphones",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "razer-blackshark-v2-hyperspeed-barracuda-x-v4-x",
+    "manufacturer": "Razer",
+    "name": "Razer BlackShark V2 HyperSpeed, Barracuda X V4 X",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/215483"
+    },
+    "sources": {
+     "onepc-215483": {
+      "url": "https://1pc.co.il/web/item/215483",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "razer-blackshark-v2-hyperspeed-barracuda-x-v4-x-black",
+      "label": "Black",
+      "mpn": "90903-099-59",
+      "mpnSource": "https://1pc.co.il/web/item/215483",
+      "specs": {
+       "color": [
+        "black",
+        "onepc-215483"
+       ],
+       "connection": [
+        "wired",
+        "onepc-215483"
+       ],
+       "kind": [
+        "headset",
+        "onepc-215483"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-215483",
+     "productId": "razer-blackshark-v2-hyperspeed-barracuda-x-v4-x-black",
+     "retailerId": "onepc",
+     "itemId": "215483",
+     "url": "https://1pc.co.il/web/item/215483",
+     "price": 2104,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 0,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:05:11.735Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "genius-usb-gx-uh100-black",
+   "category": "headphones",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "genius-usb-gx-uh100",
+    "manufacturer": "Genius",
+    "name": "Genius USB GX-UH100",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/219032"
+    },
+    "sources": {
+     "onepc-219032": {
+      "url": "https://1pc.co.il/web/item/219032",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "genius-usb-gx-uh100-black",
+      "label": "Black",
+      "specs": {
+       "color": [
+        "black",
+        "onepc-219032"
+       ],
+       "connection": [
+        "wired",
+        "onepc-219032"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-219032",
+     "productId": "genius-usb-gx-uh100-black",
+     "retailerId": "onepc",
+     "itemId": "219032",
+     "url": "https://1pc.co.il/web/item/219032",
+     "price": 119,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 35,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:05:07.461Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "target-airpods-pro-3-pink",
+   "category": "headphones",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "target-airpods-pro-3",
+    "manufacturer": "Target",
+    "name": "Target AirPods Pro 3",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/218737"
+    },
+    "sources": {
+     "onepc-218737": {
+      "url": "https://1pc.co.il/web/item/218737",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "target-airpods-pro-3-pink",
+      "label": "Pink",
+      "gtin": "7290120603486",
+      "specs": {
+       "color": [
+        "pink",
+        "onepc-218737"
+       ],
+       "kind": [
+        "in-ear",
+        "onepc-218737"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-218737",
+     "productId": "target-airpods-pro-3-pink",
+     "retailerId": "onepc",
+     "itemId": "218737",
+     "url": "https://1pc.co.il/web/item/218737",
+     "price": 39,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 35,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T15:08:08.141Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "product-page"
+     },
+     "missingSince": "2026-12-30T20:03:27.959Z"
+    }
+   ]
+  },
+  {
+   "id": "target-airpods-4-red",
+   "category": "headphones",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "target-airpods-4",
+    "manufacturer": "Target",
+    "name": "Target AirPods 4",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/218282"
+    },
+    "sources": {
+     "onepc-218282": {
+      "url": "https://1pc.co.il/web/item/218282",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     },
+     "onepc-218281": {
+      "url": "https://1pc.co.il/web/item/218281",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "target-airpods-4-red",
+      "label": "Red",
+      "gtin": "7290119351978",
+      "specs": {
+       "color": [
+        "red",
+        "onepc-218282"
+       ],
+       "kind": [
+        "in-ear",
+        "onepc-218282"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-218282",
+     "productId": "target-airpods-4-red",
+     "retailerId": "onepc",
+     "itemId": "218282",
+     "url": "https://1pc.co.il/web/item/218282",
+     "price": 39,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 35,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T15:08:08.141Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "product-page"
+     },
+     "missingSince": "2026-12-30T20:03:27.959Z"
+    }
+   ]
+  },
+  {
+   "id": "target-airpods-4-beige",
+   "category": "headphones",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "target-airpods-4",
+    "manufacturer": "Target",
+    "name": "Target AirPods 4",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/218282"
+    },
+    "sources": {
+     "onepc-218282": {
+      "url": "https://1pc.co.il/web/item/218282",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     },
+     "onepc-218281": {
+      "url": "https://1pc.co.il/web/item/218281",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "target-airpods-4-beige",
+      "label": "Beige",
+      "gtin": "7290119351961",
+      "specs": {
+       "color": [
+        "beige",
+        "onepc-218281"
+       ],
+       "kind": [
+        "in-ear",
+        "onepc-218281"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-218281",
+     "productId": "target-airpods-4-beige",
+     "retailerId": "onepc",
+     "itemId": "218281",
+     "url": "https://1pc.co.il/web/item/218281",
+     "price": 39,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 35,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T15:08:08.141Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "product-page"
+     },
+     "missingSince": "2026-12-30T20:03:27.959Z"
+    }
+   ]
+  },
+  {
+   "id": "oem-apple-airpods-4-gray",
+   "category": "headphones",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "oem-apple-airpods-4",
+    "manufacturer": "OEM",
+    "name": "OEM Apple AirPods 4",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/208510"
+    },
+    "sources": {
+     "onepc-208510": {
+      "url": "https://1pc.co.il/web/item/208510",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "oem-apple-airpods-4-gray",
+      "label": "Gray",
+      "mpn": "10000085",
+      "mpnSource": "https://1pc.co.il/web/item/208510",
+      "specs": {
+       "color": [
+        "gray",
+        "onepc-208510"
+       ],
+       "kind": [
+        "in-ear",
+        "onepc-208510"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-208510",
+     "productId": "oem-apple-airpods-4-gray",
+     "retailerId": "onepc",
+     "itemId": "208510",
+     "url": "https://1pc.co.il/web/item/208510",
+     "price": 19,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T15:08:21.286Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     },
+     "missingSince": "2026-12-30T20:03:27.959Z"
+    }
+   ]
+  },
+  {
+   "id": "x-doria-defense-journey-airpods-pro-yellow",
+   "category": "headphones",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "x-doria-defense-journey-airpods-pro",
+    "manufacturer": "X-Doria",
+    "name": "X-Doria Defense Journey AirPods Pro",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/86156"
+    },
+    "sources": {
+     "onepc-86156": {
+      "url": "https://1pc.co.il/web/item/86156",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "x-doria-defense-journey-airpods-pro-yellow",
+      "label": "Yellow",
+      "gtin": "6950941488112",
+      "specs": {
+       "color": [
+        "yellow",
+        "onepc-86156"
+       ],
+       "kind": [
+        "in-ear",
+        "onepc-86156"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-86156",
+     "productId": "x-doria-defense-journey-airpods-pro-yellow",
+     "retailerId": "onepc",
+     "itemId": "86156",
+     "url": "https://1pc.co.il/web/item/86156",
+     "price": 20,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T15:08:35.140Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     },
+     "missingSince": "2026-12-30T20:03:27.959Z"
+    }
+   ]
+  },
+  {
+   "id": "d-link-dwc-1000-black",
+   "category": "networking",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "d-link-dwc-1000",
+    "manufacturer": "D-Link",
+    "name": "D-Link DWC-1000",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/76864"
+    },
+    "sources": {
+     "onepc-76864": {
+      "url": "https://1pc.co.il/web/item/76864",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     },
+     "onepc-76863": {
+      "url": "https://1pc.co.il/web/item/76863",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "d-link-dwc-1000-black",
+      "label": "Black",
+      "mpn": "DWC-1000",
+      "mpnSource": "https://1pc.co.il/web/item/76864",
+      "specs": {
+       "color": [
+        "black",
+        "onepc-76864"
+       ],
+       "kind": [
+        "access-point",
+        "onepc-76864"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-76864",
+     "productId": "d-link-dwc-1000-black",
+     "retailerId": "onepc",
+     "itemId": "76864",
+     "url": "https://1pc.co.il/web/item/76864",
+     "price": 3029,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 0,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:06:20.963Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d-link-dwc-1000-ap6-black-dwc-1000-ap6-lic",
+   "category": "networking",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "d-link-dwc-1000",
+    "manufacturer": "D-Link",
+    "name": "D-Link DWC-1000",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/76864"
+    },
+    "sources": {
+     "onepc-76864": {
+      "url": "https://1pc.co.il/web/item/76864",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     },
+     "onepc-76863": {
+      "url": "https://1pc.co.il/web/item/76863",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "d-link-dwc-1000-ap6-black-dwc-1000-ap6-lic",
+      "label": "Black DWC-1000-AP6-LIC",
+      "mpn": "DWC-1000-AP6-LIC",
+      "mpnSource": "https://1pc.co.il/web/item/76863",
+      "specs": {
+       "color": [
+        "black",
+        "onepc-76863"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-76863",
+     "productId": "d-link-dwc-1000-ap6-black-dwc-1000-ap6-lic",
+     "retailerId": "onepc",
+     "itemId": "76863",
+     "url": "https://1pc.co.il/web/item/76863",
+     "price": 3040,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 0,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:06:22.444Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d-link-vpn-black",
+   "category": "networking",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "d-link-vpn",
+    "manufacturer": "D-Link",
+    "name": "D-Link VPN",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/76860"
+    },
+    "sources": {
+     "onepc-76860": {
+      "url": "https://1pc.co.il/web/item/76860",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "d-link-vpn-black",
+      "label": "Black",
+      "mpn": "DWC-1000-VPN-LIC",
+      "mpnSource": "https://1pc.co.il/web/item/76860",
+      "specs": {
+       "color": [
+        "black",
+        "onepc-76860"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-76860",
+     "productId": "d-link-vpn-black",
+     "retailerId": "onepc",
+     "itemId": "76860",
+     "url": "https://1pc.co.il/web/item/76860",
+     "price": 970,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:06:22.444Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cudy-poe-poe400x-black",
+   "category": "networking",
+   "reason": "not-the-product",
+   "on": "2026-12-30",
+   "product": {
+    "id": "cudy-poe-poe400x",
+    "manufacturer": "Cudy",
+    "name": "Cudy PoE POE400X",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/223081"
+    },
+    "sources": {
+     "onepc-223081": {
+      "url": "https://1pc.co.il/web/item/223081",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "cudy-poe-poe400x-black",
+      "label": "Black",
+      "mpn": "POE400X",
+      "mpnSource": "https://1pc.co.il/web/item/223081",
+      "specs": {
+       "color": [
+        "black",
+        "onepc-223081"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-223081",
+     "productId": "cudy-poe-poe400x-black",
+     "retailerId": "onepc",
+     "itemId": "223081",
+     "url": "https://1pc.co.il/web/item/223081",
+     "price": 368,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 24,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:07:31.524Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "antec-c2m-argb-e6a8abec857a",
+   "category": "case",
+   "reason": "duplicate",
+   "mergedInto": "antec-c2m-argb-microatx-c2margb",
+   "on": "2026-12-31",
+   "product": {
+    "id": "antec-c2m-argb",
+    "manufacturer": "Antec",
+    "name": "Antec C2M ARGB",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/217705"
+    },
+    "sources": {
+     "onepc-217705": {
+      "url": "https://1pc.co.il/web/item/217705",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     },
+     "futurerigs-51d0b284b532": {
+      "url": "https://www.future-rigs.co.il/%D7%9E%D7%90%D7%A8%D7%96-%D7%9E%D7%97%D7%A9%D7%91-Antec-C2M-ARGB-White.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "antec-c2m-argb-e6a8abec857a",
+      "gtin": "0761345102810",
+      "specs": {},
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-e6a8abec857a",
+     "productId": "antec-c2m-argb-microatx-c2margb",
+     "retailerId": "futurerigs",
+     "itemId": "e6a8abec857a",
+     "url": "https://www.future-rigs.co.il/%D7%9E%D7%90%D7%A8%D7%96-%D7%9E%D7%97%D7%A9%D7%91-Antec-C2M-ARGB.htm",
+     "price": 223,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:20:14.282Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-51117",
+     "productId": "antec-c2m-argb-microatx-c2margb",
+     "retailerId": "nvd",
+     "itemId": "51117",
+     "url": "https://www.nvd.co.il/product/%d7%9e%d7%90%d7%a8%d7%96-compact-micro-atx-case-270degrees-full-view-antec-c2m-argb/",
+     "price": 208,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:34.747Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-24319",
+     "productId": "antec-c2m-argb-microatx-c2margb",
+     "retailerId": "nexus",
+     "itemId": "MOR-24319",
+     "url": "https://nexuspc.co.il/product/MOR-24319",
+     "price": 210,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:05:20.188Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-19124",
+     "productId": "antec-c2m-argb-microatx-c2margb",
+     "retailerId": "bardigital",
+     "itemId": "19124",
+     "url": "https://bar-digital.co.il/product/19124/compact-micro-atx-case-270degrees-full-view-antec-c2m-argb",
+     "price": 210,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:38.989Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "antec-flux-m-3268236db0e5",
+   "category": "case",
+   "reason": "duplicate",
+   "mergedInto": "antec-flux-m-black",
+   "on": "2026-12-31",
+   "product": {
+    "id": "antec-flux-m",
+    "manufacturer": "Antec",
+    "name": "Antec FLUX M",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/216307"
+    },
+    "sources": {
+     "onepc-216307": {
+      "url": "https://1pc.co.il/web/item/216307",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "antec-flux-m-3268236db0e5",
+      "gtin": "0761345102537",
+      "specs": {},
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-3268236db0e5",
+     "productId": "antec-flux-m-black",
+     "retailerId": "futurerigs",
+     "itemId": "3268236db0e5",
+     "url": "https://www.future-rigs.co.il/%D7%9E%D7%90%D7%A8%D7%96-%D7%9E%D7%97%D7%A9%D7%91-Antec-FLUX-M.htm",
+     "price": 246,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:20:12.284Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-44852",
+     "productId": "antec-flux-m-black",
+     "retailerId": "nvd",
+     "itemId": "44852",
+     "url": "https://www.nvd.co.il/product/%d7%9e%d7%90%d7%a8%d7%96-argb-type-c-3-2-antec-flux-m-mid-tower-micro-atx/",
+     "price": 229,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:39.387Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-52165",
+     "productId": "antec-flux-m-black",
+     "retailerId": "digitalhouse",
+     "itemId": "52165",
+     "url": "https://digital-house.co.il/product/%d7%9e%d7%90%d7%a8%d7%96-argb-type-c-3-2-antec-flux-m-mid-tower-micro-atx/",
+     "price": 262,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:44.405Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    }
+   ]
+  },
+  {
+   "id": "antec-cx300-argb-mid-tower-4x120mm-fan-include-white",
+   "category": "case",
+   "reason": "duplicate",
+   "mergedInto": "antec-cx300-argb-white",
+   "on": "2026-12-31",
+   "product": {
+    "id": "antec-cx300-argb-mid-tower-4x120mm-fan-include",
+    "manufacturer": "Antec",
+    "name": "Antec CX300 ARGB Mid-Tower 4x120mm Fan Include",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%9E%D7%90%D7%A8%D7%96-Antec-CX300-ARGB-White-Mid-Tower-4x120mm-Fan-Include-AN1-CX300ARW.htm"
+    },
+    "sources": {
+     "futurerigs-4fd78f2d1c40": {
+      "url": "https://www.future-rigs.co.il/%D7%9E%D7%90%D7%A8%D7%96-Antec-CX300-ARGB-White-Mid-Tower-4x120mm-Fan-Include-AN1-CX300ARW.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     },
+     "futurerigs-957eaff17fe0": {
+      "url": "https://www.future-rigs.co.il/%D7%9E%D7%90%D7%A8%D7%96-Antec-CX300-ARGB-Black-Mid-Tower-4x120mm-Fan-Include-AN1-CX300ARB.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "antec-cx300-argb-mid-tower-4x120mm-fan-include-white",
+      "label": "White",
+      "gtin": "0761345101516",
+      "specs": {
+       "color": [
+        "white",
+        "futurerigs-4fd78f2d1c40"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-4fd78f2d1c40",
+     "productId": "antec-cx300-argb-white",
+     "retailerId": "futurerigs",
+     "itemId": "4fd78f2d1c40",
+     "url": "https://www.future-rigs.co.il/%D7%9E%D7%90%D7%A8%D7%96-Antec-CX300-ARGB-White-Mid-Tower-4x120mm-Fan-Include-AN1-CX300ARW.htm",
+     "price": 274,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:06:22.167Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-19514",
+     "productId": "antec-cx300-argb-white",
+     "retailerId": "nvd",
+     "itemId": "19514",
+     "url": "https://www.nvd.co.il/product/%d7%9e%d7%90%d7%a8%d7%96-antec-cx300-argb-white-mid-tower-4x120mm-fan-include/",
+     "price": 255,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:50.326Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-48062",
+     "productId": "antec-cx300-argb-white",
+     "retailerId": "digitalhouse",
+     "itemId": "48062",
+     "url": "https://digital-house.co.il/product/%d7%9e%d7%90%d7%a8%d7%96-antec-cx300-argb-white-mid-tower-4x120mm-fan-include/",
+     "price": 292,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:09.155Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    }
+   ]
+  },
+  {
+   "id": "antec-cx300-argb-mid-tower-4x120mm-fan-include-black",
+   "category": "case",
+   "reason": "duplicate",
+   "mergedInto": "antec-cx300-argb-black",
+   "on": "2026-12-31",
+   "product": {
+    "id": "antec-cx300-argb-mid-tower-4x120mm-fan-include",
+    "manufacturer": "Antec",
+    "name": "Antec CX300 ARGB Mid-Tower 4x120mm Fan Include",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%9E%D7%90%D7%A8%D7%96-Antec-CX300-ARGB-White-Mid-Tower-4x120mm-Fan-Include-AN1-CX300ARW.htm"
+    },
+    "sources": {
+     "futurerigs-4fd78f2d1c40": {
+      "url": "https://www.future-rigs.co.il/%D7%9E%D7%90%D7%A8%D7%96-Antec-CX300-ARGB-White-Mid-Tower-4x120mm-Fan-Include-AN1-CX300ARW.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     },
+     "futurerigs-957eaff17fe0": {
+      "url": "https://www.future-rigs.co.il/%D7%9E%D7%90%D7%A8%D7%96-Antec-CX300-ARGB-Black-Mid-Tower-4x120mm-Fan-Include-AN1-CX300ARB.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "antec-cx300-argb-mid-tower-4x120mm-fan-include-black",
+      "label": "Black",
+      "gtin": "0761345101493",
+      "specs": {
+       "color": [
+        "black",
+        "futurerigs-957eaff17fe0"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-957eaff17fe0",
+     "productId": "antec-cx300-argb-black",
+     "retailerId": "futurerigs",
+     "itemId": "957eaff17fe0",
+     "url": "https://www.future-rigs.co.il/%D7%9E%D7%90%D7%A8%D7%96-Antec-CX300-ARGB-Black-Mid-Tower-4x120mm-Fan-Include-AN1-CX300ARB.htm",
+     "price": 266,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:06:24.166Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-19513",
+     "productId": "antec-cx300-argb-black",
+     "retailerId": "nvd",
+     "itemId": "19513",
+     "url": "https://www.nvd.co.il/product/%d7%9e%d7%90%d7%a8%d7%96-antec-cx300-argb-black-mid-tower-4x120mm-fan-include/",
+     "price": 248,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:50.326Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-48061",
+     "productId": "antec-cx300-argb-black",
+     "retailerId": "digitalhouse",
+     "itemId": "48061",
+     "url": "https://digital-house.co.il/product/%d7%9e%d7%90%d7%a8%d7%96-antec-cx300-argb-black-mid-tower-4x120mm-fan-include/",
+     "price": 283,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:09.155Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    }
+   ]
+  },
+  {
+   "id": "antec-cx-mirror-mini-tower-gaming-case-7x120mm-argb-black",
+   "category": "case",
+   "reason": "duplicate",
+   "mergedInto": "antec-cx-mirror-mini-tower-black",
+   "on": "2026-12-31",
+   "product": {
+    "id": "antec-cx-mirror-mini-tower-gaming-case-7x120mm-argb",
+    "manufacturer": "Antec",
+    "name": "Antec CX Mirror Mini-Tower Gaming Case 7X120mm ARGB",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.nvd.co.il/product/%d7%9e%d7%90%d7%a8%d7%96-antec-cx-mirror-black-mini-tower-gaming-case-7x120mm-argb/"
+    },
+    "sources": {
+     "nvd-44851": {
+      "url": "https://www.nvd.co.il/product/%d7%9e%d7%90%d7%a8%d7%96-antec-cx-mirror-black-mini-tower-gaming-case-7x120mm-argb/",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "antec-cx-mirror-mini-tower-gaming-case-7x120mm-argb-black",
+      "label": "Black",
+      "gtin": "0761345102681",
+      "specs": {
+       "color": [
+        "black",
+        "nvd-44851"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "nvd-44851",
+     "productId": "antec-cx-mirror-mini-tower-black",
+     "retailerId": "nvd",
+     "itemId": "44851",
+     "url": "https://www.nvd.co.il/product/%d7%9e%d7%90%d7%a8%d7%96-antec-cx-mirror-black-mini-tower-gaming-case-7x120mm-argb/",
+     "price": 339,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:39.387Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-52163",
+     "productId": "antec-cx-mirror-mini-tower-black",
+     "retailerId": "digitalhouse",
+     "itemId": "52163",
+     "url": "https://digital-house.co.il/product/%d7%9e%d7%90%d7%a8%d7%96-antec-cx-mirror-black-mini-tower-gaming-case-7x120mm-argb/",
+     "price": 388,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 12,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:44.405Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "futurerigs-b6997d1e53dd",
+     "productId": "antec-cx-mirror-mini-tower-black",
+     "retailerId": "futurerigs",
+     "itemId": "b6997d1e53dd",
+     "url": "https://www.future-rigs.co.il/%D7%9E%D7%90%D7%A8%D7%96-%D7%9E%D7%97%D7%A9%D7%91-Antec-CX-MIRROR.htm",
+     "price": 364,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:20:20.286Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-23524",
+     "productId": "antec-cx-mirror-mini-tower-black",
+     "retailerId": "nexus",
+     "itemId": "MOR-23524",
+     "url": "https://nexuspc.co.il/product/MOR-23524",
+     "price": 340,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:06:06.167Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-18812",
+     "productId": "antec-cx-mirror-mini-tower-black",
+     "retailerId": "bardigital",
+     "itemId": "18812",
+     "url": "https://bar-digital.co.il/product/18812/antec-cx-mirror-black-mini-tower-gaming-case-7x120mm-argb",
+     "price": 340,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:38.989Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "antec-ultra-360-argb-3x120mm-pwm-intel-amd-300w-black",
+   "category": "cooler",
+   "reason": "duplicate",
+   "mergedInto": "antec-ultra360-argb-black",
+   "on": "2026-12-31",
+   "product": {
+    "id": "antec-ultra-360-argb-3x120mm-pwm-intel-amd-300w",
+    "manufacturer": "Antec",
+    "name": "Antec Ultra 360 ARGB 3x120mm PWM Intel AMD 300W",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%A7%D7%99%D7%A8%D7%95%D7%A8-%D7%A0%D7%95%D7%96%D7%9C%D7%99-Antec-Ultra-360-White-ARGB-3x120mm-PWM-Intel-AMD-300W.htm"
+    },
+    "sources": {
+     "futurerigs-1981e8b8599d": {
+      "url": "https://www.future-rigs.co.il/%D7%A7%D7%99%D7%A8%D7%95%D7%A8-%D7%A0%D7%95%D7%96%D7%9C%D7%99-Antec-Ultra-360-White-ARGB-3x120mm-PWM-Intel-AMD-300W.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     },
+     "futurerigs-116818adf7c5": {
+      "url": "https://www.future-rigs.co.il/%D7%A7%D7%99%D7%A8%D7%95%D7%A8-%D7%A0%D7%95%D7%96%D7%9C%D7%99-Antec-Ultra-360-Black-ARGB-3x120mm-PWM-Intel-AMD-300W.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "antec-ultra-360-argb-3x120mm-pwm-intel-amd-300w-black",
+      "label": "Black",
+      "gtin": "0761345400886",
+      "specs": {
+       "color": [
+        "black",
+        "futurerigs-116818adf7c5"
+       ],
+       "type": [
+        "liquid",
+        "futurerigs-116818adf7c5"
+       ],
+       "radiatorMm": [
+        360,
+        "futurerigs-116818adf7c5"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-116818adf7c5",
+     "productId": "antec-ultra360-argb-black",
+     "retailerId": "futurerigs",
+     "itemId": "116818adf7c5",
+     "url": "https://www.future-rigs.co.il/%D7%A7%D7%99%D7%A8%D7%95%D7%A8-%D7%A0%D7%95%D7%96%D7%9C%D7%99-Antec-Ultra-360-Black-ARGB-3x120mm-PWM-Intel-AMD-300W.htm",
+     "price": 252,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:24:12.304Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "digitalhouse-54607",
+     "productId": "antec-ultra360-argb-black",
+     "retailerId": "digitalhouse",
+     "itemId": "54607",
+     "url": "https://digital-house.co.il/product/%d7%a7%d7%99%d7%a8%d7%95%d7%a8-%d7%a0%d7%95%d7%96%d7%9c%d7%99-antec-ultra-360-black-argb-3x120mm-pwm-intel-amd-300w-2/",
+     "price": 253,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:22.424Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-24799",
+     "productId": "antec-ultra360-argb-black",
+     "retailerId": "nexus",
+     "itemId": "MOR-24799",
+     "url": "https://nexuspc.co.il/product/MOR-24799",
+     "price": 220,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:07:14.170Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-19426",
+     "productId": "antec-ultra360-argb-black",
+     "retailerId": "bardigital",
+     "itemId": "19426",
+     "url": "https://bar-digital.co.il/product/19426/antec-ultra-360-black-argb-3x120mm-pwm-intel-amd-300w",
+     "price": 230,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:17:02.946Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nvidia-rtx-a400-4gb-bulk-ray-tracing-4-x-mini-dp-vcnrtxa400-sb",
+   "category": "gpu",
+   "reason": "duplicate",
+   "mergedInto": "pny-nvidia-rtx-a400-4gb-bulk-ray-tracing-4-x-mini-dp-vcnrtxa400-sb",
+   "on": "2026-12-31",
+   "product": {
+    "id": "nvidia-rtx-a400-4gb-bulk-ray-tracing-4-x-mini-dp",
+    "manufacturer": "Nvidia",
+    "name": "Nvidia RTX A400 4GB Bulk Ray Tracing 4 X mini-DP",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://bar-digital.co.il/product/15584/nvidia-rtx-a400-4gb-bulk-ray-tracing-4-x-mini-dp"
+    },
+    "sources": {
+     "bardigital-15584": {
+      "url": "https://bar-digital.co.il/product/15584/nvidia-rtx-a400-4gb-bulk-ray-tracing-4-x-mini-dp",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "nvidia-rtx-a400-4gb-bulk-ray-tracing-4-x-mini-dp-vcnrtxa400-sb",
+      "label": "VCNRTXA400-SB",
+      "mpn": "VCNRTXA400-SB",
+      "mpnSource": "https://bar-digital.co.il/product/15584/nvidia-rtx-a400-4gb-bulk-ray-tracing-4-x-mini-dp",
+      "specs": {
+       "chip": [
+        "RTX A400",
+        "bardigital-15584"
+       ],
+       "vramGb": [
+        4,
+        "bardigital-15584"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "bardigital-15584",
+     "productId": "pny-nvidia-rtx-a400-4gb-bulk-ray-tracing-4-x-mini-dp-vcnrtxa400-sb",
+     "retailerId": "bardigital",
+     "itemId": "15584",
+     "url": "https://bar-digital.co.il/product/15584/nvidia-rtx-a400-4gb-bulk-ray-tracing-4-x-mini-dp",
+     "price": 1040,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:46.874Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    },
+    {
+     "offerId": "digitalhouse-50507",
+     "productId": "pny-nvidia-rtx-a400-4gb-bulk-ray-tracing-4-x-mini-dp-vcnrtxa400-sb",
+     "retailerId": "digitalhouse",
+     "itemId": "50507",
+     "url": "https://digital-house.co.il/product/%d7%9b%d7%a8%d7%98%d7%99%d7%a1-%d7%9e%d7%a1%d7%9a-nvidia-quadro-a400-4gb-bulk-ray-tracing-4-x-mini-dp/",
+     "price": 1259,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:56.490Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-22394",
+     "productId": "pny-nvidia-rtx-a400-4gb-bulk-ray-tracing-4-x-mini-dp-vcnrtxa400-sb",
+     "retailerId": "nexus",
+     "itemId": "MOR-22394",
+     "url": "https://nexuspc.co.il/product/MOR-22394",
+     "price": 1050,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:44.711Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "razer-blackwidow-v4-x-us-rz03-04700100-r3m1-green",
+   "category": "keyboards",
+   "reason": "duplicate",
+   "mergedInto": "razer-blackwidow-v4-x-mechanical-switch-green",
+   "on": "2026-12-31",
+   "product": {
+    "id": "razer-blackwidow-v4-x-us-rz03-04700100-r3m1",
+    "manufacturer": "Razer",
+    "name": "Razer BlackWidow V4 X US, RZ03-04700100-R3M1",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/175997"
+    },
+    "sources": {
+     "onepc-175997": {
+      "url": "https://1pc.co.il/web/item/175997",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "razer-blackwidow-v4-x-us-rz03-04700100-r3m1-green",
+      "label": "Green",
+      "gtin": "8887910072691",
+      "specs": {
+       "color": [
+        "green",
+        "onepc-175997"
+       ],
+       "connection": [
+        "wired",
+        "onepc-175997"
+       ],
+       "kind": [
+        "keyboard",
+        "onepc-175997"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-175997",
+     "productId": "razer-blackwidow-v4-x-mechanical-switch-green",
+     "retailerId": "onepc",
+     "itemId": "175997",
+     "url": "https://1pc.co.il/web/item/175997",
+     "price": 539,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 24,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:04:55.453Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gigabyte-aorus-49-dqhd-144hz-0-03ms-oled-gaming-monitor-aorus-co49dq-black",
+   "category": "monitor",
+   "reason": "duplicate",
+   "mergedInto": "gigabyte-aorus-co49dq-ultra-wide-dqhd-oled-0-03ms-144hz-kvm-hdr-873e6ae14e9b",
+   "on": "2026-12-31",
+   "product": {
+    "id": "gigabyte-aorus-49-dqhd-144hz-0-03ms-oled-gaming-monitor-aorus-co49dq",
+    "manufacturer": "Gigabyte",
+    "name": "Gigabyte AORUS 49\" DQHD 144Hz 0.03ms OLED Gaming Monitor AORUS-CO49DQ",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://1pc.co.il/web/item/160884"
+    },
+    "sources": {
+     "onepc-160884": {
+      "url": "https://1pc.co.il/web/item/160884",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "gigabyte-aorus-49-dqhd-144hz-0-03ms-oled-gaming-monitor-aorus-co49dq-black",
+      "label": "Black",
+      "mpn": "AORUS-CO49DQ",
+      "mpnSource": "https://1pc.co.il/web/item/160884",
+      "specs": {
+       "color": [
+        "black",
+        "onepc-160884"
+       ],
+       "sizeIn": [
+        49,
+        "onepc-160884"
+       ],
+       "resolution": [
+        "5120x1440",
+        "onepc-160884"
+       ],
+       "refreshHz": [
+        144,
+        "onepc-160884"
+       ],
+       "panel": [
+        "OLED",
+        "onepc-160884"
+       ],
+       "curved": [
+        true,
+        "onepc-160884"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "onepc-160884",
+     "productId": "gigabyte-aorus-co49dq-ultra-wide-dqhd-oled-0-03ms-144hz-kvm-hdr-873e6ae14e9b",
+     "retailerId": "onepc",
+     "itemId": "160884",
+     "url": "https://1pc.co.il/web/item/160884",
+     "price": 4014,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 0,
+      "currency": "ILS"
+     },
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": "official",
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:08:16.521Z",
+     "source": {
+      "retailerId": "onepc",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cudy-ms9945-2-4-and-bt-black",
+   "category": "keyboards",
+   "reason": "duplicate",
+   "mergedInto": "cudy-ms9945-1-0-black",
+   "on": "2026-12-31",
+   "product": {
+    "id": "cudy-ms9945-2-4-and-bt",
+    "manufacturer": "Cudy",
+    "name": "Cudy MS9945 2.4 and BT",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.nvd.co.il/product/%d7%a2%d7%9b%d7%91%d7%a8-%d7%90%d7%9c%d7%97%d7%95%d7%98%d7%99-cudy-ms9945-2-4-and-bt-white/"
+    },
+    "sources": {
+     "nvd-48236": {
+      "url": "https://www.nvd.co.il/product/%d7%a2%d7%9b%d7%91%d7%a8-%d7%90%d7%9c%d7%97%d7%95%d7%98%d7%99-cudy-ms9945-2-4-and-bt-white/",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     },
+     "nvd-39845": {
+      "url": "https://www.nvd.co.il/product/%d7%a2%d7%9b%d7%91%d7%a8-%d7%90%d7%9c%d7%97%d7%95%d7%98%d7%99-cudy-ms9945-2-4-and-bt-black/",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "cudy-ms9945-2-4-and-bt-black",
+      "label": "Black",
+      "mpn": "MS9945",
+      "mpnSource": "https://www.nvd.co.il/product/%d7%a2%d7%9b%d7%91%d7%a8-%d7%90%d7%9c%d7%97%d7%95%d7%98%d7%99-cudy-ms9945-2-4-and-bt-black/",
+      "specs": {
+       "color": [
+        "black",
+        "nvd-39845"
+       ],
+       "kind": [
+        "mouse",
+        "nvd-39845"
+       ],
+       "connection": [
+        "wireless",
+        "nvd-39845"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "nvd-39845",
+     "productId": "cudy-ms9945-1-0-black",
+     "retailerId": "nvd",
+     "itemId": "39845",
+     "url": "https://www.nvd.co.il/product/%d7%a2%d7%9b%d7%91%d7%a8-%d7%90%d7%9c%d7%97%d7%95%d7%98%d7%99-cudy-ms9945-2-4-and-bt-black/",
+     "price": 44,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:41.706Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-51939",
+     "productId": "cudy-ms9945-1-0-black",
+     "retailerId": "digitalhouse",
+     "itemId": "51939",
+     "url": "https://digital-house.co.il/product/%d7%a2%d7%9b%d7%91%d7%a8-%d7%90%d7%9c%d7%97%d7%95%d7%98%d7%99-cudy-ms9945-2-4-and-bt-black/",
+     "price": 43,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:44.405Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "bardigital-15891",
+     "productId": "cudy-ms9945-1-0-black",
+     "retailerId": "bardigital",
+     "itemId": "15891",
+     "url": "https://bar-digital.co.il/product/15891/cudy-ms9945-2-4-and-bt-black",
+     "price": 40,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:17:52.930Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    },
+    {
+     "offerId": "bardigital-18984",
+     "productId": "cudy-ms9945-1-0-black",
+     "retailerId": "bardigital",
+     "itemId": "18984",
+     "url": "https://bar-digital.co.il/product/18984/cudy-ms9945-2-4-and-bt-white",
+     "price": 40,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:17:52.930Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cudy-mk200-2-4ghz-silent-keyboard-and-mouse-51182",
+   "category": "keyboards",
+   "reason": "duplicate",
+   "mergedInto": "cudy-mk200-1-0-black",
+   "on": "2026-12-31",
+   "product": {
+    "id": "cudy-mk200-2-4ghz-silent-keyboard-and-mouse",
+    "manufacturer": "Cudy",
+    "name": "Cudy MK200 2.4Ghz Silent Keyboard And Mouse",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.nvd.co.il/product/%d7%a1%d7%98-%d7%9e%d7%a7%d7%9c%d7%93%d7%aa-%d7%95%d7%a2%d7%9b%d7%91%d7%a8-%d7%90%d7%9c%d7%97%d7%95%d7%98%d7%99-cudy-mk200-2-4ghz-silent-keyboard-and-mouse/"
+    },
+    "sources": {
+     "nvd-51182": {
+      "url": "https://www.nvd.co.il/product/%d7%a1%d7%98-%d7%9e%d7%a7%d7%9c%d7%93%d7%aa-%d7%95%d7%a2%d7%9b%d7%91%d7%a8-%d7%90%d7%9c%d7%97%d7%95%d7%98%d7%99-cudy-mk200-2-4ghz-silent-keyboard-and-mouse/",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "cudy-mk200-2-4ghz-silent-keyboard-and-mouse-51182",
+      "mpn": "MK200",
+      "mpnSource": "https://www.nvd.co.il/product/%d7%a1%d7%98-%d7%9e%d7%a7%d7%9c%d7%93%d7%aa-%d7%95%d7%a2%d7%9b%d7%91%d7%a8-%d7%90%d7%9c%d7%97%d7%95%d7%98%d7%99-cudy-mk200-2-4ghz-silent-keyboard-and-mouse/",
+      "specs": {
+       "kind": [
+        "set",
+        "nvd-51182"
+       ],
+       "connection": [
+        "wireless",
+        "nvd-51182"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "nvd-51182",
+     "productId": "cudy-mk200-1-0-black",
+     "retailerId": "nvd",
+     "itemId": "51182",
+     "url": "https://www.nvd.co.il/product/%d7%a1%d7%98-%d7%9e%d7%a7%d7%9c%d7%93%d7%aa-%d7%95%d7%a2%d7%9b%d7%91%d7%a8-%d7%90%d7%9c%d7%97%d7%95%d7%98%d7%99-cudy-mk200-2-4ghz-silent-keyboard-and-mouse/",
+     "price": 71,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:34.747Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-52498",
+     "productId": "cudy-mk200-1-0-black",
+     "retailerId": "digitalhouse",
+     "itemId": "52498",
+     "url": "https://digital-house.co.il/product/%d7%a1%d7%98-%d7%9e%d7%a7%d7%9c%d7%93%d7%aa-%d7%95%d7%a2%d7%9b%d7%91%d7%a8-%d7%90%d7%9c%d7%97%d7%95%d7%98%d7%99-cudy-mk200-2-4ghz-silent-keyboard-and-mouse/",
+     "price": 70,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 24,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:38.609Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "bardigital-19106",
+     "productId": "cudy-mk200-1-0-black",
+     "retailerId": "bardigital",
+     "itemId": "19106",
+     "url": "https://bar-digital.co.il/product/19106/cudy-mk200-2-4ghz-silent-keyboard-and-mouse",
+     "price": 60,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:17:56.903Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gigabyte-x870e-aorus-pro-x3d-amd-am5-atx-wifi7-ddr5-x870e-a-pro-x",
+   "category": "motherboard",
+   "reason": "duplicate",
+   "mergedInto": "gigabyte-x870e-aorus-pro-x3d-gx870eaorusprox3d",
+   "on": "2026-12-31",
+   "product": {
+    "id": "gigabyte-x870e-aorus-pro-x3d-amd-am5-atx-wifi7-ddr5",
+    "manufacturer": "Gigabyte",
+    "name": "Gigabyte X870E AORUS PRO X3D AMD AM5 ATX WIFI7 DDR5",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-X870E-AORUS-PRO-X3D-AMD-AM5-ATX-WIFI7-DDR5.htm"
+    },
+    "sources": {
+     "futurerigs-e19fdc746db4": {
+      "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-X870E-AORUS-PRO-X3D-AMD-AM5-ATX-WIFI7-DDR5.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "gigabyte-x870e-aorus-pro-x3d-amd-am5-atx-wifi7-ddr5-x870e-a-pro-x",
+      "label": "X870E A PRO X",
+      "mpn": "X870E A PRO X",
+      "mpnSource": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-X870E-AORUS-PRO-X3D-AMD-AM5-ATX-WIFI7-DDR5.htm",
+      "specs": {
+       "socket": [
+        "AM5",
+        "futurerigs-e19fdc746db4"
+       ],
+       "memoryType": [
+        "DDR5",
+        "futurerigs-e19fdc746db4"
+       ],
+       "chipset": [
+        "X870E",
+        "futurerigs-e19fdc746db4"
+       ],
+       "formFactor": [
+        "ATX",
+        "futurerigs-e19fdc746db4"
+       ],
+       "wifi": [
+        true,
+        "futurerigs-e19fdc746db4"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-e19fdc746db4",
+     "productId": "gigabyte-x870e-aorus-pro-x3d-gx870eaorusprox3d",
+     "retailerId": "futurerigs",
+     "itemId": "e19fdc746db4",
+     "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-X870E-AORUS-PRO-X3D-AMD-AM5-ATX-WIFI7-DDR5.htm",
+     "price": 1821,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:11:58.195Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-48123",
+     "productId": "gigabyte-x870e-aorus-pro-x3d-gx870eaorusprox3d",
+     "retailerId": "nvd",
+     "itemId": "48123",
+     "url": "https://www.nvd.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-x870e-aorus-pro-ice-x3d-wifi7-atx-ddr5-am5/",
+     "price": 1638,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:37.148Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-52286",
+     "productId": "gigabyte-x870e-aorus-pro-x3d-gx870eaorusprox3d",
+     "retailerId": "digitalhouse",
+     "itemId": "52286",
+     "url": "https://digital-house.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-x870e-aorus-pro-x3d-amd-am5-atx-wifi7-ddr5/",
+     "price": 1873,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:41.539Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-23005",
+     "productId": "gigabyte-x870e-aorus-pro-x3d-gx870eaorusprox3d",
+     "retailerId": "nexus",
+     "itemId": "MOR-23005",
+     "url": "https://nexuspc.co.il/product/MOR-23005",
+     "price": 1650,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:18:00.272Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gigabyte-x870e-aorus-elite-x3d-ddr5-am5-atx-wifi7-x870e-a-elite-x",
+   "category": "motherboard",
+   "reason": "duplicate",
+   "mergedInto": "gigabyte-x870e-aorus-elite-x3d-gx870eaoruselitex3d",
+   "on": "2026-12-31",
+   "product": {
+    "id": "gigabyte-x870e-aorus-elite-x3d-ddr5-am5-atx-wifi7",
+    "manufacturer": "Gigabyte",
+    "name": "Gigabyte X870E AORUS ELITE X3D DDR5 AM5 ATX WIFI7",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-X870E-AORUS-ELITE-X3D-DDR5-AM5-ATX-WIFI7.htm"
+    },
+    "sources": {
+     "futurerigs-9411e55c9f87": {
+      "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-X870E-AORUS-ELITE-X3D-DDR5-AM5-ATX-WIFI7.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "gigabyte-x870e-aorus-elite-x3d-ddr5-am5-atx-wifi7-x870e-a-elite-x",
+      "label": "X870E A ELITE X",
+      "mpn": "X870E A ELITE X",
+      "mpnSource": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-X870E-AORUS-ELITE-X3D-DDR5-AM5-ATX-WIFI7.htm",
+      "specs": {
+       "socket": [
+        "AM5",
+        "futurerigs-9411e55c9f87"
+       ],
+       "memoryType": [
+        "DDR5",
+        "futurerigs-9411e55c9f87"
+       ],
+       "chipset": [
+        "X870E",
+        "futurerigs-9411e55c9f87"
+       ],
+       "formFactor": [
+        "ATX",
+        "futurerigs-9411e55c9f87"
+       ],
+       "wifi": [
+        true,
+        "futurerigs-9411e55c9f87"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-9411e55c9f87",
+     "productId": "gigabyte-x870e-aorus-elite-x3d-gx870eaoruselitex3d",
+     "retailerId": "futurerigs",
+     "itemId": "9411e55c9f87",
+     "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-X870E-AORUS-ELITE-X3D-DDR5-AM5-ATX-WIFI7.htm",
+     "price": 1747,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:12:04.196Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-48125",
+     "productId": "gigabyte-x870e-aorus-elite-x3d-gx870eaoruselitex3d",
+     "retailerId": "nvd",
+     "itemId": "48125",
+     "url": "https://www.nvd.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-x870e-aorus-elite-x3d-ddr5-am5-atx-wifi7-2/",
+     "price": 1571,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:37.148Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-52285",
+     "productId": "gigabyte-x870e-aorus-elite-x3d-gx870eaoruselitex3d",
+     "retailerId": "digitalhouse",
+     "itemId": "52285",
+     "url": "https://digital-house.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-x870e-aorus-elite-x3d-ddr5-am5-atx-wifi7/",
+     "price": 1647,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:44.405Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-23006",
+     "productId": "gigabyte-x870e-aorus-elite-x3d-gx870eaoruselitex3d",
+     "retailerId": "nexus",
+     "itemId": "MOR-23006",
+     "url": "https://nexuspc.co.il/product/MOR-23006",
+     "price": 1600,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:17:56.263Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gigabyte-15-z890-aero-g-dual-2-5-lan-5xm-2-tb4-0588a72323ca",
+   "category": "motherboard",
+   "reason": "duplicate",
+   "mergedInto": "gigabyte-z890-aero-g-gz890aerog",
+   "on": "2026-12-31",
+   "product": {
+    "id": "gigabyte-15-z890-aero-g-dual-2-5-lan-5xm-2-tb4",
+    "manufacturer": "Gigabyte",
+    "name": "Gigabyte 15 Z890 AERO G DUAL 2.5 Lan 5Xm.2 TB4",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%9C%D7%90%D7%99%D7%A0%D7%98%D7%9C-%D7%93%D7%95%D7%A8-15-Gigabyte-Z890-AERO-G-DUAL-25-Lan-5Xm2-TB4.htm"
+    },
+    "sources": {
+     "futurerigs-0588a72323ca": {
+      "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%9C%D7%90%D7%99%D7%A0%D7%98%D7%9C-%D7%93%D7%95%D7%A8-15-Gigabyte-Z890-AERO-G-DUAL-25-Lan-5Xm2-TB4.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "gigabyte-15-z890-aero-g-dual-2-5-lan-5xm-2-tb4-0588a72323ca",
+      "mpn": "Z890 AERO G",
+      "mpnSource": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%9C%D7%90%D7%99%D7%A0%D7%98%D7%9C-%D7%93%D7%95%D7%A8-15-Gigabyte-Z890-AERO-G-DUAL-25-Lan-5Xm2-TB4.htm",
+      "specs": {
+       "socket": [
+        "LGA1851",
+        "futurerigs-0588a72323ca"
+       ],
+       "memoryType": [
+        "DDR5",
+        "futurerigs-0588a72323ca"
+       ],
+       "chipset": [
+        "Z890",
+        "futurerigs-0588a72323ca"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-0588a72323ca",
+     "productId": "gigabyte-z890-aero-g-gz890aerog",
+     "retailerId": "futurerigs",
+     "itemId": "0588a72323ca",
+     "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%9C%D7%90%D7%99%D7%A0%D7%98%D7%9C-%D7%93%D7%95%D7%A8-15-Gigabyte-Z890-AERO-G-DUAL-25-Lan-5Xm2-TB4.htm",
+     "price": 1557,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:12:32.207Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-19472",
+     "productId": "gigabyte-z890-aero-g-gz890aerog",
+     "retailerId": "nvd",
+     "itemId": "19472",
+     "url": "https://www.nvd.co.il/product/%d7%9c%d7%95%d7%97-%d7%9c%d7%90%d7%99%d7%a0%d7%98%d7%9c-%d7%93%d7%95%d7%a8-15-gigabyte-z890-aero-g-dual-2-5-lan-5xm-2-tb4/",
+     "price": 1400,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:50.326Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-47153",
+     "productId": "gigabyte-z890-aero-g-gz890aerog",
+     "retailerId": "digitalhouse",
+     "itemId": "47153",
+     "url": "https://digital-house.co.il/product/%d7%9c%d7%95%d7%97-%d7%9c%d7%90%d7%99%d7%a0%d7%98%d7%9c-%d7%93%d7%95%d7%a8-15-gigabyte-z890-aero-g-dual-2-5-lan-5xm-2-tb4/",
+     "price": 1497,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:19.873Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-21021",
+     "productId": "gigabyte-z890-aero-g-gz890aerog",
+     "retailerId": "nexus",
+     "itemId": "MOR-21021",
+     "url": "https://nexuspc.co.il/product/MOR-21021",
+     "price": 1400,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:17:54.262Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-14243",
+     "productId": "gigabyte-z890-aero-g-gz890aerog",
+     "retailerId": "bardigital",
+     "itemId": "14243",
+     "url": "https://bar-digital.co.il/product/14243/15-gigabyte-z890-aero-g-dual-2-5-lan-5xm-2-tb4",
+     "price": 1400,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:02.910Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gigabyte-b850-gaming-wifi-6-atx-ddr5-am5-bt-b850-gaming-wf6",
+   "category": "motherboard",
+   "reason": "duplicate",
+   "mergedInto": "gigabyte-b850-gaming-wifi6-gb850gamingwifi6",
+   "on": "2026-12-31",
+   "product": {
+    "id": "gigabyte-b850-gaming-wifi-6-atx-ddr5-am5-bt",
+    "manufacturer": "Gigabyte",
+    "name": "Gigabyte B850 GAMING WIFI 6 ATX DDR5 AM5 BT",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-GIGABYTE-B850-GAMING-WIFI-6-ATX-DDR5-AM5-BT.htm"
+    },
+    "sources": {
+     "futurerigs-784a4f3da446": {
+      "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-GIGABYTE-B850-GAMING-WIFI-6-ATX-DDR5-AM5-BT.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "gigabyte-b850-gaming-wifi-6-atx-ddr5-am5-bt-b850-gaming-wf6",
+      "label": "B850 GAMING WF6",
+      "mpn": "B850 GAMING WF6",
+      "mpnSource": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-GIGABYTE-B850-GAMING-WIFI-6-ATX-DDR5-AM5-BT.htm",
+      "specs": {
+       "socket": [
+        "AM5",
+        "futurerigs-784a4f3da446"
+       ],
+       "memoryType": [
+        "DDR5",
+        "futurerigs-784a4f3da446"
+       ],
+       "chipset": [
+        "B850",
+        "futurerigs-784a4f3da446"
+       ],
+       "formFactor": [
+        "ATX",
+        "futurerigs-784a4f3da446"
+       ],
+       "wifi": [
+        true,
+        "futurerigs-784a4f3da446"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-784a4f3da446",
+     "productId": "gigabyte-b850-gaming-wifi6-gb850gamingwifi6",
+     "retailerId": "futurerigs",
+     "itemId": "784a4f3da446",
+     "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-GIGABYTE-B850-GAMING-WIFI-6-ATX-DDR5-AM5-BT.htm",
+     "price": 785,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:12:36.203Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-21733",
+     "productId": "gigabyte-b850-gaming-wifi6-gb850gamingwifi6",
+     "retailerId": "nvd",
+     "itemId": "21733",
+     "url": "https://www.nvd.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-b850-gaming-wifi-6-atx-ddr5-am5-bt-2-5gbe-lan/",
+     "price": 706,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:47.997Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-47651",
+     "productId": "gigabyte-b850-gaming-wifi6-gb850gamingwifi6",
+     "retailerId": "digitalhouse",
+     "itemId": "47651",
+     "url": "https://digital-house.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-b850-gaming-wifi-6-atx-ddr5-am5-bt-2-5gbe-lan/",
+     "price": 782,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:14.984Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-21359",
+     "productId": "gigabyte-b850-gaming-wifi6-gb850gamingwifi6",
+     "retailerId": "nexus",
+     "itemId": "MOR-21359",
+     "url": "https://nexuspc.co.il/product/MOR-21359",
+     "price": 700,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:16:56.288Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gigabyte-z790-d-ax-atx-ddr5-ud-2-5gb-lan-wifi6e-1e3d462ed44a",
+   "category": "motherboard",
+   "reason": "duplicate",
+   "mergedInto": "gigabyte-z790-d-ax-gz790dax",
+   "on": "2026-12-31",
+   "product": {
+    "id": "gigabyte-z790-d-ax-atx-ddr5-ud-2-5gb-lan-wifi6e",
+    "manufacturer": "Gigabyte",
+    "name": "Gigabyte Z790 D AX ATX DDR5 UD 2.5GB Lan WIFI6E",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-Z790-D-AX-ATX-DDR5-UD-25GB-Lan-WIFI6E.htm"
+    },
+    "sources": {
+     "futurerigs-1e3d462ed44a": {
+      "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-Z790-D-AX-ATX-DDR5-UD-25GB-Lan-WIFI6E.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "gigabyte-z790-d-ax-atx-ddr5-ud-2-5gb-lan-wifi6e-1e3d462ed44a",
+      "mpn": "Z790 D AX",
+      "mpnSource": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-Z790-D-AX-ATX-DDR5-UD-25GB-Lan-WIFI6E.htm",
+      "specs": {
+       "socket": [
+        "LGA1700",
+        "futurerigs-1e3d462ed44a"
+       ],
+       "chipset": [
+        "Z790",
+        "futurerigs-1e3d462ed44a"
+       ],
+       "memoryType": [
+        "DDR5",
+        "futurerigs-1e3d462ed44a"
+       ],
+       "formFactor": [
+        "ATX",
+        "futurerigs-1e3d462ed44a"
+       ],
+       "wifi": [
+        true,
+        "futurerigs-1e3d462ed44a"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-1e3d462ed44a",
+     "productId": "gigabyte-z790-d-ax-gz790dax",
+     "retailerId": "futurerigs",
+     "itemId": "1e3d462ed44a",
+     "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-Z790-D-AX-ATX-DDR5-UD-25GB-Lan-WIFI6E.htm",
+     "price": 918,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:21:34.290Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-50278",
+     "productId": "gigabyte-z790-d-ax-gz790dax",
+     "retailerId": "nvd",
+     "itemId": "50278",
+     "url": "https://www.nvd.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-z790-d-ax-atx-ddr5-ud-2-5gb-lan-wifi6e/",
+     "price": 825,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:34.747Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-53651",
+     "productId": "gigabyte-z790-d-ax-gz790dax",
+     "retailerId": "digitalhouse",
+     "itemId": "53651",
+     "url": "https://digital-house.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-z790-d-ax-atx-ddr5-ud-2-5gb-lan-wifi6e/",
+     "price": 944,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:32.619Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-24177",
+     "productId": "gigabyte-z790-d-ax-gz790dax",
+     "retailerId": "nexus",
+     "itemId": "MOR-24177",
+     "url": "https://nexuspc.co.il/product/MOR-24177",
+     "price": 810,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:17:18.265Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-19065",
+     "productId": "gigabyte-z790-d-ax-gz790dax",
+     "retailerId": "bardigital",
+     "itemId": "19065",
+     "url": "https://bar-digital.co.il/product/19065/gigabyte-z790-d-ax-atx-ddr5-ud-2-5gb-lan-wifi6e",
+     "price": 820,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:08.853Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gigabyte-z790-d-atx-ddr5-ud-2-5gb-lan-addc804138b6",
+   "category": "motherboard",
+   "reason": "duplicate",
+   "mergedInto": "gigabyte-z790-d-gz790d",
+   "on": "2026-12-31",
+   "product": {
+    "id": "gigabyte-z790-d-atx-ddr5-ud-2-5gb-lan",
+    "manufacturer": "Gigabyte",
+    "name": "Gigabyte Z790 D ATX DDR5 UD 2.5GB Lan",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-Z790-D-ATX-DDR5-UD-25GB-Lan.htm"
+    },
+    "sources": {
+     "futurerigs-addc804138b6": {
+      "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-Z790-D-ATX-DDR5-UD-25GB-Lan.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "gigabyte-z790-d-atx-ddr5-ud-2-5gb-lan-addc804138b6",
+      "mpn": "Z790 D",
+      "mpnSource": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-Z790-D-ATX-DDR5-UD-25GB-Lan.htm",
+      "specs": {
+       "socket": [
+        "LGA1700",
+        "futurerigs-addc804138b6"
+       ],
+       "chipset": [
+        "Z790",
+        "futurerigs-addc804138b6"
+       ],
+       "memoryType": [
+        "DDR5",
+        "futurerigs-addc804138b6"
+       ],
+       "formFactor": [
+        "ATX",
+        "futurerigs-addc804138b6"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-addc804138b6",
+     "productId": "gigabyte-z790-d-gz790d",
+     "retailerId": "futurerigs",
+     "itemId": "addc804138b6",
+     "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-Z790-D-ATX-DDR5-UD-25GB-Lan.htm",
+     "price": 823,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:21:36.291Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-50277",
+     "productId": "gigabyte-z790-d-gz790d",
+     "retailerId": "nvd",
+     "itemId": "50277",
+     "url": "https://www.nvd.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-z790-d-atx-ddr5-ud-2-5gb-lan/",
+     "price": 740,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:34.747Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-53634",
+     "productId": "gigabyte-z790-d-gz790d",
+     "retailerId": "digitalhouse",
+     "itemId": "53634",
+     "url": "https://digital-house.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-z790-d-atx-ddr5-ud-2-5gb-lan/",
+     "price": 847,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:32.619Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-24155",
+     "productId": "gigabyte-z790-d-gz790d",
+     "retailerId": "nexus",
+     "itemId": "MOR-24155",
+     "url": "https://nexuspc.co.il/product/MOR-24155",
+     "price": 740,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:17:04.268Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-19062",
+     "productId": "gigabyte-z790-d-gz790d",
+     "retailerId": "bardigital",
+     "itemId": "19062",
+     "url": "https://bar-digital.co.il/product/19062/gigabyte-z790-d-atx-ddr5-ud-2-5gb-lan",
+     "price": 740,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:08.853Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gigabyte-b760-ds3h-wf6e-gen5-atx-ddr5-pcie5-0x16-wifi6e-67b40c0c58f3",
+   "category": "motherboard",
+   "reason": "duplicate",
+   "mergedInto": "gigabyte-b760-ds3h-wifi6e-gen5-gb760ds3hwifi6egen5",
+   "on": "2026-12-31",
+   "product": {
+    "id": "gigabyte-b760-ds3h-wf6e-gen5-atx-ddr5-pcie5-0x16-wifi6e",
+    "manufacturer": "Gigabyte",
+    "name": "Gigabyte B760 DS3H WF6E GEN5 ATX DDR5 PCIE5.0X16 WIFI6E",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-B760-DS3H-WF6E-GEN5-ATX-DDR5-PCIE50X16-WIFI6E-Gigabyte.htm"
+    },
+    "sources": {
+     "futurerigs-67b40c0c58f3": {
+      "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-B760-DS3H-WF6E-GEN5-ATX-DDR5-PCIE50X16-WIFI6E-Gigabyte.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "gigabyte-b760-ds3h-wf6e-gen5-atx-ddr5-pcie5-0x16-wifi6e-67b40c0c58f3",
+      "mpn": "B760 DS3H WF6E GEN5",
+      "mpnSource": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-B760-DS3H-WF6E-GEN5-ATX-DDR5-PCIE50X16-WIFI6E-Gigabyte.htm",
+      "specs": {
+       "socket": [
+        "LGA1700",
+        "futurerigs-67b40c0c58f3"
+       ],
+       "chipset": [
+        "B760",
+        "futurerigs-67b40c0c58f3"
+       ],
+       "memoryType": [
+        "DDR5",
+        "futurerigs-67b40c0c58f3"
+       ],
+       "formFactor": [
+        "ATX",
+        "futurerigs-67b40c0c58f3"
+       ],
+       "wifi": [
+        true,
+        "futurerigs-67b40c0c58f3"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-67b40c0c58f3",
+     "productId": "gigabyte-b760-ds3h-wifi6e-gen5-gb760ds3hwifi6egen5",
+     "retailerId": "futurerigs",
+     "itemId": "67b40c0c58f3",
+     "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-B760-DS3H-WF6E-GEN5-ATX-DDR5-PCIE50X16-WIFI6E-Gigabyte.htm",
+     "price": 683,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:21:40.292Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-36807",
+     "productId": "gigabyte-b760-ds3h-wifi6e-gen5-gb760ds3hwifi6egen5",
+     "retailerId": "nvd",
+     "itemId": "36807",
+     "url": "https://www.nvd.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-b760-ds3h-wf6e-gen5-atx-ddr5-pcie5-0x16-wifi6e-gigabyte/",
+     "price": 614,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:41.706Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-50435",
+     "productId": "gigabyte-b760-ds3h-wifi6e-gen5-gb760ds3hwifi6egen5",
+     "retailerId": "digitalhouse",
+     "itemId": "50435",
+     "url": "https://digital-house.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-b760-ds3h-wf6e-gen5-atx-ddr5-pcie5-0x16-wifi6e-gigabyte/",
+     "price": 703,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:56.490Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-22554",
+     "productId": "gigabyte-b760-ds3h-wifi6e-gen5-gb760ds3hwifi6egen5",
+     "retailerId": "nexus",
+     "itemId": "MOR-22554",
+     "url": "https://nexuspc.co.il/product/MOR-22554",
+     "price": 600,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:16:42.264Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-15701",
+     "productId": "gigabyte-b760-ds3h-wifi6e-gen5-gb760ds3hwifi6egen5",
+     "retailerId": "bardigital",
+     "itemId": "15701",
+     "url": "https://bar-digital.co.il/product/15701/b760-ds3h-wf6e-gen5-atx-ddr5-pcie5-0x16-wifi6e-gigabyte",
+     "price": 620,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:10.892Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gigabyte-b760m-d3hp-wifi6-matx-dp-hdmi-vga-ca919441b646",
+   "category": "motherboard",
+   "reason": "duplicate",
+   "mergedInto": "gigabyte-b760m-d3hp-wifi6-ddr5-gb760md3hpwifi6",
+   "on": "2026-12-31",
+   "product": {
+    "id": "gigabyte-b760m-d3hp-wifi6-matx-dp-hdmi-vga",
+    "manufacturer": "Gigabyte",
+    "name": "Gigabyte B760M D3HP WIFI6 mATX DP HDMI VGA",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-%D7%90%D7%99%D7%A0%D7%98%D7%9C-GIGABYTE-B760M-D3HP-WIFI6-mATX-DP-HDMI-VGA-LGA1700.htm"
+    },
+    "sources": {
+     "futurerigs-ca919441b646": {
+      "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-%D7%90%D7%99%D7%A0%D7%98%D7%9C-GIGABYTE-B760M-D3HP-WIFI6-mATX-DP-HDMI-VGA-LGA1700.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "gigabyte-b760m-d3hp-wifi6-matx-dp-hdmi-vga-ca919441b646",
+      "mpn": "B760M D3HP WIFI6",
+      "mpnSource": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-%D7%90%D7%99%D7%A0%D7%98%D7%9C-GIGABYTE-B760M-D3HP-WIFI6-mATX-DP-HDMI-VGA-LGA1700.htm",
+      "specs": {
+       "socket": [
+        "LGA1700",
+        "futurerigs-ca919441b646"
+       ],
+       "chipset": [
+        "B760",
+        "futurerigs-ca919441b646"
+       ],
+       "formFactor": [
+        "Micro-ATX",
+        "futurerigs-ca919441b646"
+       ],
+       "wifi": [
+        true,
+        "futurerigs-ca919441b646"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-ca919441b646",
+     "productId": "gigabyte-b760m-d3hp-wifi6-ddr5-gb760md3hpwifi6",
+     "retailerId": "futurerigs",
+     "itemId": "ca919441b646",
+     "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-%D7%90%D7%99%D7%A0%D7%98%D7%9C-GIGABYTE-B760M-D3HP-WIFI6-mATX-DP-HDMI-VGA-LGA1700.htm",
+     "price": 610,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:21:46.290Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-25600",
+     "productId": "gigabyte-b760m-d3hp-wifi6-ddr5-gb760md3hpwifi6",
+     "retailerId": "nvd",
+     "itemId": "25600",
+     "url": "https://www.nvd.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-%d7%90%d7%99%d7%a0%d7%98%d7%9c-gigabyte-b760m-d3hp-wifi6-matx-dp-hdmi-vga-lga1700/",
+     "price": 549,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:45.806Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-49073",
+     "productId": "gigabyte-b760m-d3hp-wifi6-ddr5-gb760md3hpwifi6",
+     "retailerId": "digitalhouse",
+     "itemId": "49073",
+     "url": "https://digital-house.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-%d7%90%d7%99%d7%a0%d7%98%d7%9c-gigabyte-b760m-d3hp-wifi6-matx-dp-hdmi-vga-lga1700/",
+     "price": 598,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:02.945Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-21997",
+     "productId": "gigabyte-b760m-d3hp-wifi6-ddr5-gb760md3hpwifi6",
+     "retailerId": "nexus",
+     "itemId": "MOR-21997",
+     "url": "https://nexuspc.co.il/product/MOR-21997",
+     "price": 550,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:16:24.275Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-15294",
+     "productId": "gigabyte-b760m-d3hp-wifi6-ddr5-gb760md3hpwifi6",
+     "retailerId": "bardigital",
+     "itemId": "15294",
+     "url": "https://bar-digital.co.il/product/15294/gigabyte-b760m-d3hp-wifi6-matx-dp-hdmi-vga-lga1700",
+     "price": 550,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:10.892Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gigabyte-b760m-g-x-wf6e-gen5-ddr5-micro-atx-2-5gb-lan-16d7abb864d7",
+   "category": "motherboard",
+   "reason": "duplicate",
+   "mergedInto": "gigabyte-b760m-gaming-x-wifi6e-gen5-gb760mgamingxwf6egen5",
+   "on": "2026-12-31",
+   "product": {
+    "id": "gigabyte-b760m-g-x-wf6e-gen5-ddr5-micro-atx-2-5gb-lan",
+    "manufacturer": "Gigabyte",
+    "name": "Gigabyte B760M G X WF6E GEN5 DDR5 Micro-ATX 2.5GB Lan",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-B760M-G-X-WF6E-GEN5-DDR5-Micro-ATX-25GB-Lan.htm"
+    },
+    "sources": {
+     "futurerigs-16d7abb864d7": {
+      "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-B760M-G-X-WF6E-GEN5-DDR5-Micro-ATX-25GB-Lan.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "gigabyte-b760m-g-x-wf6e-gen5-ddr5-micro-atx-2-5gb-lan-16d7abb864d7",
+      "mpn": "B760M G X WF6E GEN5",
+      "mpnSource": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-B760M-G-X-WF6E-GEN5-DDR5-Micro-ATX-25GB-Lan.htm",
+      "specs": {
+       "socket": [
+        "LGA1700",
+        "futurerigs-16d7abb864d7"
+       ],
+       "chipset": [
+        "B760",
+        "futurerigs-16d7abb864d7"
+       ],
+       "memoryType": [
+        "DDR5",
+        "futurerigs-16d7abb864d7"
+       ],
+       "formFactor": [
+        "Micro-ATX",
+        "futurerigs-16d7abb864d7"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-16d7abb864d7",
+     "productId": "gigabyte-b760m-gaming-x-wifi6e-gen5-gb760mgamingxwf6egen5",
+     "retailerId": "futurerigs",
+     "itemId": "16d7abb864d7",
+     "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-B760M-G-X-WF6E-GEN5-DDR5-Micro-ATX-25GB-Lan.htm",
+     "price": 777,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:21:50.289Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-50281",
+     "productId": "gigabyte-b760m-gaming-x-wifi6e-gen5-gb760mgamingxwf6egen5",
+     "retailerId": "nvd",
+     "itemId": "50281",
+     "url": "https://www.nvd.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-b760m-g-x-wf6e-gen5-ddr5-micro-atx-2-5gb-lan/",
+     "price": 698,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:34.747Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-53517",
+     "productId": "gigabyte-b760m-gaming-x-wifi6e-gen5-gb760mgamingxwf6egen5",
+     "retailerId": "digitalhouse",
+     "itemId": "53517",
+     "url": "https://digital-house.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-b760m-g-x-wf6e-gen5-ddr5-micro-atx-2-5gb-lan/",
+     "price": 779,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:32.619Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-24147",
+     "productId": "gigabyte-b760m-gaming-x-wifi6e-gen5-gb760mgamingxwf6egen5",
+     "retailerId": "nexus",
+     "itemId": "MOR-24147",
+     "url": "https://nexuspc.co.il/product/MOR-24147",
+     "price": 700,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:16:54.272Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-19047",
+     "productId": "gigabyte-b760m-gaming-x-wifi6e-gen5-gb760mgamingxwf6egen5",
+     "retailerId": "bardigital",
+     "itemId": "19047",
+     "url": "https://bar-digital.co.il/product/19047/gigabyte-b760m-g-x-wf6e-gen5-ddr5-micro-atx-2-5gb-lan",
+     "price": 690,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:10.892Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gigabyte-b760m-ds3h-wf6e-gen5-micro-atx-ddr5-761f12d99814",
+   "category": "motherboard",
+   "reason": "duplicate",
+   "mergedInto": "gigabyte-b760m-ds3h-wifi6e-gen5-gb760mds3hwifi6egen5",
+   "on": "2026-12-31",
+   "product": {
+    "id": "gigabyte-b760m-ds3h-wf6e-gen5-micro-atx-ddr5",
+    "manufacturer": "Gigabyte",
+    "name": "Gigabyte B760M DS3H WF6E GEN5 Micro-Atx DDR5",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-B760M-DS3H-WF6E-GEN5-Micro-Atx-DDR5.htm"
+    },
+    "sources": {
+     "futurerigs-761f12d99814": {
+      "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-B760M-DS3H-WF6E-GEN5-Micro-Atx-DDR5.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "gigabyte-b760m-ds3h-wf6e-gen5-micro-atx-ddr5-761f12d99814",
+      "mpn": "B760M DS3H WF6E GEN5",
+      "mpnSource": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-B760M-DS3H-WF6E-GEN5-Micro-Atx-DDR5.htm",
+      "specs": {
+       "socket": [
+        "LGA1700",
+        "futurerigs-761f12d99814"
+       ],
+       "chipset": [
+        "B760",
+        "futurerigs-761f12d99814"
+       ],
+       "memoryType": [
+        "DDR5",
+        "futurerigs-761f12d99814"
+       ],
+       "formFactor": [
+        "Micro-ATX",
+        "futurerigs-761f12d99814"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-761f12d99814",
+     "productId": "gigabyte-b760m-ds3h-wifi6e-gen5-gb760mds3hwifi6egen5",
+     "retailerId": "futurerigs",
+     "itemId": "761f12d99814",
+     "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-Gigabyte-B760M-DS3H-WF6E-GEN5-Micro-Atx-DDR5.htm",
+     "price": 654,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:21:52.293Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-37495",
+     "productId": "gigabyte-b760m-ds3h-wifi6e-gen5-gb760mds3hwifi6egen5",
+     "retailerId": "nvd",
+     "itemId": "37495",
+     "url": "https://www.nvd.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-b760m-ds3h-wf6e-gen5-micro-atx-ddr5/",
+     "price": 588,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:41.706Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-51403",
+     "productId": "gigabyte-b760m-ds3h-wifi6e-gen5-gb760mds3hwifi6egen5",
+     "retailerId": "digitalhouse",
+     "itemId": "51403",
+     "url": "https://digital-house.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-b760m-ds3h-wf6e-gen5-micro-atx-ddr5/",
+     "price": 673,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:50.461Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-22714",
+     "productId": "gigabyte-b760m-ds3h-wifi6e-gen5-gb760mds3hwifi6egen5",
+     "retailerId": "nexus",
+     "itemId": "MOR-22714",
+     "url": "https://nexuspc.co.il/product/MOR-22714",
+     "price": 590,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:16:40.254Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-15792",
+     "productId": "gigabyte-b760m-ds3h-wifi6e-gen5-gb760mds3hwifi6egen5",
+     "retailerId": "bardigital",
+     "itemId": "15792",
+     "url": "https://bar-digital.co.il/product/15792/gigabyte-b760m-ds3h-wf6e-gen5-micro-atx-ddr5",
+     "price": 580,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:10.892Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gigabyte-12-14-h610m-h-ddr4-v3-rev1-0-vga-hdmi-h610m-h-v3-ddr4",
+   "category": "motherboard",
+   "reason": "duplicate",
+   "mergedInto": "gigabyte-h610m-h-v3-ddr4-gh610mhv3ddr4",
+   "on": "2026-12-31",
+   "product": {
+    "id": "gigabyte-12-14-h610m-h-ddr4-v3-rev1-0-vga-hdmi",
+    "manufacturer": "Gigabyte",
+    "name": "Gigabyte 12-14 H610M H DDR4 V3 REV1.0 VGA HDMI",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%9C%D7%90%D7%99%D7%A0%D7%98%D7%9C-%D7%93%D7%95%D7%A8-12-14-Gigabyte-H610M-H-DDR4-V3-REV10-VGA-HDMI.htm"
+    },
+    "sources": {
+     "futurerigs-8dc9c71ee638": {
+      "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%9C%D7%90%D7%99%D7%A0%D7%98%D7%9C-%D7%93%D7%95%D7%A8-12-14-Gigabyte-H610M-H-DDR4-V3-REV10-VGA-HDMI.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "gigabyte-12-14-h610m-h-ddr4-v3-rev1-0-vga-hdmi-h610m-h-v3-ddr4",
+      "label": "H610M H V3 DDR4",
+      "mpn": "H610M H V3 DDR4",
+      "mpnSource": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%9C%D7%90%D7%99%D7%A0%D7%98%D7%9C-%D7%93%D7%95%D7%A8-12-14-Gigabyte-H610M-H-DDR4-V3-REV10-VGA-HDMI.htm",
+      "specs": {
+       "socket": [
+        "LGA1700",
+        "futurerigs-8dc9c71ee638"
+       ],
+       "chipset": [
+        "H610",
+        "futurerigs-8dc9c71ee638"
+       ],
+       "memoryType": [
+        "DDR4",
+        "futurerigs-8dc9c71ee638"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-8dc9c71ee638",
+     "productId": "gigabyte-h610m-h-v3-ddr4-gh610mhv3ddr4",
+     "retailerId": "futurerigs",
+     "itemId": "8dc9c71ee638",
+     "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%9C%D7%90%D7%99%D7%A0%D7%98%D7%9C-%D7%93%D7%95%D7%A8-12-14-Gigabyte-H610M-H-DDR4-V3-REV10-VGA-HDMI.htm",
+     "price": 348,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:22:06.294Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-18805",
+     "productId": "gigabyte-h610m-h-v3-ddr4-gh610mhv3ddr4",
+     "retailerId": "nvd",
+     "itemId": "18805",
+     "url": "https://www.nvd.co.il/product/%d7%9c%d7%95%d7%97-%d7%9c%d7%90%d7%99%d7%a0%d7%98%d7%9c-%d7%93%d7%95%d7%a8-12-14-gigabyte-h610m-h-ddr4-v3-rev1-0-vga-hdmi/",
+     "price": 313,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:50.326Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-46265",
+     "productId": "gigabyte-h610m-h-v3-ddr4-gh610mhv3ddr4",
+     "retailerId": "digitalhouse",
+     "itemId": "46265",
+     "url": "https://digital-house.co.il/product/%d7%9c%d7%95%d7%97-%d7%9c%d7%90%d7%99%d7%a0%d7%98%d7%9c-%d7%93%d7%95%d7%a8-12-14-gigabyte-h610m-h-ddr4-v3-rev1-0-vga-hdmi/",
+     "price": 358,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:25.845Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-20915",
+     "productId": "gigabyte-h610m-h-v3-ddr4-gh610mhv3ddr4",
+     "retailerId": "nexus",
+     "itemId": "MOR-20915",
+     "url": "https://nexuspc.co.il/product/MOR-20915",
+     "price": 320,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:15:38.235Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-14198",
+     "productId": "gigabyte-h610m-h-v3-ddr4-gh610mhv3ddr4",
+     "retailerId": "bardigital",
+     "itemId": "14198",
+     "url": "https://bar-digital.co.il/product/14198/12-14-gigabyte-h610m-h-ddr4-v3-rev1-0-vga-hdmi",
+     "price": 310,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:16.890Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gigabyte-a520m-ds3h-v2-1-0-am4-amd-7b2f3c123920",
+   "category": "motherboard",
+   "reason": "duplicate",
+   "mergedInto": "gigabyte-a520m-ds3h-v2-micro-atx-amd-ryzen-ga520mds3hv2",
+   "on": "2026-12-31",
+   "product": {
+    "id": "gigabyte-a520m-ds3h-v2-1-0-am4-amd",
+    "manufacturer": "Gigabyte",
+    "name": "Gigabyte A520M DS3H V2 1.0 AM4 AMD",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-GIGABYTE-A520M-DS3H-V2-10-AM4-AMD-MICRO-ATX.htm"
+    },
+    "sources": {
+     "futurerigs-7b2f3c123920": {
+      "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-GIGABYTE-A520M-DS3H-V2-10-AM4-AMD-MICRO-ATX.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "gigabyte-a520m-ds3h-v2-1-0-am4-amd-7b2f3c123920",
+      "mpn": "A520M DS3H V2 1.0",
+      "mpnSource": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-GIGABYTE-A520M-DS3H-V2-10-AM4-AMD-MICRO-ATX.htm",
+      "specs": {
+       "socket": [
+        "AM4",
+        "futurerigs-7b2f3c123920"
+       ],
+       "memoryType": [
+        "DDR4",
+        "futurerigs-7b2f3c123920"
+       ],
+       "chipset": [
+        "A520",
+        "futurerigs-7b2f3c123920"
+       ],
+       "formFactor": [
+        "Micro-ATX",
+        "futurerigs-7b2f3c123920"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-7b2f3c123920",
+     "productId": "gigabyte-a520m-ds3h-v2-micro-atx-amd-ryzen-ga520mds3hv2",
+     "retailerId": "futurerigs",
+     "itemId": "7b2f3c123920",
+     "url": "https://www.future-rigs.co.il/%D7%9C%D7%95%D7%97-%D7%90%D7%9D-GIGABYTE-A520M-DS3H-V2-10-AM4-AMD-MICRO-ATX.htm",
+     "price": 334,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:11:56.194Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-49367",
+     "productId": "gigabyte-a520m-ds3h-v2-micro-atx-amd-ryzen-ga520mds3hv2",
+     "retailerId": "nvd",
+     "itemId": "49367",
+     "url": "https://www.nvd.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-a520m-ds3h-v2-1-0-am4-amd-micro-atx/",
+     "price": 300,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:37.148Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-43455",
+     "productId": "gigabyte-a520m-ds3h-v2-micro-atx-amd-ryzen-ga520mds3hv2",
+     "retailerId": "digitalhouse",
+     "itemId": "43455",
+     "url": "https://digital-house.co.il/product/%d7%9c%d7%95%d7%97-%d7%90%d7%9d-gigabyte-a520m-ds3h-v2-1-0-am4-amd-micro-atx/",
+     "price": 343,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:46.476Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-19645",
+     "productId": "gigabyte-a520m-ds3h-v2-micro-atx-amd-ryzen-ga520mds3hv2",
+     "retailerId": "nexus",
+     "itemId": "MOR-19645",
+     "url": "https://nexuspc.co.il/product/MOR-19645",
+     "price": 300,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:15:36.240Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-13506",
+     "productId": "gigabyte-a520m-ds3h-v2-micro-atx-amd-ryzen-ga520mds3hv2",
+     "retailerId": "bardigital",
+     "itemId": "13506",
+     "url": "https://bar-digital.co.il/product/13506/gigabyte-a520m-ds3h-v2-1-0-am4-amd-micro-atx",
+     "price": 300,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:24.858Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "antec-atom-g850-120mm-silent-fan-semi-modular-80plus-gold-7faf02b0427c",
+   "category": "psu",
+   "reason": "duplicate",
+   "mergedInto": "antec-atom-g850-850w-atom-g850",
+   "on": "2026-12-31",
+   "product": {
+    "id": "antec-atom-g850-120mm-silent-fan-semi-modular-80plus-gold",
+    "manufacturer": "Antec",
+    "name": "Antec ATOM G850 120MM Silent Fan Semi-Modular 80Plus Gold",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-ANTEC-ATOM-G850-120MM-Silent-Fan-Semi-Modular-80Plus-Gold-AN2-AG8500.htm"
+    },
+    "sources": {
+     "futurerigs-7faf02b0427c": {
+      "url": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-ANTEC-ATOM-G850-120MM-Silent-Fan-Semi-Modular-80Plus-Gold-AN2-AG8500.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "antec-atom-g850-120mm-silent-fan-semi-modular-80plus-gold-7faf02b0427c",
+      "gtin": "0761345200387",
+      "specs": {
+       "wattageW": [
+        850,
+        "futurerigs-7faf02b0427c"
+       ],
+       "efficiency": [
+        "Gold",
+        "futurerigs-7faf02b0427c"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-7faf02b0427c",
+     "productId": "antec-atom-g850-850w-atom-g850",
+     "retailerId": "futurerigs",
+     "itemId": "7faf02b0427c",
+     "url": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-ANTEC-ATOM-G850-120MM-Silent-Fan-Semi-Modular-80Plus-Gold-AN2-AG8500.htm",
+     "price": 336,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:07:08.172Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-18853",
+     "productId": "antec-atom-g850-850w-atom-g850",
+     "retailerId": "nvd",
+     "itemId": "18853",
+     "url": "https://www.nvd.co.il/product/%d7%a1%d7%a4%d7%a7-%d7%9b%d7%95%d7%97-antec-atom-g850-120mm-silent-fan-semi-modular-80plus-gold/",
+     "price": 287,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:50.326Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-46563",
+     "productId": "antec-atom-g850-850w-atom-g850",
+     "retailerId": "digitalhouse",
+     "itemId": "46563",
+     "url": "https://digital-house.co.il/product/%d7%a1%d7%a4%d7%a7-%d7%9b%d7%95%d7%97-antec-atom-g850-120mm-silent-fan-semi-modular-80plus-gold/",
+     "price": 328,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:25.845Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-20912",
+     "productId": "antec-atom-g850-850w-atom-g850",
+     "retailerId": "nexus",
+     "itemId": "MOR-20912",
+     "url": "https://nexuspc.co.il/product/MOR-20912",
+     "price": 290,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:10:20.153Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-14196",
+     "productId": "antec-atom-g850-850w-atom-g850",
+     "retailerId": "bardigital",
+     "itemId": "14196",
+     "url": "https://bar-digital.co.il/product/14196/antec-atom-g850-120mm-silent-fan-semi-modular-80plus-gold",
+     "price": 290,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:17:32.960Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "antec-atom-g750-120mm-silent-fan-semi-modular-80plus-gold-9c21b09fc21a",
+   "category": "psu",
+   "reason": "duplicate",
+   "mergedInto": "antec-atom-g750-black",
+   "on": "2026-12-31",
+   "product": {
+    "id": "antec-atom-g750-120mm-silent-fan-semi-modular-80plus-gold",
+    "manufacturer": "Antec",
+    "name": "Antec ATOM G750 120MM Silent Fan Semi-Modular 80Plus Gold",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-ANTEC-ATOM-G750-120MM-Silent-Fan-Semi-Modular-80Plus-Gold-AN2-AG7500.htm"
+    },
+    "sources": {
+     "futurerigs-9c21b09fc21a": {
+      "url": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-ANTEC-ATOM-G750-120MM-Silent-Fan-Semi-Modular-80Plus-Gold-AN2-AG7500.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "antec-atom-g750-120mm-silent-fan-semi-modular-80plus-gold-9c21b09fc21a",
+      "gtin": "0761345200356",
+      "specs": {
+       "wattageW": [
+        750,
+        "futurerigs-9c21b09fc21a"
+       ],
+       "efficiency": [
+        "Gold",
+        "futurerigs-9c21b09fc21a"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-9c21b09fc21a",
+     "productId": "antec-atom-g750-black",
+     "retailerId": "futurerigs",
+     "itemId": "9c21b09fc21a",
+     "url": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-ANTEC-ATOM-G750-120MM-Silent-Fan-Semi-Modular-80Plus-Gold-AN2-AG7500.htm",
+     "price": 305,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:07:10.167Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-18852",
+     "productId": "antec-atom-g750-black",
+     "retailerId": "nvd",
+     "itemId": "18852",
+     "url": "https://www.nvd.co.il/product/%d7%a1%d7%a4%d7%a7-%d7%9b%d7%95%d7%97-antec-atom-g750-120mm-silent-fan-semi-modular-80plus-gold/",
+     "price": 261,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:50.326Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-46562",
+     "productId": "antec-atom-g750-black",
+     "retailerId": "digitalhouse",
+     "itemId": "46562",
+     "url": "https://digital-house.co.il/product/%d7%a1%d7%a4%d7%a7-%d7%9b%d7%95%d7%97-antec-atom-g750-120mm-silent-fan-semi-modular-80plus-gold/",
+     "price": 298,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:25.845Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-20911",
+     "productId": "antec-atom-g750-black",
+     "retailerId": "nexus",
+     "itemId": "MOR-20911",
+     "url": "https://nexuspc.co.il/product/MOR-20911",
+     "price": 260,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:10:18.151Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-14195",
+     "productId": "antec-atom-g750-black",
+     "retailerId": "bardigital",
+     "itemId": "14195",
+     "url": "https://bar-digital.co.il/product/14195/antec-atom-g750-120mm-silent-fan-semi-modular-80plus-gold",
+     "price": 260,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:17:32.960Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "antec-atom-g650-120mm-silent-fan-semi-modular-80plus-gold-5977ddf40a3a",
+   "category": "psu",
+   "reason": "duplicate",
+   "mergedInto": "antec-atom-g650-650w-80-plus-gold-black",
+   "on": "2026-12-31",
+   "product": {
+    "id": "antec-atom-g650-120mm-silent-fan-semi-modular-80plus-gold",
+    "manufacturer": "Antec",
+    "name": "Antec ATOM G650 120MM Silent Fan Semi-Modular 80Plus Gold",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-ANTEC-ATOM-G650-120MM-Silent-Fan-Semi-Modular-80Plus-Gold-AN2-AG6500.htm"
+    },
+    "sources": {
+     "futurerigs-5977ddf40a3a": {
+      "url": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-ANTEC-ATOM-G650-120MM-Silent-Fan-Semi-Modular-80Plus-Gold-AN2-AG6500.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "antec-atom-g650-120mm-silent-fan-semi-modular-80plus-gold-5977ddf40a3a",
+      "gtin": "0761345200325",
+      "specs": {
+       "wattageW": [
+        650,
+        "futurerigs-5977ddf40a3a"
+       ],
+       "efficiency": [
+        "Gold",
+        "futurerigs-5977ddf40a3a"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-5977ddf40a3a",
+     "productId": "antec-atom-g650-650w-80-plus-gold-black",
+     "retailerId": "futurerigs",
+     "itemId": "5977ddf40a3a",
+     "url": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-ANTEC-ATOM-G650-120MM-Silent-Fan-Semi-Modular-80Plus-Gold-AN2-AG6500.htm",
+     "price": 284,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:07:12.168Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-18851",
+     "productId": "antec-atom-g650-650w-80-plus-gold-black",
+     "retailerId": "nvd",
+     "itemId": "18851",
+     "url": "https://www.nvd.co.il/product/%d7%a1%d7%a4%d7%a7-%d7%9b%d7%95%d7%97-antec-atom-g650-120mm-silent-fan-semi-modular-80plus-gold/",
+     "price": 242,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:50.326Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-46561",
+     "productId": "antec-atom-g650-650w-80-plus-gold-black",
+     "retailerId": "digitalhouse",
+     "itemId": "46561",
+     "url": "https://digital-house.co.il/product/%d7%a1%d7%a4%d7%a7-%d7%9b%d7%95%d7%97-antec-atom-g650-120mm-silent-fan-semi-modular-80plus-gold/",
+     "price": 277,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:16:25.845Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-20910",
+     "productId": "antec-atom-g650-650w-80-plus-gold-black",
+     "retailerId": "nexus",
+     "itemId": "MOR-20910",
+     "url": "https://nexuspc.co.il/product/MOR-20910",
+     "price": 250,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:10:16.162Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-14194",
+     "productId": "antec-atom-g650-650w-80-plus-gold-black",
+     "retailerId": "bardigital",
+     "itemId": "14194",
+     "url": "https://bar-digital.co.il/product/14194/antec-atom-g650-120mm-silent-fan-semi-modular-80plus-gold",
+     "price": 240,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:17:32.960Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "antec-csk-650dc-650w-atx-non-modular-psu-80-plus-bronze-9b93d917b140",
+   "category": "psu",
+   "reason": "duplicate",
+   "mergedInto": "antec-csk-650-dc-650w-80-plus-bronze-csk650dc",
+   "on": "2026-12-31",
+   "product": {
+    "id": "antec-csk-650dc-650w-atx-non-modular-psu-80-plus-bronze",
+    "manufacturer": "Antec",
+    "name": "Antec CSK 650DC 650W ATX Non-Modular PSU 80 plus Bronze",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-Antec-CSK-650DC-650W-ATX-Non-Modular-PSU-80-plus-Bronze.htm"
+    },
+    "sources": {
+     "futurerigs-9b93d917b140": {
+      "url": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-Antec-CSK-650DC-650W-ATX-Non-Modular-PSU-80-plus-Bronze.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "antec-csk-650dc-650w-atx-non-modular-psu-80-plus-bronze-9b93d917b140",
+      "gtin": "0761345201070",
+      "specs": {
+       "wattageW": [
+        650,
+        "futurerigs-9b93d917b140"
+       ],
+       "efficiency": [
+        "Bronze",
+        "futurerigs-9b93d917b140"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-9b93d917b140",
+     "productId": "antec-csk-650-dc-650w-80-plus-bronze-csk650dc",
+     "retailerId": "futurerigs",
+     "itemId": "9b93d917b140",
+     "url": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-Antec-CSK-650DC-650W-ATX-Non-Modular-PSU-80-plus-Bronze.htm",
+     "price": 244,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:14:48.250Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-34865",
+     "productId": "antec-csk-650-dc-650w-80-plus-bronze-csk650dc",
+     "retailerId": "nvd",
+     "itemId": "34865",
+     "url": "https://www.nvd.co.il/product/%d7%a1%d7%a4%d7%a7-%d7%9b%d7%95%d7%97-antec-csk-650dc-650w-atx-non-modular-psu-80-plus-bronze/",
+     "price": 208,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:43.867Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-50967",
+     "productId": "antec-csk-650-dc-650w-80-plus-bronze-csk650dc",
+     "retailerId": "digitalhouse",
+     "itemId": "50967",
+     "url": "https://digital-house.co.il/product/%d7%a1%d7%a4%d7%a7-%d7%9b%d7%95%d7%97-antec-csk-650dc-650w-atx-non-modular-psu-80-plus-bronze/",
+     "price": 238,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:53.461Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-22437",
+     "productId": "antec-csk-650-dc-650w-80-plus-bronze-csk650dc",
+     "retailerId": "nexus",
+     "itemId": "MOR-22437",
+     "url": "https://nexuspc.co.il/product/MOR-22437",
+     "price": 210,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:08:42.156Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-15613",
+     "productId": "antec-csk-650-dc-650w-80-plus-bronze-csk650dc",
+     "retailerId": "bardigital",
+     "itemId": "15613",
+     "url": "https://bar-digital.co.il/product/15613/antec-csk-650dc-650w-atx-non-modular-psu-80-plus-bronze",
+     "price": 210,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:17:32.960Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "antec-csk-750dc-750w-atx-non-modular-psu-80-plus-bronze-f66dad5e2308",
+   "category": "psu",
+   "reason": "duplicate",
+   "mergedInto": "antec-csk750dc-750w-80-plus-bronze-black",
+   "on": "2026-12-31",
+   "product": {
+    "id": "antec-csk-750dc-750w-atx-non-modular-psu-80-plus-bronze",
+    "manufacturer": "Antec",
+    "name": "Antec CSK 750DC 750W ATX Non-Modular PSU 80 plus Bronze",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-Antec-CSK-750DC-750W-ATX-Non-Modular-PSU-80-plus-Bronze.htm"
+    },
+    "sources": {
+     "futurerigs-f66dad5e2308": {
+      "url": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-Antec-CSK-750DC-750W-ATX-Non-Modular-PSU-80-plus-Bronze.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "antec-csk-750dc-750w-atx-non-modular-psu-80-plus-bronze-f66dad5e2308",
+      "gtin": "0761345201124",
+      "specs": {
+       "wattageW": [
+        750,
+        "futurerigs-f66dad5e2308"
+       ],
+       "efficiency": [
+        "Bronze",
+        "futurerigs-f66dad5e2308"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-f66dad5e2308",
+     "productId": "antec-csk750dc-750w-80-plus-bronze-black",
+     "retailerId": "futurerigs",
+     "itemId": "f66dad5e2308",
+     "url": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-Antec-CSK-750DC-750W-ATX-Non-Modular-PSU-80-plus-Bronze.htm",
+     "price": 271,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:17:22.288Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-34866",
+     "productId": "antec-csk750dc-750w-80-plus-bronze-black",
+     "retailerId": "nvd",
+     "itemId": "34866",
+     "url": "https://www.nvd.co.il/product/%d7%a1%d7%a4%d7%a7-%d7%9b%d7%95%d7%97-antec-csk-750dc-750w-atx-non-modular-psu-80-plus-bronze/",
+     "price": 248,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:43.867Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "digitalhouse-50968",
+     "productId": "antec-csk750dc-750w-80-plus-bronze-black",
+     "retailerId": "digitalhouse",
+     "itemId": "50968",
+     "url": "https://digital-house.co.il/product/%d7%a1%d7%a4%d7%a7-%d7%9b%d7%95%d7%97-antec-csk-750dc-750w-atx-non-modular-psu-80-plus-bronze/",
+     "price": 283,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:53.461Z",
+     "source": {
+      "retailerId": "digitalhouse",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-22438",
+     "productId": "antec-csk750dc-750w-80-plus-bronze-black",
+     "retailerId": "nexus",
+     "itemId": "MOR-22438",
+     "url": "https://nexuspc.co.il/product/MOR-22438",
+     "price": 250,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:08:48.162Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-15614",
+     "productId": "antec-csk750dc-750w-80-plus-bronze-black",
+     "retailerId": "bardigital",
+     "itemId": "15614",
+     "url": "https://bar-digital.co.il/product/15614/antec-csk-750dc-750w-atx-non-modular-psu-80-plus-bronze",
+     "price": 250,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:17:32.960Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "antec-ne1000g-m-atx3-1-1000w-pcie5-1-psu-full-modular-b6c64d7167fe",
+   "category": "psu",
+   "reason": "duplicate",
+   "mergedInto": "antec-neoeco-ne1000g-m-1000w-80-plus-gold-atx-3-1-0-761345-11393-9",
+   "on": "2026-12-31",
+   "product": {
+    "id": "antec-ne1000g-m-atx3-1-1000w-pcie5-1-psu-full-modular",
+    "manufacturer": "Antec",
+    "name": "Antec NE1000G M ATX3.1 1000W PCIE5.1 PSU Full-Modular",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-Antec-NE1000G-M-ATX31-1000W-PCIE51-PSU-Full-Modular.htm"
+    },
+    "sources": {
+     "futurerigs-b6c64d7167fe": {
+      "url": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-Antec-NE1000G-M-ATX31-1000W-PCIE51-PSU-Full-Modular.htm",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "antec-ne1000g-m-atx3-1-1000w-pcie5-1-psu-full-modular-b6c64d7167fe",
+      "gtin": "0761345113939",
+      "specs": {
+       "wattageW": [
+        1000,
+        "futurerigs-b6c64d7167fe"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "futurerigs-b6c64d7167fe",
+     "productId": "antec-neoeco-ne1000g-m-1000w-80-plus-gold-atx-3-1-0-761345-11393-9",
+     "retailerId": "futurerigs",
+     "itemId": "b6c64d7167fe",
+     "url": "https://www.future-rigs.co.il/%D7%A1%D7%A4%D7%A7-%D7%9B%D7%95%D7%97-Antec-NE1000G-M-ATX31-1000W-PCIE51-PSU-Full-Modular.htm",
+     "price": 630,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:17:50.275Z",
+     "source": {
+      "retailerId": "futurerigs",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "nvd-34867",
+     "productId": "antec-neoeco-ne1000g-m-1000w-80-plus-gold-atx-3-1-0-761345-11393-9",
+     "retailerId": "nvd",
+     "itemId": "34867",
+     "url": "https://www.nvd.co.il/product/%d7%a1%d7%a4%d7%a7-%d7%9b%d7%95%d7%97-antec-ne1000g-m-atx3-1-1000w-pcie5-1-psu-full-modular/",
+     "price": 575,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:43.867Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-22439",
+     "productId": "antec-neoeco-ne1000g-m-1000w-80-plus-gold-atx-3-1-0-761345-11393-9",
+     "retailerId": "nexus",
+     "itemId": "MOR-22439",
+     "url": "https://nexuspc.co.il/product/MOR-22439",
+     "price": 560,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:08:34.162Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    },
+    {
+     "offerId": "bardigital-15615",
+     "productId": "antec-neoeco-ne1000g-m-1000w-80-plus-gold-atx-3-1-0-761345-11393-9",
+     "retailerId": "bardigital",
+     "itemId": "15615",
+     "url": "https://bar-digital.co.il/product/15615/antec-ne1000g-m-atx3-1-1000w-pcie5-1-psu-full-modular",
+     "price": 570,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 60,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:17:32.960Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "antec-atom-b750-80-plus-bronze-12cm-silent-fan-active-pfc-24771",
+   "category": "psu",
+   "reason": "duplicate",
+   "mergedInto": "antec-atom-b750-750w-80-plus-bronze-0-761345-20001-1",
+   "on": "2026-12-31",
+   "product": {
+    "id": "antec-atom-b750-80-plus-bronze-12cm-silent-fan-active-pfc",
+    "manufacturer": "Antec",
+    "name": "Antec Atom B750 80 Plus Bronze 12Cm Silent fan Active PFC",
+    "lifecycle": {
+     "status": "on-sale",
+     "source": "https://www.nvd.co.il/product/%d7%a1%d7%a4%d7%a7-%d7%9b%d7%95%d7%97-antec-atom-b750-80-plus-bronze-12cm-silent-fan-active-pfc/"
+    },
+    "sources": {
+     "nvd-24771": {
+      "url": "https://www.nvd.co.il/product/%d7%a1%d7%a4%d7%a7-%d7%9b%d7%95%d7%97-antec-atom-b750-80-plus-bronze-12cm-silent-fan-active-pfc/",
+      "checkedOn": "2026-12-30",
+      "kind": "store"
+     }
+    },
+    "specs": {},
+    "variants": [
+     {
+      "id": "antec-atom-b750-80-plus-bronze-12cm-silent-fan-active-pfc-24771",
+      "gtin": "0761345200011",
+      "specs": {
+       "wattageW": [
+        750,
+        "nvd-24771"
+       ],
+       "efficiency": [
+        "Bronze",
+        "nvd-24771"
+       ]
+      },
+      "offers": []
+     }
+    ]
+   },
+   "offers": [
+    {
+     "offerId": "nvd-24771",
+     "productId": "antec-atom-b750-750w-80-plus-bronze-0-761345-20001-1",
+     "retailerId": "nvd",
+     "itemId": "24771",
+     "url": "https://www.nvd.co.il/product/%d7%a1%d7%a4%d7%a7-%d7%9b%d7%95%d7%97-antec-atom-b750-80-plus-bronze-12cm-silent-fan-active-pfc/",
+     "price": 221,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:15:45.806Z",
+     "source": {
+      "retailerId": "nvd",
+      "method": "store-api"
+     }
+    },
+    {
+     "offerId": "bardigital-13541",
+     "productId": "antec-atom-b750-750w-80-plus-bronze-0-761345-20001-1",
+     "retailerId": "bardigital",
+     "itemId": "13541",
+     "url": "https://bar-digital.co.il/product/13541/antec-atom-b750-80-plus-bronze-12cm-silent-fan-active-pfc",
+     "price": 230,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "unknown",
+     "shipping": null,
+     "warranty": {
+      "months": 36,
+      "text": ""
+     },
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T22:17:32.960Z",
+     "source": {
+      "retailerId": "bardigital",
+      "method": "category-page"
+     }
+    },
+    {
+     "offerId": "nexus-MOR-19685",
+     "productId": "antec-atom-b750-750w-80-plus-bronze-0-761345-20001-1",
+     "retailerId": "nexus",
+     "itemId": "MOR-19685",
+     "url": "https://nexuspc.co.il/product/MOR-19685",
+     "price": 220,
+     "currency": "ILS",
+     "vatIncluded": true,
+     "availability": "in-stock",
+     "condition": "new",
+     "shipping": {
+      "amount": 60,
+      "currency": "ILS"
+     },
+     "warranty": null,
+     "importer": null,
+     "variant": null,
+     "fetchedAt": "2026-12-30T20:08:30.168Z",
+     "source": {
+      "retailerId": "nexus",
+      "method": "product-page"
+     }
+    }
+   ]
+  }
+ ]
+}
