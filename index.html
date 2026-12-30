@@ -1,123 +1,47 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>EZPC | Plan a PC build</title>
-    <meta name="description" content="PC parts catalog and a builder that checks for conflicts between parts." />
-    <script src="js/theme.js"></script>
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="site.css" />
-    <link rel="icon" href="assets/icons/cpu.svg" type="image/svg+xml" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="topbar">
-      <a class="brand" href="#home" aria-label="EZPC home"><span class="brand-mark">EZPC</span></a>
-      <nav class="nav" aria-label="Main">
-        <a href="#categories">Categories</a>
-        <a href="#builder">Builder</a>
-        <a href="#catalog">Parts</a>
-        <a href="#how">How it works</a>
-      </nav>
-      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle>
-        <span class="theme-option theme-option-sun" aria-hidden="true"><span class="sun-icon"></span></span>
-        <span class="theme-option theme-option-moon" aria-hidden="true"><span class="moon-icon"></span></span>
-      </button>
-    </header>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>EZPC | השוואת מפרטים והרכבת מחשב</title>
+<meta name="description" content="מפרטים עם מקור ותאריך, בדיקת התאמה בין רכיבים והשוואה בין דגמים.">
+<link rel="canonical" href="https://ezpc.co.il/">
+<script src="/js/theme.js"></script>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-hebrew-hebrew-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/icons/cpu.svg" type="image/svg+xml">
+<script type="module" src="/js/main.js"></script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top"><div class="top-in">
+<details id="menu"><summary>תפריט</summary><nav class="menu-panel" aria-label="ניווט ראשי"><div class="menu-in">
+<div><h2>לקבל המלצה</h2><ul><li><a href="/builder/">הרכבת מחשב</a></li><li><a href="/recommend/">עזרה בבחירה</a></li><li><a href="/upgrade/">שדרוג מחשב</a></li><li><a href="/guides/">מדריכים</a></li></ul></div>
+<div><h2>רכיבי מחשב</h2><ul><li><a href="/components/cpu/">מעבדים</a></li><li><a href="/components/gpu/">כרטיסי מסך</a></li><li><a href="/components/motherboard/">לוחות אם</a></li><li><a href="/components/memory/">זיכרון RAM</a></li><li><a href="/components/storage/">אחסון</a></li><li><a href="/components/psu/">ספקי כוח</a></li><li><a href="/components/case/">מארזים</a></li><li><a href="/components/cooler/">קירור למעבד</a></li></ul></div>
+<div><h2>מכשירים</h2><ul><li><a href="/phones/">סמארטפונים</a></li><li><a href="/phones/iphone/">iPhone</a></li><li><a href="/phones/android/">טלפונים עם Android</a></li><li><a href="/tablets/">טאבלטים</a></li><li><a href="/laptops/">מחשבים ניידים</a></li><li><a href="/desktops/">מחשבים מוכנים</a></li><li><a href="/monitors/">מסכים</a></li></ul></div>
+<div><h2>ציוד היקפי</h2><ul><li><a href="/keyboards/">מקלדות ועכברים</a></li><li><a href="/headphones/">אוזניות</a></li></ul></div>
+</div></nav></details>
+<a class="brand" href="/" aria-label="EZPC, עמוד הבית"><bdi>EZ<b>PC</b></bdi></a>
+<form class="find" action="/search/" method="get" role="search"><label class="sr" for="q">חיפוש מוצר</label><input id="q" name="q" type="search" placeholder="דגם, יצרן או מק״ט" autocomplete="off" maxlength="80" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list"><button type="submit">חיפוש</button><ul id="suggestions" role="listbox" aria-label="הצעות חיפוש" hidden></ul></form>
+<div class="tools">
+<a href="/compare/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h8M12 16h8"/></svg><span class="word">השוואה</span><span class="badge" id="count-compare" hidden></span></a>
+<a href="/saved/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span class="word">שמורים</span><span class="badge" id="count-saved" hidden></span></a>
+<button type="button" id="theme" aria-pressed="false" aria-label="מצב כהה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg></button>
+</div></div></header>
+<main id="main" tabindex="-1">
 
-    <main id="main" tabindex="-1">
-      <section class="hero" id="home" aria-labelledby="hero-title">
-        <img class="hero-image" src="assets/pc-parts-hero.png" alt="" width="1672" height="941" />
-        <div class="hero-overlay">
-          <div class="hero-copy-block">
-            <p class="eyebrow">PC parts catalog</p>
-            <h1 id="hero-title">Plan your PC build, part by part.</h1>
-            <p class="hero-copy">Browse exact models, check for conflicts between parts, and open the product page at the retailer.</p>
-            <div class="hero-actions">
-              <a class="button primary" href="#builder">Start a Build</a>
-              <a class="button secondary" href="#catalog">Browse Parts</a>
-            </div>
-          </div>
-          <div class="hero-market-block">
-            <h2 class="hero-market-title">From the catalog</h2>
-            <div class="hero-market" id="heroMarket"></div>
-          </div>
-        </div>
-      </section>
-      <noscript><p class="notice">The catalog and builder need JavaScript. The accessibility, privacy and terms pages work without it.</p></noscript>
-
-      <section class="section" id="categories" aria-labelledby="categories-title">
-        <div class="section-heading">
-          <p class="eyebrow">Shop by part</p>
-          <h2 id="categories-title">Categories</h2>
-        </div>
-        <div class="category-grid" id="categoryGrid"></div>
-      </section>
-
-      <section class="builder-section" id="builder" aria-labelledby="builder-title">
-        <div class="builder-copy">
-          <p class="eyebrow">PC builder</p>
-          <h2 id="builder-title">Pick parts and see what has been checked.</h2>
-          <p>The builder compares the specifications in the EZPC catalog. When a specification is missing or has not been confirmed with the manufacturer, it says so.</p>
-        </div>
-        <div class="builder-panel">
-          <div class="builder-slots" id="builderSlots"></div>
-          <aside class="summary" aria-label="Build summary">
-            <span class="summary-label">Product prices</span>
-            <strong id="buildTotal">—</strong>
-            <span id="buildTotalNote">Nothing selected yet.</span>
-            <div class="compatibility" id="compatibility" role="status">Choose parts to run the checks.</div>
-            <ul class="check-list" id="checkList" aria-label="Compatibility checks"></ul>
-            <ul class="seller-list" id="builderLinks" aria-label="Retailer pages for the selected parts"></ul>
-          </aside>
-        </div>
-      </section>
-
-      <section class="section" id="catalog" aria-labelledby="catalog-title">
-        <div class="section-heading catalog-heading">
-          <div>
-            <p class="eyebrow">Full catalog</p>
-            <h2 id="catalog-title">Parts</h2>
-          </div>
-          <div class="catalog-controls">
-            <label class="filter-field"><span>Category</span><select id="categoryFilter"></select></label>
-            <label class="filter-field"><span>Sort</span><select id="sortFilter"><option value="featured">Catalog order</option><option value="name">Name: A to Z</option></select></label>
-          </div>
-        </div>
-        <div class="filter-panel" id="filterPanel" role="group" aria-label="Catalog filters"></div>
-        <div class="catalog-meta">
-          <span id="resultCount" role="status"></span>
-          <button class="clear-filters" id="clearFilters" type="button">Reset filters</button>
-        </div>
-        <div class="product-grid" id="productGrid"></div>
-        <div class="load-more-wrap" id="loadMoreWrap"></div>
-      </section>
-
-      <section class="section" id="how" aria-labelledby="how-title">
-        <div class="section-heading">
-          <p class="eyebrow">How it works</p>
-          <h2 id="how-title">What EZPC shows, and what it does not</h2>
-        </div>
-        <div class="deal-grid">
-          <article class="deal-card"><h3>Prices</h3><p>A price appears only with its retailer and the time it was checked. After 24 hours it is marked as a last known price. No price source is connected yet, so links lead to the retailer for the current price.</p></article>
-          <article class="deal-card"><h3>Compatibility</h3><p>Fixed rules compare specifications. No AI is used. A result is called compatible only when every fact behind it was checked with the manufacturer. Most catalog data has not been checked yet.</p></article>
-          <article class="deal-card"><h3>Retailers and order</h3><p>Parts appear in catalog order or by name. No retailer pays for placement, and the links carry no affiliate codes. Orders from abroad may add shipping, VAT and customs.</p></article>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <p>EZPC helps you plan a PC. It does not sell products. The retailer sets the price and is responsible for delivery and warranty.</p>
-      <nav aria-label="Legal">
-        <a href="accessibility.html" lang="he" dir="rtl">הצהרת נגישות</a>
-        <a href="privacy.html" lang="he" dir="rtl">מדיניות פרטיות</a>
-        <a href="terms.html" lang="he" dir="rtl">תנאי שימוש</a>
-      </nav>
-    </footer>
-
-    <script type="module" src="js/home.js"></script>
-  </body>
+<noscript><p class="notice">הקטלוג, החיפוש והרכבת המחשב דורשים JavaScript. המדריכים, הצהרת הנגישות, מדיניות הפרטיות ותנאי השימוש זמינים בלעדיו.</p></noscript>
+<section class="hero"><h1>בוחרים חומרה לפי נתונים בדוקים</h1><p>מפרטים עם מקור ותאריך, בדיקת התאמה בין רכיבים והשוואה בין דגמים.</p><div class="starts"><a class="start" href="/builder/"><strong>להרכיב מחשב</strong><span>בוחרים רכיבים ומקבלים בדיקת התאמה מיידית.</span></a><a class="start" href="/recommend/"><strong>לקבל המלצה</strong><span>מספרים מה צריך. מקבלים הצעה שאפשר לשנות.</span></a><a class="start" href="/upgrade/"><strong>לשדרג מחשב קיים</strong><span>בודקים מה מתאים ללוח, לספק ולמארז שיש לך.</span></a></div></section>
+<section class="home-block"><h2>רכיבי מחשב</h2><ul class="tiles"><li><a class="tile" href="/components/cpu/"><img src="/assets/icons/cpu.svg" alt="" width="40" height="40"><strong>מעבדים</strong><span data-count="cpu"></span></a></li><li><a class="tile" href="/components/gpu/"><img src="/assets/icons/gpu.svg" alt="" width="40" height="40"><strong>כרטיסי מסך</strong><span data-count="gpu"></span></a></li><li><a class="tile" href="/components/motherboard/"><img src="/assets/icons/motherboard.svg" alt="" width="40" height="40"><strong>לוחות אם</strong><span data-count="motherboard"></span></a></li><li><a class="tile" href="/components/memory/"><img src="/assets/icons/memory.svg" alt="" width="40" height="40"><strong>זיכרון RAM</strong><span data-count="memory"></span></a></li><li><a class="tile" href="/components/storage/"><img src="/assets/icons/storage.svg" alt="" width="40" height="40"><strong>אחסון</strong><span data-count="storage"></span></a></li><li><a class="tile" href="/components/psu/"><img src="/assets/icons/psu.svg" alt="" width="40" height="40"><strong>ספקי כוח</strong><span data-count="psu"></span></a></li><li><a class="tile" href="/components/case/"><img src="/assets/icons/case.svg" alt="" width="40" height="40"><strong>מארזים</strong><span data-count="case"></span></a></li><li><a class="tile" href="/components/cooler/"><img src="/assets/icons/cooler.svg" alt="" width="40" height="40"><strong>קירור למעבד</strong><span data-count="cooler"></span></a></li></ul></section>
+<section class="home-block"><h2>מכשירים</h2><ul class="tiles"><li><a class="tile" href="/phones/"><img src="/assets/icons/phone.svg" alt="" width="40" height="40"><strong>סמארטפונים</strong><span data-count="phone"></span></a></li><li><a class="tile" href="/tablets/"><img src="/assets/icons/tablet.svg" alt="" width="40" height="40"><strong>טאבלטים</strong><span data-count="tablet"></span></a></li><li><a class="tile" href="/laptops/"><img src="/assets/icons/laptop.svg" alt="" width="40" height="40"><strong>מחשבים ניידים</strong><span data-count="laptop"></span></a></li><li><a class="tile" href="/desktops/"><img src="/assets/icons/case.svg" alt="" width="40" height="40"><strong>מחשבים מוכנים</strong><span data-count="desktop"></span></a></li><li><a class="tile" href="/monitors/"><img src="/assets/icons/monitor.svg" alt="" width="40" height="40"><strong>מסכים</strong><span data-count="monitor"></span></a></li></ul></section>
+<section class="home-block"><h2>ציוד היקפי</h2><ul class="tiles"><li><a class="tile" href="/keyboards/"><img src="/assets/icons/keyboard.svg" alt="" width="40" height="40"><strong>מקלדות ועכברים</strong><span data-count="keyboards"></span></a></li><li><a class="tile" href="/headphones/"><img src="/assets/icons/headphones.svg" alt="" width="40" height="40"><strong>אוזניות</strong><span data-count="headphones"></span></a></li><li><div class="tile off"><strong>ציוד רשת</strong><span>בקרוב, עדיין אין נתונים מאומתים</span></div></li><li><div class="tile off"><strong>אביזרים</strong><span>בקרוב, עדיין אין נתונים מאומתים</span></div></li></ul></section>
+<section class="home-block"><h2>חשוב לדעת</h2><p id="price-status">אין כרגע חנות שמתעדכנת אוטומטית. יש מחירים שנבדקו לאחרונה ל־… מוצרים, עם תאריך ליד כל אחד. ברכיבי מחשב אפשר להזין בעצמך את המחיר שמצאת.</p><p><a href="/methodology/">איך אנחנו בודקים</a></p></section>
+<section class="home-block"><h2>מדריכים קצרים</h2><ul class="list"><li><a href="/guides/first-build/"><strong>איך בוחרים רכיבים למחשב חדש</strong><span>הסדר שמונע את רוב הטעויות.</span></a></li><li><a href="/guides/bios-version/"><strong>מה זה &quot;נתמך החל מ־BIOS&quot;</strong><span>למה מעבד מתאים לפעמים לא עולה בלוח חדש.</span></a></li><li><a href="/guides/power-supply/"><strong>איזה ספק כוח צריך</strong><span>הספק, חיבורים וגודל, בלי ניחושים.</span></a></li></ul></section><div id="app" data-short hidden></div>
+</main>
+<footer class="foot"><div class="foot-in"><nav aria-label="קישורים נוספים"><ul><li><a href="/guides/">מדריכים</a></li><li><a href="/methodology/">איך אנחנו בודקים</a></li><li><a href="/contact/">יצירת קשר</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li><li><a href="/privacy/">פרטיות</a></li><li><a href="/terms/">תנאי שימוש</a></li></ul></nav><p>EZPC עוזר לבחור ולהשוות. האתר אינו מוכר מוצרים. המחיר, המשלוח והאחריות הם של החנות.</p><p>שמות מוצרים וסימני מסחר שייכים לבעליהם.</p></div></footer>
+<div id="toast" role="status"></div>
+</body>
 </html>
