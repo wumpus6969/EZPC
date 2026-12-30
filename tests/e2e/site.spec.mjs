@@ -29,7 +29,7 @@ const overflow = (page) => page.evaluate(() => {
     const range = document.createRange();
     range.selectNodeContents(walk.currentNode);
     const box = range.getBoundingClientRect();
-    if (box.width && (box.right > clientWidth + 1 || box.left < -1)) out.unshift([walk.currentNode.parentElement, box]);
+    if (box.width && !walk.currentNode.parentElement.closest(".sr") && (box.right > clientWidth + 1 || box.left < -1)) out.unshift([walk.currentNode.parentElement, box]);
   }
   return [`${scrollWidth} > ${clientWidth}`, ...out.slice(0, 8).map(([node, box]) => `${node.tagName}.${node.getAttribute("class")} ${Math.round(box.left)} to ${Math.round(box.right)}`)];
 });

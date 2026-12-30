@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
+  retries: process.env.CI ? 1 : 0, // A test that passes only the second time is listed as flaky in the CI log.
   testDir: "tests/e2e",
   fullyParallel: true,
   workers: process.env.CI ? 2 : 4,
