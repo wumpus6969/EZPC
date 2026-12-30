@@ -100,7 +100,7 @@ const site = (answers) => {
   return { calls, fetchFn: async (url, options) => { calls.push([url, options.headers["user-agent"]]); const [status, body] = answers[new URL(url).pathname]; return new Response(body, { status }); }, sleep: async () => {} };
 };
 test("a refusal stops the scan at once, with no second try and the same name", async () => {
-  for (const answer of [[403, ""], [429, ""], [200, "<html>cf-challenge</html>"]]) {
+  for (const answer of [[403, ""], [429, ""], [200, "<html>cf-challenge</html>"], [200, "<title>רק רגע, בבקשה…</title>"]]) {
     const fake = site({ "/robots.txt": [200, "User-agent: *\nAllow: /"], "/a": answer });
     const shop = await openRetailer("one.test", fake);
     await assert.rejects(shop.page("/a"), { name: "RefusedError" });

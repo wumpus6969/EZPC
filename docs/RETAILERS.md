@@ -91,3 +91,7 @@ Shop photos are not copied. No shop gave permission.
 > שלום, אנחנו מפתחים את EZPC, אתר ישראלי להשוואת מוצרי מחשב ומובייל. נשמח להציג את המוצרים שלכם עם קישור ישיר לעמוד המוצר אצלכם. נוכל לקבל קובץ מוצרים (Google Merchant, CSV או API) עם שם, ברקוד או מק״ט יצרן, מחיר, זמינות, משלוח ואחריות? אם נוח לכם יותר, נבקש אישור בכתב לקרוא את עמודי המוצר פעם ביום בקצב נמוך. המחיר יוצג עם שם החנות ושעת הבדיקה, ונסיר מוצרים לפי בקשתכם.
 
 For BUG, add: הסורק שלנו מזדהה בשם EZPCBot וקיבל אתגר מחומת האתר. נבקש להוסיף אותו לרשימת המורשים.
+
+## Shops that may refuse the production host
+
+On 30 December 2026 KobiPC, NVD and דיגיטל האוס answered normally from one network address and with a bot-protection waiting page from another. The reader now treats that page as a refusal: it stops, keeps the last known prices until they expire, and reports the shop as failed. It does not try again from elsewhere. Before relying on these three shops, get their written approval and ask them to allow EZPCBot, or get a product feed.

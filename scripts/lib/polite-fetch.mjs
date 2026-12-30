@@ -6,7 +6,7 @@ import { parseRobots, robotsRules } from "./robots.mjs";
 export const AGENT = "EZPCBot";
 const USER_AGENT = `${AGENT}/1.0 (+https://ezpc.co.il/methodology/; price comparison; low rate)`;
 const MAX_BYTES = 6_000_000;
-const CHALLENGE = /_Incapsula_Resource|cf-challenge|Attention Required! \| Cloudflare|g-recaptcha-response|captcha-delivery|Are you a human/i;
+const CHALLENGE = /_Incapsula_Resource|cf-challenge|Attention Required! \| Cloudflare|g-recaptcha-response|captcha-delivery|Are you a human|<title>(?:One moment, please|Just a moment|רק רגע, בבקשה)|setTimeout\(function\(\)\{\s*window\.location\.reload\(\)/i;
 
 export class RefusedError extends Error { name = "RefusedError"; }
 export class PageError extends Error { name = "PageError"; }
