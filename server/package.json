@@ -1,0 +1,8 @@
+{
+  "name": "ezpc-server",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node index.mjs" },
+  "dependencies": { "@anthropic-ai/sdk": "1.25.0" }
+}

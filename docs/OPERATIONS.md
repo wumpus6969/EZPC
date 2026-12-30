@@ -5,13 +5,24 @@
 1. Open a pull request. CI and CodeQL must pass and an owner must approve.
 2. Run `npm run check:launch`. It must pass before a public launch.
 3. Merge. GitHub Pages publishes `main`.
-4. Open the home page, one product page and the three legal pages.
+4. Run `node scripts/check-site.mjs`, then open the home page, the builder, one product and the legal pages.
 
 Development runs on a local copy. Staging needs the host described in [HOSTING.md](HOSTING.md); until then, reviewers run the branch locally.
 
-## Price update workflow
+## Price updates
 
-It has not been run yet, because no source is authorised. Before the first run, turn on **Settings > Actions > General > Allow GitHub Actions to create and approve pull requests**. GitHub does not start CI on a pull request opened this way: close and reopen it to run the checks before approving.
+`.github/workflows/update-data.yml` scans popular categories every 6 hours and everything once a day. `data/update-policy.json` lists what counts as popular. It has not run yet.
+
+To start it, connect a retailer ([RETAILERS.md](RETAILERS.md)), then set the repository variable `EZPC_PRICES_ENABLED` to `true`. This lets the job commit `data/` and generated pages to `main` without a review. If `main` is protected, allow the job in the branch rule. To stop it, delete the variable.
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | Published |
+| 1 | A retailer failed or refused. Its old prices stay and go out of date |
+| 2 | No retailer is enabled |
+| 3 | Published, with records to review |
+
+Any code except 0 opens or updates a GitHub issue. The dashboard shows the details: `npm start`, then `/admin/`.
 
 ## Roll back
 
@@ -31,9 +42,9 @@ The code and all data are in Git. Once a month an owner runs `git clone --mirror
 
 ## Monitoring
 
-After launch an owner sets up an external uptime and certificate check for the home page and `data/catalog.json`, with alerts to two people. GitHub emails about failed workflows. The site collects no error reports from visitors.
+`.github/workflows/monitor.yml` checks the public site daily (home page, 404, HTTPS, price age) and part of the manufacturer links weekly. It opens a GitHub issue on failure. Turn it on with the repository variable `EZPC_MONITOR_ENABLED` = `true`, after HTTPS works. Also set up an outside uptime check with alerts to two people.
 
-Weekly: review Dependabot and CodeQL alerts. Monthly: sample 20 retailer links, check the certificate date and confirm the owners' access list.
+Weekly: review Dependabot, CodeQL alerts and held records. Monthly: check the certificate date and who has access.
 
 ## Incident
 
@@ -47,6 +58,6 @@ Wrong price or compatibility result: set the record aside, correct it, and check
 
 ## Data governance
 
-The site holds no user accounts or personal data. The theme choice stays in the visitor's browser. The host processes IP addresses. Before adding analytics, forms, accounts, email or AI, list the data, purpose, recipients, storage time and deletion method, update the privacy page and get a legal review.
+The site holds no user accounts or personal data. The theme, build, saved and compared products stay in the visitor's browser. The host processes IP addresses. Before adding analytics, forms, accounts, email or AI, list the data, purpose, recipients, storage time and deletion method, update the privacy page and get a legal review.
 
 Two people should hold access to GitHub, the domain and DNS, each with two-factor sign-in. Remove access the day someone leaves.

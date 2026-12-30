@@ -16,9 +16,10 @@ Ordered by urgency. Record completed launch items in `docs/launch-gates.json`.
 7. Provide the operator's legal name, registration number, address, email and phone.
 8. Name a person for accessibility and privacy requests.
 9. Choose a host and approve its terms and cost.
-10. Get written permission, an API or a feed from each retailer whose prices will appear.
-11. Confirm who wrote the product descriptions and who created the hero image.
-12. Have specifications checked on manufacturer pages, starting with the most viewed parts.
+10. Contact the shops in [RETAILERS.md](RETAILERS.md), BUG first. Without one connected shop there are no live prices.
+11. Send the logo file if there is one. The site uses the "EZPC" wordmark.
+12. Have the remaining specifications checked on manufacturer pages. `npm run check:launch` shows how many are left.
+13. Decide on alerts by email. They need accounts or stored addresses, consent and a privacy review, so they are not built.
 
 ## Professional reviews
 

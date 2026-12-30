@@ -3,11 +3,11 @@
 | Asset | Origin | Rights | Action |
 | --- | --- | --- | --- |
 | `assets/icons/*.svg` | Drawn for EZPC, December 2026 | Original work | None |
-| `assets/pc-parts-hero.png` | Embedded content credentials name an OpenAI image tool, June 2026 | Owner to confirm the account and its terms | Keep the original file and prompt |
 | "EZPC" wordmark | Styled text | See trademark note | Professional search |
-| Fonts | Visitor's system fonts; no files are served | Not applicable | None |
+| `assets/fonts/*.woff2` | IBM Plex Sans Hebrew and IBM Plex Mono | SIL Open Font License, `assets/fonts/OFL.txt` | Keep the licence file |
 | Product names | Manufacturers' names, used to identify products | Not affiliated | Lawyer to review |
-| Descriptions in `catalog.json` | Author not recorded, June 2026 | **Not established** | Owner to confirm they were written for EZPC, or rewrite |
+| Guides in `content/guides.mjs` | Written for EZPC, December 2026 | Original text | Owner to review |
+| Videos | None supplied | Not applicable | Owner to supply original files, captions and a transcript |
 
 Product photos and retailer images were removed because no permission was recorded. Add a photo only with a written licence, and record the holder, scope and expiry here.
 
