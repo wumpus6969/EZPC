@@ -16,34 +16,28 @@
    "lastSuccess": "2026-12-30T12:54:09.488Z"
   },
   "onepc": {
-   "lastAttempt": "2026-12-30T20:03:27.959Z",
-   "result": "partial",
+   "lastAttempt": "2026-12-30T22:15:12.295Z",
+   "result": "ok",
    "mode": "live",
-   "scope": "full",
-   "discovered": 5139,
-   "read": 4718,
-   "published": 4638,
-   "newProducts": 5,
+   "scope": "popular",
+   "discovered": 963,
+   "read": 950,
+   "published": 950,
+   "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
    "skipped": 0,
    "held": [],
-   "rejected": [
-    {
-     "itemId": "162707",
-     "name": "Acer Nitro",
-     "reason": "price outside the plausible range for monitor"
-    }
-   ],
+   "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T20:11:07.485Z"
+   "lastSuccess": "2026-12-30T22:16:15.671Z"
   },
   "avisofer": {
-   "lastAttempt": "2026-12-30T20:03:27.985Z",
+   "lastAttempt": "2026-12-30T22:15:12.393Z",
    "result": "ok",
    "mode": "live",
-   "scope": "full",
+   "scope": "popular",
    "discovered": 42,
    "read": 42,
    "published": 23,
@@ -55,183 +49,68 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T20:04:34.135Z"
+   "lastSuccess": "2026-12-30T22:16:18.638Z"
   },
   "futurerigs": {
-   "lastAttempt": "2026-12-30T20:03:28.004Z",
-   "result": "partial",
+   "lastAttempt": "2026-12-30T22:15:12.453Z",
+   "result": "ok",
    "mode": "live",
-   "scope": "full",
-   "discovered": 630,
-   "read": 620,
-   "published": 437,
-   "newProducts": 0,
-   "matched": 3,
-   "newFacts": 0,
-   "skipped": 163,
-   "held": [
-    {
-     "itemId": "bf4e39b493ba",
-     "name": "Gigabyte B860M E Gen5 DDR5 PCIE5.0",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "479c76291c3f",
-     "name": "Gigabyte UD1000GM PG5 ICE 1000W ATX3.1",
-     "reason": "matched by mpn but version differs"
-    },
-    {
-     "itemId": "b98c6ad4ac48",
-     "name": "Cooler Master MWE 80 Plus Gold V4 850W Full Modular ATX 3.1",
-     "reason": "matched by mpn but version differs"
-    },
-    {
-     "itemId": "7f8ebd14b4e4",
-     "name": "Gigabyte UD850GM PG5 ICE 850W 80 Plus Gold ATX 3.1",
-     "reason": "matched by mpn but version differs"
-    },
-    {
-     "itemId": "4a2f2aaacb88",
-     "name": "Cooler Master V4 ALPHA 3DHP 240W TDP Air Cooler",
-     "reason": "matched by mpn but version differs"
-    },
-    {
-     "itemId": "d0c2c5fa0396",
-     "name": "Razer VIPER V3 PRO",
-     "reason": "matches 3 products"
-    },
-    {
-     "itemId": "aa5e585bec51",
-     "name": "Razer VIPER V3 PRO",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "05fed4888f00",
-     "name": "Razer BLACKSHARK V2 HYPERSPEED",
-     "reason": "matched by model words but the price is far from the other shops"
-    },
-    {
-     "itemId": "1bd0f76c49b4",
-     "name": "Gigabyte B860M E DDR5",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "be171b25d36d",
-     "name": "Gigabyte B760 DS3H DDR5 Gen5 ATX DP HDMI",
-     "reason": "matches 2 products"
-    }
-   ],
-   "rejected": [],
-   "failed": [],
-   "error": null,
-   "lastSuccess": "2026-12-30T20:24:30.305Z"
-  },
-  "nexus": {
-   "lastAttempt": "2026-12-30T20:03:28.002Z",
-   "result": "partial",
-   "mode": "live",
-   "scope": "full",
-   "discovered": 602,
-   "read": 602,
-   "published": 225,
-   "newProducts": 0,
-   "matched": 9,
-   "newFacts": 0,
-   "skipped": 255,
-   "held": [
-    {
-     "itemId": "MOR-20086",
-     "name": "Corsair CX650 Non modular 650W 80 Plus Bronze PSU",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "MOR-23530",
-     "name": "Antec GSK850 V2 80 Plus Gold Modular ATX 3.1 PCIE 5.1",
-     "reason": "matched by part number in the name but version differs"
-    },
-    {
-     "itemId": "MOR-24151",
-     "name": "Gigabyte B860M E Gen5 DDR5 PCIE5.0",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "MOR-22463",
-     "name": "Gigabyte B760 DS3H DDR5 Gen5 ATX DP HDMI",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "MOR-25159",
-     "name": "Gigabyte X299 UD4 Pro",
-     "reason": "matched by model but the price is far from the other shops"
-    }
-   ],
-   "rejected": [
-    {
-     "itemId": "MOR-5263",
-     "name": "ASUS Vivibook Vivobook S warranty update to 3 Years",
-     "reason": "price outside the plausible range for laptop"
-    }
-   ],
-   "failed": [],
-   "error": null,
-   "lastSuccess": "2026-12-30T20:23:34.293Z"
-  },
-  "mobilepoint": {
-   "lastAttempt": "2026-12-30T20:03:28.009Z",
-   "result": "partial",
-   "mode": "live",
-   "scope": "full",
-   "discovered": 104,
-   "read": 99,
-   "published": 27,
+   "scope": "popular",
+   "discovered": 109,
+   "read": 109,
+   "published": 109,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
-   "skipped": 25,
-   "held": [
-    {
-     "itemId": "b89af6d08d42",
-     "name": "JBL In Ear Tune T215 BT",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "2e7a001860cc",
-     "name": "JBL In Ear Tune T310C",
-     "reason": "matched by model words but the price is far from the other shops"
-    },
-    {
-     "itemId": "3abab1995ea6",
-     "name": "JBL Endurance Peak 3",
-     "reason": "matched by model but the price is far from the other shops"
-    },
-    {
-     "itemId": "42a9e3fd72e6",
-     "name": "JBL In Ear Tune T125 BT",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "ceb899f34756",
-     "name": "Anker soundcore R60i True Wireless",
-     "reason": "matched by model but the price is far from the other shops"
-    }
-   ],
-   "rejected": [
-    {
-     "itemId": "ea5c3699de88",
-     "name": "SanDisk Cruzer Blade 16GB",
-     "reason": "price outside the plausible range for storage"
-    }
-   ],
+   "skipped": 0,
+   "held": [],
+   "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T20:06:58.182Z"
+   "lastSuccess": "2026-12-30T22:18:50.764Z"
+  },
+  "nexus": {
+   "lastAttempt": "2026-12-30T22:15:12.445Z",
+   "result": "ok",
+   "mode": "live",
+   "scope": "popular",
+   "discovered": 101,
+   "read": 101,
+   "published": 101,
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 0,
+   "held": [],
+   "rejected": [],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2026-12-30T22:18:34.739Z"
+  },
+  "mobilepoint": {
+   "lastAttempt": "2026-12-30T22:15:12.471Z",
+   "result": "ok",
+   "mode": "live",
+   "scope": "popular",
+   "discovered": 20,
+   "read": 20,
+   "published": 20,
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 0,
+   "held": [],
+   "rejected": [],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2026-12-30T22:15:52.697Z"
   },
   "labtop": {
-   "lastAttempt": "2026-12-30T20:03:28.007Z",
+   "lastAttempt": "2026-12-30T22:15:12.464Z",
    "result": "refused",
    "mode": "live",
-   "scope": "full",
-   "discovered": 0,
+   "scope": "popular",
+   "discovered": 1,
    "read": 0,
    "published": 0,
    "newProducts": 0,
@@ -245,79 +124,83 @@
    "lastSuccess": "2026-12-30T18:58:12.830Z"
   },
   "nvd": {
-   "lastAttempt": "2026-12-30T20:03:27.988Z",
-   "result": "refused",
+   "lastAttempt": "2026-12-30T22:15:12.404Z",
+   "result": "partial",
    "mode": "live",
-   "scope": "full",
-   "discovered": 0,
-   "read": 0,
-   "published": 0,
+   "scope": "popular",
+   "discovered": 1444,
+   "read": 1444,
+   "published": 512,
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 407,
+   "held": [
+    {
+     "itemId": "53431",
+     "name": "Gigabyte B760 DS3H DDR5 Gen5 ATX DP HDMI",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "52005",
+     "name": "Cooler Master MWE 80 Plus Gold V4 850W Full Modular ATX 3.1",
+     "reason": "matched by mpn but version differs"
+    },
+    {
+     "itemId": "50274",
+     "name": "Gigabyte B860M E DDR5",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "50275",
+     "name": "Gigabyte B860M E Gen5 DDR5 PCIE5.0",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "44270",
+     "name": "Gigabyte UD850GM PG5 ICE 850W 80 Plus Gold ATX 3.1",
+     "reason": "matched by mpn but version differs"
+    },
+    {
+     "itemId": "36822",
+     "name": "Cooler Master V4 ALPHA 3DHP 240W TDP Air Cooler",
+     "reason": "matched by mpn but version differs"
+    },
+    {
+     "itemId": "35982",
+     "name": "Razer DeathAdder V3 30K Optical Sensor Wired Gaming Mouse",
+     "reason": "matched by model words but the price is far from the other shops"
+    },
+    {
+     "itemId": "9702",
+     "name": "Cudy AC1200 Mesh WiFi Extender",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "4071",
+     "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
+     "reason": "matches 2 products"
+    }
+   ],
+   "rejected": [],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2026-12-30T22:15:58.130Z"
+  },
+  "bardigital": {
+   "lastAttempt": "2026-12-30T22:15:12.479Z",
+   "result": "partial",
+   "mode": "live",
+   "scope": "popular",
+   "discovered": 905,
+   "read": 602,
+   "published": 274,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
    "skipped": 0,
    "held": [],
    "rejected": [],
-   "failed": [],
-   "error": "www.nvd.co.il answered with a challenge page",
-   "lastSuccess": "2026-12-30T18:57:53.732Z"
-  },
-  "bardigital": {
-   "lastAttempt": "2026-12-30T20:03:28.011Z",
-   "result": "partial",
-   "mode": "live",
-   "scope": "full",
-   "discovered": 905,
-   "read": 895,
-   "published": 274,
-   "newProducts": 0,
-   "matched": 9,
-   "newFacts": 0,
-   "skipped": 285,
-   "held": [
-    {
-     "itemId": "19051",
-     "name": "Gigabyte B860M E Gen5 DDR5 PCIE5.0",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "15639",
-     "name": "Gigabyte B760 DS3H DDR5 Gen5 ATX DP HDMI",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "18818",
-     "name": "Antec GSK850 V2 80 Plus Gold Modular ATX 3.1 PCIE 5.1",
-     "reason": "matched by part number in the name but version differs"
-    },
-    {
-     "itemId": "13749",
-     "name": "Corsair CX650 Non modular 650W 80 Plus Bronze PSU",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "15695",
-     "name": "Razer DeathAdder V3 30K Optical Sensor Wired Gaming Mouse",
-     "reason": "matched by model words but the price is far from the other shops"
-    },
-    {
-     "itemId": "12360",
-     "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "15381",
-     "name": "Cudy AX3000 2.5G Mesh Wi-Fi 6 System 2 Pack",
-     "reason": "matched by model but version differs"
-    }
-   ],
-   "rejected": [
-    {
-     "itemId": "20400",
-     "name": "Lexar 32GB DDR4 3200 CL22 1.2V",
-     "reason": "price"
-    }
-   ],
    "failed": [
     {
      "itemId": "card /category/943/x",
@@ -361,49 +244,197 @@
     }
    ],
    "error": null,
-   "lastSuccess": "2026-12-30T20:16:26.624Z"
+   "lastSuccess": "2026-12-30T22:18:06.918Z"
   },
   "kobipc": {
-   "lastAttempt": "2026-12-30T20:03:27.998Z",
-   "result": "refused",
-   "mode": "live",
-   "scope": "full",
-   "discovered": 0,
-   "read": 0,
-   "published": 0,
-   "newProducts": 0,
-   "matched": 0,
-   "newFacts": 0,
-   "skipped": 0,
-   "held": [],
-   "rejected": [],
-   "failed": [],
-   "error": "kobipc.co.il answered with a challenge page",
-   "lastSuccess": "2026-12-30T18:57:15.687Z"
-  },
-  "digitalhouse": {
-   "lastAttempt": "2026-12-30T20:03:27.990Z",
-   "result": "refused",
-   "mode": "live",
-   "scope": "full",
-   "discovered": 0,
-   "read": 0,
-   "published": 0,
-   "newProducts": 0,
-   "matched": 0,
-   "newFacts": 0,
-   "skipped": 0,
-   "held": [],
-   "rejected": [],
-   "failed": [],
-   "error": "digital-house.co.il answered with a challenge page",
-   "lastSuccess": "2026-12-30T18:59:25.752Z"
-  },
-  "aceilat": {
-   "lastAttempt": "2026-12-30T20:03:27.993Z",
+   "lastAttempt": "2026-12-30T22:15:12.431Z",
    "result": "partial",
    "mode": "live",
-   "scope": "full",
+   "scope": "popular",
+   "discovered": 213,
+   "read": 213,
+   "published": 46,
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 42,
+   "held": [
+    {
+     "itemId": "1687",
+     "name": "ASUS WT425 Silent Mouse",
+     "reason": "matched by model but the price is far from the other shops"
+    },
+    {
+     "itemId": "1352",
+     "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "1336",
+     "name": "Logitech M171 Wireless Mouse",
+     "reason": "matched by model but the price is far from the other shops"
+    },
+    {
+     "itemId": "1316",
+     "name": "Cudy MS9945 2.4 and BT",
+     "reason": "matched by part number in the name but the price is far from the other shops"
+    },
+    {
+     "itemId": "1314",
+     "name": "Cudy MS9945 2.4 and BT",
+     "reason": "matched by part number in the name but the price is far from the other shops"
+    },
+    {
+     "itemId": "1312",
+     "name": "ASUS WT300 2.4GHZ Black",
+     "reason": "matched by model but the price is far from the other shops"
+    },
+    {
+     "itemId": "1310",
+     "name": "ASUS WT465 V2 Ergonomic design 2.4GHZ",
+     "reason": "matched by model but the price is far from the other shops"
+    },
+    {
+     "itemId": "1298",
+     "name": "ASUS MU101C",
+     "reason": "matched by model but the price is far from the other shops"
+    },
+    {
+     "itemId": "755",
+     "name": "Razer DeathAdder V3 30K Optical Sensor Wired Gaming Mouse",
+     "reason": "matched by model words but the price is far from the other shops"
+    }
+   ],
+   "rejected": [],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2026-12-30T22:15:18.627Z"
+  },
+  "digitalhouse": {
+   "lastAttempt": "2026-12-30T22:15:12.413Z",
+   "result": "partial",
+   "mode": "live",
+   "scope": "popular",
+   "discovered": 4957,
+   "read": 4957,
+   "published": 385,
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 1959,
+   "held": [
+    {
+     "itemId": "54529",
+     "name": "Klevv SSD CRAS C715 1TB M2 NVMe Gen3 3200MBs",
+     "reason": "matched by mpn but capacityGb differs"
+    },
+    {
+     "itemId": "53784",
+     "name": "Cooler Master MWE 80 Plus Gold V4 850W Full Modular ATX 3.1",
+     "reason": "matched by mpn but version differs"
+    },
+    {
+     "itemId": "53524",
+     "name": "Gigabyte B860M E DDR5",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "52539",
+     "name": "Gigabyte B860M E Gen5 DDR5 PCIE5.0",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "52161",
+     "name": "Antec CX60M ARGB Mini-Tower Gaming Case 3X120mm ARGB Fan",
+     "reason": "matched by model words but the price is far from the other shops"
+    },
+    {
+     "itemId": "51471",
+     "name": "Cooler Master V4 ALPHA 3DHP 240W TDP Air Cooler",
+     "reason": "matched by mpn but version differs"
+    },
+    {
+     "itemId": "51310",
+     "name": "Razer DeathAdder V3 30K Optical Sensor Wired Gaming Mouse",
+     "reason": "matched by model words but the price is far from the other shops"
+    },
+    {
+     "itemId": "50434",
+     "name": "Gigabyte B760 DS3H DDR5 Gen5 ATX DP HDMI",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "49378",
+     "name": "Gigabyte AORUS GEFORCE RTX 5090 STEALTH ICE 32G",
+     "reason": "matched by model words but the price is far from the other shops"
+    },
+    {
+     "itemId": "48793",
+     "name": "Cudy M3000 V2 Dual Band Wi-Fi 6 Mesh System AX3000 1Pa",
+     "reason": "matched by mpn but version differs"
+    },
+    {
+     "itemId": "44884",
+     "name": "Genius KM-8101",
+     "reason": "matched by model but the price is far from the other shops"
+    },
+    {
+     "itemId": "44236",
+     "name": "Gigabyte RTX 3050 Windforce 2 OC V2 8GB",
+     "reason": "matched by mpn but version differs"
+    },
+    {
+     "itemId": "43708",
+     "name": "Kingston KC3000 2048GB NVME Gen4 7000/7000 R/W",
+     "reason": "matched by mpn but capacityGb differs"
+    },
+    {
+     "itemId": "43707",
+     "name": "Kingston KC3000 1024GB NVME Gen4 7000/6000 R/W",
+     "reason": "matched by mpn but capacityGb differs"
+    },
+    {
+     "itemId": "43333",
+     "name": "Gigabyte B760 DS3H DDR5 ATX DP HDMI",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "40500",
+     "name": "Cudy AC1200 Mesh WiFi Extender",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "37367",
+     "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "34830",
+     "name": "Cooler Master MWE 1250W V2 80 Plus Gold Full Modular",
+     "reason": "matched by mpn but version differs"
+    }
+   ],
+   "rejected": [
+    {
+     "itemId": "40467",
+     "name": "D-Link ’ 10/100 DES-1005 5 Port SOHO Switch",
+     "reason": "price outside the plausible range for networking"
+    },
+    {
+     "itemId": "39224",
+     "name": "SanDisk 16GB CRUZER GLIDE usb 3.0",
+     "reason": "price outside the plausible range for storage"
+    }
+   ],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2026-12-30T22:17:37.370Z"
+  },
+  "aceilat": {
+   "lastAttempt": "2026-12-30T22:15:12.423Z",
+   "result": "partial",
+   "mode": "live",
+   "scope": "popular",
    "discovered": 1392,
    "read": 1392,
    "published": 46,
@@ -446,13 +477,13 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T20:04:38.182Z"
+   "lastSuccess": "2026-12-30T22:16:20.257Z"
   },
   "techtalk": {
-   "lastAttempt": "2026-12-30T20:03:28.000Z",
+   "lastAttempt": "2026-12-30T22:15:12.438Z",
    "result": "refused",
    "mode": "live",
-   "scope": "full",
+   "scope": "popular",
    "discovered": 0,
    "read": 0,
    "published": 0,
@@ -467,5 +498,5 @@
    "lastSuccess": "2026-12-30T18:57:23.278Z"
   }
  },
- "generatedAt": "2026-12-30T20:24:30.308Z"
+ "generatedAt": "2026-12-30T22:18:50.765Z"
 }
