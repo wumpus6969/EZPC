@@ -6,6 +6,7 @@ import { flatten, isVerified } from "../js/store-core.js";
 import { safeHttpsUrl } from "../js/urls.js";
 import { readCatalog, readJson } from "./lib/catalog.mjs";
 import { problem } from "./lib/offers.mjs";
+import { wrongSize } from "./lib/product-text.mjs";
 
 const [files, { retailers }, prices, history, status, rules] = await Promise.all([readCatalog(), readJson("retailers"), readJson("prices"), readJson("price-history"), readJson("status"), readJson("cost-rules")]);
 const errors = [];
@@ -30,6 +31,7 @@ for (const [category, file] of Object.entries(files)) {
     for (const [key, source] of Object.entries(model.sources)) if (!safeHttpsUrl(source.url) || !day(source.checkedOn)) fail(model.id, `source ${key}`);
     if (!model.name || !model.manufacturer || !model.variants.length) fail(model.id, "name, maker or variants");
     for (const variant of model.variants) {
+      if (category === "motherboard" && wrongSize(model.name, { ...model.specs, ...variant.specs }.formFactor?.[0])) fail(variant.id, "the size contradicts the model name");
       for (const [, key] of Object.values({ ...model.specs, ...variant.specs })) if (key && !model.sources[key]) fail(variant.id, `unknown source ${key}`);
       for (const offer of variant.offers) {
         if (offerIds.has(offer.id)) fail(offer.id, "offer appears twice");
