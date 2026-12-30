@@ -1,0 +1,27 @@
+name: Assistant trial
+# Started by hand only. Asks the language model about 60 made-up questions and shows the answers and the cost on the
+# page of the run. Needs the repository secret ANTHROPIC_API_KEY. Changes nothing on the site. See docs/ASSISTANT.md.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: assistant-trial
+jobs:
+  trial:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+        working-directory: server
+      - name: Ask
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/assistant-trial.mjs 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
