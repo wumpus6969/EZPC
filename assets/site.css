@@ -339,3 +339,11 @@ kbd { padding: .05rem .4rem; border-radius: 5px; background: var(--sunken); font
 .slot:not(.filled) ~ .slot:not(.filled) .button.primary { background: var(--blue-soft); border-color: transparent; color: var(--blue); }
 .band > * { min-width: 0; }
 .offer-tools .field.inline { display: flex; flex-wrap: wrap; } .offer-tools .field.inline select { flex: 0 1 12rem; width: 12rem; min-width: min(100%, 7rem); }
+
+/* While a page loads: quiet placeholders in the shape of cards. The text "loading" stays for screen readers and for slow lines. */
+#app[aria-busy="true"]::after { content: ""; display: block; height: 22rem; border-radius: var(--radius-lg); background: repeating-linear-gradient(90deg, var(--surface) 0 calc(25% - 16px), transparent 0 25%); animation: waiting 1.4s ease-in-out infinite alternate; }
+@keyframes waiting { from { opacity: 1; } to { opacity: .55; } }
+@media (max-width: 700px) { #app[aria-busy="true"]::after { background: repeating-linear-gradient(180deg, var(--surface) 0 9.5rem, transparent 0 calc(9.5rem + 16px)); height: 31rem; } }
+@media (prefers-reduced-motion: reduce) { #app[aria-busy="true"]::after { animation: none; } }
+/* A short message must not cover the language question. */
+body:has(.lang-offer:not([hidden])) #toast.shown { bottom: calc(8.5rem + env(safe-area-inset-bottom)); }
