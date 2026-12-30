@@ -198,7 +198,8 @@ export function complete(category, specs, name = "") {
 
 // Names whose shape the kind of product decides. Phones and processors are the same product whatever words a shop adds.
 export function canonicalName(category, raw, brand, mpn) {
-  if (category === "cpu") { const model = cpuName(raw); return model && !/^M\d/.test(model) ? `${brand} ${model}` : productName(raw, brand, mpn).replace(/\b(?:AM[45]|(?:FC)?LGA ?\d{4}|1851|1700|1200|115[015]|tray|box)\b/gi, " ").replace(/\s+/g, " ").trim(); }
+  if (category === "cpu" && brand === "Intel") raw = plain(raw).replace(/(?<!Core )\bi([3579])[- ](?=\d{4,5})/, "Core i$1-");
+  if (category === "cpu") { const model = cpuName(raw); return model && !/^M\d/.test(model) ? `${brand} ${model}` : productName(raw, brand, mpn, { keepCode: true }).replace(/\b(?:AM[45]|(?:FC)?LGA ?\d{4}|1851|1700|1200|115[015]|tray|box)\b/gi, " ").replace(/\s+/g, " ").trim(); }
   if (category === "phone" || category === "tablet") {
     const name = productName(raw.replace(/\b(?:SM|TA|XT|CPH|RMX|MZB)-?\w*\d\w*(?:[/-]\w+)*/g, " ").replace(/\b\d{1,2} ?GB ?[/+] ?\d{2,4} ?[GT]B\b/gi, " ").replace(/\b\d{1,4} ?[GT]B\b/gi, " ").replace(/\b(?:dual[- ]?(?:e?sim)?|e-?sim|DCS|global|EU|nano|RAM|grunge)\b/gi, " "), brand, mpn);
     const pad = brand === "Apple" && name.match(/iPad(?: (Pro|Air|mini))?(?: (\d{2}(?:\.\d)?)"?)?(?:"| )*(?:[^(]*?)\(?\b(M\d|A\d+(?: Pro)?)\b/i);

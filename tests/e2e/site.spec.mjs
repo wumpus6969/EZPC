@@ -19,7 +19,13 @@ const ready = async (page, url) => {
   await expect(page.locator("#app[aria-busy]")).toHaveCount(0);
 };
 const axe = async (page) => (await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations.map(({ id, nodes }) => ({ id, target: nodes.slice(0, 3).map((node) => `${node.target} ${node.any[0]?.message ?? ""}`) }));
-const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+// Empty when the page fits its width; otherwise which elements stick out.
+const overflow = (page) => page.evaluate(() => {
+  const { scrollWidth, clientWidth } = document.documentElement;
+  if (scrollWidth <= clientWidth) return [];
+  const out = [...document.querySelectorAll("body *")].map((node) => [node, node.getBoundingClientRect()]).filter(([, box]) => box.width && (box.right > clientWidth + 1 || box.left < -1));
+  return [`${scrollWidth} > ${clientWidth}`, ...out.slice(0, 8).map(([node, box]) => `${node.tagName}.${node.getAttribute("class")} ${Math.round(box.left)} to ${Math.round(box.right)}`)];
+});
 
 test.beforeEach(async ({ page }, info) => {
   await page.clock.setFixedTime(DATA_TIME + 60_000); // Prices are current at this time.
@@ -42,17 +48,17 @@ for (const base of ["", "/en"]) for (const url of [...PAGES, ...(base ? [] : ["/
   if (base) expect(await page.evaluate(() => { const found = []; const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (walk.nextNode()) if (/[א-ת]/.test(walk.currentNode.data) && !walk.currentNode.parentElement.closest("[lang=he], script")) found.push(walk.currentNode.data.trim()); for (const node of document.querySelectorAll("[aria-label],[title],[placeholder],[alt]")) for (const name of ["aria-label", "title", "placeholder", "alt"]) if (/[א-ת]/.test(node.getAttribute(name) ?? "") && !node.closest("[lang=he]")) found.push(node.getAttribute(name)); return found.slice(0, 5); }), "Hebrew on an English page").toEqual([]);
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => globalThis.shift)).toBeLessThan(0.1);
-  expect(await overflow(page)).toBe(0);
+  expect(await overflow(page)).toEqual([]);
   expect(await axe(page), "light").toEqual([]);
   await page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
   expect(await axe(page), "dark").toEqual([]);
   // 320 px is also what 400% zoom gives on a 1280 px screen; 200% text comes on top.
   for (const width of [768, 1440, 320]) {
     await page.setViewportSize({ width, height: 800 });
-    expect(await overflow(page), `${width} px`).toBe(0);
+    expect(await overflow(page), `${width} px`).toEqual([]);
   }
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
-  expect(await overflow(page), "200% text").toBeLessThanOrEqual(0);
+  expect(await overflow(page), "200% text").toEqual([]);
 });
 
 test("the language follows the visitor's choice", async ({ page }) => {

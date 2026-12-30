@@ -149,7 +149,7 @@ for (const lang of Object.keys(LANGS)) {
 }
 // Hebrew only: the error page, which a static host serves for every address, and the addresses of the old site.
 await setLang("he");
-files.set("404.html", page({ path: "/404.html", title: t("notfound.title"), description: t("notfound.text"), lead: t("notfound.text"), noindex: true, single: true, body: `<p class="row"><a class="button primary" href="/">${t("nav.home")}</a><a class="button" href="/components/">${t("nav.components")}</a></p><p lang="en" dir="ltr"><a href="/en/">Page not found. Go to the English home page.</a></p>` }));
+files.set("404.html", page({ path: "/404.html", title: t("notfound.title"), description: t("notfound.text"), lead: t("notfound.text"), noindex: true, single: true, body: `<p class="row"><a class="button primary" href="/">${t("nav.home")}</a><a class="button" href="/components/">${t("nav.components")}</a></p><p lang="en" dir="ltr"><a class="button" href="/en/">Page not found. Go to the English home page.</a></p>` }));
 const moved = (address, target, label) => ({ path: address, title: t("moved.title"), description: t("moved.text"), noindex: true, single: true, body: `<p>${label}</p><p><a class="button primary" href="${target}">${label}</a></p>` });
 files.set("product.html", page({ ...moved("/product.html", "/components/", t("nav.components")), view: "moved", body: `<div id="app" data-short><p>${t("moved.text")}</p><p><a class="button primary" href="/components/">${t("nav.components")}</a></p></div>` }));
 for (const name of ["privacy", "terms", "accessibility"]) files.set(`${name}.html`, page(moved(`/${name}.html`, `/${name}/`, LEGAL_HE[name].title)));

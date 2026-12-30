@@ -121,7 +121,8 @@ export function createMatcher(files, offers = []) {
     const size = specs.storageGb && (specs.storageGb >= 1000 && specs.storageGb % 1000 === 0 ? `${specs.storageGb / 1000}TB` : `${specs.storageGb}GB`);
     const used = new Set(model.variants.map((variant) => variant.label));
     let label = isDevice(category) ? [specs.ramGb && specs.storageGb && category === "phone" && !/apple/i.test(brand) ? `${specs.ramGb}GB / ${size}` : size].filter(Boolean).join(" ") : ["laptop", "desktop"].includes(category) ? record.mpn : (specs.color && title(specs.color));
-    if (!label || used.has(label)) label = record.mpn && !used.has(record.mpn) && !name.includes(record.mpn) ? [label, record.mpn].filter(Boolean).join(" ") : used.has(label ?? undefined) || used.has(null) ? `${label ?? ""} #${record.itemId}`.trim() : label;
+    if (category === "cpu" && !used.size) label = undefined;
+    else if (!label || used.has(label)) label = record.mpn && !used.has(record.mpn) && !name.includes(record.mpn) ? [label, record.mpn].filter(Boolean).join(" ") : used.has(label ?? undefined) || used.has(null) ? `${label ?? ""} #${record.itemId}`.trim() : label;
     const variant = { id: unique(label ? `${name} ${label}` : name), ...(label ? { label } : {}), ...(record.gtin && !isDevice(category) ? { gtin: record.gtin } : {}), ...(record.mpn && !isDevice(category) ? { mpn: record.mpn, mpnSource: record.url } : {}), specs: facts(model, record, retailerId), offers: [] };
     if (variant.id === model.id && model.variants.length) variant.id = `${variant.id}-${slug(record.itemId)}`;
     model.variants.push(variant);

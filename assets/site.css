@@ -282,4 +282,4 @@ kbd { padding: .05rem .4rem; border-radius: 5px; background: var(--sunken); font
 ::placeholder { color: var(--muted); opacity: 1; }
 
 .count + .grid { margin-block-start: .9rem; } .answer section { display: grid; gap: .6rem; }
-.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; margin-block: 1.2rem; } .figures dt { font-weight: 400; color: var(--muted); } .figures dd { font-size: 1.6rem; font-weight: 600; } .admin table { margin-block-end: 1.5rem; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1rem; margin-block: 1.2rem; } .figures dt { font-weight: 400; color: var(--muted); } .figures dd { font-size: 1.6rem; font-weight: 600; } .admin table { margin-block-end: 1.5rem; }
