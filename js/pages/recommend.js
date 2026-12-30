@@ -7,11 +7,12 @@ import { h } from "../dom.js";
 import { formatSpec } from "../format.js";
 import { formatMoney, path, plural, t } from "../i18n.js";
 import { bestOffer } from "../pricing.js";
-import { recommendBuild, recommendLaptops, recommendPhones } from "../recommend.js";
+import { recommendBuild, recommendLaptops, recommendMonitors, recommendPhones, recommendTablets } from "../recommend.js";
 import { loadCategories, loadFeatures } from "../store.js";
 import { cleanRequest, missingInfo, RESOLUTIONS, TYPES, understand, USES } from "../understand.js";
 import { announce, button, buyLink, card, catName, field, link, ltr, priceBlock, productUrl, select, value } from "../ui.js";
 
+const ENGINES = { phone: recommendPhones, laptop: recommendLaptops, tablet: recommendTablets, monitor: recommendMonitors };
 const one = (slot) => t(`cat.${slot}.one`);
 const named = (prefix, keys) => keys.map((key) => [key, t(`${prefix}.${key}`)]);
 
@@ -39,10 +40,12 @@ export default async function recommend(root) {
     const { type, use } = request;
     form.replaceChildren(...[
       choice("type", named("recommend.type", TYPES)),
-      (type === "pc" || type === "laptop") && choice("use", named("recommend.use", USES)),
-      type === "pc" && use === "gaming" && choice("resolution", named("recommend.resolution", RESOLUTIONS)),
+      ["pc", "laptop", "monitor"].includes(type) && choice("use", named("recommend.use", USES)),
+      ((type === "pc" && use === "gaming") || type === "monitor") && choice("resolution", named("recommend.resolution", RESOLUTIONS)),
       type === "phone" && choice("os", [["iOS", t("nav.iphone")], ["Android", "Android"]]),
       type === "laptop" && choice("os", [["macOS", "macOS"], ["Windows 11", "Windows 11"]]),
+      type === "tablet" && choice("os", [["iPadOS", "iPad"], ["Android", "Android"]]),
+      type === "tablet" && choice("priority", named("recommend.priority", ["small", "large"])),
       type === "phone" && choice("priority", named("recommend.priority", ["camera", "battery", "small", "large"])),
       type && type !== "upgrade" && field(t("recommend.budget"), h("input", { id: "r-budget", type: "number", inputmode: "numeric", min: "100", max: "999999", step: "50", value: request.budget ?? "", onchange: (event) => { request = { ...request, budget: Number(event.target.value) || null }; } })),
       type === "pc" && preference("cpuBrand", [["AMD", "AMD"], ["Intel", "Intel"]], t("recommend.brand.cpu")),
@@ -92,7 +95,7 @@ export default async function recommend(root) {
     if (!answer.ok) return [h("p", { class: "notice" }, t(answer.reason === "os" ? "recommend.os.needed" : "recommend.none"))];
     assist = answer.picks.map(({ product }) => product.id);
     return [
-      h("h2", {}, t("recommend.picks")), h("p", {}, t(request.priority ? "recommend.picks.note" : "recommend.picks.price")),
+      h("h2", {}, t("recommend.picks")), h("p", {}, t(category === "monitor" ? "recommend.monitor.note" : request.priority ? "recommend.picks.note" : "recommend.picks.price")),
       h("div", { class: "grid" }, ...answer.picks.map(({ product, reasons }) => card(product, rules, { extra: h("ul", { class: "reasons" }, ...reasons.map((key) => h("li", {}, `${t(`spec.${key}`)}: `, value(formatSpec(key, product.specs[key].value))))) }))),
       link(t("recommend.all", { category: catName(category) }), CATEGORIES[category].path),
     ];
@@ -108,7 +111,7 @@ export default async function recommend(root) {
     const query = new URLSearchParams(Object.entries({ type: request.type, use: request.use, resolution: request.resolution, os: request.os, priority: request.priority, budget: request.budget, ...extra }).filter(([, value]) => value));
     history.replaceState(null, "", `?${query}`);
     assist = [];
-    const content = request.type === "pc" ? await showBuild() : request.type === "phone" ? await showDevices("phone", recommendPhones) : await showDevices("laptop", recommendLaptops);
+    const content = request.type === "pc" ? await showBuild() : await showDevices(request.type, ENGINES[request.type]);
     output.replaceChildren(...[...content, features.assistant && assist.length && assistPanel(assist)].filter(Boolean));
   }
   form.addEventListener("submit", async (event) => { event.preventDefault(); await submit(); output.focus({ preventScroll: true }); output.scrollIntoView({ block: "start" }); });

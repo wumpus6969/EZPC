@@ -7,7 +7,7 @@ import { dataDir } from "../scripts/lib/catalog.mjs";
 import { brotliCompressSync, constants } from "node:zlib";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".glb": "model/gltf-binary", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8" };
 const PRIVATE = /^\/(server|scripts|tests|content|docs|node_modules|test-results|playwright-report|\.)|^\/(package(-lock)?\.json|playwright\.config\.mjs|Dockerfile|README\.md|SECURITY\.md|_config\.yml|CNAME)$/;
 export const SECURITY_HEADERS = {
   "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
@@ -15,7 +15,7 @@ export const SECURITY_HEADERS = {
   "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()", "cross-origin-opener-policy": "same-origin",
 };
 // The data files that the pages read. The others, such as scan reports, are for the owner.
-const PUBLIC_DATA = /^\/data\/(?:(?:shop|catalog)\/[a-z]+|home|search-index|retailers|cost-rules|features)\.json$/;
+const PUBLIC_DATA = /^\/data\/(?:(?:shop|catalog)\/[a-z]+|home|search-index|models-3d|retailers|cost-rules|features)\.json$/;
 const cache = new Map();
 export const clearCache = () => cache.clear();
 

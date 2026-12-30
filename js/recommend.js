@@ -167,6 +167,35 @@ export function recommendLaptops(request, { products, priceOf = () => null }) {
   return finish(distinctModels([...pool].sort(byPrice(request.budget, priceOf))).slice(0, PICKS), wantsGpu ? ["gpuOptions", "graphics", "cpu", "ramGb"] : ["cpu", "ramGb", "storageGb", "weightKg"], request);
 }
 
+const TABLET_REASONS = { small: ["sizeIn", "weightG"], large: ["sizeIn", "resolution"] };
+export function recommendTablets(request, { products, priceOf = () => null }) {
+  const pool = products.filter((tablet) => tablet.category === "tablet" && priceOf(tablet) !== null && (!request.os || specValue(tablet, "os") === request.os) && specValue(tablet, "sizeIn") !== undefined && specValue(tablet, "storageGb") !== undefined && (!request.budget || priceOf(tablet) <= request.budget));
+  const side = { small: 1, large: -1 }[request.priority] ?? 0;
+  return finish(distinctModels([...pool].sort((a, b) => side * (specValue(a, "sizeIn") - specValue(b, "sizeIn")) || byPrice(request.budget, priceOf)(a, b))).slice(0, PICKS), TABLET_REASONS[request.priority] ?? ["sizeIn", "storageGb", "ramGb"], request);
+}
+
+const LINES = { "1080p": 1080, "1440p": 1440, "4k": 2160 };
+// What each use asks of a monitor. The facts decide: nothing here is a measurement of picture quality.
+const MONITOR_FIT = {
+  office: ({ size, hz, panel }) => size >= 22 && size <= 32 && hz <= 120 && panel !== "TN",
+  study: ({ size, panel }) => size >= 22 && size <= 28 && panel !== "TN",
+  gaming: ({ hz, size }) => hz >= 144 && size >= 23,
+  content: ({ lines, panel, size }) => lines >= 1440 && /IPS|OLED/.test(panel ?? "") && size >= 24,
+  workstation: ({ lines, size }) => lines >= 1440 && size >= 27,
+};
+export function recommendMonitors(request, { products, priceOf = () => null }) {
+  const facts = (monitor) => ({ size: specValue(monitor, "sizeIn"), hz: specValue(monitor, "refreshHz") ?? 60, panel: specValue(monitor, "panel"), lines: Number(String(specValue(monitor, "resolution") ?? "").split("x")[1]) });
+  const wanted = LINES[request.resolution];
+  const pool = products.filter((monitor) => {
+    if (monitor.category !== "monitor" || priceOf(monitor) === null || specValue(monitor, "portable") === true || (request.budget && priceOf(monitor) > request.budget)) return false;
+    const known = facts(monitor);
+    return known.size && known.lines && (!wanted || known.lines === wanted) && (MONITOR_FIT[request.use] ?? (() => true))(known);
+  });
+  // A sharper screen first when there is a budget, then a faster one for games. Without a budget, the cheapest that fits.
+  const value = (monitor) => (request.budget ? facts(monitor).lines * 1000 + (request.use === "gaming" ? facts(monitor).hz : 0) : 0);
+  return finish(distinctModels([...pool].sort((a, b) => value(b) - value(a) || priceOf(a) - priceOf(b))).slice(0, PICKS), request.use === "gaming" ? ["resolution", "refreshHz", "sizeIn"] : ["sizeIn", "resolution", "panel"], request);
+}
+
 // platform: { socket, memoryType, psuW, maxGpuLengthMm, connectors } as the visitor describes the computer they have.
 export function upgradeOptions(kind, platform, products, priceOf = () => 0) {
   if (kind === "cpu") {

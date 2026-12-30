@@ -185,6 +185,45 @@ test("a build with the keyboard: choose, conflict, replace, own, refresh, share,
   await page.locator("#toast button").click();
   await expect(page.locator(".slot.filled")).toHaveCount(2);
 });
+const piece = (category) => first((product) => product.category === category, category);
+test("the 3D view: opens on request, a part is chosen and replaced, and the page works without it", async ({ page }) => {
+  test.setTimeout(90_000); // Software drawing on a machine without a graphics card.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const library = [];
+  page.on("request", (request) => request.url().includes("/js/vendor/") && library.push(request.url()));
+  await ready(page, `/builder/?cpu=${CPU}&gpu=${piece("gpu")}&case=${piece("case")}`);
+  expect(library, "nothing is loaded before it is asked for").toEqual([]);
+  const panel = page.locator(".scene-panel");
+  const opener = panel.locator(".scene-head button");
+  await opener.click();
+  await expect(panel.locator("canvas")).toBeVisible({ timeout: 30_000 });
+  await expect(opener).toHaveAttribute("aria-expanded", "true");
+  await expect(panel).toContainText("לא דגמים רשמיים");
+  await page.locator("#scene-gpu").click();
+  await expect(page.locator("#scene-gpu")).toHaveAttribute("aria-pressed", "true");
+  await expect(panel.locator(".scene-info")).toContainText("₪");
+  await panel.locator(".scene-info button").first().click();
+  await expect(page.locator("dialog[open]")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(panel.locator(".scene-info button").first()).toBeFocused(); // Back to where the visitor was.
+  expect(await overflow(page)).toEqual([]);
+  expect(await axe(page)).toEqual([]);
+  await opener.click();
+  await expect(panel.locator("canvas")).toHaveCount(0);
+  await page.evaluate(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+  await opener.click();
+  await expect(panel).toContainText("אי אפשר להציג");
+  await expect(page.locator("#change-gpu")).toBeVisible();
+});
+
+test("help with choosing: a monitor and a tablet, in both languages", async ({ page }) => {
+  for (const [base, type, extra] of [["", "monitor", "use=gaming&budget=2000"], ["/en", "tablet", "budget=2500"]]) {
+    await ready(page, `${base}/recommend/?type=${type}&${extra}`);
+    await expect(page.locator(".answer .card").first()).toBeVisible();
+    expect(await axe(page)).toEqual([]);
+  }
+});
+
 test("Escape closes the picker and returns to the button", async ({ page }) => {
   await ready(page, "/builder/");
   await page.locator("#change-gpu").click();

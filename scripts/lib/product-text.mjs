@@ -186,10 +186,12 @@ export function rowSpecs(category, rows) {
 
 // Socket and memory type follow from the chipset by the platform's own definition.
 const CHIPSET = [[/^(X870E?|B850|B840|X670E?|B650E?|A620)$/, { socket: "AM5", memoryType: "DDR5" }], [/^(X570|B550|A520|X470|B450|B350|X370|A320)$/, { socket: "AM4", memoryType: "DDR4" }], [/^(Z890|B860|H810|W880|Q870)$/, { socket: "LGA1851", memoryType: "DDR5" }], [/^(Z790|B760|H770|Z690|B660|H610|H670|W680|Q670)$/, { socket: "LGA1700" }], [/^(Z590|B560|H510|H570|Z490|B460|H410|H470)$/, { socket: "LGA1200", memoryType: "DDR4" }]];
-const CPU_FAMILY = [[/Ryzen [3579] (?:PRO )?9\d{3}/, "Ryzen 9000"], [/Ryzen [3579] (?:PRO )?8\d{3}/, "Ryzen 8000"], [/Ryzen [3579] (?:PRO )?7\d{3}/, "Ryzen 7000"], [/Ryzen [3579] (?:PRO )?5\d{3}/, "Ryzen 5000"], [/Core Ultra [3579] 2\d{2}/, "Intel Core Ultra 200"], [/Core i[3579]-14\d{3}/, "Intel Core 14th Gen"], [/Core i[3579]-13\d{3}/, "Intel Core 13th Gen"], [/Core i[3579]-12\d{3}/, "Intel Core 12th Gen"]];
+// Shops shorten the names: "I7-14700", "R5 7600X", "Ultra 5 225".
+const fullCpu = (name) => name.replace(/processor/gi, " ").replace(/\s+/g, " ").replace(/(?:Core )?\bI([3579])[- ](?=\d{4,5})/i, "Core i$1-").replace(/\bR([3579]) (?=\d{4})/, "Ryzen $1 ").replace(/(?:Core )?\bUltra (?=[3579] \d{3})/, "Core Ultra ");
+const CPU_FAMILY = [[/Core i[3579]-11\d{3}/, "Intel Core 11th Gen"], [/Core i[3579]-10\d{3}(?!X)/, "Intel Core 10th Gen"], [/Core i[3579]-9\d{3}(?!X)/, "Intel Core 9th Gen"], [/Core i[3579]-8\d{3}/, "Intel Core 8th Gen"], [/Core i[3579]-7\d{3}(?!\d*X)/, "Intel Core 7th Gen"], [/Core i[3579]-6\d{3}(?!\d*X)/, "Intel Core 6th Gen"], [/Ryzen [3579] (?:PRO )?3[1-9]00X?T?\b/, "Ryzen 3000"], [/Ryzen [3579] (?:PRO )?9\d{3}/, "Ryzen 9000"], [/Ryzen [3579] (?:PRO )?8\d{3}/, "Ryzen 8000"], [/Ryzen [3579] (?:PRO )?7\d{3}/, "Ryzen 7000"], [/Ryzen [3579] (?:PRO )?5\d{3}/, "Ryzen 5000"], [/Core Ultra [3579] 2\d{2}/, "Intel Core Ultra 200"], [/Core i[3579]-14\d{3}/, "Intel Core 14th Gen"], [/Core i[3579]-13\d{3}/, "Intel Core 13th Gen"], [/Core i[3579]-12\d{3}/, "Intel Core 12th Gen"]];
 const CPU_SOCKET = [[/Ryzen (?:AI )?[3579] (?:PRO )?[789]\d{3}/, "AM5"], [/Ryzen [3579] (?:PRO )?[1-5]\d{3}/, "AM4"], [/Core Ultra [579] (?:PRO )?2\d{2}/, "LGA1851"], [/Core i[3579]-1[234]\d{3}/, "LGA1700"], [/Core i[3579]-1[01]\d{3}/, "LGA1200"], [/Core i[3579]-[89]\d{3}/, "LGA1151"]];
 export function complete(category, specs, name = "") {
-  if (category === "cpu") { const socket = CPU_SOCKET.find(([pattern]) => pattern.test(name))?.[1]; const family = CPU_FAMILY.find(([pattern]) => pattern.test(name))?.[1]; return { ...specs, ...(socket && { socket }), ...(family && { family }) }; }
+  if (category === "cpu") { name = fullCpu(name); const socket = CPU_SOCKET.find(([pattern]) => pattern.test(name))?.[1]; const family = CPU_FAMILY.find(([pattern]) => pattern.test(name))?.[1]; return { ...specs, ...(socket && { socket }), ...(family && { family }) }; }
   if (category !== "motherboard" || !specs.chipset) return specs;
   const known = CHIPSET.find(([pattern]) => pattern.test(specs.chipset))?.[1] ?? {};
   if (known.socket && specs.socket && known.socket !== specs.socket) { const { socket, chipset, ...rest } = specs; return rest; } // The page contradicts itself.
@@ -213,7 +215,7 @@ export function canonicalName(category, raw, brand, mpn) {
     return kind ? `${name} (${kind})` : name;
   }
   if (category === "cpu" && brand === "Intel") raw = plain(raw).replace(/(?<!Core )\bi([3579])[- ](?=\d{4,5})/, "Core i$1-");
-  if (category === "cpu") { const model = cpuName(raw); return model && !/^M\d/.test(model) ? `${brand} ${model}` : productName(raw, brand, mpn, { keepCode: true }).replace(/\b(?:AM[45]|(?:FC)?LGA ?\d{4}|1851|1700|1200|115[015]|tray|box)\b/gi, " ").replace(/\s+/g, " ").trim(); }
+  if (category === "cpu") { const model = cpuName(fullCpu(raw)); return model && !/^M\d/.test(model) ? `${brand} ${model}` : productName(raw, brand, mpn, { keepCode: true }).replace(/\b(?:AM[45]|(?:FC)?LGA ?\d{4}|1851|1700|1200|115[015]|tray|box)\b/gi, " ").replace(/\s+/g, " ").trim(); }
   if (category === "phone" || category === "tablet") {
     const name = productName(raw.replace(/\b(?:SM|TA|XT|CPH|RMX|MZB)-?\w*\d\w*(?:[/-]\w+)*/g, " ").replace(/\b\d{1,2} ?GB ?[/+] ?\d{2,4} ?[GT]B\b/gi, " ").replace(/\b\d{1,4} ?[GT]B\b/gi, " ").replace(/\b(?:dual[- ]?(?:e?sim)?|e-?sim|DCS|global|EU|nano|RAM|grunge)\b/gi, " "), brand, mpn);
     const pad = brand === "Apple" && name.match(/iPad(?: (Pro|Air|mini))?(?: (\d{2}(?:\.\d)?)"?)?(?:"| )*(?:[^(]*?)\(?\b(M\d|A\d+(?: Pro)?)\b/i);

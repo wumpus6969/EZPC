@@ -40,7 +40,32 @@ function cpuBoard(cpu, board) {
       return bios ? { ok: true, message: t("compat.bios.from", { bios }), action: t("action.bios", { bios }) } : { ok: true, message: t("compat.bios.all") };
     })];
   }
+  if (!isKnown(families)) return [socket, platformCheck(cpu, board)];
   return [socket, rule("cpu-bios", { families: ["motherboard", families], family: ["cpu", spec(cpu, "family")] }, (facts) => familyCheck(cpu, facts.families))];
+}
+
+// When neither the board's list nor its maker's families are known, the platform itself still says something: some
+// chipsets came out before a processor family and need newer firmware, and some never got support although the
+// socket is the same. "Ready" is never proof for one board, so the answer stays "unverified".
+const PLATFORM = [
+  { ready: /^(B840|B850|X870E?)$/, update: /^(A620|B650E?|X670E?)$/, families: ["Ryzen 8000", "Ryzen 9000"] },
+  { ready: /^(A620|B650E?|X670E?|B840|B850|X870E?)$/, families: ["Ryzen 7000"] },
+  { update: /^(A520|B550|X570|B450|X470)$/, families: ["Ryzen 5000"] },
+  { ready: /^(H610|B660|H670|Z690|B760|H770|Z790)$/, families: ["Intel Core 12th Gen"] },
+  { ready: /^(B760|H770|Z790)$/, update: /^(H610|B660|H670|Z690)$/, families: ["Intel Core 13th Gen"] },
+  { update: /^(H610|B660|H670|Z690|B760|H770|Z790)$/, families: ["Intel Core 14th Gen"] },
+  { ready: /^(H810|B860|Z890|W880|Q870)$/, families: ["Intel Core Ultra 200"] },
+  { ready: /^(H510|B560|H570|Z590)$/, update: /^(H470|Z490)$/, never: /^(H410|B460)$/, families: ["Intel Core 11th Gen"] },
+  { ready: /^(H410|B460|H470|Z490|H510|B560|H570|Z590)$/, families: ["Intel Core 10th Gen"] },
+  { ready: /^(H310|B360|B365|H370|Z370|Z390)$/, never: /^([HBZQ](1[1-7]0|2[57]0))$/, families: ["Intel Core 8th Gen", "Intel Core 9th Gen"] },
+  { ready: /^([HBZQ](1[1-7]0|2[57]0))$/, never: /^(H310|B360|B365|H370|Z370|Z390)$/, families: ["Intel Core 6th Gen", "Intel Core 7th Gen"] },
+];
+function platformCheck(cpu, board) {
+  const facts = { family: ["cpu", spec(cpu, "family")], chipset: ["motherboard", spec(board, "chipset")] };
+  const row = PLATFORM.find(({ families }) => families.includes(facts.family[1]?.value));
+  const kind = row && ["never", "ready", "update"].find((name) => row[name]?.test(facts.chipset[1]?.value ?? ""));
+  if (!kind) return rule("cpu-bios", { families: ["motherboard", null] });
+  return rule("cpu-bios", facts, (values) => ({ ok: kind === "never" ? false : "unsure", message: t(`compat.platform.${kind}`, values), action: kind === "never" ? undefined : t("action.biosUnknown") }));
 }
 
 function familyCheck(cpu, families) {

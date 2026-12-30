@@ -5,7 +5,7 @@ import { normalize } from "./search.js";
 
 export const USES = ["office", "study", "gaming", "content", "workstation"];
 export const RESOLUTIONS = ["1080p", "1440p", "4k"];
-export const TYPES = ["pc", "upgrade", "laptop", "phone"];
+export const TYPES = ["pc", "upgrade", "laptop", "phone", "tablet", "monitor"];
 
 export const emptyRequest = () => ({ type: null, budget: null, use: null, resolution: null, os: null, priority: null, current: { cpu: null, gpu: null }, upgrade: null });
 
@@ -27,11 +27,13 @@ export function understand(input) {
   const request = emptyRequest();
   request.budget = readBudget(text);
 
-  if (has(plain, /איפונ|אייפונ|אפונ|iphone/)) Object.assign(request, { type: "phone", os: "iOS" });
+  if (has(plain, /טאבלט|אייפד|\bipad|tablet/)) Object.assign(request, { type: "tablet", os: has(plain, /אייפד|\bipad/) ? "iPadOS" : null });
+  else if (has(plain, /איפונ|אייפונ|אפונ|iphone/)) Object.assign(request, { type: "phone", os: "iOS" });
   else if (has(plain, /אנדרואיד|android|פיקסל|pixel|גלקסי/)) Object.assign(request, { type: "phone", os: "Android" });
   else if (has(plain, /טלפונ|סמארטפונ|phone/)) request.type = "phone";
   else if (has(plain, /לפטופ|נייד|laptop|notebook|macbook|מקבוק/)) request.type = "laptop";
   else if (has(plain, /שדרג|שדרוג|להחליפ|החלפת|upgrade|replace my/)) request.type = "upgrade";
+  else if (has(plain, /\bמסכ\b|(?:^| )מסכ(?: |$)|\bmonitor|\bdisplay\b/) && !has(plain, /כרטיס|מחשב|graphics/)) request.type = "monitor";
   else if (has(plain, /מחשב|הרכב|מפרט|גיימינג|gaming|\bpc\b|computer|desktop/)) request.type = "pc";
 
   if (has(plain, /גיימינג|משחק|gaming|gamer|\bgames?\b/)) request.use = "gaming";
@@ -44,7 +46,7 @@ export function understand(input) {
   else if (has(plain, /1440|2k|qhd/)) request.resolution = "1440p";
   else if (has(plain, /1080|full ?hd|fhd/)) request.resolution = "1080p";
 
-  if (request.type === "phone" || request.type === "laptop") {
+  if (["phone", "laptop", "tablet"].includes(request.type)) {
     if (has(plain, /מצלמ|צילומ|camera|photo/)) request.priority = "camera";
     else if (has(plain, /סוללה|battery/)) request.priority = "battery";
     else if (has(plain, /קטנ|קומפקט|קל\b|קלה|small|compact|\blight/)) request.priority = "small";
@@ -68,6 +70,7 @@ export function missingInfo(request) {
   if (request.type === "pc") return [!request.use && "use", request.use === "gaming" && !request.resolution && "resolution", !request.budget && "budget"].filter(Boolean);
   if (request.type === "upgrade") return [!request.upgrade && "upgrade", "platform"].filter(Boolean);
   if (request.type === "laptop") return [!request.use && "use", !request.budget && "budget"].filter(Boolean);
+  if (request.type === "monitor") return [!request.use && "use", !request.budget && "budget"].filter(Boolean);
   return [!request.budget && "budget", !request.priority && "priority"].filter(Boolean);
 }
 
@@ -79,7 +82,7 @@ export function cleanRequest(raw) {
   request.type = pick(raw.type, TYPES);
   request.use = pick(raw.use, USES);
   request.resolution = pick(raw.resolution, RESOLUTIONS);
-  request.os = pick(raw.os, ["iOS", "Android", "Windows 11", "macOS"]);
+  request.os = pick(raw.os, ["iOS", "Android", "Windows 11", "macOS", "iPadOS"]);
   request.priority = pick(raw.priority, ["camera", "battery", "small", "large"]);
   request.upgrade = pick(raw.upgrade, ["cpu", "gpu"]);
   const budget = Number(raw.budget);

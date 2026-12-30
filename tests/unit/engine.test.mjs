@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildCost, clean, decode, encode } from "../../js/build-state.js";
 import { checkBuild, nextActions, REQUIRED } from "../../js/compat.js";
-import { recommendBuild, recommendLaptops, recommendPhones, upgradeOptions } from "../../js/recommend.js";
+import { recommendBuild, recommendLaptops, recommendMonitors, recommendPhones, recommendTablets, upgradeOptions } from "../../js/recommend.js";
 import { isVerified } from "../../js/store-core.js";
 import { cleanRequest, missingInfo, RESOLUTIONS, understand, USES } from "../../js/understand.js";
 import { byId, priceOf, store } from "./helpers.mjs";
@@ -132,4 +132,40 @@ test("a build survives the address and rejects bad input", () => {
 test("the cost separates known, typed, owned and missing", () => {
   const cost = buildCost(clean({ parts: { cpu: "a", gpu: "b", psu: "c" }, owned: ["psu"], prices: { cpu: 900 }, budget: 500 }), { cpu: {}, gpu: {}, psu: {} }, () => null);
   assert.deepEqual([cost.known, cost.missing, cost.overBudget], [900, ["gpu"], true]);
+});
+
+test("the platform answers when the board's own list is unknown, and never as proof", () => {
+  const verdict = (family, chipset) => {
+    const parts = full();
+    parts.cpu.specs.family = spec(family);
+    parts.motherboard.specs = { ...parts.motherboard.specs, chipset: spec(chipset) };
+    delete parts.motherboard.specs.supportedCpus;
+    const check = checkBuild(parts).checks.find(({ id }) => id === "cpu-bios");
+    return check.status;
+  };
+  assert.equal(verdict("Ryzen 9000", "B650"), "unverified");
+  assert.equal(verdict("Ryzen 9000", "X870E"), "unverified"); // Facts from the makers themselves are still not this board's list.
+  assert.equal(verdict("Intel Core 11th Gen", "H410"), "incompatible");
+  assert.equal(verdict("Intel Core 9th Gen", "B250"), "incompatible");
+  assert.equal(verdict("Ryzen 9000", "A999"), "missing");
+  assert.equal(verdict("Something new", "B650"), "missing");
+});
+test("monitors and tablets: known facts, inside the budget, no double models", () => {
+  for (const use of USES) for (const budget of [900, 2000, 5000]) {
+    const { picks } = recommendMonitors({ use, budget }, { products, priceOf });
+    assert.equal(new Set(picks.map(({ product }) => product.modelId)).size, picks.length);
+    for (const { product, reasons } of picks) {
+      assert.ok(priceOf(product) <= budget && product.category === "monitor" && reasons.length);
+      if (use === "gaming") assert.ok(product.specs.refreshHz.value >= 144);
+    }
+  }
+  assert.ok(recommendMonitors({ use: "gaming", resolution: "1440p" }, { products, priceOf }).picks.every(({ product }) => product.specs.resolution.value.endsWith("x1440")));
+  const tablets = recommendTablets({ os: "iPadOS", budget: 5000 }, { products, priceOf }).picks;
+  assert.ok(tablets.length && tablets.every(({ product }) => product.specs.os.value === "iPadOS" && priceOf(product) <= 5000));
+});
+test("a monitor and a tablet are understood; a graphics card is not a monitor", () => {
+  assert.equal(understand("מסך לגיימינג עד 1500 שקל").type, "monitor");
+  assert.equal(understand("אייפד עד 3000").os, "iPadOS");
+  assert.equal(understand("I need a tablet under 1000").type, "tablet");
+  assert.notEqual(understand("מחשב גיימינג עם כרטיס מסך חזק").type, "monitor");
 });

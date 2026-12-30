@@ -1,0 +1,4 @@
+{
+ "note": "Official 3D models that EZPC has written permission to show. Key: a product id. Value: { \"file\": \"/assets/models/<name>.glb\", \"unit\": \"m\" or \"mm\", \"license\": \"…\", \"source\": \"https://…\", \"approvedOn\": \"YYYY-MM-DD\" }.",
+ "models": {}
+}
