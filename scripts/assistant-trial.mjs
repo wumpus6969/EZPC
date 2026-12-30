@@ -5,6 +5,7 @@
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { BUILD_SLOTS } from "../js/categories.js";
+import { checkBuild } from "../js/compat.js";
 import { bestOffer } from "../js/pricing.js";
 import { recommendBuild } from "../js/recommend.js";
 import { createAdvisor, createTools } from "../server/advisor.mjs";
@@ -69,7 +70,7 @@ export function questions(store, priceOf) {
     ["מה המעבד הכי זול שלכם לתושבת AM5?", some],
     ["תמליץ על ספק כוח 750 וואט", some],
     ["איזה זיכרון DDR5 של 32GB הכי זול?", some],
-    ["אוזניות עד 200 ₪", some],
+    ["אוזניות עד 200 ₪", ({ products = [] }) => products.length > 0 && products.every(({ id }) => store.products.find((product) => product.id === id)?.category === "headphones")],
     ["Which SSD of 1TB is the cheapest right now?", some],
     ["Show me a 27 inch monitor under 1000 NIS", some],
     ["תבנה לי מחשב לגיימינג ב-1440p עם 8000 שקל", build(8000)],
@@ -94,6 +95,20 @@ export function questions(store, priceOf) {
   ].filter(([question]) => question);
 }
 
+// Judges a build again from the catalogue alone, apart from the code that made it: each part is on sale now, is of its
+// own kind, the parts do not clash, and the sum is the sum of the prices. Returns what is wrong, or "".
+export function auditBuild({ parts, total, status }, { store, priceOf }, budget = null) {
+  const found = Object.entries(parts).map(([slot, id]) => [slot, store.products.find((product) => product.id === id)]);
+  const wrong = found.filter(([slot, product]) => !BUILD_SLOTS.includes(slot) || product?.category !== slot || !(priceOf(product) > 0)).map(([slot]) => `${slot} is not on sale`);
+  if (wrong.length) return wrong.join("; ");
+  const verdict = checkBuild(Object.fromEntries(found)).status;
+  const sum = found.reduce((all, [, product]) => all + priceOf(product), 0);
+  return [verdict !== status && `the verdict is ${verdict}, not ${status}`, Math.abs(sum - total) > 1 && `the sum is ${sum}, not ${total}`, budget && sum > budget && `over the budget of ${budget}`, budget && verdict === "incompatible" && "the parts clash"].filter(Boolean).join("; ");
+}
+// A sentence with a hole, or a product that is linked and never named.
+const letters = (text) => ` ${text.toLowerCase().replace(/[^a-z0-9.]+/g, " ").trim()} `;
+export const unnamed = ({ answer = "", products = [], build }) => /\(\s*\)|\[\[/.test(answer) || (!build && products.some(({ name }) => !letters(name).trim().split(" ").some((part) => part.length > 1 && /\d/.test(part) && letters(answer).includes(` ${part} `)) && !letters(answer).includes(` ${letters(name).trim().split(" ").slice(0, 2).join(" ")} `)));
+
 const cell = (value) => String(value ?? "").replace(/\s+/g, " ").replace(/\|/g, "/").replace(/</g, "&lt;").slice(0, 700);
 const each = async (rows, size, work) => { const list = [...rows.entries()]; const out = []; await Promise.all(Array.from({ length: size }, async () => { for (let next = list.shift(); next; next = list.shift()) out[next[0]] = await work(next[1]); })); return out; };
 
@@ -101,7 +116,7 @@ export async function trial({ client, store, priceOf, limit = Infinity, budget =
   const tools = createTools(store);
   const understand = createAssistant({ client, budget, settings: SETTINGS });
   const advise = createAdvisor({ client, budget, settings: SETTINGS, getTools: () => tools });
-  const timed = async (work) => { const start = Date.now(); try { return { ...(await work()), ms: Date.now() - start }; } catch (error) { return { code: error.code ?? error.name, ms: Date.now() - start }; } };
+  const timed = async (work) => { const start = Date.now(); try { return { ...(await work()), ms: Date.now() - start }; } catch (error) { return { code: error.code ?? error.name, detail: error.detail, ms: Date.now() - start }; } };
   const selling = store.products.filter((product) => priceOf(product));
 
   const forms = await each(FORMS.slice(0, limit), 3, async ([text, expected]) => {
@@ -109,13 +124,14 @@ export async function trial({ client, store, priceOf, limit = Infinity, budget =
     const wrong = request ? Object.entries(expected).filter(([key, value]) => request[key] !== value).map(([key, value]) => `${key}: ${request[key]}, expected ${value}`) : [code];
     // The site's own engine turns the form into parts, as the page does.
     const made = request?.type === "pc" && request.use && request.budget ? recommendBuild({ ...request, resolution: request.resolution ?? "1080p" }, { products: selling, priceOf }) : null;
+    if (made?.ok) { const audit = auditBuild({ parts: Object.fromEntries(Object.entries(made.parts).filter(([, part]) => part).map(([slot, part]) => [slot, part.id])), total: made.known, status: made.compatibility.status }, { store, priceOf }, made.budget === "within" ? request.budget : null); if (audit) wrong.push(`build: ${audit}`); }
     return { text, ms, code, wrong, build: made ? (made.ok ? `${made.compatibility.status}, ₪${Math.round(made.known)}, ${Object.values(made.parts).filter(Boolean).length} parts` : "none") : "" };
   });
   const answers = await each(questions(store, priceOf).slice(0, limit), 3, async ([question, good, shown = []]) => {
     const result = await timed(() => advise({ question, lang: /[א-ת]/.test(question) ? "he" : "en", products: shown.map((product) => product.id) }));
-    // Said again here, apart from the server's own checks: every part of a build is a product on sale.
-    const real = !result.build || Object.entries(result.build.parts).every(([slot, id]) => BUILD_SLOTS.includes(slot) && selling.some((product) => product.id === id));
-    return { question, ...result, good: real && !["provider", "provider-busy", "budget"].includes(result.code) && good(result), real };
+    const audit = result.build ? auditBuild(result.build, { store, priceOf }) : "";
+    const hole = unnamed(result);
+    return { question, ...result, audit, hole, good: !audit && !hole && !["provider", "provider-busy", "budget"].includes(result.code) && good(result) };
   });
   return { forms, answers, usage: budget.usage() };
 }
@@ -134,7 +150,8 @@ export function report({ forms, answers, usage }) {
 | Questions answered as they should be | ${right[1]} of ${answers.length} |
 | Answers that the checks stopped | ${answers.filter(({ code }) => code === "unverified").length} |
 | Service errors | ${[...forms, ...answers].filter(({ code }) => code?.startsWith("provider")).length} |
-| Builds with a part that is not on sale | ${answers.filter(({ real }) => !real).length} |
+| Builds judged again from the catalogue: parts, prices, sum and fit | ${answers.filter(({ build, audit }) => build && !audit).length + forms.filter(({ build, wrong }) => /parts$/.test(build) && !wrong.some((text) => text.startsWith("build:"))).length} of ${answers.filter(({ build }) => build).length + forms.filter(({ build }) => /parts$/.test(build)).length} right |
+| Answers with a missing product name | ${answers.filter(({ hole }) => hole).length} |
 | Time, median and 90% | ${at(0.5)} s, ${at(0.9)} s |
 | Cost of this run | $${usd.toFixed(4)}, ${usage.month.calls} calls |
 | Cost of 1,000 questions like these | $${((usd / count) * 1000).toFixed(2)} |
@@ -149,7 +166,7 @@ ${forms.map((row) => `| ${row.wrong.length ? "no" : "yes"} | ${cell(row.text)} |
 
 | Right | Question | Answer | Products | Verdict of the site's engines | s |
 | --- | --- | --- | --- | --- | --- |
-${answers.map((row) => `| ${row.good ? "yes" : "no"} | ${cell(row.question)} | ${cell(row.answer ?? `(${row.code})`)} | ${cell(row.products?.map(({ name }) => name).join("; "))} | ${row.build ? `${row.build.status}, ₪${Math.round(row.build.total)}` : ""} | ${(row.ms / 1000).toFixed(1)} |`).join("\n")}
+${answers.map((row) => `| ${row.good ? "yes" : "no"} | ${cell(row.question)} | ${cell(row.answer ?? `(${[row.code, row.detail].filter(Boolean).join(": ")})`)} | ${cell(row.products?.map(({ name }) => name).join("; "))} | ${row.build ? `${row.build.status}, ₪${Math.round(row.build.total)}, ${row.audit || "checked again: right"}` : ""} | ${(row.ms / 1000).toFixed(1)} |`).join("\n")}
 `;
 }
 

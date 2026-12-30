@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { after, test } from "node:test";
 import { createAssistant, SCHEMA } from "../../server/assistant.mjs";
 import { createApp, readConfig } from "../../server/index.mjs";
-import { createAdvisor, createTools, modelNames, unknownAmount } from "../../server/advisor.mjs";
+import { createAdvisor, createTools, modelNames, showNames, unknownAmount } from "../../server/advisor.mjs";
 import { createScheduler, scanEnvironment } from "../../server/scheduler.mjs";
 import { alerts, adminData } from "../../server/admin.mjs";
 import { store, priceOf } from "./helpers.mjs";
@@ -121,7 +121,7 @@ test("a question: the model searches the catalogue, and the answer links to a re
   const { advise, seen, budget } = await setup((n) => (n === 1 ? use("search_products", { query: "9800x3d", category: "cpu" }) : say(`המעבד הזה [[${cpu.id}]] עולה ₪${priceOf(cpu)}.`)));
   const response = await advise({ question: "כמה עולה 9800X3D?" });
   assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), { answer: `המעבד הזה עולה ₪${priceOf(cpu)}.`, products: [{ id: cpu.id, name: cpu.name }] });
+  assert.deepEqual(await response.json(), { answer: `המעבד הזה ${cpu.name} עולה ₪${priceOf(cpu)}.`, products: [{ id: cpu.id, name: cpu.name }] });
   assert.ok(seen[1].body.messages[2].content[0].content.includes(cpu.id), "the tool result came from the catalogue");
   assert.deepEqual(seen[0].body.tools.map((tool) => tool.name), ["search_products", "product_details", "check_build", "suggest_build"]);
   assert.equal(budget.usage().today.calls, 2, "every call is paid from the budget");
@@ -179,6 +179,38 @@ test("scan reports and other owner files are not public", async () => {
   assert.equal((await fetch(`${site}/data/home.json`, { headers: { "if-none-match": headers.get("etag") } })).status, 304, "an unchanged file is not sent again");
 });
 
+test("an answer never has a hole where a product's name belongs", () => {
+  const names = { "iphone-13": "Apple iPhone 13 128GB", cpu: "AMD Ryzen 7 9800X3D", board: "MSI PRO A620AM-B EVO", ssd: 'MAXSUN SSD X8 1TB 2.5" SATA III' };
+  const show = (text) => showNames(text, (id) => names[id]);
+  assert.equal(show("המחיר של [[iphone-13]] ב-TechTalk הוא ₪1889."), "המחיר של Apple iPhone 13 128GB ב-TechTalk הוא ₪1889.");
+  assert.equal(show("[[cpu]] הוא בתושבת AM5, ואילו [[board]] לא."), "AMD Ryzen 7 9800X3D הוא בתושבת AM5, ואילו MSI PRO A620AM-B EVO לא.");
+  assert.equal(show("מתאים ל[[board]]."), "מתאים ל-MSI PRO A620AM-B EVO.");
+  assert.equal(show("ה-Ryzen 7 9800X3D [[cpu]] עולה"), "ה-Ryzen 7 9800X3D עולה");
+  assert.equal(show("AMD Ryzen 7 9800X3D ([[cpu]]), fast"), "AMD Ryzen 7 9800X3D, fast");
+  assert.equal(show('The MAXSUN SSD X8 1TB 2.5" ([[ssd]]) costs'), 'The MAXSUN SSD X8 1TB 2.5" costs');
+  assert.equal(show("**[[cpu]]** or [[board]]"), "**AMD Ryzen 7 9800X3D** or MSI PRO A620AM-B EVO");
+  assert.equal(show("(הזול הוא [[cpu]])"), "(הזול הוא AMD Ryzen 7 9800X3D)");
+});
+test("an answer that fails a check is written again once, and the second one is checked too", async () => {
+  const priced = (price) => `AMD Ryzen 7 9800X3D [[${cpu.id}]] costs ₪${price}`;
+  const run = (second) => setup((n) => (n === 1 ? use("search_products", { query: "9800x3d", category: "cpu" }) : say(n === 2 ? priced(77777) : second)));
+  const good = await run(priced(priceOf(cpu)));
+  assert.equal((await (await good.advise({ question: "9800X3D?", lang: "en" })).json()).answer, `AMD Ryzen 7 9800X3D costs ₪${priceOf(cpu)}`);
+  assert.equal(good.seen.length, 3);
+  assert.match(good.seen[2].body.messages.at(-1).content, /77777/);
+  const bad = await run(priced(88888));
+  assert.equal((await bad.advise({ question: "9800X3D?", lang: "en" })).status, 502);
+  assert.equal(bad.seen.length, 3, "only one correction");
+});
+test("a part that the answer left out of a build is still in the verdict and in the sum", async () => {
+  const wanted = { use: "gaming", resolution: "1440p", budget: 8000 };
+  const { parts, total_ils: total } = tools.run("suggest_build", wanted);
+  const text = `${parts.slice(0, 3).map((part) => `${part.name} [[${part.id}]]`).join(", ")}. ₪${total}`;
+  const body = await (await (await setup((n) => (n === 1 ? use("suggest_build", wanted) : say(text)))).advise({ question: "מחשב לגיימינג ב־8000 ₪" })).json();
+  assert.equal(Object.keys(body.build.parts).length, parts.length);
+  assert.ok(Math.abs(body.build.total - total) < 1);
+  assert.equal(body.products.length, parts.length);
+});
 test("model names in a text", () => {
   assert.deepEqual(modelNames("ה-RTX 5070 Ti ו־i5-14600KF, Ryzen 7 9800X3D, Core Ultra 7 265K, RX9070 GRE, 7800XT"), ["5070ti", "14600kf", "9800x3d", "265k", "9070gre", "7800xt"]);
   assert.deepEqual(modelNames("DDR5 6000 MHz, 1440p, PCIe 5.0, LGA1700, 750W, ₪8,000, RTX 5070 GAMING"), ["5070"]);

@@ -2,6 +2,7 @@
 // prices with a link. The category pages carry the price, the stock and the maker's part number, so one
 // pass over them refreshes everything. A product page is read once, for the specification and warranty.
 import { openRetailer, PageError } from "../lib/polite-fetch.mjs";
+import { otherThing } from "../lib/shop-item.mjs";
 import { brandName, canonicalName, complete, plain, rowSpecs, titleSpecs } from "../lib/product-text.mjs";
 
 const HOST = "1pc.co.il";
@@ -52,7 +53,7 @@ export function warrantyMonths(text) {
 
 export function toRecord(card, listing, page, fetchedAt) {
   let category = LISTINGS[listing];
-  if (!category || !card || NOT[category]?.test(plain(card.name))) return null;
+  if (!category || !card || NOT[category]?.test(plain(card.name)) || (category !== "accessories" && otherThing(category, card.name))) return null;
   if (category === "cooler" && /למארז|case fan|fan kit|מאווררי/i.test(card.name)) category = "accessories";
   const rows = (page?.product.additionalProperty ?? []).map(({ name, value }) => [String(name), String(value)]);
   const brand = brandName(card.brand);

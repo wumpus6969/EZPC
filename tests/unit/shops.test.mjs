@@ -2,7 +2,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createMatcher } from "../../scripts/lib/offers.mjs";
-import { shopRecord } from "../../scripts/lib/shop-item.mjs";
+import { readCatalog } from "../../scripts/lib/catalog.mjs";
+import { titleSpecs } from "../../scripts/lib/product-text.mjs";
+import { otherThing, shopRecord } from "../../scripts/lib/shop-item.mjs";
+import { LISTINGS, toRecord } from "../../scripts/retailers/onepc.mjs";
 import * as jsonld from "../../scripts/retailers/jsonld.mjs";
 import * as modulus from "../../scripts/retailers/modulus.mjs";
 import * as woo from "../../scripts/retailers/woo.mjs";
@@ -84,4 +87,42 @@ test("an affiliate link is used only with a dated agreement and an approved host
   const approved = { ...offer, retailer: { ...offer.retailer, affiliate: { ...affiliate, approvedOn: "2026-12-30" } } };
   assert.deepEqual(outLink(approved), { href: `https://go.partner.test/?to=${encodeURIComponent(offer.url)}`, sponsored: true });
   assert.equal(outLink({ ...approved, retailer: { ...approved.retailer, affiliate: { ...approved.retailer.affiliate, hosts: ["other.test"] } } }).href, offer.url);
+});
+
+test("what is made for a product is not the product, in every department", () => {
+  const other = {
+    headphones: ["כיסוי סיליקון לאוזניות AirPods 4 מבית Target בצבע אדום", "כיסוי X-Doria Defense Journey למארז AirPods Pro, צהוב", "סטנד אוזניות ומפצל USB GENIUS GX-UH100", "דיבורית Bluetooth עם קליפס ואוזנייה נשלפת Coral VIBE 5", "חבילת אוזניות גיימינג Razer BlackShark V2, Barracuda X", "Silicone Case for AirPods 4"],
+    keyboards: ["משענת פרק כף יד 1StPlayer KW1 למקלדות Tenkeyless", "מנח יד Cooler Master WR531", "לוח מקשים נומרי Gold Touch KY-NUM, שחור"],
+    gpu: ["מארז - עכבר ALPHYN AM10 + כרטיס מסך PowerColor RX 9060 XT 16GB"],
+    networking: ["רישיון D-Link DWC-1000 לשליטה על AP6", "מזרק PoE CUDY POE400X שחור"],
+    monitor: ["קונסולת KVM ATEN 19 אינץ' LCD", "מרחיב תצוגה כפול למחשב נייד Connect2 2CEXS14", "מגן מסך ל־iPad"],
+    phone: ["כיסוי Samsung Galaxy S26 Ultra", "מטען Apple 20W", "Leather Case for iPhone 17"], laptop: ["סוללה למחשב נייד Lenovo ThinkPad T14"], tablet: ["כיסוי מקלדת לטאבלט Samsung Galaxy Tab S11"],
+    memory: ["זיכרון Lenovo ThinkSystem RDIMM 32GB TruDDR5 4800MHz"], storage: ["כונן Micron 7.68TB 7400 PRO NVMe U.3 SSD"], desktop: ["מודול מחשב OPS iiyama OPC5801BC"], psu: ["ספק כוח Seasonic 600W 2U SS-600H2U"],
+  };
+  for (const [category, names] of Object.entries(other)) for (const name of names) assert.ok(otherThing(category, name), `${category}: ${name}`);
+  const real = {
+    headphones: ["אוזניות Apple AirPods 4", "אוזניות Logitech Zone Wireless 2 ES UC version with receiver", "אוזנית מוקד Yealink YHS36 E2 Mono", "JBL Quantum 800 6925281969584", "Razer Kaira X PlayStation License אוזניות"],
+    keyboards: ["עכבר אלחוטי Logitech M171 עם מקלט USB, כחול", "HP Mouse wireless 200 שחור X6W31AA", "מקלדת גיימינג Razer Ornata V3 - מקשים דלוקיים", "ערכת גיימינג CORSAIR 4‑in‑1"],
+    monitor: ['מסך מחשב Gigabyte M27Q3 27" QHD 320Hz KVM', "פאנל מגע אינטראקטיבי IIYAMA ProLite 24''"], cooler: ["מאוורר Noctua NH-D15 למעבד"], gpu: ["כרטיס מסך MSI RTX 5070 12G TRIO OC בצבע שחור + RGB"],
+    memory: ["Klevv DDR5 32GB (2x16GB) 6000 CL28 Urban V RGB לבן"], storage: ["SSD פנימי Lexar NQ100 2TB אפור גרפיט"], tablet: ["טאבלט ילדים OUKITEL OT6 Kids בצבע אפור עם כיסוי ורוד"], desktop: ["Apple Mac mini M4 עם זיכרון 16GB ו-SSD 1TB, כסוף"], case: ["מארז מחשב Corsair 3500X Mid-Tower – עם פאנלים מזכוכית"],
+  };
+  for (const [category, names] of Object.entries(real)) for (const name of names) assert.equal(otherThing(category, name), null, `${category}: ${name}`);
+});
+
+test("a department of a shop does not turn a cover into headphones", () => {
+  const card = { itemId: "218282", name: "כיסוי סיליקון לאוזניות AirPods 4 מבית Target בצבע אדום", mpn: "T-4", brand: "Target", price: 19, stock: "in-stock" };
+  const listing = Object.keys(LISTINGS).find((id) => LISTINGS[id] === "headphones");
+  assert.equal(toRecord(card, listing, null, "2026-12-30T12:00:00Z"), null);
+  assert.equal(toRecord({ ...card, name: "אוזניות Target AirPods 4" }, listing, null, "2026-12-30T12:00:00Z")?.category, "headphones");
+});
+
+test("a name without the word is not guessed to be a mouse", () => {
+  assert.equal(titleSpecs("keyboards", "AULA F75 Max").kind, undefined);
+  assert.equal(titleSpecs("keyboards", "HP 330 עכבר ומקלדת אלחוטיים").kind, "set");
+  assert.equal(titleSpecs("keyboards", "מקלדת Logitech MX Keys S ועכבר MX Master 3S").kind, "set");
+  assert.equal(titleSpecs("keyboards", "מקלדת AULA F75").kind, "keyboard");
+});
+
+test("no accessory, part or bundle is published as a device", async () => {
+  for (const [category, file] of Object.entries(await readCatalog())) if (category !== "accessories") for (const model of file.products) assert.equal(otherThing(category, model.name), null, model.name);
 });
