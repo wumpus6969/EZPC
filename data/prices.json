@@ -2107,60 +2107,6 @@
     "method": "category-page"
    }
   },
-  "onepc-133260": {
-   "offerId": "onepc-133260",
-   "productId": "iiyama-ops-slot-pc-opc51103bc",
-   "retailerId": "onepc",
-   "itemId": "133260",
-   "url": "https://1pc.co.il/web/item/133260",
-   "price": 3909,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 0,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 24,
-    "text": "CD-LOG"
-   },
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:04:04.452Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
-  "onepc-104416": {
-   "offerId": "onepc-104416",
-   "productId": "iiyama-ops-iiyama-intel-core-i5-8265u-opc5801bc",
-   "retailerId": "onepc",
-   "itemId": "104416",
-   "url": "https://1pc.co.il/web/item/104416",
-   "price": 3585,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 0,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 24,
-    "text": "CD-LOG"
-   },
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:04:04.452Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-103975": {
    "offerId": "onepc-103975",
    "productId": "gigabyte-barebone-brix-gb-bmce-5105",
@@ -5179,30 +5125,6 @@
    "warranty": {
     "months": 36,
     "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:04:25.439Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
-  "onepc-62346": {
-   "offerId": "onepc-62346",
-   "productId": "oem-istarusa-1u-rackmount-mini-itx-d-118v2-itx",
-   "retailerId": "onepc",
-   "itemId": "62346",
-   "url": "https://1pc.co.il/web/item/62346",
-   "price": 449,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": null,
-   "warranty": {
-    "months": null,
-    "text": "אחריות בהתאם לתעודת אחריות"
    },
    "importer": "official",
    "variant": null,
@@ -30436,60 +30358,6 @@
     "method": "category-page"
    }
   },
-  "onepc-203376": {
-   "offerId": "onepc-203376",
-   "productId": "powercolor-alphyn-am10-devil-spectral-rx-9070-xt-16gb-gddr6-red",
-   "retailerId": "onepc",
-   "itemId": "203376",
-   "url": "https://1pc.co.il/web/item/203376",
-   "price": 5361,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 0,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 36,
-    "text": "CD-LOG"
-   },
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T22:15:23.542Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
-  "onepc-203375": {
-   "offerId": "onepc-203375",
-   "productId": "powercolor-alphyn-am10-hellhound-spectral-rx-9060-xt-16gb-gddr6-white",
-   "retailerId": "onepc",
-   "itemId": "203375",
-   "url": "https://1pc.co.il/web/item/203375",
-   "price": 3466,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 0,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 36,
-    "text": "CD-LOG"
-   },
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T22:15:23.542Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-203372": {
    "offerId": "onepc-203372",
    "productId": "powercolor-hellhound-rx-9060-xt-16gb-gddr6-blue",
@@ -33583,60 +33451,6 @@
     "method": "category-page"
    }
   },
-  "onepc-76864": {
-   "offerId": "onepc-76864",
-   "productId": "d-link-dwc-1000-black",
-   "retailerId": "onepc",
-   "itemId": "76864",
-   "url": "https://1pc.co.il/web/item/76864",
-   "price": 3029,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 0,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 36,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:06:20.963Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
-  "onepc-76863": {
-   "offerId": "onepc-76863",
-   "productId": "d-link-dwc-1000-ap6-black-dwc-1000-ap6-lic",
-   "retailerId": "onepc",
-   "itemId": "76863",
-   "url": "https://1pc.co.il/web/item/76863",
-   "price": 3040,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 0,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 12,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:06:22.444Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-76861": {
    "offerId": "onepc-76861",
    "productId": "d-link-wirelessn-dwl-3600ap-76861",
@@ -33651,30 +33465,6 @@
    "shipping": null,
    "warranty": {
     "months": 36,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:06:22.444Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
-  "onepc-76860": {
-   "offerId": "onepc-76860",
-   "productId": "d-link-vpn-black",
-   "retailerId": "onepc",
-   "itemId": "76860",
-   "url": "https://1pc.co.il/web/item/76860",
-   "price": 970,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": null,
-   "warranty": {
-    "months": 12,
     "text": ""
    },
    "importer": "official",
@@ -58210,33 +58000,6 @@
     "method": "category-page"
    }
   },
-  "onepc-208583": {
-   "offerId": "onepc-208583",
-   "productId": "western-digital-ssd-wd-ultrastar-dc-sn840-7-68tb-nvme-2-5-wus4ba176dsp3x3",
-   "retailerId": "onepc",
-   "itemId": "208583",
-   "url": "https://1pc.co.il/web/item/208583",
-   "price": 9382,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 0,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 24,
-    "text": "CD-LOG"
-   },
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:07:23.978Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-208338": {
    "offerId": "onepc-208338",
    "productId": "lexar-ssd-nm610pro-500gb-m-2-2280-lnm610p500g-rnnng",
@@ -58963,33 +58726,6 @@
     "method": "category-page"
    }
   },
-  "onepc-179054": {
-   "offerId": "onepc-179054",
-   "productId": "micron-ssd-7300-pro-7-68tb-u-2-pcie-3-0-x4-nvme-mtfdhbe7t6tdf-1aw12aby",
-   "retailerId": "onepc",
-   "itemId": "179054",
-   "url": "https://1pc.co.il/web/item/179054",
-   "price": 9382,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 0,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 36,
-    "text": "CD-LOG"
-   },
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:07:26.975Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-177177": {
    "offerId": "onepc-177177",
    "productId": "xpg-ssd-gammix-s60-1tb-agammixs60-1t-cs",
@@ -59444,33 +59180,6 @@
    "itemId": "159830",
    "url": "https://1pc.co.il/web/item/159830",
    "price": 3959,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 0,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 36,
-    "text": "CD-LOG"
-   },
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:07:26.975Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
-  "onepc-158782": {
-   "offerId": "onepc-158782",
-   "productId": "micron-7-68tb-7400-pro-nvme-u-3-ssd-mtfdkcb7t6tdz-2az18abyy-158782",
-   "retailerId": "onepc",
-   "itemId": "158782",
-   "url": "https://1pc.co.il/web/item/158782",
-   "price": 9611,
    "currency": "ILS",
    "vatIncluded": true,
    "availability": "in-stock",
@@ -60336,30 +60045,6 @@
    "shipping": null,
    "warranty": {
     "months": 36,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:07:31.524Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
-  "onepc-223081": {
-   "offerId": "onepc-223081",
-   "productId": "cudy-poe-poe400x-black",
-   "retailerId": "onepc",
-   "itemId": "223081",
-   "url": "https://1pc.co.il/web/item/223081",
-   "price": 368,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": null,
-   "warranty": {
-    "months": 24,
     "text": ""
    },
    "importer": "official",
@@ -67746,33 +67431,6 @@
     "text": "CD-LOG"
    },
    "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:08:05.985Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
-  "onepc-208843": {
-   "offerId": "onepc-208843",
-   "productId": "aten-kvm-19-lcd-usb-ps-2-black",
-   "retailerId": "onepc",
-   "itemId": "208843",
-   "url": "https://1pc.co.il/web/item/208843",
-   "price": 4103,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 0,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 12,
-    "text": ""
-   },
-   "importer": "official",
    "variant": null,
    "fetchedAt": "2026-12-30T20:08:05.985Z",
    "source": {
@@ -76648,30 +76306,6 @@
     "method": "category-page"
    }
   },
-  "onepc-217382": {
-   "offerId": "onepc-217382",
-   "productId": "oem-connect2-2cexs14-14-full-hd-gray",
-   "retailerId": "onepc",
-   "itemId": "217382",
-   "url": "https://1pc.co.il/web/item/217382",
-   "price": 990,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": null,
-   "warranty": {
-    "months": 12,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:07:58.511Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-217356": {
    "offerId": "onepc-217356",
    "productId": "lg-31-5-32mr50c-b-full-hd-black",
@@ -78616,33 +78250,6 @@
     "method": "category-page"
    }
   },
-  "onepc-213665": {
-   "offerId": "onepc-213665",
-   "productId": "aten-vk320-8-1280x800-ips-black",
-   "retailerId": "onepc",
-   "itemId": "213665",
-   "url": "https://1pc.co.il/web/item/213665",
-   "price": 5559,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 0,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 12,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:08:02.980Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-213647": {
    "offerId": "onepc-213647",
    "productId": "acer-predator-xb253q-24-5-black",
@@ -80046,30 +79653,6 @@
    "shipping": null,
    "warranty": {
     "months": 12,
-    "text": "CD-LOG"
-   },
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:08:37.479Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
-  "onepc-50038": {
-   "offerId": "onepc-50038",
-   "productId": "thermaltake-1u-775-low-profile-passive-black",
-   "retailerId": "onepc",
-   "itemId": "50038",
-   "url": "https://1pc.co.il/web/item/50038",
-   "price": 257,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": null,
-   "warranty": {
-    "months": 36,
     "text": "CD-LOG"
    },
    "importer": null,
@@ -87661,33 +87244,6 @@
     "method": "category-page"
    }
   },
-  "onepc-206013": {
-   "offerId": "onepc-206013",
-   "productId": "lenovo-thinksystem-rdimm-32gb-truddr5-4800mhz-black",
-   "retailerId": "onepc",
-   "itemId": "206013",
-   "url": "https://1pc.co.il/web/item/206013",
-   "price": 6064,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 0,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 12,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:03:35.943Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-205726": {
    "offerId": "onepc-205726",
    "productId": "g-skill-trident-z5-ddr5-32gb-2x16gb-5600-cl40-silver",
@@ -92503,30 +92059,6 @@
     "method": "category-page"
    }
   },
-  "onepc-206080": {
-   "offerId": "onepc-206080",
-   "productId": "coral-bluetooth-vibe-5-red",
-   "retailerId": "onepc",
-   "itemId": "206080",
-   "url": "https://1pc.co.il/web/item/206080",
-   "price": 139,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": null,
-   "warranty": {
-    "months": 12,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:05:22.463Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-205988": {
    "offerId": "onepc-205988",
    "productId": "samsung-galaxy-buds3-fe-sm-r420-anc-black",
@@ -95303,33 +94835,6 @@
    "importer": "official",
    "variant": null,
    "fetchedAt": "2026-12-30T20:05:10.442Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
-  "onepc-215483": {
-   "offerId": "onepc-215483",
-   "productId": "razer-blackshark-v2-hyperspeed-barracuda-x-v4-x-black",
-   "retailerId": "onepc",
-   "itemId": "215483",
-   "url": "https://1pc.co.il/web/item/215483",
-   "price": 2104,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 0,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 12,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:05:11.735Z",
    "source": {
     "retailerId": "onepc",
     "method": "category-page"
@@ -104020,30 +103525,6 @@
     "method": "category-page"
    }
   },
-  "onepc-77772": {
-   "offerId": "onepc-77772",
-   "productId": "seasonic-600w-2u-ss-600h2u-black",
-   "retailerId": "onepc",
-   "itemId": "77772",
-   "url": "https://1pc.co.il/web/item/77772",
-   "price": 534,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": null,
-   "warranty": {
-    "months": 12,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:03:56.955Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-76024": {
    "offerId": "onepc-76024",
    "productId": "be-quiet-dark-power-pro-11-850w-bn253-76024",
@@ -106000,33 +105481,6 @@
     "method": "category-page"
    }
   },
-  "onepc-222510": {
-   "offerId": "onepc-222510",
-   "productId": "genius-g-wp187-black",
-   "retailerId": "onepc",
-   "itemId": "222510",
-   "url": "https://1pc.co.il/web/item/222510",
-   "price": 59,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 12,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:04:46.309Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-222462": {
    "offerId": "onepc-222462",
    "productId": "razer-blackwidow-v4-x-pok-mon-edition-222462",
@@ -106479,60 +105933,6 @@
     "text": ""
    },
    "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:04:47.946Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
-  "onepc-218249": {
-   "offerId": "onepc-218249",
-   "productId": "1stplayer-kw1-black",
-   "retailerId": "onepc",
-   "itemId": "218249",
-   "url": "https://1pc.co.il/web/item/218249",
-   "price": 48,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": null,
-    "text": "ללא אחריות, CD-LOG"
-   },
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:04:47.946Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
-  "onepc-218248": {
-   "offerId": "onepc-218248",
-   "productId": "1stplayer-kw1-tenkeyless-black",
-   "retailerId": "onepc",
-   "itemId": "218248",
-   "url": "https://1pc.co.il/web/item/218248",
-   "price": 48,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": null,
-    "text": "ללא אחריות, CD-LOG"
-   },
-   "importer": null,
    "variant": null,
    "fetchedAt": "2026-12-30T20:04:47.946Z",
    "source": {
@@ -108025,33 +107425,6 @@
     "method": "category-page"
    }
   },
-  "onepc-168180": {
-   "offerId": "onepc-168180",
-   "productId": "lenovo-go-wireless-numeric-keypad-gray",
-   "retailerId": "onepc",
-   "itemId": "168180",
-   "url": "https://1pc.co.il/web/item/168180",
-   "price": 139,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 12,
-    "text": "12 חודשים , שנה אחריות"
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:04:56.960Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-166914": {
    "offerId": "onepc-166914",
    "productId": "razer-deathstalker-v2-166914",
@@ -108673,33 +108046,6 @@
     "method": "category-page"
    }
   },
-  "onepc-98812": {
-   "offerId": "onepc-98812",
-   "productId": "cooler-master-wr531-black",
-   "retailerId": "onepc",
-   "itemId": "98812",
-   "url": "https://1pc.co.il/web/item/98812",
-   "price": 58,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": null,
-    "text": "אחריות בהתאם לתעודת אחריות, CD-LOG"
-   },
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:04:59.972Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-97492": {
    "offerId": "onepc-97492",
    "productId": "cooler-master-ck550-v2-switch-brown",
@@ -108933,33 +108279,6 @@
    },
    "warranty": {
     "months": 24,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:05:01.470Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
-  "onepc-88448": {
-   "offerId": "onepc-88448",
-   "productId": "gold-touch-touch-ky-num-gold",
-   "retailerId": "onepc",
-   "itemId": "88448",
-   "url": "https://1pc.co.il/web/item/88448",
-   "price": 55,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 12,
     "text": ""
    },
    "importer": "official",
@@ -110503,33 +109822,6 @@
     "method": "category-page"
    }
   },
-  "onepc-219032": {
-   "offerId": "onepc-219032",
-   "productId": "genius-usb-gx-uh100-black",
-   "retailerId": "onepc",
-   "itemId": "219032",
-   "url": "https://1pc.co.il/web/item/219032",
-   "price": 119,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 12,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T20:05:07.461Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-218817": {
    "offerId": "onepc-218817",
    "productId": "anker-soundcore-space-2-on-ear-black",
@@ -110610,31 +109902,6 @@
     "retailerId": "onepc",
     "method": "category-page"
    }
-  },
-  "onepc-218737": {
-   "offerId": "onepc-218737",
-   "productId": "target-airpods-pro-3-pink",
-   "retailerId": "onepc",
-   "itemId": "218737",
-   "url": "https://1pc.co.il/web/item/218737",
-   "price": 39,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": null,
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:08:08.141Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "product-page"
-   },
-   "missingSince": "2026-12-30T20:03:27.959Z"
   },
   "onepc-218584": {
    "offerId": "onepc-218584",
@@ -110743,62 +110010,6 @@
     "retailerId": "onepc",
     "method": "category-page"
    }
-  },
-  "onepc-218282": {
-   "offerId": "onepc-218282",
-   "productId": "target-airpods-4-red",
-   "retailerId": "onepc",
-   "itemId": "218282",
-   "url": "https://1pc.co.il/web/item/218282",
-   "price": 39,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 12,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:08:08.141Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "product-page"
-   },
-   "missingSince": "2026-12-30T20:03:27.959Z"
-  },
-  "onepc-218281": {
-   "offerId": "onepc-218281",
-   "productId": "target-airpods-4-beige",
-   "retailerId": "onepc",
-   "itemId": "218281",
-   "url": "https://1pc.co.il/web/item/218281",
-   "price": 39,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 12,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:08:08.141Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "product-page"
-   },
-   "missingSince": "2026-12-30T20:03:27.959Z"
   },
   "onepc-217706": {
    "offerId": "onepc-217706",
@@ -113518,28 +112729,6 @@
     "method": "category-page"
    }
   },
-  "onepc-208510": {
-   "offerId": "onepc-208510",
-   "productId": "oem-apple-airpods-4-gray",
-   "retailerId": "onepc",
-   "itemId": "208510",
-   "url": "https://1pc.co.il/web/item/208510",
-   "price": 19,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "unknown",
-   "shipping": null,
-   "warranty": null,
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:08:21.286Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   },
-   "missingSince": "2026-12-30T20:03:27.959Z"
-  },
   "onepc-207311": {
    "offerId": "onepc-207311",
    "productId": "lenovo-voip-5000-black",
@@ -116017,28 +115206,6 @@
     "retailerId": "onepc",
     "method": "category-page"
    }
-  },
-  "onepc-86156": {
-   "offerId": "onepc-86156",
-   "productId": "x-doria-defense-journey-airpods-pro-yellow",
-   "retailerId": "onepc",
-   "itemId": "86156",
-   "url": "https://1pc.co.il/web/item/86156",
-   "price": 20,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "unknown",
-   "shipping": null,
-   "warranty": null,
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:08:35.140Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   },
-   "missingSince": "2026-12-30T20:03:27.959Z"
   },
   "onepc-76956": {
    "offerId": "onepc-76956",

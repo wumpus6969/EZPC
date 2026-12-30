@@ -20,11 +20,12 @@ If the server or the model fails, the page says so and everything else keeps wor
 - 500 characters per question, six model calls per answer, a limit per visitor per hour, and daily and monthly spending limits in US dollars. The cost is reserved before each call.
 - Requests from other sites are refused. EZPC does not log or store questions. The dashboard shows counts, errors and cost only.
 - A processor or graphics card may be named only if the tools or the visitor named it.
+- An answer that fails a check goes back to the model once, with the reason. If it fails again, the visitor gets an error.
 - When an answer names parts for one computer, the server runs `js/compat.js` and the prices on them again. The page shows that verdict and sum, with a link to the builder and its 3D view. The model cannot change them.
 
 The check covers ids, amounts, and the names of processors and graphics cards. It does not prove that every sentence is right, so the panel tells visitors to check before buying.
 
-The code was tested with the official SDK against a local stand-in, not against the real service.
+`scripts/assistant-trial.mjs` tests the real service with 60 questions in Hebrew and English. It judges every build again by itself: each part is on sale and in its own category, the compatibility verdict, the sum and the budget.
 
 ## Turn it on
 

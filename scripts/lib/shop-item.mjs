@@ -40,6 +40,29 @@ const NOT = {
 const CHANGED = /office|אופיס|כולל (?:windows|מערכת|אוזני|תיק|עכבר|מקלדת|מטען|שדרוג)|משודרג|שדרוג|מתנה|באנדל|bundle|\+ ?(?:תיק|עכבר|אוזניות|מקלדת|מטען|משחק|שעון|[A-Z][a-z]+ Buds)/i;
 export const USED = /משופצ|מחודש|מוחדש|refurb|renewed|משומש|יד 2|יד שני|open ?box|מציאון|עודפי|מתצוגה|תצוגה בלבד/i;
 
+// Every shop's name passes this, also where the shop's own department decides the category. In Hebrew the kind of the
+// product is a word of the name: "כיסוי לאוזניות" is a cover, and "אוזניות" is inside it only with a prefix. So a Hebrew
+// name must hold the word of its category by itself, and must not begin as an accessory, a part, a licence or a bundle.
+const NOUN = {
+  cpu: "מעבד", gpu: "כרטיס(?:י)? (?:מסך|גרפי)|כרטיס", motherboard: "לוח(?:ות)?(?: אם)?", memory: "זי?כרונ?ו?ת?ן?|קיט", storage: "כונן|דיסק|הארד", psu: "ספק|מזין", case: "מארז|מגדל|קייס|תיבת", cooler: "קירור|מאוורר|מאורר|קולרי?ם?|מקרר|מצנן|צלעות",
+  phone: "טלפון|סמארטפון|אייפון|מכשיר|גלקסי", tablet: "טאבלט|אייפד", laptop: "מחשב|נייד|מקבוק", desktop: "מחשב|תחנת עבודה|מיני", monitor: "מסך|צג|פאנל מגע אינטראקטיבי", keyboards: "מקלדת|עכבר|ערכת גיימינג|סט", headphones: "אוזני(?:ות|ית|ה)|אוזנית|אזניות", networking: "נתב|ראוטר|מודם|מתג|סוויץ|רכזת|נקודת גישה|מגדיל|מרחיב|מערכת|ערכת|רשת",
+};
+// The same word in English, for names that are Hebrew only in their colour: "HP Mouse wireless 200 שחור".
+const NOUN_EN = { memory: "DDR[45]", storage: "SSD|HDD", keyboards: "mouse|keyboard|combo", headphones: "headsets?|headphones?|earbuds|buds|shokz", networking: "router|switch|access point|mesh|extender", desktop: "Mac mini|iMac|mini PC|desktop", laptop: "laptop|macbook|notebook", monitor: "monitor|display", cooler: "cooler", psu: "PSU|power supply", case: "case|tower", gpu: "RTX|GTX|RX|Radeon|GeForce", cpu: "Ryzen|Core", motherboard: "motherboard|WIFI|ATX", phone: "iPhone|Galaxy|Pixel|Redmi", tablet: "iPad|tab" };
+const ACCESSORY = /^(?:כיסוי|קייס ל|מגן|מגיני|נרתיק|תיק|תרמיל|רצוע|כבל|מתאם|ממיר|מפצל|מטען|סולל|מעמד|סטנד|זרוע|תושבת|מתלה|משענת|מנח|כרית|כריות|ספוגי|רפידות|מסנן|פילטר|מסגרת|פאנל(?! מגע אינטראקטיבי)|מזרק|רישיון|רישוי|אחריות|הרחבת אחריות|דיבורית|חבילת|חלק|חלפים|ערכת (?:ניקוי|תיקון|התקנה|הרכבה)|משחה|משטח|פד |מקלט|דונגל|שלט|קונסול|מנהל|בקר|מודול מחשב|מארז ?[-–+])/;
+const ENGLISH = /\b(?:(?:silicone|protective|leather|carrying|charging|screen|privacy|replacement|spare)\s+(?:case|cover|sleeve|skin|protector|film|glass|cushions?|pads?|parts?|batter(?:y|ies)|keycaps?|strap|cable)|(?:case|cover|sleeve|skin|protector|strap|holder|mount|stand|bracket|adapter|charger|cable|dock)\s+(?:for|fits|compatible)|(?:ear|cushion)\s?pads|palm rest|wrist rest|screen protector|licen[cs]e key|extended warranty|poe injector)\b/i;
+// Parts of servers and of display walls do not fit a home computer, whatever their size or socket says.
+const SERVER = { memory: /\bL?RDIMM\b|registered|ThinkSystem|ProLiant|PowerEdge/i, storage: /\bU\.[23]\b|Ultrastar DC SN|\bSAS\b/i, psu: /\b[12]U\b/i, case: /\b[1-4]U\b|rackmount/i, cooler: /\b[12]U\b/i, desktop: /\bOPS\b/, monitor: /\bKVM\s+(?:console|switch box)|\bVK\d{3}\b/i, keyboards: /numeric keypad|^לוח מקשים נומרי/i, gpu: /עכבר|מקלדת/ };
+export function otherThing(category, name) {
+  const text = plain(name);
+  // A maker's name in front, in Latin letters, does not hide the word: "Target כיסוי סיליקון".
+  const start = text.replace(/^[^א-ת]*/, "");
+  if (ACCESSORY.test(text) || (ACCESSORY.test(start) && !/^(?:מסגרת|פאנל|מעמד|תיק|מטען|סולל|כבל|מקלט|שלט|בקר|מתאם|תושבת|ערכת)/.test(start)) || ENGLISH.test(text)) return "an accessory or a part";
+  if (SERVER[category]?.test(text)) return "not for a home computer";
+  if (NOUN[category] && /[א-ת]{3}/.test(text) && !new RegExp(`(?<![א-ת])(?:${NOUN[category]})`).test(text.replace(/(?<![א-ת])(?:בצבע|צבע)\s+\S+/g, " ")) && !new RegExp(`\\b(?:${NOUN_EN[category]})\\b`, "i").test(text)) return "another kind of product";
+  return null;
+}
+
 const ALIAS = [["Gigabyte", /\baorus\b/i], ["ASUS", /\b(?:rog|tuf gaming|zenbook|vivobook|expertbook)\b/i], ["Apple", /\biphone\b|\bipad\b|\bmacbook\b|\bimac\b|\bairpods\b|אייפון|אייפד/i], ["Samsung", /\bgalaxy\b|גלקסי|סמסונג/i], ["Xiaomi", /\bredmi\b|\bpoco\b|שיאומי/i], ["Lenovo", /\b(?:thinkpad|thinkbook|ideapad|legion|thinkcentre)\b/i], ["Dell", /\b(?:alienware|latitude|inspiron)\b/i], ["Western Digital", /\bWD\b/], ["HP", /\b(?:probook|elitebook|omnibook)\b/i], ["Seagate", /\bbarracuda\b|\bironwolf\b/i]];
 const CHIP_MAKERS = new Set(["NVIDIA", "AMD", "Intel"]);
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -74,7 +97,7 @@ const sizes = (text) => new Set([...plain(text).matchAll(CAPACITY)].map(([, numb
 export function shopRecord(item, { brands, fetchedAt, adds = [] }) {
   const raw = plain(item.name);
   const category = kindOf(raw);
-  if (!category || CHANGED.test(raw)) return null;
+  if (!category || CHANGED.test(raw) || otherThing(category, raw)) return null;
   if (USED.test(raw) || (item.condition && item.condition !== "new")) return null;
   const brand = makerOf(raw, item.brand, brands[category] ?? []);
   if (!brand) return null;

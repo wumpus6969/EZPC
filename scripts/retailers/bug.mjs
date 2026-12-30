@@ -104,7 +104,7 @@ function titleSpecs(category, name) {
     if (/קעור/.test(name)) specs.curved = true;
     if (/^מסך נייד/.test(name)) specs.portable = true;
   }
-  if (category === "keyboards") specs.kind = /^מקלדת/.test(name) ? "keyboard" : "mouse";
+  if (category === "keyboards") specs.kind = /מקלדת/.test(name) ? "keyboard" : /עכבר|mouse/i.test(name) ? "mouse" : undefined;
   if (category === "keyboards" || category === "headphones") specs.connection = /אלחוטי/.test(name) ? "wireless" : /חוטי/.test(name) ? "wired" : undefined;
   if (category === "phone") {
     if (/iPhone/.test(name)) specs.os = "iOS";
