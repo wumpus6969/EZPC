@@ -38,7 +38,13 @@ With `EZPC_UPDATES=1` it copies `data/` to the disk at the first start, reads th
 ## Staging, backup and rollback
 
 - **Staging:** a second container from the pull request, with its own disk, a password at the proxy and no production keys.
-- **Backup:** a daily snapshot of `/data`, kept for 14 days. Restore one to staging before launch.
+- **Backup:** a daily snapshot of `/data`, kept for 14 days. Restore one to staging before launch:
+
+  ```sh
+  docker run --rm --entrypoint tar -v ezpc-data:/data ezpc cz -C /data . > backup.tgz
+  docker run --rm -i -u root --entrypoint tar -v ezpc-restored:/data ezpc xz -C /data < backup.tgz
+  ```
+
 - **Rollback:** start the previous image. Keep the last three. For bad data, restore the last snapshot.
 
 ## Move the domain
