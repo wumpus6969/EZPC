@@ -244,3 +244,6 @@ export function appendHistory(history, record) {
   const last = points.at(-1);
   if (!last || last.price !== record.price || last.currency !== record.currency) points.push({ at: record.fetchedAt, price: record.price, currency: record.currency });
 }
+
+// Tells a broken link from a broken shop.
+export const shopWide = ({ open, bad }) => bad >= 5 && bad > open;

@@ -129,5 +129,8 @@ export default async function recommend(root) {
   const note = h("p", { role: "status", class: "status" });
   root.replaceChildren(h("div", { class: "recommend" }, h("div", {}, h("div", { class: "panel" }, h("div", { class: "field" }, h("label", { for: "need" }, t("recommend.text")), text, h("small", { id: "need-help" }, t("recommend.example"), h("br"), t(features.assistant ? "recommend.ai" : "recommend.rules"))), button(t("recommend.parse"), parse), note), form), output));
   paintForm();
-  if (request.type && request.type !== "upgrade" && !missingInfo(request).some((key) => ["use", "resolution"].includes(key))) await submit();
+  if (request.type && request.type !== "upgrade" && !missingInfo(request).some((key) => ["use", "resolution"].includes(key))) {
+    output.classList.add("waiting"); // Keeps the place of the answer, so nothing below it jumps.
+    try { await submit(); } finally { output.classList.remove("waiting"); }
+  }
 }

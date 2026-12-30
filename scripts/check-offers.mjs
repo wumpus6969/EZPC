@@ -5,6 +5,7 @@
 import { parseArgs } from "node:util";
 import { readJson, writeJson } from "./lib/catalog.mjs";
 import { openRetailer } from "./lib/polite-fetch.mjs";
+import { shopWide } from "./lib/offers.mjs";
 import { ADAPTERS } from "./retailers/index.mjs";
 
 const { values: options } = parseArgs({ options: { limit: { type: "string" }, retailer: { type: "string" } } });
@@ -16,6 +17,7 @@ await Promise.all(retailers.filter((item) => item.enabled && ADAPTERS[item.adapt
   const checkedAt = (offer) => links.offers[offer.offerId]?.at ?? "";
   const offers = Object.values(prices.offers).filter((offer) => offer.retailerId === retailer.id && (!offer.missingSince || links.offers[offer.offerId]?.ok === false)).sort((a, b) => checkedAt(a).localeCompare(checkedAt(b))).slice(0, limit);
   const count = { open: 0, bad: 0, unknown: 0 };
+  const gone = [];
   try {
     const site = await openRetailer(retailer.hosts[0]);
     for (const offer of offers) {
@@ -24,16 +26,20 @@ await Promise.all(retailers.filter((item) => item.enabled && ADAPTERS[item.adapt
       try {
         const { pathname } = new URL(offer.url);
         const found = ADAPTERS[retailer.adapter].identify(await site.page(pathname), offer.url, retailer.source);
-        reason = found === offer.itemId ? null : "another product";
+        reason = found === offer.itemId ? null : found ? `another product: ${found}` : "no product on the page";
       } catch (error) {
         if (error.name === "RefusedError") throw error;
         reason = /HTTP (404|410|30\d)/.exec(error.message)?.[0] ?? null;
         if (!reason) { count.unknown += 1; continue; } // A slow or broken answer says nothing about the link.
       }
-      links.offers[offer.offerId] = { at, ok: !reason, ...(reason ? { reason } : {}) };
-      if (reason) { count.bad += 1; prices.offers[offer.offerId].missingSince ??= at; }
-      else { count.open += 1; delete prices.offers[offer.offerId].missingSince; }
+      if (reason) { count.bad += 1; gone.push([offer.offerId, at, reason]); continue; }
+      links.offers[offer.offerId] = { at, ok: true };
+      count.open += 1;
+      delete prices.offers[offer.offerId].missingSince;
     }
+    // Most links of a shop do not break in one day. When it looks that way, the shop is down or changed, and nothing is hidden.
+    if (shopWide(count)) throw new Error(`${count.bad} of ${count.bad + count.open} links look broken at once. Nothing was changed; check the shop.`);
+    for (const [id, at, reason] of gone) { links.offers[id] = { at, ok: false, reason }; prices.offers[id].missingSince ??= at; }
   } catch (error) {
     failed += 1;
     console.error(`${retailer.id}: ${error.message}`);

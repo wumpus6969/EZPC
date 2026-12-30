@@ -469,3 +469,11 @@ test("without JavaScript the text pages work", async ({ browser }) => {
   await expect(page.locator("article")).toContainText("IPS");
   await context.close();
 });
+
+test("an answer that opens with the page does not push the page down", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "only Chromium measures this");
+  await page.addInitScript(() => { globalThis.shift = 0; new PerformanceObserver((list) => { for (const entry of list.getEntries()) globalThis.shift += entry.value; }).observe({ type: "layout-shift", buffered: true }); });
+  await ready(page, "/recommend/?type=monitor&use=gaming&budget=2000");
+  await expect(page.locator(".answer .card").first()).toBeVisible();
+  expect(await page.evaluate(() => globalThis.shift)).toBeLessThan(0.1);
+});

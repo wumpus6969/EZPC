@@ -1,3 +1,4 @@
+import { shopWide } from "../../scripts/lib/offers.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -189,4 +190,10 @@ test("a case accessory says what it is, and one that cannot be identified is not
   assert.equal(canonicalName("accessories", name, "Lian Li", null), "Lian Li Lancool 207 (dust filter)");
   const card = { itemId: "1", name: "Lian-Li B4-mATX Vertical AeroDeck אביזר למארז לבן", brand: "LIAN-LI", mpn: "B4-1W", price: 170, stock: "in-stock" };
   assert.equal(onepc.toRecord(card, 493, null, "2026-12-30T12:00:00.000Z"), null);
+});
+
+test("a whole shop that looks broken at once hides nothing", () => {
+  assert.equal(shopWide({ open: 0, bad: 46 }), true);
+  assert.equal(shopWide({ open: 100, bad: 4 }), false);
+  assert.equal(shopWide({ open: 1, bad: 3 }), false);
 });
