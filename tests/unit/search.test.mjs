@@ -1,0 +1,42 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { test } from "node:test";
+import { CATEGORIES } from "../../js/categories.js";
+import { apply, facets, readState, sortProducts, writeState } from "../../js/filters.js";
+import { formatSpec } from "../../js/format.js";
+import { indexEntries, search } from "../../js/search.js";
+import { store } from "./helpers.mjs";
+
+const index = indexEntries(JSON.parse(await readFile(new URL("../../data/search-index.json", import.meta.url), "utf8")));
+for (const [query, pattern, category] of [
+  ["9800x3d", /9800X3D/], ["9800 X3D", /9800X3D/], ["x3d 7800 ryzen", /7800X3D/], ["רייזן 9800x3d", /9800X3D/], ["ryzn 9600x", /9600X/],
+  ["אייפון 17 פרו", /iPhone 17 Pro/], ["איפון", /iPhone/], ["כרטיס מסך 5060", /5060/, "gpu"], ["rtx5070ti", /5070 Ti/i], ["לוח אם b650", /B650/, "motherboard"],
+  ["ספק כוח 750", /750/, "psu"], ["מסך 27", /./, "monitor"], ["CP-9020307", /./, "psu"], ["samsng", /Samsung/i], ["מקלדת", /./, "keyboards"], ["מסך 4k", /./, "monitor"],
+]) test(`search: ${query}`, () => {
+  const [first] = search(index, query);
+  assert.ok(first, "no result");
+  assert.match(`${first.name}`, pattern);
+  if (category) assert.equal(first.category, category);
+});
+test("a different model number is not a typing mistake", () => {
+  assert.equal(search(index, "9801x3d").length, 0);
+  assert.equal(search(index, "zzzzqqq").length, 0);
+  assert.equal(search(index, "   ").length, 0);
+});
+test("filters: state survives the address, counts match results, bad values are ignored", () => {
+  const definition = CATEGORIES.monitor;
+  const products = store.products.filter((product) => product.category === "monitor");
+  const find = (list, query) => search(list.map((product) => Object.assign(product, { text: product.name })), query);
+  const state = readState(new URLSearchParams("brand=ASUS&sort=name&page=2&brand=%3Cscript%3E"), definition);
+  assert.deepEqual(readState(writeState(state), definition), state);
+  assert.ok(apply(products, readState(new URLSearchParams("brand=ASUS"), definition), definition, { searchFn: find }).every((product) => product.manufacturer === "ASUS"));
+  const brands = facets(products, readState(new URLSearchParams(), definition), definition, find).find((group) => group.key === "brand");
+  for (const { value, count } of brands.options) assert.equal(count, products.filter((product) => product.manufacturer === value).length);
+});
+test("products without a price come last when sorting by price", () => {
+  const list = [{ id: "a", name: "a" }, { id: "b", name: "b" }, { id: "c", name: "c" }];
+  const price = { b: 5, c: 3 };
+  assert.deepEqual(sortProducts(list, "price-asc", CATEGORIES.cpu, (item) => price[item.id] ?? null).map((item) => item.id), ["c", "b", "a"]);
+  assert.deepEqual(sortProducts(list, "price-desc", CATEGORIES.cpu, (item) => price[item.id] ?? null).map((item) => item.id), ["b", "c", "a"]);
+});
+test("every published specification can be shown", () => { for (const product of store.products) for (const [key, spec] of Object.entries(product.specs)) assert.ok(formatSpec(key, spec.value), `${product.id} ${key}`); });

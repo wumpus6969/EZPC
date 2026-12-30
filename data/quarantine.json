@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "note": "Records removed from the published catalogue. Nothing here is shown to customers.",
+  "records": [
+    {
+      "id": "corsair-hx1200i-ultra-low-noise-1200w-platinum-psu",
+      "name": "Corsair HX1200i Ultra-Low Noise 1200W Platinum PSU",
+      "category": "psu",
+      "reason": "כפילות: אותו מק״ט כמו Corsair HX1200i. ההצעות אוחדו"
+    },
+    {
+      "id": "asus-rog-strix-g16-g614-gaming-laptop",
+      "name": "ASUS ROG Strix G16 G614 Gaming Laptop",
+      "category": "laptop",
+      "reason": "שם משפחה שכולל כמה תצורות. אין דגם מדויק"
+    },
+    {
+      "id": "msi-raider-ge78-hx-14v-gaming-laptop",
+      "name": "MSI Raider GE78 HX 14V Gaming Laptop",
+      "category": "laptop",
+      "reason": "מפרט הדגם המדויק לא אומת: תחת השם הזה נמכרו כמה תצורות"
+    },
+    {
+      "id": "apple-macbook-pro-14-m4-pro-laptop",
+      "name": "Apple MacBook Pro 14 M4 Pro Laptop",
+      "category": "laptop",
+      "reason": "הדגם הוחלף ואינו נמכר עוד על ידי אפל"
+    },
+    {
+      "id": "apple-macbook-air-15-m3-laptop",
+      "name": "Apple MacBook Air 15 M3 Laptop",
+      "category": "laptop",
+      "reason": "הדגם הוחלף ואינו נמכר עוד על ידי אפל"
+    },
+    {
+      "id": "acer-predator-x32-fp-32-inch-4k-mini-led-160hz-monitor",
+      "name": "Acer Predator X32 FP 32-inch 4K Mini-LED 160Hz Monitor",
+      "category": "monitor",
+      "reason": "סתירה בין המפרט שנרשם לבין ביקורות. לא ניתן לאמת מול היצרן"
+    },
+    {
+      "id": "asus-rog-zephyrus-g14-ga403-gaming-laptop",
+      "name": "ASUS ROG Zephyrus G14 GA403 Gaming Laptop",
+      "category": "laptop",
+      "reason": "שם משפחה שכולל כמה תצורות. אין דגם מדויק"
+    },
+    {
+      "id": "lenovo-yoga-9i-14-2-in-1-laptop",
+      "name": "Lenovo Yoga 9i 14 2-in-1 Laptop",
+      "category": "laptop",
+      "reason": "שם משפחה שכולל כמה תצורות. אין דגם מדויק"
+    }
+  ]
+}

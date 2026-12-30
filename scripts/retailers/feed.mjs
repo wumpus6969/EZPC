@@ -1,0 +1,58 @@
+// A product file the retailer sends or publishes for EZPC: Google Merchant XML, CSV/TSV or JSON.
+// The address comes from the secret named in the retailer's record, so a private feed link is never committed.
+import { stripTags } from "../lib/html.mjs";
+import { safeFetch } from "../lib/safe-fetch.mjs";
+import { validGtin } from "./bug.mjs";
+import { CATEGORIES } from "../../js/categories.js";
+
+export function parseXml(text) {
+  return [...text.matchAll(/<(item|entry)>([\s\S]*?)<\/\1>/g)].map(([, , body]) => Object.fromEntries([...body.matchAll(/<(?:g:)?([\w-]+)>\s*(?:<!\[CDATA\[([\s\S]*?)\]\]>|([\s\S]*?))\s*<\/(?:g:)?\1>/g)].map(([, name, raw, value]) => [name, stripTags(raw ?? value ?? "")])));
+}
+
+export function parseDelimited(text) {
+  const separator = text.slice(0, text.indexOf("\n")).includes("\t") ? "\t" : ",";
+  const rows = [[""]];
+  let quoted = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const letter = text[index];
+    const row = rows.at(-1);
+    if (quoted) {
+      if (letter === '"' && text[index + 1] === '"') { row[row.length - 1] += '"'; index += 1; }
+      else if (letter === '"') quoted = false;
+      else row[row.length - 1] += letter;
+    } else if (letter === '"' && row.at(-1) === "") quoted = true;
+    else if (letter === separator) row.push("");
+    else if (letter === "\n") rows.push([""]);
+    else if (letter !== "\r") row[row.length - 1] += letter;
+  }
+  const [header, ...body] = rows;
+  return body.filter((row) => row.length === header.length).map((row) => Object.fromEntries(header.map((name, index) => [name.replace(/^\ufeff/, "").trim(), row[index].trim()])));
+}
+
+const AVAILABILITY = { "in stock": "in-stock", in_stock: "in-stock", "out of stock": "out-of-stock", out_of_stock: "out-of-stock" };
+
+// categoryMap: { "the retailer's category text": "an EZPC category" }. Unmapped rows are skipped.
+export function toRecord(row, { categoryMap, fetchedAt }) {
+  const category = categoryMap[row.product_type] ?? categoryMap[row.google_product_category];
+  if (!CATEGORIES[category]) return null;
+  const [, amount, currency] = String(row.sale_price || row.price).match(/([\d.,]+)\s*([A-Z]{3})/) ?? [];
+  const shipping = String(row.shipping_price ?? row.price_shipping ?? "").match(/([\d.]+)\s*([A-Z]{3})/);
+  const gtin = String(row.gtin ?? "").replace(/\D/g, "");
+  return {
+    itemId: row.id, url: row.link, category, brand: row.brand, name: row.title, label: row.color || null, gtin: validGtin(gtin) ? gtin : null, mpn: row.mpn || null, specs: {},
+    price: Number(amount?.replace(/,/g, "")), currency, vatIncluded: currency === "ILS", availability: AVAILABILITY[String(row.availability).toLowerCase()] ?? "unknown",
+    condition: ["new", "refurbished", "used"].includes(row.condition) ? row.condition : "unknown", warranty: row.warranty || null, importer: null,
+    shipping: shipping ? { amount: Number(shipping[1]), currency: shipping[2] } : null, fetchedAt, method: "retailer-feed",
+  };
+}
+
+export async function* records(context) {
+  const { feed } = context.retailer;
+  const address = process.env[feed?.secret ?? ""];
+  if (!address) throw new Error("the feed address is not set");
+  const text = String(await safeFetch(address, { allowedHosts: feed.hosts, contentTypes: ["text/csv", "text/tab-separated-values", "text/plain", "application/xml", "text/xml", "application/json"], maxBytes: 60_000_000, timeoutMs: 60_000 }));
+  const fetchedAt = new Date().toISOString();
+  const rows = text.trimStart().startsWith("<") ? parseXml(text) : /^\s*[[{]/.test(text) ? [JSON.parse(text)].flat() : parseDelimited(text);
+  context.discovered += rows.length;
+  for (const row of rows) yield toRecord(row, { categoryMap: feed.categoryMap, fetchedAt });
+}

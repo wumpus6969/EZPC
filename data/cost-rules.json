@@ -1,0 +1,26 @@
+{
+ "schemaVersion": 1,
+ "note": "A rule is applied only when verifiedOn and source are filled in from an official source. Until then the matching cost line is shown as unknown.",
+ "freshnessHours": 24,
+ "importVat": {
+  "rate": null,
+  "exemptUpToUsd": null,
+  "source": null,
+  "verifiedOn": null
+ },
+ "importDuties": {
+  "freeUpToUsd": null,
+  "source": null,
+  "verifiedOn": null
+ },
+ "exchangeRates": {
+  "base": "ILS",
+  "perUnit": {
+   "USD": 3.319,
+   "GBP": 4.2196,
+   "EUR": 3.5204
+  },
+  "source": "https://www.boi.org.il/PublicApi/GetExchangeRates?asXml=false",
+  "asOf": "2026-12-30T13:20:04.5332455Z"
+ }
+}
