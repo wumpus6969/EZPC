@@ -65,7 +65,7 @@ jobs:
     needs: scan
     if: always() && needs.scan.result != 'skipped'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: write
       issues: write
@@ -85,8 +85,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # Only data files are taken over. The pages are built here, from the reviewed code.
+          mkdir "$RUNNER_TEMP/before" && cp data/prices.json "$RUNNER_TEMP/before/"
           (cd "$RUNNER_TEMP/update/data" && find . -type f -name '*.json' -print0 | xargs -0 cp --parents -t "$GITHUB_WORKSPACE/data")
           node scripts/check-data.mjs
+          # Stops here when far fewer offers are left than on the site now. The site then keeps what it has.
+          node scripts/health.mjs --before "$RUNNER_TEMP/before" > health.md || { cat health.md | tee -a "$GITHUB_STEP_SUMMARY" "$RUNNER_TEMP/update/run.log"; exit 1; }
+          cat health.md | tee -a "$GITHUB_STEP_SUMMARY" "$RUNNER_TEMP/update/run.log"
           node scripts/build-pages.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -96,6 +100,13 @@ jobs:
           git push
           # GitHub Pages does not build by itself after a push made with the workflow token, so the build is asked for.
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          # The update counts as done only when the public site shows it.
+          want="$(node -p 'JSON.parse(require("fs").readFileSync("data/status.json")).generatedAt')"
+          for try in $(seq 30); do
+            sleep 20
+            curl -fsS -m 15 "https://ezpc.co.il/data/status.json?run=$GITHUB_RUN_ID-$try" | grep -qF "$want" && { echo "The site shows the update of $want" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
+          done
+          echo "The site does not show the update of $want" | tee -a "$RUNNER_TEMP/update/run.log"; exit 1
       - name: Report
         if: failure() || needs.scan.result != 'success' || needs.scan.outputs.code != '0'
         env:

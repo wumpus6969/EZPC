@@ -18,7 +18,7 @@ There are two ways to run it. Use one, not both, so that a shop is not read twic
 - **On the server** (recommended): `EZPC_UPDATES=1`, see [HOSTING.md](HOSTING.md).
 - **On GitHub:** `.github/workflows/update-data.yml`. The job that reads shops cannot write to the repository. A second job checks the data, builds the pages and commits. Every update adds about half a megabyte to the history, so this suits the first weeks only. It has not run yet.
 
-To start the GitHub job, set the repository variable `EZPC_PRICES_ENABLED` to `true`. This lets the job commit `data/` and generated pages to `main` without a review. If `main` is protected, allow the job in the branch rule. To stop it, delete the variable. After its commit the job asks GitHub Pages for a new build, because a push made with the workflow token does not start one. This was not tried yet: after the first run, check that `data/status.json` on the site has the new time.
+To start the GitHub job, set the repository variable `EZPC_PRICES_ENABLED` to `true`. This lets the job commit `data/` and generated pages to `main` without a review. If `main` is protected, allow the job in the branch rule. To stop it, delete the variable. After its commit the job asks GitHub Pages for a new build, because a push made with the workflow token does not start one. It then waits until the public site shows the new data, and fails if it does not.
 
 | Exit code | Meaning |
 | --- | --- |
@@ -27,7 +27,9 @@ To start the GitHub job, set the repository variable `EZPC_PRICES_ENABLED` to `t
 | 2 | No retailer is enabled |
 | 3 | Published, with records or links to review |
 
-Any code except 0 opens or updates a GitHub issue. The dashboard shows the details: `npm start`, then `/admin/`.
+Any code except 0 opens or updates a GitHub issue, which GitHub emails to everyone who watches the repository.
+
+Each run writes a summary on its page: last and next run, shops that failed, current offers, products in two or more shops, expired prices and broken links (`node scripts/health.mjs`). Nothing is published when more than a quarter of the offers would disappear. When more than half of one shop's offers are not seen, none of them is removed. The dashboard shows the details: `npm start`, then `/admin/`.
 
 ## Roll back
 

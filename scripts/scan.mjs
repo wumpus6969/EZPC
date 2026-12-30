@@ -92,7 +92,16 @@ async function run(retailer) {
     report.lastSuccess = new Date().toISOString();
     // A category page that could not be read may hold products we did not see, so nothing is called missing then.
     const unread = report.failed.some((item) => /^page /.test(item.itemId));
-    if (!options.pages && !context.limit && !context.wanted && !unread) for (const offer of Object.values(prices.offers)) if (offer.retailerId === retailer.id && !seen.has(offer.offerId)) offer.missingSince ??= startedAt;
+    if (!options.pages && !context.limit && !context.wanted && !unread) {
+      const own = Object.values(prices.offers).filter((offer) => offer.retailerId === retailer.id && !offer.missingSince);
+      const gone = own.filter((offer) => !seen.has(offer.offerId));
+      // Half a shop does not disappear in a day. More likely its pages changed, so nothing is removed and a person looks.
+      // The old prices still expire at their usual time.
+      if (gone.length > 20 && gone.length > own.length / 2) {
+        report.failed.push({ itemId: "catalogue", reason: `${gone.length} of ${own.length} offers were not seen, so none was removed` });
+        report.result = "partial";
+      } else for (const offer of gone) offer.missingSince = startedAt;
+    }
   } catch (error) {
     report.error = error.message;
     report.result = error.name === "RefusedError" ? "refused" : "failed";

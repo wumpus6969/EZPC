@@ -197,3 +197,18 @@ test("a whole shop that looks broken at once hides nothing", () => {
   assert.equal(shopWide({ open: 100, bad: 4 }), false);
   assert.equal(shopWide({ open: 1, bad: 3 }), false);
 });
+
+test("the health report: totals, the next run and a stop when too many offers disappear", async () => {
+  const { loss, nextRun, report } = await import("../../scripts/health.mjs");
+  const offers = (count, missing = 0) => ({ offers: Object.fromEntries(Array.from({ length: count }, (_, index) => [index, index < missing ? { missingSince: "x" } : {}])) });
+  assert.equal(loss(offers(100), offers(100, 25)).tooMuch, false);
+  assert.equal(loss(offers(100), offers(100, 26)).tooMuch, true);
+  assert.equal(loss(offers(0), offers(0)).tooMuch, true, "an empty catalogue is never published");
+  const crons = ["23 4,10,16,22 * * *", "47 1 * * *"];
+  assert.equal(nextRun(crons, Date.parse("2026-12-30T22:30:00Z")), "2026-12-31T01:47:00.000Z");
+  assert.equal(nextRun(crons, Date.parse("2026-12-30T05:00:00Z")), "2026-12-30T10:23:00.000Z");
+  const text = report({ retailers: [{ retailer: { id: "a", enabled: true }, scan: { result: "refused", error: "HTTP 403 | x\n", failed: [] }, fresh: 0, stale: 2 }], totals: { selling: 4, shared: 1, fresh: 5, stale: 2, missing: 0 }, links: { broken: [] } });
+  assert.match(text, /Shops that failed \| 1 /);
+  assert.match(text, /25\.0%/);
+  assert.match(text, /HTTP 403   x/);
+});
