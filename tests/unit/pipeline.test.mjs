@@ -238,3 +238,12 @@ test("the home page counts the same products as the report", async () => {
   const [{ categories }, { totals }] = [JSON.parse(await readFile(new URL("../../data/home.json", import.meta.url), "utf8")), await (await import("../../server/admin.mjs")).adminData(Date.parse(JSON.parse(await readFile(new URL("../../data/home.json", import.meta.url), "utf8")).newest))];
   assert.equal(Object.values(categories).reduce((sum, { versions }) => sum + versions, 0), totals.selling);
 });
+test("a board size that contradicts the model name is not stored", async () => {
+  const { complete } = await import("../../scripts/lib/product-text.mjs");
+  const size = (name, formFactor) => complete("motherboard", { chipset: "B760", formFactor }, name).formFactor;
+  assert.equal(size("Maker B760M Gaming", "ATX"), undefined);
+  assert.equal(size("Maker H810M-K WIFI", "Mini-ITX"), undefined);
+  assert.equal(size("Maker B760M Gaming", "Micro-ATX"), "Micro-ATX");
+  assert.equal(size("Maker B760M-ITX/D4", "Mini-ITX"), "Mini-ITX");
+  assert.equal(size("Maker B760 Gaming", "ATX"), "ATX");
+});
