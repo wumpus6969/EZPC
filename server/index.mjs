@@ -1,7 +1,8 @@
 // Optional server: the public site with response headers, the owner's dashboard, and the assistant.
 // Everything except the site itself is off until its variables are set. See docs/HOSTING.md.
-import { createHash, timingSafeEqual } from "node:crypto";
+import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { createServer } from "node:http";
+import { promisify } from "node:util";
 import { pathToFileURL } from "node:url";
 import { adminPage } from "./admin.mjs";
 import { AssistantError, createAssistant } from "./assistant.mjs";
@@ -33,7 +34,8 @@ export function readConfig(env) {
   return config;
 }
 
-const digest = (text) => createHash("sha256").update(text).digest();
+const salt = randomBytes(16);
+const digest = (text) => promisify(scrypt)(text, salt, 32); // Slow on purpose. Nothing is stored.
 const json = (response, status, body, headers = {}) => {
   response.writeHead(status, { ...SECURITY_HEADERS, "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers });
   response.end(JSON.stringify(body));
@@ -51,6 +53,7 @@ async function readBody(request, limit = 4096) {
 const STATUS = { "bad-request": 400, budget: 503, "provider-busy": 503, provider: 502, refused: 422, incomplete: 502 };
 
 export function createApp(config, { assistant = null, budget = null, log = console.log } = {}) {
+  const adminDigest = config.adminPassword && digest(config.adminPassword);
   const askLimit = createRateLimit({ limit: config.ai?.perHour ?? 1, windowMs: 3_600_000 });
   const loginLimit = createRateLimit({ limit: 10, windowMs: 900_000 });
   // The last address in the header is the one our own proxy added. Earlier ones can be made up.
@@ -64,7 +67,7 @@ export function createApp(config, { assistant = null, budget = null, log = conso
       if (!config.adminPassword) return serveFile({ method: "GET", url: "/admin-off", headers: request.headers }, response);
       if (loginLimit.reached(addressOf(request))) return json(response, 429, { error: "too-many" });
       const given = Buffer.from(request.headers.authorization?.replace(/^Basic /, "") ?? "", "base64").toString("utf8").replace(/^[^:]*:/, "");
-      if (!timingSafeEqual(digest(given), digest(config.adminPassword))) {
+      if (!timingSafeEqual(await digest(given), await adminDigest)) {
         if (request.headers.authorization) loginLimit(addressOf(request));
         return json(response, 401, { error: "sign-in" }, { "www-authenticate": 'Basic realm="EZPC", charset="UTF-8"' });
       }
