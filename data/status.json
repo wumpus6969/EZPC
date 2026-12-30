@@ -16,16 +16,16 @@
    "lastSuccess": "2026-12-30T12:54:09.488Z"
   },
   "onepc": {
-   "lastAttempt": "2026-12-30T15:05:50.759Z",
+   "lastAttempt": "2026-12-30T15:06:24.593Z",
    "result": "partial",
-   "mode": "saved-pages",
+   "mode": "live",
    "scope": "full",
-   "discovered": 4218,
-   "read": 4218,
-   "published": 4175,
-   "newProducts": 4034,
-   "matched": 141,
-   "newFacts": 126,
+   "discovered": 5134,
+   "read": 4713,
+   "published": 4650,
+   "newProducts": 472,
+   "matched": 3,
+   "newFacts": 3,
    "skipped": 0,
    "held": [],
    "rejected": [
@@ -37,26 +37,26 @@
    ],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T15:05:52.556Z"
+   "lastSuccess": "2026-12-30T15:19:37.072Z"
   },
   "avisofer": {
-   "lastAttempt": "2026-12-30T15:05:52.884Z",
+   "lastAttempt": "2026-12-30T15:19:37.076Z",
    "result": "ok",
-   "mode": "saved-pages",
+   "mode": "live",
    "scope": "full",
-   "discovered": 41,
-   "read": 41,
+   "discovered": 46,
+   "read": 46,
    "published": 23,
-   "newProducts": 2,
-   "matched": 21,
-   "newFacts": 1,
-   "skipped": 17,
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 22,
    "held": [],
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T15:05:53.255Z"
+   "lastSuccess": "2026-12-30T15:20:50.380Z"
   }
  },
- "generatedAt": "2026-12-30T15:05:53.256Z"
+ "generatedAt": "2026-12-30T15:20:50.383Z"
 }
