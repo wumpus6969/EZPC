@@ -31,13 +31,14 @@ const cpuModel = (text) => key(String(text).match(/(?:Ryzen|Core|Athlon|Pentium|
 const isDevice = (category) => category === "phone" || category === "tablet";
 // Two names are the same model when the same words remain after the maker and words that every product of the
 // kind has. The order of the words does not matter.
-const NOISE = new Set("ssd nvme m.2 m2 pcie sata iii gen gen3 gen4 gen5 3.0 4.0 5.0 2280 internal inch 2.5 edition monitor series cpu cooler case mid-tower tower atx micro-atx 80 plus 80+ fully modular geforce radeon nvidia amd intel wi-fi motherboard".split(" "));
+const NOISE = new Set("ssd nvme m.2 m2 pcie sata iii gen gen3 gen4 gen5 3.0 4.0 5.0 2280 internal inch 2.5 edition monitor series cpu cooler case mid-tower tower atx micro-atx 80 fully modular geforce radeon nvidia amd intel wi-fi motherboard".split(" "));
 const CODED = new Set(["monitor", "networking"]);
 // A laptop comes in an Intel and an AMD version, so there the word matters.
 const COMPUTER = new Set(["laptop", "desktop"]);
-const words = (category, brand, name) => name.toLowerCase().replace(/wi-fi/g, "wifi").replace(/(\d+)g\b/g, "$1gb").split(/[\s,()"]+/).filter((word) => word && word !== "-" && !(NOISE.has(word) && !(COMPUTER.has(category) && /^\W*(?:amd|intel)\W*$/.test(word))) && !brand.toLowerCase().split(" ").includes(word)).map(key).filter(Boolean).sort();
+// "+" and "Plus" are part of a model's name (Galaxy S26 and S26+ are two phones), except in "80 Plus".
+const words = (category, brand, name) => name.toLowerCase().replace(/\b80 ?(?:\+|plus\b)/g, " ").replace(/(?<=[a-z0-9])\+/g, " plus").replace(/wi-fi/g, "wifi").replace(/(\d+)g\b/g, "$1gb").split(/[\s,()"]+/).filter((word) => word && word !== "-" && !(NOISE.has(word) && !(COMPUTER.has(category) && /^\W*(?:amd|intel)\W*$/.test(word))) && !brand.toLowerCase().split(" ").includes(word)).map(key).filter(Boolean).sort();
 export const modelKey = (category, brand, name) => `${category}|${key(brand)}|${category === "cpu" ? cpuModel(name) : words(category, brand, name).join(" ") || key(name)}`;
-const codes = (name) => name.split(/[\s,()"]+/).filter((word) => word.length >= 5 && /\d/.test(word) && /[A-Z]/.test(word) && !/^\d+(?:Hz|GB|TB|mm|ms|p|cm|mbps)$|^(?:DDR|HDR|VESA|USB|HDMI|DP|PCIe|RJ)-?\d|^\d+[x×]|^Wi-?Fi|^[A-Z]{2}\d{4,5}$/i.test(word)).map(key);
+const codes = (name) => name.split(/[\s,()"]+/).filter((word) => word.length >= 5 && /\d/.test(word) && /[A-Z]/.test(word) && !/^\d[\d.]*(?:Hz|[GT]b?|Gb(?:E|ps)|mm|ms|p|cm|mbps|W|K|nits?)$|^(?:DDR|HDR|VESA|USB|HDMI|DP|PCIe|RJ|LGA)-?\d|^\d+[x×]|^Wi-?Fi|^[A-Z]{2}\d{4,5}$/i.test(word)).map(key);
 // Shops write some part numbers without the maker's own prefix or with the market at the end.
 export const partNumber = (brand, mpn) => {
   if (/corsair/i.test(brand)) return key(String(mpn).replace(/-(?:NA|EU|UK|WW|AM)$/i, ""));
@@ -95,7 +96,9 @@ export function createMatcher(files, offers = []) {
     const exact = index.model.get(modelKey(category, brand, name));
     if (exact) return exact[0];
     const coded = CODED.has(category) ? [...new Set(codes(name).flatMap((code) => index.code.get(`${category}|${key(brand)}|${code}`) ?? []))] : [];
-    return coded.length === 1 ? coded[0] : null;
+    // MSI MAG 274QRFW X32 and 274QRFW E20 share a code, and the short word after it tells them apart.
+    const suffix = (text) => text.split(/[\s,()"]+/).filter((word) => /^[A-Z]{1,2}\d{1,3}$/.test(word)).sort().join();
+    return coded.length === 1 && (!suffix(name) || !suffix(coded[0].name) || suffix(name) === suffix(coded[0].name)) ? coded[0] : null;
   };
 
   // The same shop item, then barcode, then maker and part number. Then the exact model, where the model decides what
@@ -132,6 +135,8 @@ export function createMatcher(files, offers = []) {
       return !differs(entry, specs, DECIDES) && !(specs.connection && specOf(entry, "connection") && specs.connection !== specOf(entry, "connection")) && !sold.has(`${retailerId}|${entry.variant.id}`);
     });
   }
+  // V2 and V3 are later versions with the same model name.
+  const revision = (...texts) => [...new Set(texts.join(" ").toUpperCase().match(/(?<![A-Z\d])V[2-9](?![\dA-Z.])/g))].sort().join();
   // "Sony PULSE" is a family. For a shop that is read by names, a model without a number in its name is not enough.
   const named = (record) => !record.fullName || /\d/.test(record.name);
   function find(record, retailerId) {
@@ -152,7 +157,7 @@ export function createMatcher(files, offers = []) {
       const unique = [...new Map(found.map((entry) => [entry.variant.id, entry])).values()];
       if (unique.length > 1) return { by, ambiguous: unique.map((entry) => entry.variant.id) };
       if (unique.length === 1) {
-        const conflict = differs(unique[0], record.specs, ["storageGb", "ramGb", "capacityGb", "vramGb"]);
+        const conflict = differs(unique[0], record.specs, ["storageGb", "ramGb", "capacityGb", "vramGb"]) ?? (["item", "gtin"].includes(by) || revision(record.fullName ?? record.name, record.mpn) === revision(unique[0].model.name, unique[0].variant.label, unique[0].variant.mpn) ? undefined : "version");
         return conflict ? { by, conflict } : { by, entry: unique[0], id: unique[0].variant.id };
       }
     }

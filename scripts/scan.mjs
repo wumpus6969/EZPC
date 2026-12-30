@@ -69,7 +69,7 @@ async function run(retailer) {
       if (match) { productId = match.id; report.matched += 1; matcher.claim(match, record, retailer.id); report.newFacts += matcher.enrich(match.entry, record, retailer.id); }
       // Something a shop no longer has is not a new product.
       else if (record.fullName && record.availability === "out-of-stock" && !shared) return void (report.skipped += 1);
-      else if (record.matchOnly && !shared) { waiting.push({ retailerId: retailer.id, record, accept: () => { seen.delete(offerId); report.skipped -= 1; accept(record, true); } }); return void (report.skipped += 1); }
+      else if (record.matchOnly && !shared) { waiting.push({ retailerId: retailer.id, record, accept: (again = true) => { seen.delete(offerId); report.skipped -= 1; accept(record, again); } }); return void (report.skipped += 1); }
       else { productId = matcher.add(record, retailer.id).variant.id; report.newProducts += 1; }
     }
     const merged = mergePrice(previous, carryOver(toPrice(record, retailer.id, productId), previous));
@@ -115,15 +115,20 @@ for (const retailer of chosen) if (!options.pages && !retailer.enabled) {
 }
 function addShared() {
   const groups = Map.groupBy(waiting.filter(({ record }) => !["phone", "tablet"].includes(record.category) && (record.gtin || record.mpn)), ({ record }) => `${record.category}|${record.gtin ?? `${record.brand}|${record.mpn}`.toLowerCase().replace(/[^a-z0-9|]/g, "")}`);
+  const taken = new Set();
   let added = 0;
   for (const rows of groups.values()) {
     const amounts = rows.map(({ record }) => record.price);
-    if (new Set(rows.map((row) => row.retailerId)).size < 2 || Math.max(...amounts) > Math.min(...amounts) * 1.6) continue;
+    // Two shops that name another graphics card for one part number cannot both be right, so nobody's word is taken.
+    const cards = new Set(rows.flatMap(({ record }) => `${record.fullName ?? record.name}`.match(/\b(?:RTX|RX) ?\d{4}(?: ?(?:Ti|XT|Super))?/gi)?.map((name) => name.replace(/ /g, "").toLowerCase()) ?? []));
+    if (cards.size > 1 || new Set(rows.map((row) => row.retailerId)).size < 2 || Math.max(...amounts) > Math.min(...amounts) * 1.6) continue;
     // The first record names the product, so the one with the most facts goes first.
     rows.sort((a, b) => Object.keys(b.record.specs).length - Object.keys(a.record.specs).length || a.record.name.length - b.record.name.length);
-    for (const row of rows) row.accept();
+    for (const row of rows) { taken.add(row); row.accept(); }
     added += 1;
   }
+  // A shop that names one of the new products without its part number can be matched now.
+  if (added) for (const row of waiting.splice(0)) if (!taken.has(row)) row.accept(false);
   return added;
 }
 

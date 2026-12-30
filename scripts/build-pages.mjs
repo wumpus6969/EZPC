@@ -169,7 +169,7 @@ const extra = (product) => {
   const words = [product.mpn, product.gtin, product.category === "monitor" && value("sizeIn"), product.category === "monitor" && value("refreshHz") && `${value("refreshHz")}hz`, product.category === "monitor" && resolution, value("chip"), value("socket"), value("kind"), value("memoryType"), product.category === "memory" && value("capacityGb") && `${value("capacityGb")}gb`, value("color"), product.category === "phone" && "smartphone"];
   return words.filter((word) => word && !product.name.toLowerCase().includes(String(word).toLowerCase())).join(" ");
 };
-files.set("data/search-index.json", `${JSON.stringify({ items: products.map((product) => [product.id, product.category, product.name, product.manufacturer, extra(product), onSale.has(product.id) ? 1 : 0]) }).replace(/\],\[/g, "],\n[")}\n`);
+files.set("data/search-index.json", `${JSON.stringify({ items: products.map((product) => [product.id, product.category, product.name, product.manufacturer, extra(product), onSale.has(product.id) ? new Set(product.offers.filter((offer) => offer.record && !offer.record.missingSince && offer.record.availability !== "out-of-stock").map((offer) => offer.retailerId)).size || 1 : 0]) }).replace(/\],\[/g, "],\n[")}\n`);
 for (const [category, file] of Object.entries(shop)) files.set(`data/shop/${category}.json`, shopText(file));
 files.set("data/home.json", `${JSON.stringify(home)}\n`);
 files.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${addresses.map((address) => `<url><loc>${SITE}${address}</loc></url>`).join("\n")}\n</urlset>\n`);
