@@ -27,7 +27,7 @@ To start the GitHub job, set the repository variable `EZPC_PRICES_ENABLED` to `t
 | 2 | No retailer is enabled |
 | 3 | Published, with records or links to review |
 
-Any code except 0 opens or updates a GitHub issue, which GitHub emails to everyone who watches the repository.
+Each shop is watched by itself. A shop that was refused, failed, has no successful read in 24 hours, has no current offer, or lost more than 30% of its offers gets its own issue, "Shop … needs attention". The issue closes by itself when the shop works again. A failure of the whole update opens "Price update needs attention". GitHub emails both to everyone who watches the repository. Records that wait for review (code 3) are in the summary and open no issue.
 
 Each run writes a summary on its page: last and next run, shops that failed, current offers, products in two or more shops, expired prices and broken links (`node scripts/health.mjs`). Nothing is published when more than a quarter of the offers would disappear. When more than half of one shop's offers are not seen, none of them is removed. The dashboard shows the details: `npm start`, then `/admin/`.
 
@@ -49,7 +49,7 @@ The code and all data are in Git. Once a month an owner runs `git clone --mirror
 
 ## Monitoring
 
-`.github/workflows/monitor.yml` checks the public site daily (home page, 404, HTTPS, price age) and part of the manufacturer links weekly. It opens a GitHub issue on failure. Turn it on with the repository variable `EZPC_MONITOR_ENABLED` = `true`, after HTTPS works. Also set up an outside uptime check with alerts to two people.
+`.github/workflows/monitor.yml` checks the public site daily (home page, 404, HTTPS, price age, and the last successful read of each shop) and part of the manufacturer links weekly. It opens a GitHub issue on failure. Turn it on with the repository variable `EZPC_MONITOR_ENABLED` = `true`, after HTTPS works. Also set up an outside uptime check with alerts to two people.
 
 Weekly: review Dependabot, CodeQL alerts and held records. Monthly: check the certificate date and who has access.
 

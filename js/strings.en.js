@@ -17,7 +17,7 @@ export default {
   "home.lead": "Prices with the time we checked them and a direct link to the store, clear specifications and a compatibility check for every build.",
   "home.build": "PC builder",
  "home.guides": "Before you buy", "home.guides.all": "All guides", "home.count": "{count} models", "home.count.one": "1 model",
-  "home.try": "Try", "home.facts.products": "{count} products with a checked price", "home.facts.stores": "{count} stores", "home.facts.checked": "Last check: {time}", "home.facts.stale": "Prices were not updated in the last 24 hours. Each price shows the date it was checked.",
+  "home.try": "Try", "home.facts.products": "{count} products with a checked price ({models} models)", "home.facts.stores": "{count} stores", "home.facts.checked": "Last check: {time}", "home.facts.stale": "Prices were not updated in the last 24 hours. Each price shows the date it was checked.",
   "home.plan": "How much do you want to spend on a new PC?", "home.plan.text": "We put together a full build from products with a known price, and explain the trade-offs.", "home.plan.submit": "Suggest a build",
   "home.categories": "What are you looking for?",
   "home.checked": "Recently checked prices", "home.checked.note": "One product from each category, by number of stores and versions. This is not a ranking or a sale.",

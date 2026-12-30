@@ -207,8 +207,34 @@ test("the health report: totals, the next run and a stop when too many offers di
   const crons = ["23 4,10,16,22 * * *", "47 1 * * *"];
   assert.equal(nextRun(crons, Date.parse("2026-12-30T22:30:00Z")), "2026-12-31T01:47:00.000Z");
   assert.equal(nextRun(crons, Date.parse("2026-12-30T05:00:00Z")), "2026-12-30T10:23:00.000Z");
-  const text = report({ retailers: [{ retailer: { id: "a", enabled: true }, scan: { result: "refused", error: "HTTP 403 | x\n", failed: [] }, fresh: 0, stale: 2 }], totals: { selling: 4, shared: 1, fresh: 5, stale: 2, missing: 0 }, links: { broken: [] } });
-  assert.match(text, /Shops that failed \| 1 /);
+  const text = report({ retailers: [{ retailer: { id: "a", enabled: true }, scan: { result: "refused", error: "HTTP 403 | x\n", failed: [] }, fresh: 0, stale: 2 }], totals: { selling: 4, shared: 1, fresh: 5, stale: 2, missing: 0 }, links: { broken: [] } }, { problems: [{ id: "a", reason: "refused: HTTP 403 | x" }] });
+  assert.match(text, /Shops that need attention \| 1 /);
   assert.match(text, /25\.0%/);
   assert.match(text, /HTTP 403   x/);
+});
+
+test("each shop is watched by itself", async () => {
+  const { shopProblem } = await import("../../scripts/lib/shop-health.mjs");
+  const { shopProblems } = await import("../../scripts/health.mjs");
+  const now = Date.parse("2026-12-30T12:00:00Z");
+  const scan = { result: "ok", failed: [], read: 100, lastSuccess: "2026-12-30T10:00:00Z" };
+  const reason = (change, counts = { fresh: 40 }) => shopProblem({ scan: { ...scan, ...change }, ...counts }, { now });
+  assert.equal(reason({}), null);
+  assert.equal(shopProblem({ scan: undefined }, { now }), "it was never read");
+  assert.match(reason({ result: "refused", error: "HTTP 403" }), /refused: HTTP 403/);
+  assert.match(reason({ result: "failed" }), /failed/);
+  assert.match(reason({ lastSuccess: "2026-12-29T11:00:00Z" }), /24 hours/);
+  assert.match(reason({}, { fresh: 0 }), /no current offer/);
+  assert.match(reason({ failed: [{ itemId: "catalogue", reason: "30 of 40 offers were not seen" }] }), /not seen/);
+  assert.match(reason({ failed: Array.from({ length: 30 }, () => ({ itemId: "x" })) }), /30 pages/);
+  assert.match(reason({}, { fresh: 40, was: 60, is: 40 }), /60 offers became 40/);
+  assert.equal(reason({}, { fresh: 48, was: 60, is: 48 }), null);
+  // A shop of 23 offers that vanishes next to one of 4,600 is less than 1% of the total, and is still reported.
+  const offers = (small) => ({ offers: Object.fromEntries(Array.from({ length: 4600 + small }, (_, index) => [index, { retailerId: index < 4600 ? "large" : "small" }])) });
+  const rows = [["large", 4600], ["small", 2]].map(([id, fresh]) => ({ retailer: { id, enabled: true }, scan, fresh }));
+  assert.deepEqual(shopProblems({ retailers: rows, freshnessHours: 24 }, { before: offers(23), after: offers(2), now }).map(({ id }) => id), ["small"]);
+});
+test("the home page counts the same products as the report", async () => {
+  const [{ categories }, { totals }] = [JSON.parse(await readFile(new URL("../../data/home.json", import.meta.url), "utf8")), await (await import("../../server/admin.mjs")).adminData(Date.parse(JSON.parse(await readFile(new URL("../../data/home.json", import.meta.url), "utf8")).newest))];
+  assert.equal(Object.values(categories).reduce((sum, { versions }) => sum + versions, 0), totals.selling);
 });

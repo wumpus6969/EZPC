@@ -1,7 +1,7 @@
 // The page works without this script: categories, tools and guides are plain links. The script adds what depends on the time.
 import { CATEGORIES } from "../categories.js";
 import { h } from "../dom.js";
-import { formatMoney, formatWhen, path, plural, t } from "../i18n.js";
+import { formatMoney, formatNumber, formatWhen, path, plural, t } from "../i18n.js";
 import { bestOffer, rankOffers } from "../pricing.js";
 import { loadHome } from "../store.js";
 import { card, ltr, productUrl, storeName } from "../ui.js";
@@ -16,13 +16,14 @@ export default async function home() {
   const { newest, categories, retailers, rules, picks, across, shops = [] } = await loadHome();
   const fresh = newest && Date.now() - Date.parse(newest) < rules.freshnessHours * 3_600_000;
   const total = Object.values(categories).reduce((sum, category) => sum + category.products, 0);
+  const versions = Object.values(categories).reduce((sum, category) => sum + category.versions, 0);
   const selling = shops.map((id) => retailers.find((retailer) => retailer.id === id)).filter((retailer) => retailer?.enabled);
   const stores = selling.length;
   if (fresh && stores > 1) {
     document.querySelector("#shops").replaceChildren(...selling.map((retailer) => h("li", {}, h("bdi", {}, storeName(retailer)))));
     document.querySelector("#shops-block").hidden = false;
   }
-  facts.replaceChildren(...(fresh ? [plural("home.facts.products", total), plural("home.facts.stores", stores), t("home.facts.checked", { time: formatWhen(newest) })] : [t("home.facts.stale")]).map((text) => h("li", {}, text)));
+  facts.replaceChildren(...(fresh ? [plural("home.facts.products", versions, { models: formatNumber(total) }), plural("home.facts.stores", stores), t("home.facts.checked", { time: formatWhen(newest) })] : [t("home.facts.stale")]).map((text) => h("li", {}, text)));
 
   const shown = picks.filter((product) => bestOffer(product, rules));
   const order = Object.keys(CATEGORIES);

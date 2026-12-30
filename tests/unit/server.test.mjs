@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { after, test } from "node:test";
 import { createAssistant, SCHEMA } from "../../server/assistant.mjs";
 import { createApp, readConfig } from "../../server/index.mjs";
-import { createAdvisor, createTools, unknownAmount } from "../../server/advisor.mjs";
+import { createAdvisor, createTools, modelNames, unknownAmount } from "../../server/advisor.mjs";
 import { createScheduler, scanEnvironment } from "../../server/scheduler.mjs";
 import { alerts, adminData } from "../../server/admin.mjs";
 import { store, priceOf } from "./helpers.mjs";
@@ -177,4 +177,30 @@ test("scan reports and other owner files are not public", async () => {
   for (const name of ["shop/cpu", "home", "retailers", "search-index", "cost-rules", "features"]) assert.equal((await fetch(`${site}/data/${name}.json`)).status, 200, name);
   const { headers } = await fetch(`${site}/data/home.json`);
   assert.equal((await fetch(`${site}/data/home.json`, { headers: { "if-none-match": headers.get("etag") } })).status, 304, "an unchanged file is not sent again");
+});
+
+test("model names in a text", () => {
+  assert.deepEqual(modelNames("ה-RTX 5070 Ti ו־i5-14600KF, Ryzen 7 9800X3D, Core Ultra 7 265K, RX9070 GRE, 7800XT"), ["5070ti", "14600kf", "9800x3d", "265k", "9070gre", "7800xt"]);
+  assert.deepEqual(modelNames("DDR5 6000 MHz, 1440p, PCIe 5.0, LGA1700, 750W, ₪8,000, RTX 5070 GAMING"), ["5070"]);
+});
+test("a build from the assistant: catalogue parts only, judged by the site's own engines", async () => {
+  const wanted = { use: "gaming", resolution: "1440p", budget: 8000 };
+  const { parts, total_ils: total } = tools.run("suggest_build", wanted);
+  const text = `${parts.map((part) => `${part.name} [[${part.id}]]`).join(", ")}. ₪${total}`;
+  const body = await (await (await setup((n) => (n === 1 ? use("suggest_build", wanted) : say(text)))).advise({ question: "מחשב לגיימינג ב־8000 ₪" })).json();
+  assert.ok(Math.abs(body.build.total - total) < 1);
+  assert.notEqual(body.build.status, "incompatible");
+  assert.deepEqual(Object.values(body.build.parts).sort(), parts.map((part) => part.id).sort());
+  for (const id of Object.values(body.build.parts)) assert.ok(store.products.some((product) => product.id === id && priceOf(product)), id);
+
+  // A real-looking card that the tools did not return never reaches the visitor, with or without an id.
+  const invented = await (await setup((n) => (n === 1 ? use("suggest_build", wanted) : say(`${text} או RTX 6095 Ti.`)))).advise({ question: "מחשב לגיימינג" });
+  assert.equal(invented.status, 502);
+
+  // The model says that two parts fit. The engine says that they do not, and its verdict is what the page gets.
+  const socket = (product) => product.specs.socket?.value;
+  const am5 = store.products.find((product) => product.category === "cpu" && socket(product) === "AM5" && priceOf(product));
+  const intel = store.products.find((product) => product.category === "motherboard" && socket(product) === "LGA1700" && priceOf(product));
+  const wrong = await (await (await setup((n) => (n === 1 ? use("product_details", { ids: [am5.id, intel.id] }) : say(`הם מתאימים [[${am5.id}]] [[${intel.id}]].`)))).advise({ question: "מתאים?" })).json();
+  assert.equal(wrong.build.status, "incompatible");
 });
