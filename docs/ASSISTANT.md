@@ -50,7 +50,11 @@ The question panel appears on the recommendation page by itself once the server 
 
 ## A trial of up to 10 US dollars
 
-1. **Test without a host.** Run the server on a private machine with a key, ask about 60 questions in both languages, and record wrong, refused and unverified answers and the real cost. The public site does not change.
+1. **Test without a host.** `scripts/assistant-trial.mjs` asks the real model about 60 made-up questions through the code of the server, and stops at 1 US dollar. The public site does not change.
+   1. In the provider's console: buy prepaid credit with automatic reload off, make a workspace for the trial with a spending limit, and make a key in it.
+   2. In this repository: **Settings > Secrets and variables > Actions > Secrets > New repository secret**, name `ANTHROPIC_API_KEY`. The key goes nowhere else.
+   3. **Actions > Assistant trial > Run workflow**, branch `main`. The page of the run shows every question, answer, error and the cost. It is public, like the repository.
+   4. When the trial ends, delete the secret and the key.
 2. **Closed trial.** Run the same server on a separate address, for a few invited people. The domain stays on GitHub Pages.
 3. **Decide** by the results whether to pay for a permanent host.
 
