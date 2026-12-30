@@ -208,6 +208,8 @@ export function canonicalName(category, raw, brand, mpn) {
   }
   const book = brand === "Apple" && category === "laptop" && plain(raw).match(/MacBook (Air|Pro|Neo)(?:[^\dMA]*(1[3-6])(?:\.\d)?\b)?.*?\b(M\d(?: (?:Pro|Max))?|A\d+ Pro)\b/i);
   if (book) return `Apple MacBook ${book[1]}${book[2] ? ` ${book[2]}` : ""}${/^A/.test(book[3]) ? "" : ` (${book[3]})`}`;
+  // "… OC 8G GV-N506TEAGLE OC-8GD N506TEAGLEOC8GD": the part number, twice.
+  if (category === "gpu" && brand === "Gigabyte") raw = plain(raw).replace(/ GV-[A-Z\d]+.*$/i, "");
   if (category === "motherboard") return productName(raw, brand, mpn).replace(/,? ?\bLGA ?\d{4}\b| Intel [A-Z]\d{3}\b| (?:micro|mini)[- ](?:atx|itx)$|(?<= .* )\bmotherboard\b/gi, "").replace(/\s+/g, " ").trim();
   if (category === "psu") raw = plain(raw).replace(/זהב/g, "Gold").replace(/ברונזה/g, "Bronze").replace(/(80 ?(?:\+|plus)[ ,-]*)(gold|silver|white)\b/gi, "$1$2~");
   return productName(raw, brand, mpn, { keepColor: category === "storage", keepCode: ["monitor", "networking", "psu"].includes(category) && String(mpn ?? "").length < 16 && !/^\d+$|^90|^\w{2}\.|#|^CP-|^0-/.test(mpn ?? "") }).replace(/~/g, "");
