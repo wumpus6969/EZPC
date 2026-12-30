@@ -8,7 +8,7 @@ import { bestOffer } from "../pricing.js";
 import { recommendBuild, recommendLaptops, recommendPhones } from "../recommend.js";
 import { loadCategories, loadFeatures } from "../store.js";
 import { cleanRequest, missingInfo, RESOLUTIONS, TYPES, understand, USES } from "../understand.js";
-import { announce, button, card, catName, field, link, ltr, priceBlock, productUrl, select } from "../ui.js";
+import { announce, button, card, catName, field, link, ltr, priceBlock, productUrl, select, value } from "../ui.js";
 
 const one = (slot) => t(`cat.${slot}.one`);
 const named = (prefix, keys) => keys.map((key) => [key, t(`${prefix}.${key}`)]);
@@ -80,7 +80,7 @@ export default async function recommend(root) {
     if (!answer.ok) return [h("p", { class: "notice" }, t(answer.reason === "os" ? "recommend.os.needed" : "recommend.none"))];
     return [
       h("h2", {}, t("recommend.picks")), h("p", {}, t("recommend.picks.note")), budgetNote(answer.budget, 0),
-      h("div", { class: "grid" }, ...answer.picks.map(({ product, reasons }) => card(product, rules, { extra: h("ul", { class: "reasons" }, ...reasons.map((key) => h("li", {}, `${t(`spec.${key}`)}: `, h("bdi", {}, formatSpec(key, product.specs[key].value))))) }))),
+      h("div", { class: "grid" }, ...answer.picks.map(({ product, reasons }) => card(product, rules, { extra: h("ul", { class: "reasons" }, ...reasons.map((key) => h("li", {}, `${t(`spec.${key}`)}: `, value(formatSpec(key, product.specs[key].value))))) }))),
       link(t("recommend.all", { category: catName(category) }), CATEGORIES[category].path),
     ];
   }

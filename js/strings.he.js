@@ -177,6 +177,7 @@ export default {
   "product.offers.none": "עדיין אין חנות מקושרת לדגם הזה.",
   "product.offers.link": "לעמוד המוצר ב־{store}",
   "product.offers.note": "הקישור מוביל לאתר החנות. יש לוודא שם את הדגם, המחיר, היבואן והאחריות.",
+  "product.offers.links": "עמוד המוצר בחנויות, בלי מחיר שבדקנו:",
   "product.offers.one": "כרגע יש מחיר מחנות אחת בלבד, ולכן אי אפשר לדעת אם הוא הנמוך בשוק.",
   "product.offers.abroad": "חנות בחו״ל. ייתכנו מע״מ, מכס ודמי משלוח.",
   "product.variant": "גרסה",

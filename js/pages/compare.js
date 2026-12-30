@@ -3,7 +3,7 @@ import { formatSpec } from "../format.js";
 import { t } from "../i18n.js";
 import { COMPARE_LIMIT, readList, writeList } from "../saved.js";
 import { loadByIds } from "../store.js";
-import { button, catName, copyLink, emptyState, link, ltr, priceBlock, productUrl } from "../ui.js";
+import { button, catName, copyLink, emptyState, link, ltr, priceBlock, productUrl, value } from "../ui.js";
 
 export default async function compare(root) {
   const shared = new URLSearchParams(location.search).get("ids");
@@ -33,7 +33,7 @@ export default async function compare(root) {
         h("caption", { class: "sr" }, t("compare.table")),
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, t("product.spec")), ...items.map((product) => h("th", { scope: "col" }, ltr(product.name, "a", { href: productUrl(product.id) }), button(t("compare.removeShort"), () => remove(product), { class: "chip", "aria-label": t("compare.remove", { name: product.name }) }))))),
         h("tbody", {}, h("tr", {}, h("th", { scope: "row" }, t("compare.price")), ...items.map((product) => h("td", {}, priceBlock(product, rules)))),
-          ...rows.map(({ key, texts, different }) => h("tr", { class: different && items.length > 1 ? "differs" : null }, h("th", { scope: "row" }, t(`spec.${key}`), different && items.length > 1 && h("span", { class: "tag" }, t("compare.differs"))), ...texts.map((text) => h("td", {}, text === null ? h("span", { class: "muted" }, t("compare.unknown")) : h("bdi", {}, text)))))))),
+          ...rows.map(({ key, texts, different }) => h("tr", { class: different && items.length > 1 ? "differs" : null }, h("th", { scope: "row" }, t(`spec.${key}`), different && items.length > 1 && h("span", { class: "tag" }, t("compare.differs"))), ...texts.map((text) => h("td", {}, text === null ? h("span", { class: "muted" }, t("compare.unknown")) : value(text)))))))),
     ].filter(Boolean));
   };
   paint();

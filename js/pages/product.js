@@ -5,7 +5,7 @@ import { formatSpec } from "../format.js";
 import { formatDate, formatDateTime, formatMoney, t } from "../i18n.js";
 import { previousPrice, rankOffers } from "../pricing.js";
 import { loadByIds, loadHistory } from "../store.js";
-import { addToBuild, button, catName, compareButton, link, ltr, priceBlock, productUrl, saveButton, sourceCell, trust } from "../ui.js";
+import { addToBuild, button, catName, compareButton, link, ltr, priceBlock, productUrl, saveButton, sourceCell, trust, value } from "../ui.js";
 
 function offerRow({ offer, cost }, history, rules) {
   const { record, retailer } = offer;
@@ -21,7 +21,7 @@ function offerRow({ offer, cost }, history, rules) {
     h("div", { class: "offer-head" }, h("h3", {}, retailer.name), amount),
     fresh && h("p", {}, t(`stock.${offer.price.availability}`)),
     before && h("p", {}, t("price.was", { amount: formatMoney(before.price, before.currency), date: formatDate(before.at) })),
-    facts.length > 0 && h("dl", { class: "sheet" }, ...facts.map(([name, value]) => h("div", {}, h("dt", {}, name), h("dd", {}, h("bdi", {}, value))))),
+    facts.length > 0 && h("dl", { class: "sheet" }, ...facts.map(([name, text]) => h("div", {}, h("dt", {}, name), h("dd", {}, value(text))))),
     fresh && h("details", {}, h("summary", {}, t("cost.details")), h("dl", { class: "sheet" }, ...cost.lines.map((line) => h("div", {}, h("dt", {}, t(line.key)), h("dd", {}, line.status === "unknown" ? t("cost.unknown") : `${formatMoney(line.amount, cost.currency)}${line.status === "estimated" ? ` (${t("cost.estimated")})` : ""}`))), h("div", { class: "total" }, h("dt", {}, t("cost.total")), h("dd", {}, cost.ils === null ? formatMoney(cost.subtotal, cost.currency) : formatMoney(cost.ils, "ILS")))), cost.converted && cost.ils !== null && h("p", { class: "muted" }, t("price.converted", { date: formatDate(rules.exchangeRates.asOf) }))),
     retailer.region !== "IL" && h("p", { class: "muted" }, t("product.offers.abroad")),
     link(t("product.offers.link", { store: retailer.name }), offer.url, { rel: "noopener noreferrer external" }));
@@ -42,6 +42,7 @@ export default async function product(root) {
   document.querySelector("#crumbs").append(h("li", {}, h("a", { href: definition.path }, catName(item.category))), h("li", { "aria-current": "page" }, ltr(item.name)));
   const variants = products.filter((other) => other.modelId === item.modelId);
   const offers = rankOffers(item.offers, rules);
+  const [known, links] = [offers.filter(({ offer }) => offer.price.state !== "none"), offers.filter(({ offer }) => offer.price.state === "none")];
   const priced = new Set(item.offers.filter((offer) => offer.price.state !== "none").map((offer) => offer.retailerId)).size;
   const buildable = BUILD_SLOTS.includes(item.category);
   const current = buildable ? byId.get(loadBuild().parts[item.category]) : null;
@@ -63,7 +64,11 @@ export default async function product(root) {
       h("h2", { id: "offers-title" }, t("product.offers")),
       priceBlock(item, rules, { long: true }),
       priced === 1 && h("p", { class: "muted" }, t("product.offers.one")),
-      offers.length ? h("ul", { class: "offers" }, ...offers.map((row) => offerRow(row, history, rules))) : h("p", {}, t("product.offers.none")),
+      !offers.length && h("p", {}, t("product.offers.none")),
+      known.length > 0 && h("ul", { class: "offers" }, ...known.map((row) => offerRow(row, history, rules))),
+      links.length > 0 && h("p", {}, t("product.offers.links")),
+      links.length > 0 && h("ul", { class: "offer-links" }, ...links.map(({ offer }) => h("li", {}, link(offer.variant ? `${offer.retailer.name}, ${offer.variant}` : offer.retailer.name, offer.url, { rel: "noopener noreferrer external", "aria-label": `${offer.retailer.name}${offer.variant ? `, ${offer.variant}` : ""}: ${t("product.offers.link", { store: offer.retailer.name })}` })))),
+      links.some(({ offer }) => offer.retailer.region !== "IL") && h("p", { class: "muted" }, t("product.offers.abroad")),
       offers.length > 0 && h("p", { class: "muted" }, t("product.offers.note")),
       h("h3", {}, t("product.history")),
       points.length > 1 ? h("ul", { class: "plain" }, ...points.map((point) => h("li", {}, `${formatDate(point.at)}: ${formatMoney(point.price, point.currency)}, ${point.store}`))) : h("p", { class: "muted" }, t("product.history.none"))),
@@ -74,6 +79,6 @@ export default async function product(root) {
         h("tbody", {},
           item.mpn && h("tr", {}, h("th", { scope: "row" }, t("product.mpn")), h("td", {}, ltr(item.mpn)), h("td", {}, item.mpnSource ? h("a", { href: item.mpnSource, rel: "noopener external" }, new URL(item.mpnSource).hostname.replace(/^www\./, "")) : h("span", { class: "muted" }, t("product.source.none")))),
           item.gtin && h("tr", {}, h("th", { scope: "row" }, "GTIN"), h("td", {}, ltr(item.gtin)), h("td", {}, "")),
-          ...specs.map(([key, spec]) => h("tr", {}, h("th", { scope: "row" }, t(`spec.${key}`)), h("td", {}, h("bdi", {}, formatSpec(key, spec.value))), h("td", {}, sourceCell(spec))))))),
+          ...specs.map(([key, spec]) => h("tr", {}, h("th", { scope: "row" }, t(`spec.${key}`)), h("td", {}, value(formatSpec(key, spec.value))), h("td", {}, sourceCell(spec))))))),
       item.url && h("p", {}, h("a", { href: item.url, rel: "noopener external" }, t("product.maker"))))));
 }

@@ -140,11 +140,11 @@ fieldset { border: 0; min-width: 0; }
 .table tbody th { font-weight: 400; color: var(--muted); }
 .table caption { text-align: start; font-weight: 600; padding-block: .5rem; }
 .compare { min-width: 34rem; }
-.compare th[scope="col"] { min-width: 10rem; } .compare th .chip { margin-block-start: .4rem; }
+.compare th[scope="col"] { min-width: 10rem; } .compare th .chip { display: flex; margin-block-start: .4rem; } .row + .scroll { margin-block-start: 1rem; } .table thead th { overflow-wrap: normal; }
 .differs { background: var(--blue-soft); } .differs th, .compare .differs .muted { color: var(--ink); }
 .tag { display: block; font-size: .8rem; color: var(--blue); }
 
-.product { display: grid; gap: 1.5rem; }
+.product { display: grid; gap: 1.5rem; } .product > * { min-width: 0; }
 .product-head { display: grid; gap: .75rem; align-content: start; }
 .product-head h1 [dir="ltr"] { display: block; text-align: right; }
 .variants { display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -153,6 +153,7 @@ fieldset { border: 0; min-width: 0; }
 .offers { list-style: none; display: grid; gap: .75rem; }
 .offer { display: grid; gap: .5rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); justify-items: start; }
 .offer > dl, .offer > details, .offer-head { width: 100%; }
+.offer-links { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
 .offer-head { display: flex; justify-content: space-between; gap: 1rem; }
 .amount { text-align: end; } .amount strong { display: block; font-size: 1.25rem; } .amount.seen strong { color: var(--muted); }
 summary { cursor: pointer; }
@@ -208,7 +209,7 @@ summary { cursor: pointer; }
   .builder { grid-template-columns: 1.6fr 1fr; align-items: start; }
   .result { position: sticky; top: 4.75rem; max-height: calc(100vh - 5.5rem); overflow: auto; }
   .recommend { display: grid; grid-template-columns: 22rem 1fr; gap: 1.5rem; align-items: start; }
-  .product { grid-template-columns: 1.3fr 1fr; } .product-head { grid-column: 1; } .product-specs { grid-column: 1; } .product-offers { grid-column: 2; grid-row: 1 / span 2; }
+  .product { grid-template-columns: 1.3fr 1fr; grid-template-rows: auto 1fr; } .product-head { grid-column: 1; } .product-specs { grid-column: 1; } .product-offers { grid-column: 2; grid-row: 1 / span 2; }
 }
 @media (max-width: 61.99rem) {
   .filters { display: none; margin-block-start: .75rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); } .filters.open { display: grid; }

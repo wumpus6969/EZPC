@@ -10,6 +10,8 @@ import { isVerified, verifiedShare } from "./store-core.js";
 
 export const $ = (selector, root = document) => root.querySelector(selector);
 export const ltr = (text, tag = "span", props = {}) => h(tag, { dir: "ltr", lang: "en", ...props }, text);
+// A Hebrew value that starts with a Latin word still reads from the right.
+export const value = (text) => h("bdi", { dir: /[א-ת]/.test(text) ? "rtl" : null }, text);
 export const productUrl = (id) => `/product/?id=${encodeURIComponent(id)}`;
 export const catName = (category) => t(`cat.${category}`);
 export const icon = (name, props = {}) => h("img", { src: `/assets/icons/${name}.svg`, alt: "", width: 40, height: 40, ...props });
@@ -49,6 +51,7 @@ export function priceBlock(product, rules, { long = false } = {}) {
 
 export function trust(product) {
   const { verified, total } = verifiedShare(product);
+  if (!total) return null;
   const store = !verified && Object.values(product.specs).some((spec) => spec.by === "store");
   const key = total && verified === total ? "verified" : verified ? "partial" : store ? "store" : "unverified";
   return h("span", { class: `trust trust-${key}` }, t(`card.${key}`));
@@ -85,7 +88,7 @@ export function addToBuild(product) {
 export const addButton = (product) => BUILD_SLOTS.includes(product.category) && button(t("card.add"), () => addToBuild(product), { class: "chip chip-strong", "aria-label": t("card.add.label", { name: product.name }) });
 
 export function specRows(product, keys) {
-  return keys.filter((key) => product.specs[key]).slice(0, 4).map((key) => h("div", {}, h("dt", {}, t(`spec.${key}`)), h("dd", {}, h("bdi", {}, formatSpec(key, product.specs[key].value)))));
+  return keys.filter((key) => product.specs[key]).slice(0, 4).map((key) => h("div", {}, h("dt", {}, t(`spec.${key}`)), h("dd", {}, value(formatSpec(key, product.specs[key].value)))));
 }
 
 export function card(product, rules, { heading = "h3", extra } = {}) {
