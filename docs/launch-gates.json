@@ -1,0 +1,12 @@
+[
+  { "title": "Two-factor sign-in confirmed on every GitHub, domain and DNS account", "confirmedOn": null, "confirmedBy": null },
+  { "title": "main is protected: pull request, one approval and passing CI required", "confirmedOn": null, "confirmedBy": null },
+  { "title": "HTTPS enforced: http redirects to https", "confirmedOn": null, "confirmedBy": null },
+  { "title": "Hosting that allows commercial use, with the security headers in docs/hosting", "confirmedOn": null, "confirmedBy": null },
+  { "title": "Operator identity and contact details published", "confirmedOn": null, "confirmedBy": null },
+  { "title": "Israeli lawyer reviewed terms, privacy, consumer disclosures and data sources", "confirmedOn": null, "confirmedBy": null },
+  { "title": "Accessibility professional reviewed the site and the statement", "confirmedOn": null, "confirmedBy": null },
+  { "title": "Business and tax registration settled with an accountant", "confirmedOn": null, "confirmedBy": null },
+  { "title": "Trademark search completed by a professional", "confirmedOn": null, "confirmedBy": null },
+  { "title": "Rollback rehearsed", "confirmedOn": null, "confirmedBy": null }
+]

@@ -1,0 +1,19 @@
+{
+  "name": "ezpc",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "npm run check:data && npm run test:unit",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:e2e": "playwright test",
+    "check:data": "node scripts/check-data.mjs",
+    "check:launch": "node scripts/check-launch.mjs",
+    "update:prices": "node scripts/update-prices.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0"
+  }
+}
