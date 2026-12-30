@@ -2,142 +2,122 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EZPC Parts Market</title>
-    <meta
-      name="description"
-      content="A modern PC parts storefront with exact-model components, seller links, and a simple PC builder."
-    />
-    <script>
-      (() => {
-        try {
-          document.documentElement.dataset.theme = localStorage.getItem("ezpc-theme") || "light";
-        } catch (error) {
-          document.documentElement.dataset.theme = "light";
-        }
-      })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>EZPC | Plan a PC build</title>
+    <meta name="description" content="PC parts catalog and a builder that checks for conflicts between parts." />
+    <script src="js/theme.js"></script>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="icon" href="assets/icons/cpu.svg" type="image/svg+xml" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="topbar">
-      <a class="brand" href="#home" aria-label="EZPC home">
-        <span class="brand-mark">EZPC</span>
-      </a>
-      <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="EZPC home"><span class="brand-mark">EZPC</span></a>
+      <nav class="nav" aria-label="Main">
         <a href="#categories">Categories</a>
-        <a href="#deals">Featured</a>
         <a href="#builder">Builder</a>
         <a href="#catalog">Parts</a>
+        <a href="#how">How it works</a>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" data-theme-toggle>
-        <span class="theme-option theme-option-sun" aria-hidden="true">
-          <span class="sun-icon"></span>
-        </span>
-        <span class="theme-option theme-option-moon" aria-hidden="true">
-          <span class="moon-icon"></span>
-        </span>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle>
+        <span class="theme-option theme-option-sun" aria-hidden="true"><span class="sun-icon"></span></span>
+        <span class="theme-option theme-option-moon" aria-hidden="true"><span class="moon-icon"></span></span>
       </button>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <section class="hero" id="home" aria-labelledby="hero-title">
-        <img class="hero-image" src="assets/pc-parts-hero.png" alt="PC parts arranged on a modern workbench" />
+        <img class="hero-image" src="assets/pc-parts-hero.png" alt="" width="1672" height="941" />
         <div class="hero-overlay">
           <div class="hero-copy-block">
             <p class="eyebrow">PC parts catalog</p>
             <h1 id="hero-title">Plan your PC build, part by part.</h1>
-            <p class="hero-copy">
-              Shop exact CPUs, GPUs, boards, memory, storage, PSUs, and cases with direct retailer links. Prices are
-              estimates noted in June 2026; the retailer sets the actual price.
-            </p>
+            <p class="hero-copy">Browse exact models, check for conflicts between parts, and open the product page at the retailer.</p>
             <div class="hero-actions">
               <a class="button primary" href="#builder">Start a Build</a>
               <a class="button secondary" href="#catalog">Browse Parts</a>
             </div>
           </div>
           <div class="hero-market-block">
-            <h2 class="hero-market-title">Featured parts</h2>
-            <div class="hero-market" id="heroMarket" aria-label="Featured parts"></div>
+            <h2 class="hero-market-title">From the catalog</h2>
+            <div class="hero-market" id="heroMarket"></div>
           </div>
         </div>
       </section>
+      <noscript><p class="notice">The catalog and builder need JavaScript. The accessibility, privacy and terms pages work without it.</p></noscript>
 
-      <section class="section" id="categories">
+      <section class="section" id="categories" aria-labelledby="categories-title">
         <div class="section-heading">
           <p class="eyebrow">Shop by part</p>
-          <h2>Categories built for real builds</h2>
+          <h2 id="categories-title">Categories</h2>
         </div>
         <div class="category-grid" id="categoryGrid"></div>
       </section>
 
-      <section class="section deals-section" id="deals">
-        <div class="section-heading">
-          <p class="eyebrow">Selection</p>
-          <h2>Featured parts</h2>
-        </div>
-        <div class="deal-grid" id="dealGrid"></div>
-      </section>
-
-      <section class="builder-section" id="builder">
+      <section class="builder-section" id="builder" aria-labelledby="builder-title">
         <div class="builder-copy">
           <p class="eyebrow">PC builder</p>
-          <h2>Pick parts, track budget, catch obvious mismatches.</h2>
-          <p>
-            Choose a component in every slot and EZPC totals the build, lists power needs, and checks CPU socket
-            and memory generation against the selected motherboard.
-          </p>
+          <h2 id="builder-title">Pick parts and see what has been checked.</h2>
+          <p>The builder compares the specifications in the EZPC catalog. When a specification is missing or has not been confirmed with the manufacturer, it says so.</p>
         </div>
         <div class="builder-panel">
           <div class="builder-slots" id="builderSlots"></div>
-          <aside class="summary" aria-live="polite">
-            <span class="summary-label">Estimated total</span>
-            <strong id="buildTotal">$0</strong>
-            <span id="buildPower">0W estimated component draw</span>
-            <div class="compatibility" id="compatibility"></div>
-            <div class="seller-list" id="builderLinks"></div>
+          <aside class="summary" aria-label="Build summary">
+            <span class="summary-label">Product prices</span>
+            <strong id="buildTotal">—</strong>
+            <span id="buildTotalNote">Nothing selected yet.</span>
+            <div class="compatibility" id="compatibility" role="status">Choose parts to run the checks.</div>
+            <ul class="check-list" id="checkList" aria-label="Compatibility checks"></ul>
+            <ul class="seller-list" id="builderLinks" aria-label="Retailer pages for the selected parts"></ul>
           </aside>
         </div>
       </section>
 
-      <section class="section" id="catalog">
+      <section class="section" id="catalog" aria-labelledby="catalog-title">
         <div class="section-heading catalog-heading">
           <div>
             <p class="eyebrow">Full catalog</p>
-            <h2>Specific parts, not vague buckets</h2>
+            <h2 id="catalog-title">Parts</h2>
           </div>
-          <div class="catalog-controls" aria-label="Catalog controls">
-            <label class="filter-field">
-              <span>Category</span>
-              <select id="categoryFilter" aria-label="Filter parts by category"></select>
-            </label>
-            <label class="filter-field">
-              <span>Sort</span>
-              <select id="sortFilter" aria-label="Sort parts">
-                <option value="featured">Featured</option>
-                <option value="price-asc">Price: low to high</option>
-                <option value="price-desc">Price: high to low</option>
-                <option value="name-asc">Name: A to Z</option>
-              </select>
-            </label>
+          <div class="catalog-controls">
+            <label class="filter-field"><span>Category</span><select id="categoryFilter"></select></label>
+            <label class="filter-field"><span>Sort</span><select id="sortFilter"><option value="featured">Catalog order</option><option value="name">Name: A to Z</option></select></label>
           </div>
         </div>
-        <div class="filter-panel" id="filterPanel" aria-label="Catalog filters"></div>
+        <div class="filter-panel" id="filterPanel" role="group" aria-label="Catalog filters"></div>
         <div class="catalog-meta">
-          <span id="resultCount" aria-live="polite"></span>
+          <span id="resultCount" role="status"></span>
           <button class="clear-filters" id="clearFilters" type="button">Reset filters</button>
         </div>
         <div class="product-grid" id="productGrid"></div>
         <div class="load-more-wrap" id="loadMoreWrap"></div>
       </section>
+
+      <section class="section" id="how" aria-labelledby="how-title">
+        <div class="section-heading">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">What EZPC shows, and what it does not</h2>
+        </div>
+        <div class="deal-grid">
+          <article class="deal-card"><h3>Prices</h3><p>A price appears only with its retailer and the time it was checked. After 24 hours it is marked as a last known price. No price source is connected yet, so links lead to the retailer for the current price.</p></article>
+          <article class="deal-card"><h3>Compatibility</h3><p>Fixed rules compare specifications. No AI is used. A result is called compatible only when every fact behind it was checked with the manufacturer. Most catalog data has not been checked yet.</p></article>
+          <article class="deal-card"><h3>Retailers and order</h3><p>Parts appear in catalog order or by name. No retailer pays for placement, and the links carry no affiliate codes. Orders from abroad may add shipping, VAT and customs.</p></article>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
-      <span>EZPC Parts Market</span>
-      <span>Seller and source buttons open retailer product pages. EZPC does not sell products; confirm price and availability with the retailer.</span>
+      <p>EZPC helps you plan a PC. It does not sell products. The retailer sets the price and is responsible for delivery and warranty.</p>
+      <nav aria-label="Legal">
+        <a href="accessibility.html" lang="he" dir="rtl">הצהרת נגישות</a>
+        <a href="privacy.html" lang="he" dir="rtl">מדיניות פרטיות</a>
+        <a href="terms.html" lang="he" dir="rtl">תנאי שימוש</a>
+      </nav>
     </footer>
 
-    <script src="product-images.js"></script>
-    <script src="script.js"></script>
+    <script type="module" src="js/home.js"></script>
   </body>
 </html>

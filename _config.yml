@@ -1,0 +1,2 @@
+# GitHub Pages publishes the repository root. Keep tooling out of the public site.
+exclude: [docs, future, scripts, tests, test-results, playwright-report, node_modules, package.json, package-lock.json, playwright.config.mjs, README.md]

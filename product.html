@@ -2,52 +2,46 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EZPC Product</title>
-    <meta name="description" content="Detailed PC part page with product info, retailer prices, and product photos." />
-    <script>
-      (() => {
-        try {
-          document.documentElement.dataset.theme = localStorage.getItem("ezpc-theme") || "light";
-        } catch (error) {
-          document.documentElement.dataset.theme = "light";
-        }
-      })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Product | EZPC</title>
+    <meta name="description" content="PC part details, specifications and retailer pages." />
+    <script src="js/theme.js"></script>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="icon" href="assets/icons/cpu.svg" type="image/svg+xml" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="topbar">
-      <a class="brand" href="index.html#home" aria-label="EZPC home">
-        <span class="brand-mark">EZ</span>
-        <span>EZPC</span>
-      </a>
-      <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="EZPC home"><span class="brand-mark">EZPC</span></a>
+      <nav class="nav" aria-label="Main">
         <a href="index.html#categories">Categories</a>
-        <a href="index.html#deals">Featured</a>
         <a href="index.html#builder">Builder</a>
         <a href="index.html#catalog">Parts</a>
+        <a href="index.html#how">How it works</a>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" data-theme-toggle>
-        <span class="theme-option theme-option-sun" aria-hidden="true">
-          <span class="sun-icon"></span>
-        </span>
-        <span class="theme-option theme-option-moon" aria-hidden="true">
-          <span class="moon-icon"></span>
-        </span>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle>
+        <span class="theme-option theme-option-sun" aria-hidden="true"><span class="sun-icon"></span></span>
+        <span class="theme-option theme-option-moon" aria-hidden="true"><span class="moon-icon"></span></span>
       </button>
     </header>
 
-    <main class="product-page">
-      <section class="product-detail" id="productDetail" aria-live="polite"></section>
+    <main id="main" tabindex="-1" class="product-page">
+      <section class="product-detail" id="productDetail"><p role="status">Loading product…</p></section>
+      <noscript><p class="notice">Product pages need JavaScript.</p></noscript>
     </main>
 
     <footer class="footer">
-      <span>EZPC Parts Market</span>
-      <span>EZPC does not sell products; confirm price and availability with the retailer.</span>
+      <p>EZPC helps you plan a PC. It does not sell products. The retailer sets the price and is responsible for delivery and warranty.</p>
+      <nav aria-label="Legal">
+        <a href="accessibility.html" lang="he" dir="rtl">הצהרת נגישות</a>
+        <a href="privacy.html" lang="he" dir="rtl">מדיניות פרטיות</a>
+        <a href="terms.html" lang="he" dir="rtl">תנאי שימוש</a>
+      </nav>
     </footer>
 
-    <script src="product-images.js"></script>
-    <script src="script.js"></script>
+    <script type="module" src="js/product.js"></script>
   </body>
 </html>
