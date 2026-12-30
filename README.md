@@ -28,7 +28,7 @@ Once, before the tests: `npm ci --prefix server` and `npx playwright install chr
 | `content/` | Guides and legal pages |
 | `scripts/` | Page generator, retailer adapters, scans and checks |
 | `server/` | Optional server: headers, dashboard, price updates, assistant |
-| `docs/` | [Architecture](docs/ARCHITECTURE.md), [retailers](docs/RETAILERS.md), [operations](docs/OPERATIONS.md), [hosting](docs/HOSTING.md), [assistant](docs/ASSISTANT.md), [owner actions](docs/OWNER-ACTIONS.md), [compliance](docs/COMPLIANCE.md), [assets](docs/ASSETS.md) |
+| `docs/` | [Architecture](docs/ARCHITECTURE.md), [retailers](docs/RETAILERS.md), [catalogue quality](docs/CATALOG-QUALITY.md), [operations](docs/OPERATIONS.md), [hosting](docs/HOSTING.md), [assistant](docs/ASSISTANT.md), [owner actions](docs/OWNER-ACTIONS.md), [compliance](docs/COMPLIANCE.md), [assets](docs/ASSETS.md) |
 
 ## Rules for changes
 

@@ -16,7 +16,7 @@ Popular categories are read every 6 hours and everything once a day. The full ru
 There are two ways to run it. Use one, not both, so that a shop is not read twice:
 
 - **On the server** (recommended): `EZPC_UPDATES=1`, see [HOSTING.md](HOSTING.md).
-- **On GitHub:** `.github/workflows/update-data.yml`. The job that reads shops cannot write to the repository. A second job checks the data, builds the pages and commits. Every update adds about half a megabyte to the history, so this suits the first weeks only. It has not run yet.
+- **On GitHub:** `.github/workflows/update-data.yml`. The job that reads shops cannot write to the repository. A second job checks the data, builds the pages and commits. Every update adds about half a megabyte to the history, so this suits the first weeks only.
 
 To start the GitHub job, set the repository variable `EZPC_PRICES_ENABLED` to `true`. This lets the job commit `data/` and generated pages to `main` without a review. If `main` is protected, allow the job in the branch rule. To stop it, delete the variable. After its commit the job asks GitHub Pages for a new build, because a push made with the workflow token does not start one. It then waits until the public site shows the new data, and fails if it does not.
 
@@ -28,6 +28,8 @@ To start the GitHub job, set the repository variable `EZPC_PRICES_ENABLED` to `t
 | 3 | Published, with records or links to review |
 
 Each shop is watched by itself. A shop that was refused, failed, has no successful read in 24 hours, has no current offer, or lost more than 30% of its offers gets its own issue, "Shop … needs attention". The issue closes by itself when the shop works again. A failure of the whole update opens "Price update needs attention". GitHub emails both to everyone who watches the repository. Records that wait for review (code 3) are in the summary and open no issue.
+
+The rules of [CATALOG-QUALITY.md](CATALOG-QUALITY.md) run in every update.
 
 Each run writes a summary on its page: last and next run, shops that failed, current offers, products in two or more shops, expired prices and broken links (`node scripts/health.mjs`). Nothing is published when more than a quarter of the offers would disappear. When more than half of one shop's offers are not seen, none of them is removed. The dashboard shows the details: `npm start`, then `/admin/`.
 

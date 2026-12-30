@@ -47662,6 +47662,2316 @@
     "price": 504,
     "currency": "ILS"
    }
+  ],
+  "nexus-MOR-23526": [
+   {
+    "at": "2026-12-30T16:19:09.760Z",
+    "price": 230,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21093": [
+   {
+    "at": "2026-12-30T16:19:11.772Z",
+    "price": 250,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21094": [
+   {
+    "at": "2026-12-30T16:19:13.776Z",
+    "price": 260,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24208": [
+   {
+    "at": "2026-12-30T16:19:19.773Z",
+    "price": 250,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24661": [
+   {
+    "at": "2026-12-30T16:19:21.771Z",
+    "price": 260,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24662": [
+   {
+    "at": "2026-12-30T16:19:23.774Z",
+    "price": 260,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-23974": [
+   {
+    "at": "2026-12-30T16:19:39.796Z",
+    "price": 300,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24113": [
+   {
+    "at": "2026-12-30T16:19:57.769Z",
+    "price": 390,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24122": [
+   {
+    "at": "2026-12-30T16:19:59.786Z",
+    "price": 390,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-23830": [
+   {
+    "at": "2026-12-30T16:20:01.799Z",
+    "price": 390,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24792": [
+   {
+    "at": "2026-12-30T16:20:07.775Z",
+    "price": 290,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24793": [
+   {
+    "at": "2026-12-30T16:20:09.800Z",
+    "price": 330,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24894": [
+   {
+    "at": "2026-12-30T16:20:11.772Z",
+    "price": 1400,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-22431": [
+   {
+    "at": "2026-12-30T16:20:29.795Z",
+    "price": 290,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-22432": [
+   {
+    "at": "2026-12-30T16:20:33.786Z",
+    "price": 300,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-22228": [
+   {
+    "at": "2026-12-30T16:20:39.781Z",
+    "price": 390,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-22229": [
+   {
+    "at": "2026-12-30T16:20:41.790Z",
+    "price": 390,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-20774": [
+   {
+    "at": "2026-12-30T16:20:45.791Z",
+    "price": 480,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21834": [
+   {
+    "at": "2026-12-30T16:20:47.773Z",
+    "price": 780,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21835": [
+   {
+    "at": "2026-12-30T16:20:50.039Z",
+    "price": 720,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21836": [
+   {
+    "at": "2026-12-30T16:20:51.780Z",
+    "price": 990,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24797": [
+   {
+    "at": "2026-12-30T16:20:53.773Z",
+    "price": 220,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24798": [
+   {
+    "at": "2026-12-30T16:20:55.789Z",
+    "price": 220,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24800": [
+   {
+    "at": "2026-12-30T16:20:59.787Z",
+    "price": 220,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24895": [
+   {
+    "at": "2026-12-30T16:21:07.794Z",
+    "price": 760,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24896": [
+   {
+    "at": "2026-12-30T16:21:09.784Z",
+    "price": 770,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21259": [
+   {
+    "at": "2026-12-30T16:21:33.785Z",
+    "price": 170,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24805": [
+   {
+    "at": "2026-12-30T16:21:45.791Z",
+    "price": 90,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24806": [
+   {
+    "at": "2026-12-30T16:21:47.845Z",
+    "price": 90,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24807": [
+   {
+    "at": "2026-12-30T16:21:49.783Z",
+    "price": 130,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24808": [
+   {
+    "at": "2026-12-30T16:21:51.800Z",
+    "price": 130,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24810": [
+   {
+    "at": "2026-12-30T16:21:55.796Z",
+    "price": 200,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24859": [
+   {
+    "at": "2026-12-30T16:21:57.805Z",
+    "price": 340,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24860": [
+   {
+    "at": "2026-12-30T16:21:59.787Z",
+    "price": 350,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24861": [
+   {
+    "at": "2026-12-30T16:22:01.821Z",
+    "price": 340,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24862": [
+   {
+    "at": "2026-12-30T16:22:03.794Z",
+    "price": 350,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-18481": [
+   {
+    "at": "2026-12-30T16:22:11.787Z",
+    "price": 650,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-5282": [
+   {
+    "at": "2026-12-30T16:22:21.800Z",
+    "price": 170,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-19051": [
+   {
+    "at": "2026-12-30T16:22:23.800Z",
+    "price": 200,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-23342": [
+   {
+    "at": "2026-12-30T16:22:29.887Z",
+    "price": 230,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-20087": [
+   {
+    "at": "2026-12-30T16:22:35.791Z",
+    "price": 290,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21245": [
+   {
+    "at": "2026-12-30T16:22:39.793Z",
+    "price": 320,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-13258": [
+   {
+    "at": "2026-12-30T16:22:45.816Z",
+    "price": 360,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24428": [
+   {
+    "at": "2026-12-30T16:22:49.814Z",
+    "price": 380,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-23341": [
+   {
+    "at": "2026-12-30T16:22:51.819Z",
+    "price": 370,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24740": [
+   {
+    "at": "2026-12-30T16:22:55.788Z",
+    "price": 420,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24742": [
+   {
+    "at": "2026-12-30T16:23:01.833Z",
+    "price": 480,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-22461": [
+   {
+    "at": "2026-12-30T16:23:07.802Z",
+    "price": 460,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21411": [
+   {
+    "at": "2026-12-30T16:23:09.817Z",
+    "price": 520,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-22462": [
+   {
+    "at": "2026-12-30T16:23:11.849Z",
+    "price": 500,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21828": [
+   {
+    "at": "2026-12-30T16:23:15.841Z",
+    "price": 560,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-23337": [
+   {
+    "at": "2026-12-30T16:23:17.841Z",
+    "price": 570,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21838": [
+   {
+    "at": "2026-12-30T16:23:19.826Z",
+    "price": 580,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24738": [
+   {
+    "at": "2026-12-30T16:23:21.806Z",
+    "price": 520,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24744": [
+   {
+    "at": "2026-12-30T16:23:27.799Z",
+    "price": 630,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-23338": [
+   {
+    "at": "2026-12-30T16:23:31.802Z",
+    "price": 680,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-22459": [
+   {
+    "at": "2026-12-30T16:23:35.826Z",
+    "price": 700,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-23809": [
+   {
+    "at": "2026-12-30T16:23:39.812Z",
+    "price": 710,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-22460": [
+   {
+    "at": "2026-12-30T16:23:41.810Z",
+    "price": 780,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-19440": [
+   {
+    "at": "2026-12-30T16:23:45.812Z",
+    "price": 910,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-22458": [
+   {
+    "at": "2026-12-30T16:23:53.880Z",
+    "price": 1300,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-23808": [
+   {
+    "at": "2026-12-30T16:23:55.815Z",
+    "price": 1300,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21413": [
+   {
+    "at": "2026-12-30T16:23:57.814Z",
+    "price": 1450,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-20954": [
+   {
+    "at": "2026-12-30T16:24:09.839Z",
+    "price": 450,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-23344": [
+   {
+    "at": "2026-12-30T16:24:11.835Z",
+    "price": 420,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24868": [
+   {
+    "at": "2026-12-30T16:24:15.817Z",
+    "price": 590,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24897": [
+   {
+    "at": "2026-12-30T16:24:17.824Z",
+    "price": 500,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24898": [
+   {
+    "at": "2026-12-30T16:24:19.797Z",
+    "price": 2050,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24867": [
+   {
+    "at": "2026-12-30T16:24:21.832Z",
+    "price": 480,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-269": [
+   {
+    "at": "2026-12-30T16:24:41.813Z",
+    "price": 500,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21374": [
+   {
+    "at": "2026-12-30T16:24:45.829Z",
+    "price": 1300,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-19114": [
+   {
+    "at": "2026-12-30T16:24:47.827Z",
+    "price": 2300,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21911": [
+   {
+    "at": "2026-12-30T16:25:01.868Z",
+    "price": 3000,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24732": [
+   {
+    "at": "2026-12-30T16:25:03.828Z",
+    "price": 3150,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21756": [
+   {
+    "at": "2026-12-30T16:25:11.835Z",
+    "price": 4700,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21757": [
+   {
+    "at": "2026-12-30T16:25:25.856Z",
+    "price": 5200,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21758": [
+   {
+    "at": "2026-12-30T16:25:29.838Z",
+    "price": 5200,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24993": [
+   {
+    "at": "2026-12-30T16:25:53.832Z",
+    "price": 2700,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24992": [
+   {
+    "at": "2026-12-30T16:25:55.862Z",
+    "price": 2550,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-25004": [
+   {
+    "at": "2026-12-30T16:26:05.844Z",
+    "price": 4050,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-25015": [
+   {
+    "at": "2026-12-30T16:26:11.826Z",
+    "price": 2850,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-25016": [
+   {
+    "at": "2026-12-30T16:26:13.845Z",
+    "price": 2900,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-19934": [
+   {
+    "at": "2026-12-30T16:26:15.841Z",
+    "price": 1850,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24205": [
+   {
+    "at": "2026-12-30T16:26:21.832Z",
+    "price": 520,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-85": [
+   {
+    "at": "2026-12-30T16:26:25.832Z",
+    "price": 480,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-7028": [
+   {
+    "at": "2026-12-30T16:26:29.840Z",
+    "price": 650,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-17727": [
+   {
+    "at": "2026-12-30T16:26:37.832Z",
+    "price": 1050,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21811": [
+   {
+    "at": "2026-12-30T16:26:39.828Z",
+    "price": 1050,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21883": [
+   {
+    "at": "2026-12-30T16:26:41.835Z",
+    "price": 1150,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21497": [
+   {
+    "at": "2026-12-30T16:26:43.829Z",
+    "price": 1600,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21813": [
+   {
+    "at": "2026-12-30T16:26:47.842Z",
+    "price": 2050,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-21965": [
+   {
+    "at": "2026-12-30T16:26:53.831Z",
+    "price": 4450,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-18178": [
+   {
+    "at": "2026-12-30T16:33:55.895Z",
+    "price": 480,
+    "currency": "ILS"
+   }
+  ],
+  "futurerigs-bf4e39b493ba": [
+   {
+    "at": "2026-12-30T16:18:25.772Z",
+    "price": 567,
+    "currency": "ILS"
+   }
+  ],
+  "futurerigs-2b807acc10ff": [
+   {
+    "at": "2026-12-30T16:21:07.798Z",
+    "price": 133,
+    "currency": "ILS"
+   }
+  ],
+  "futurerigs-479c76291c3f": [
+   {
+    "at": "2026-12-30T16:21:11.798Z",
+    "price": 611,
+    "currency": "ILS"
+   }
+  ],
+  "futurerigs-b98c6ad4ac48": [
+   {
+    "at": "2026-12-30T16:21:31.800Z",
+    "price": 458,
+    "currency": "ILS"
+   }
+  ],
+  "futurerigs-7f8ebd14b4e4": [
+   {
+    "at": "2026-12-30T16:21:35.804Z",
+    "price": 520,
+    "currency": "ILS"
+   }
+  ],
+  "futurerigs-3d92cbffe97d": [
+   {
+    "at": "2026-12-30T16:24:21.813Z",
+    "price": 2916,
+    "currency": "ILS"
+   }
+  ],
+  "futurerigs-670bb1b7a92b": [
+   {
+    "at": "2026-12-30T16:24:25.815Z",
+    "price": 4097,
+    "currency": "ILS"
+   }
+  ],
+  "futurerigs-4a2f2aaacb88": [
+   {
+    "at": "2026-12-30T16:29:45.860Z",
+    "price": 193,
+    "currency": "ILS"
+   }
+  ],
+  "futurerigs-b67ed90d5fef": [
+   {
+    "at": "2026-12-30T16:37:59.933Z",
+    "price": 538,
+    "currency": "ILS"
+   }
+  ],
+  "futurerigs-be171b25d36d": [
+   {
+    "at": "2026-12-30T16:42:05.961Z",
+    "price": 581,
+    "currency": "ILS"
+   }
+  ],
+  "labtop-4719331355531": [
+   {
+    "at": "2026-12-30T16:25:10.165Z",
+    "price": 4133,
+    "currency": "ILS"
+   }
+  ],
+  "labtop-5099206039285": [
+   {
+    "at": "2026-12-30T16:26:12.208Z",
+    "price": 111,
+    "currency": "ILS"
+   }
+  ],
+  "labtop-0761345200738": [
+   {
+    "at": "2026-12-30T16:26:56.237Z",
+    "price": 395,
+    "currency": "ILS"
+   }
+  ],
+  "labtop-EDF200149b": [
+   {
+    "at": "2026-12-30T16:29:10.118Z",
+    "price": 189,
+    "currency": "ILS"
+   }
+  ],
+  "labtop-4719512156483": [
+   {
+    "at": "2026-12-30T16:29:12.243Z",
+    "price": 399,
+    "currency": "ILS"
+   }
+  ],
+  "labtop-CP-9020292-EU": [
+   {
+    "at": "2026-12-30T16:30:40.316Z",
+    "price": 699,
+    "currency": "ILS"
+   }
+  ],
+  "labtop-LABTOP-588030": [
+   {
+    "at": "2026-12-30T16:33:00.276Z",
+    "price": 369,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-6679": [
+   {
+    "at": "2026-12-30T16:23:05.628Z",
+    "price": 500,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14472": [
+   {
+    "at": "2026-12-30T16:23:09.776Z",
+    "price": 1260,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-13659": [
+   {
+    "at": "2026-12-30T16:23:11.643Z",
+    "price": 1810,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-13246": [
+   {
+    "at": "2026-12-30T16:23:15.646Z",
+    "price": 2280,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14866": [
+   {
+    "at": "2026-12-30T16:26:10.482Z",
+    "price": 2980,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19306": [
+   {
+    "at": "2026-12-30T16:26:14.484Z",
+    "price": 3110,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-12657": [
+   {
+    "at": "2026-12-30T16:28:34.490Z",
+    "price": 470,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19370": [
+   {
+    "at": "2026-12-30T16:29:58.404Z",
+    "price": 100,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19371": [
+   {
+    "at": "2026-12-30T16:30:00.536Z",
+    "price": 100,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19366": [
+   {
+    "at": "2026-12-30T16:30:02.496Z",
+    "price": 130,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19367": [
+   {
+    "at": "2026-12-30T16:30:04.397Z",
+    "price": 130,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14403": [
+   {
+    "at": "2026-12-30T16:30:10.545Z",
+    "price": 170,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19369": [
+   {
+    "at": "2026-12-30T16:30:14.386Z",
+    "price": 190,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19407": [
+   {
+    "at": "2026-12-30T16:30:24.548Z",
+    "price": 340,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19409": [
+   {
+    "at": "2026-12-30T16:30:26.574Z",
+    "price": 340,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19408": [
+   {
+    "at": "2026-12-30T16:30:30.411Z",
+    "price": 360,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19410": [
+   {
+    "at": "2026-12-30T16:30:32.437Z",
+    "price": 360,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19424": [
+   {
+    "at": "2026-12-30T16:30:36.422Z",
+    "price": 220,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19425": [
+   {
+    "at": "2026-12-30T16:30:38.547Z",
+    "price": 230,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19427": [
+   {
+    "at": "2026-12-30T16:30:42.545Z",
+    "price": 230,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15607": [
+   {
+    "at": "2026-12-30T16:30:46.506Z",
+    "price": 290,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15608": [
+   {
+    "at": "2026-12-30T16:30:48.499Z",
+    "price": 300,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15479": [
+   {
+    "at": "2026-12-30T16:30:54.510Z",
+    "price": 390,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15480": [
+   {
+    "at": "2026-12-30T16:30:56.546Z",
+    "price": 390,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14114": [
+   {
+    "at": "2026-12-30T16:30:58.535Z",
+    "price": 490,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14819": [
+   {
+    "at": "2026-12-30T16:31:00.502Z",
+    "price": 720,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14818": [
+   {
+    "at": "2026-12-30T16:31:02.494Z",
+    "price": 770,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19529": [
+   {
+    "at": "2026-12-30T16:31:04.499Z",
+    "price": 780,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19530": [
+   {
+    "at": "2026-12-30T16:31:06.443Z",
+    "price": 780,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14820": [
+   {
+    "at": "2026-12-30T16:31:08.491Z",
+    "price": 990,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-6949": [
+   {
+    "at": "2026-12-30T16:32:10.509Z",
+    "price": 490,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19081": [
+   {
+    "at": "2026-12-30T16:32:12.551Z",
+    "price": 520,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-9257": [
+   {
+    "at": "2026-12-30T16:32:14.496Z",
+    "price": 650,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-12264": [
+   {
+    "at": "2026-12-30T16:32:24.518Z",
+    "price": 1040,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14800": [
+   {
+    "at": "2026-12-30T16:32:26.531Z",
+    "price": 1040,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14853": [
+   {
+    "at": "2026-12-30T16:32:28.519Z",
+    "price": 1130,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14538": [
+   {
+    "at": "2026-12-30T16:32:30.522Z",
+    "price": 1560,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14801": [
+   {
+    "at": "2026-12-30T16:32:34.419Z",
+    "price": 2040,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14904": [
+   {
+    "at": "2026-12-30T16:32:36.458Z",
+    "price": 4410,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14795": [
+   {
+    "at": "2026-12-30T16:35:52.490Z",
+    "price": 190,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19181": [
+   {
+    "at": "2026-12-30T16:35:58.611Z",
+    "price": 260,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18793": [
+   {
+    "at": "2026-12-30T16:36:32.616Z",
+    "price": 360,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14359": [
+   {
+    "at": "2026-12-30T16:39:32.723Z",
+    "price": 830,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18878": [
+   {
+    "at": "2026-12-30T16:41:16.781Z",
+    "price": 390,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19528": [
+   {
+    "at": "2026-12-30T16:41:18.980Z",
+    "price": 1430,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19034": [
+   {
+    "at": "2026-12-30T16:41:20.795Z",
+    "price": 390,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19038": [
+   {
+    "at": "2026-12-30T16:41:22.783Z",
+    "price": 390,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18679": [
+   {
+    "at": "2026-12-30T16:41:26.796Z",
+    "price": 120,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18814": [
+   {
+    "at": "2026-12-30T16:41:32.842Z",
+    "price": 230,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14287": [
+   {
+    "at": "2026-12-30T16:41:36.711Z",
+    "price": 250,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14288": [
+   {
+    "at": "2026-12-30T16:41:38.718Z",
+    "price": 250,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19087": [
+   {
+    "at": "2026-12-30T16:41:40.824Z",
+    "price": 260,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19419": [
+   {
+    "at": "2026-12-30T16:41:46.790Z",
+    "price": 290,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19341": [
+   {
+    "at": "2026-12-30T16:41:56.814Z",
+    "price": 320,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19265": [
+   {
+    "at": "2026-12-30T16:42:06.747Z",
+    "price": 260,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19266": [
+   {
+    "at": "2026-12-30T16:42:08.814Z",
+    "price": 260,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18970": [
+   {
+    "at": "2026-12-30T16:42:10.807Z",
+    "price": 300,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-20200": [
+   {
+    "at": "2026-12-30T16:23:19.759Z",
+    "price": 2670,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-20281": [
+   {
+    "at": "2026-12-30T16:23:33.845Z",
+    "price": 2850,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-20276": [
+   {
+    "at": "2026-12-30T16:23:39.613Z",
+    "price": 2860,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-20263": [
+   {
+    "at": "2026-12-30T16:26:22.500Z",
+    "price": 4020,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-20199": [
+   {
+    "at": "2026-12-30T16:23:25.622Z",
+    "price": 2740,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14745": [
+   {
+    "at": "2026-12-30T16:42:20.800Z",
+    "price": 4680,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14746": [
+   {
+    "at": "2026-12-30T16:42:22.839Z",
+    "price": 5200,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14747": [
+   {
+    "at": "2026-12-30T16:42:24.689Z",
+    "price": 5200,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19490": [
+   {
+    "at": "2026-12-30T16:31:12.672Z",
+    "price": 300,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-8632": [
+   {
+    "at": "2026-12-30T16:33:16.684Z",
+    "price": 170,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14391": [
+   {
+    "at": "2026-12-30T16:33:42.569Z",
+    "price": 320,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18775": [
+   {
+    "at": "2026-12-30T16:33:24.578Z",
+    "price": 230,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-9867": [
+   {
+    "at": "2026-12-30T16:33:52.547Z",
+    "price": 370,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18774": [
+   {
+    "at": "2026-12-30T16:33:56.545Z",
+    "price": 390,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19324": [
+   {
+    "at": "2026-12-30T16:34:04.566Z",
+    "price": 430,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14217": [
+   {
+    "at": "2026-12-30T16:34:06.561Z",
+    "price": 440,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18777": [
+   {
+    "at": "2026-12-30T16:34:08.476Z",
+    "price": 440,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19326": [
+   {
+    "at": "2026-12-30T16:34:16.577Z",
+    "price": 490,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14490": [
+   {
+    "at": "2026-12-30T16:42:54.834Z",
+    "price": 520,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19531": [
+   {
+    "at": "2026-12-30T16:42:56.709Z",
+    "price": 520,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18760": [
+   {
+    "at": "2026-12-30T16:42:58.807Z",
+    "price": 560,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-12908": [
+   {
+    "at": "2026-12-30T16:43:00.827Z",
+    "price": 650,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19328": [
+   {
+    "at": "2026-12-30T16:43:02.830Z",
+    "price": 650,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18771": [
+   {
+    "at": "2026-12-30T16:43:04.741Z",
+    "price": 680,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14492": [
+   {
+    "at": "2026-12-30T16:43:06.809Z",
+    "price": 1430,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19532": [
+   {
+    "at": "2026-12-30T16:43:08.700Z",
+    "price": 2070,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-13208": [
+   {
+    "at": "2026-12-30T16:33:18.898Z",
+    "price": 190,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19180": [
+   {
+    "at": "2026-12-30T16:34:02.641Z",
+    "price": 390,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-20207": [
+   {
+    "at": "2026-12-30T16:34:18.569Z",
+    "price": 490,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19413": [
+   {
+    "at": "2026-12-30T16:43:10.814Z",
+    "price": 580,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-13750": [
+   {
+    "at": "2026-12-30T16:33:37.164Z",
+    "price": 290,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15636": [
+   {
+    "at": "2026-12-30T16:34:10.462Z",
+    "price": 450,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15637": [
+   {
+    "at": "2026-12-30T16:34:20.483Z",
+    "price": 500,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19307": [
+   {
+    "at": "2026-12-30T16:43:14.827Z",
+    "price": 520,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14812": [
+   {
+    "at": "2026-12-30T16:43:16.782Z",
+    "price": 560,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14822": [
+   {
+    "at": "2026-12-30T16:43:21.261Z",
+    "price": 580,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15634": [
+   {
+    "at": "2026-12-30T16:43:24.843Z",
+    "price": 690,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18872": [
+   {
+    "at": "2026-12-30T16:43:26.826Z",
+    "price": 710,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15635": [
+   {
+    "at": "2026-12-30T16:43:28.811Z",
+    "price": 780,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-13402": [
+   {
+    "at": "2026-12-30T16:43:30.714Z",
+    "price": 910,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15633": [
+   {
+    "at": "2026-12-30T16:43:38.747Z",
+    "price": 1290,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18871": [
+   {
+    "at": "2026-12-30T16:43:40.801Z",
+    "price": 1300,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14859": [
+   {
+    "at": "2026-12-30T16:44:00.855Z",
+    "price": 360,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-7039": [
+   {
+    "at": "2026-12-30T16:44:20.819Z",
+    "price": 140,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-7134": [
+   {
+    "at": "2026-12-30T16:44:42.729Z",
+    "price": 110,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-53431": [
+   {
+    "at": "2026-12-30T16:17:30.279Z",
+    "price": 523,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-53589": [
+   {
+    "at": "2026-12-30T16:17:30.279Z",
+    "price": 360,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-52005": [
+   {
+    "at": "2026-12-30T16:17:32.595Z",
+    "price": 392,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-50275": [
+   {
+    "at": "2026-12-30T16:17:32.595Z",
+    "price": 510,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-50346": [
+   {
+    "at": "2026-12-30T16:17:32.595Z",
+    "price": 261,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-44270": [
+   {
+    "at": "2026-12-30T16:17:37.268Z",
+    "price": 444,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-38831": [
+   {
+    "at": "2026-12-30T16:17:39.485Z",
+    "price": 143,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-36822": [
+   {
+    "at": "2026-12-30T16:17:39.485Z",
+    "price": 156,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-24829": [
+   {
+    "at": "2026-12-30T16:17:43.539Z",
+    "price": 360,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-19968": [
+   {
+    "at": "2026-12-30T16:17:47.693Z",
+    "price": 983,
+    "currency": "ILS"
+   }
+  ],
+  "kobipc-1366": [
+   {
+    "at": "2026-12-30T16:17:17.521Z",
+    "price": 150,
+    "currency": "ILS"
+   }
+  ],
+  "kobipc-829": [
+   {
+    "at": "2026-12-30T16:17:17.521Z",
+    "price": 904,
+    "currency": "ILS"
+   }
+  ],
+  "kobipc-747": [
+   {
+    "at": "2026-12-30T16:17:17.521Z",
+    "price": 374,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-53784": [
+   {
+    "at": "2026-12-30T16:17:27.038Z",
+    "price": 448,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-53524": [
+   {
+    "at": "2026-12-30T16:17:29.923Z",
+    "price": 508,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-52539": [
+   {
+    "at": "2026-12-30T16:17:33.080Z",
+    "price": 562,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-51471": [
+   {
+    "at": "2026-12-30T16:17:48.690Z",
+    "price": 178,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-50434": [
+   {
+    "at": "2026-12-30T16:17:56.077Z",
+    "price": 598,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-48793": [
+   {
+    "at": "2026-12-30T16:18:04.085Z",
+    "price": 298,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-47150": [
+   {
+    "at": "2026-12-30T16:18:24.021Z",
+    "price": 1048,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-39668": [
+   {
+    "at": "2026-12-30T16:19:03.092Z",
+    "price": 427,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-23975": [
+   {
+    "at": "2026-12-30T16:19:35.765Z",
+    "price": 260,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18971": [
+   {
+    "at": "2026-12-30T16:42:04.715Z",
+    "price": 260,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24332": [
+   {
+    "at": "2026-12-30T16:20:27.777Z",
+    "price": 260,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19130": [
+   {
+    "at": "2026-12-30T16:30:44.551Z",
+    "price": 260,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24116": [
+   {
+    "at": "2026-12-30T16:20:35.796Z",
+    "price": 290,
+    "currency": "ILS"
+   }
+  ],
+  "labtop-MLX-D36M-A18PA-RD": [
+   {
+    "at": "2026-12-30T16:32:54.244Z",
+    "price": 379,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19036": [
+   {
+    "at": "2026-12-30T16:30:50.412Z",
+    "price": 300,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-22640": [
+   {
+    "at": "2026-12-30T16:21:31.789Z",
+    "price": 160,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15749": [
+   {
+    "at": "2026-12-30T16:30:06.447Z",
+    "price": 160,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-22639": [
+   {
+    "at": "2026-12-30T16:21:35.790Z",
+    "price": 220,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15748": [
+   {
+    "at": "2026-12-30T16:30:16.534Z",
+    "price": 230,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-22641": [
+   {
+    "at": "2026-12-30T16:22:59.794Z",
+    "price": 480,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15750": [
+   {
+    "at": "2026-12-30T16:34:12.527Z",
+    "price": 490,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-23807": [
+   {
+    "at": "2026-12-30T16:23:49.820Z",
+    "price": 1150,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18870": [
+   {
+    "at": "2026-12-30T16:43:36.733Z",
+    "price": 1130,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-22643": [
+   {
+    "at": "2026-12-30T16:23:51.803Z",
+    "price": 1200,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15752": [
+   {
+    "at": "2026-12-30T16:43:12.830Z",
+    "price": 1160,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-58481": [
+   {
+    "at": "2026-12-30T16:17:25.911Z",
+    "price": 36156,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-22028": [
+   {
+    "at": "2026-12-30T16:24:37.814Z",
+    "price": 35850,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15315": [
+   {
+    "at": "2026-12-30T16:26:52.485Z",
+    "price": 35890,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24957": [
+   {
+    "at": "2026-12-30T16:25:51.829Z",
+    "price": 9650,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19494": [
+   {
+    "at": "2026-12-30T16:26:46.519Z",
+    "price": 9670,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-25181": [
+   {
+    "at": "2026-12-30T16:26:19.827Z",
+    "price": 8800,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-20394": [
+   {
+    "at": "2026-12-30T16:26:38.478Z",
+    "price": 8830,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24821": [
+   {
+    "at": "2026-12-30T16:26:35.844Z",
+    "price": 780,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19354": [
+   {
+    "at": "2026-12-30T16:32:22.414Z",
+    "price": 780,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-55063": [
+   {
+    "at": "2026-12-30T16:17:28.044Z",
+    "price": 5882,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24778": [
+   {
+    "at": "2026-12-30T16:34:11.896Z",
+    "price": 5850,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19315": [
+   {
+    "at": "2026-12-30T16:38:44.652Z",
+    "price": 5610,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-54455": [
+   {
+    "at": "2026-12-30T16:17:20.828Z",
+    "price": 2097,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24834": [
+   {
+    "at": "2026-12-30T16:35:29.890Z",
+    "price": 1950,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-54457": [
+   {
+    "at": "2026-12-30T16:17:20.828Z",
+    "price": 2696,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24838": [
+   {
+    "at": "2026-12-30T16:35:33.929Z",
+    "price": 2450,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19384": [
+   {
+    "at": "2026-12-30T16:34:30.573Z",
+    "price": 2310,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-54458": [
+   {
+    "at": "2026-12-30T16:17:20.828Z",
+    "price": 2952,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24835": [
+   {
+    "at": "2026-12-30T16:35:35.902Z",
+    "price": 2550,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19382": [
+   {
+    "at": "2026-12-30T16:34:34.481Z",
+    "price": 2460,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-54786": [
+   {
+    "at": "2026-12-30T16:17:20.828Z",
+    "price": 2996,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24910": [
+   {
+    "at": "2026-12-30T16:36:21.913Z",
+    "price": 2350,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19465": [
+   {
+    "at": "2026-12-30T16:34:28.476Z",
+    "price": 2250,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-54787": [
+   {
+    "at": "2026-12-30T16:17:20.828Z",
+    "price": 2996,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24911": [
+   {
+    "at": "2026-12-30T16:36:23.923Z",
+    "price": 2450,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19466": [
+   {
+    "at": "2026-12-30T16:34:32.456Z",
+    "price": 2340,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-54788": [
+   {
+    "at": "2026-12-30T16:17:20.828Z",
+    "price": 3282,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24907": [
+   {
+    "at": "2026-12-30T16:36:25.904Z",
+    "price": 2850,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19464": [
+   {
+    "at": "2026-12-30T16:34:36.459Z",
+    "price": 2740,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-57875": [
+   {
+    "at": "2026-12-30T16:17:25.911Z",
+    "price": 6549,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-24930": [
+   {
+    "at": "2026-12-30T16:36:53.926Z",
+    "price": 6500,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19469": [
+   {
+    "at": "2026-12-30T16:38:48.677Z",
+    "price": 6250,
+    "currency": "ILS"
+   }
+  ],
+  "futurerigs-fe4a99529865": [
+   {
+    "at": "2026-12-30T16:23:11.807Z",
+    "price": 884,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19524": [
+   {
+    "at": "2026-12-30T16:39:54.803Z",
+    "price": 840,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-52607": [
+   {
+    "at": "2026-12-30T16:17:30.279Z",
+    "price": 760,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19199": [
+   {
+    "at": "2026-12-30T16:32:40.503Z",
+    "price": 750,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-45410": [
+   {
+    "at": "2026-12-30T16:17:37.268Z",
+    "price": 1035,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18835": [
+   {
+    "at": "2026-12-30T16:32:48.537Z",
+    "price": 1030,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-26407": [
+   {
+    "at": "2026-12-30T16:17:43.539Z",
+    "price": 1755,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15356": [
+   {
+    "at": "2026-12-30T16:32:58.592Z",
+    "price": 1740,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-42235": [
+   {
+    "at": "2026-12-30T16:17:37.268Z",
+    "price": 2260,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18704": [
+   {
+    "at": "2026-12-30T16:33:06.538Z",
+    "price": 2240,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-44842": [
+   {
+    "at": "2026-12-30T16:17:37.268Z",
+    "price": 3734,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18819": [
+   {
+    "at": "2026-12-30T16:33:08.536Z",
+    "price": 3710,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-26399": [
+   {
+    "at": "2026-12-30T16:17:43.539Z",
+    "price": 4520,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15349": [
+   {
+    "at": "2026-12-30T16:33:10.571Z",
+    "price": 4490,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-34201": [
+   {
+    "at": "2026-12-30T16:17:41.634Z",
+    "price": 7598,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15583": [
+   {
+    "at": "2026-12-30T16:33:14.447Z",
+    "price": 7550,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-48923": [
+   {
+    "at": "2026-12-30T16:17:34.846Z",
+    "price": 103,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14135": [
+   {
+    "at": "2026-12-30T16:35:44.559Z",
+    "price": 100,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-17823": [
+   {
+    "at": "2026-12-30T16:17:49.318Z",
+    "price": 74,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-13974": [
+   {
+    "at": "2026-12-30T16:36:00.590Z",
+    "price": 70,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-52510": [
+   {
+    "at": "2026-12-30T16:17:33.080Z",
+    "price": 67,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19068": [
+   {
+    "at": "2026-12-30T16:37:00.674Z",
+    "price": 60,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-30749": [
+   {
+    "at": "2026-12-30T16:17:43.539Z",
+    "price": 89,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-7274": [
+   {
+    "at": "2026-12-30T16:37:04.698Z",
+    "price": 80,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-54180": [
+   {
+    "at": "2026-12-30T16:17:24.059Z",
+    "price": 225,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19305": [
+   {
+    "at": "2026-12-30T16:37:10.628Z",
+    "price": 200,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-52665": [
+   {
+    "at": "2026-12-30T16:17:29.923Z",
+    "price": 298,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19072": [
+   {
+    "at": "2026-12-30T16:37:20.712Z",
+    "price": 260,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-30751": [
+   {
+    "at": "2026-12-30T16:17:43.539Z",
+    "price": 413,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-7279": [
+   {
+    "at": "2026-12-30T16:37:26.705Z",
+    "price": 420,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-57897": [
+   {
+    "at": "2026-12-30T16:17:25.911Z",
+    "price": 2083,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19486": [
+   {
+    "at": "2026-12-30T16:37:50.588Z",
+    "price": 2070,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-47401": [
+   {
+    "at": "2026-12-30T16:17:34.846Z",
+    "price": 4795,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-18904": [
+   {
+    "at": "2026-12-30T16:38:18.847Z",
+    "price": 4760,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-13888": [
+   {
+    "at": "2026-12-30T16:39:42.796Z",
+    "price": 2180,
+    "currency": "ILS"
+   }
+  ],
+  "kobipc-857": [
+   {
+    "at": "2026-12-30T16:17:17.521Z",
+    "price": 2219,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-13981": [
+   {
+    "at": "2026-12-30T16:39:44.817Z",
+    "price": 5410,
+    "currency": "ILS"
+   }
+  ],
+  "kobipc-879": [
+   {
+    "at": "2026-12-30T16:17:17.521Z",
+    "price": 5359,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-14860": [
+   {
+    "at": "2026-12-30T16:43:54.809Z",
+    "price": 170,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-24830": [
+   {
+    "at": "2026-12-30T16:17:43.539Z",
+    "price": 169,
+    "currency": "ILS"
+   }
+  ],
+  "kobipc-767": [
+   {
+    "at": "2026-12-30T16:17:17.521Z",
+    "price": 202,
+    "currency": "ILS"
+   }
+  ],
+  "digitalhouse-50205": [
+   {
+    "at": "2026-12-30T16:17:56.077Z",
+    "price": 193,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-15279": [
+   {
+    "at": "2026-12-30T16:44:06.816Z",
+    "price": 140,
+    "currency": "ILS"
+   }
+  ],
+  "kobipc-753": [
+   {
+    "at": "2026-12-30T16:17:17.521Z",
+    "price": 179,
+    "currency": "ILS"
+   }
+  ],
+  "nvd-4052": [
+   {
+    "at": "2026-12-30T16:17:53.370Z",
+    "price": 54,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-7040": [
+   {
+    "at": "2026-12-30T16:35:24.549Z",
+    "price": 50,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-12246": [
+   {
+    "at": "2026-12-30T16:44:18.726Z",
+    "price": 80,
+    "currency": "ILS"
+   }
+  ],
+  "kobipc-1320": [
+   {
+    "at": "2026-12-30T16:17:17.521Z",
+    "price": 120,
+    "currency": "ILS"
+   }
   ]
  }
 }

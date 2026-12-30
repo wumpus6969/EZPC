@@ -1,0 +1,1370 @@
+{
+ "schemaVersion": 1,
+ "total": 5101,
+ "shown": 4953,
+ "onSale": 4685,
+ "severalShops": 773,
+ "groups": {
+  "A": 2216,
+  "B": 2469,
+  "C": 148
+ },
+ "reasons": {
+  "accessory": 43,
+  "better-for-less": 17,
+  "business": 57,
+  "old": 33,
+  "used-only": 8
+ },
+ "heldOffers": {
+  "digitalhouse-49376": {
+   "product": "gigabyte-aorus-geforce-rtx-5090-master-ice-32g-white",
+   "price": 22929,
+   "cheapest": 35321
+  }
+ },
+ "left": [
+  {
+   "id": "amd-ryzen-7-7700x-8-core-am5-processor",
+   "category": "cpu",
+   "name": "AMD Ryzen 7 7700X",
+   "state": "hide",
+   "reasons": [
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "amd-ryzen-5-9600",
+   "category": "cpu",
+   "name": "AMD Ryzen 5 9600",
+   "state": "hide",
+   "reasons": [
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "amd-ryzen-5-5600",
+   "category": "cpu",
+   "name": "AMD Ryzen 5 5600",
+   "state": "hide",
+   "reasons": [
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "intel-core-ultra-9-285",
+   "category": "cpu",
+   "name": "Intel Core Ultra 9 285",
+   "state": "hide",
+   "reasons": [
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "amd-ryzen-5-pro-8500g-214851",
+   "category": "cpu",
+   "name": "AMD Ryzen 5 PRO 8500G",
+   "state": "hide",
+   "reasons": [
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "intel-core-ultra-7-265f-190072",
+   "category": "cpu",
+   "name": "Intel Core Ultra 7 265F",
+   "state": "hide",
+   "reasons": [
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "intel-core-ultra-5-245-178028",
+   "category": "cpu",
+   "name": "Intel Core Ultra 5 245",
+   "state": "hide",
+   "reasons": [
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "intel-core-i5-7500-134718",
+   "category": "cpu",
+   "name": "Intel Core i5-7500",
+   "state": "hide",
+   "reasons": [
+    "used-only",
+    "old"
+   ]
+  },
+  {
+   "id": "intel-core-i9-13900f-133074",
+   "category": "cpu",
+   "name": "Intel Core i9-13900F",
+   "state": "hide",
+   "reasons": [
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "intel-core-i9-13900k-126902",
+   "category": "cpu",
+   "name": "Intel Core i9-13900K",
+   "state": "hide",
+   "reasons": [
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "intel-core-i7-13700k-126898",
+   "category": "cpu",
+   "name": "Intel Core i7-13700K",
+   "state": "hide",
+   "reasons": [
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "intel-core-i5-2400s-121974",
+   "category": "cpu",
+   "name": "Intel Core i5-2400S",
+   "state": "hide",
+   "reasons": [
+    "used-only",
+    "old"
+   ]
+  },
+  {
+   "id": "intel-pentium-g2030-121973",
+   "category": "cpu",
+   "name": "Intel Pentium G2030",
+   "state": "hide",
+   "reasons": [
+    "used-only",
+    "old"
+   ]
+  },
+  {
+   "id": "intel-core-i5-3470-121972",
+   "category": "cpu",
+   "name": "Intel Core i5-3470",
+   "state": "hide",
+   "reasons": [
+    "used-only",
+    "old"
+   ]
+  },
+  {
+   "id": "intel-core-i7-6700t-121966",
+   "category": "cpu",
+   "name": "Intel Core i7-6700T",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "intel-core-i3-2130-121965",
+   "category": "cpu",
+   "name": "Intel Core i3-2130",
+   "state": "hide",
+   "reasons": [
+    "used-only",
+    "old"
+   ]
+  },
+  {
+   "id": "intel-core-i5-7400-121962",
+   "category": "cpu",
+   "name": "Intel Core i5-7400",
+   "state": "hide",
+   "reasons": [
+    "used-only",
+    "old",
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "intel-core-i3-4170-121961",
+   "category": "cpu",
+   "name": "Intel Core i3-4170",
+   "state": "hide",
+   "reasons": [
+    "used-only",
+    "old"
+   ]
+  },
+  {
+   "id": "intel-core-i3-3240-121958",
+   "category": "cpu",
+   "name": "Intel Core i3-3240",
+   "state": "hide",
+   "reasons": [
+    "used-only",
+    "old"
+   ]
+  },
+  {
+   "id": "intel-core-i7-12700f-116096",
+   "category": "cpu",
+   "name": "Intel Core i7-12700F",
+   "state": "hide",
+   "reasons": [
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "intel-core-i3-9100t-107271",
+   "category": "cpu",
+   "name": "Intel Core i3-9100T",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "amd-a10-9700t-107265",
+   "category": "cpu",
+   "name": "AMD A10-9700T",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "intel-core-i3-9300t-105637",
+   "category": "cpu",
+   "name": "Intel Core i3-9300T",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "intel-core-i7-6700-105172",
+   "category": "cpu",
+   "name": "Intel Core i7-6700",
+   "state": "hide",
+   "reasons": [
+    "old",
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "intel-core-i7-9700f-67263",
+   "category": "cpu",
+   "name": "Intel Core i7-9700F",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "intel-core-i3-7100-32633",
+   "category": "cpu",
+   "name": "Intel Core i3-7100",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "intel-pentium-dual-32632",
+   "category": "cpu",
+   "name": "Intel Pentium Dual",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "intel-core-i7-7740x-18087",
+   "category": "cpu",
+   "name": "Intel Core i7-7740X",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "palit-rtx-3060-infinity-2-oc-12gb-ne63060u19k9-pg190l",
+   "category": "gpu",
+   "name": "Palit RTX 3060 Infinity 2 OC 12GB NE63060U19K9-PG190L",
+   "state": "hide",
+   "reasons": [
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "arktek-gtx1650-4gb-gddr6-128bit-akn1650d6s4gh1",
+   "category": "gpu",
+   "name": "Arktek GTX1650 4GB GDDR6 128Bit AKN1650D6S4GH1",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "arktek-gt1030-2gb-gddr5-64bit-akn1030d5s2gl1",
+   "category": "gpu",
+   "name": "Arktek GT1030 2GB GDDR5 64Bit AKN1030D5S2GL1",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "arktek-gt740-4gb-gddr5-low-profile-akn740d3s4gl1",
+   "category": "gpu",
+   "name": "Arktek GT740 4GB GDDR5 Low Profile AKN740D3S4GL1",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "arktek-gt1030-4gb-ddr4-akn1030d4s4gl1",
+   "category": "gpu",
+   "name": "Arktek GT1030 4GB DDR4 AKN1030D4S4GL1",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "inno3d-geforce-gt-730-2gb-sddr3-lp-n730-1sdv-e3bx",
+   "category": "gpu",
+   "name": "Inno3D GeForce GT 730 2GB SDDR3 LP N730-1SDV-E3BX",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "msi-geforce-rtx-3050-ventus-2x-xs-8g-oc-black",
+   "category": "gpu",
+   "name": "MSI GeForce RTX 3050 VENTUS 2X XS 8G OC Black",
+   "state": "hide",
+   "reasons": [
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "inno3d-geforce-gt-710-2gb-sddr3-lp-n710-1sdv-e3bx",
+   "category": "gpu",
+   "name": "Inno3D GeForce GT 710 2GB SDDR3 LP N710-1SDV-E3BX",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "msi-geforce-rtx-3060-ventus-2x-12g-oc-127964",
+   "category": "gpu",
+   "name": "MSI GeForce RTX 3060 VENTUS 2X 12G OC",
+   "state": "hide",
+   "reasons": [
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "arktek-gt610-2g-ddr3-64bit-low-profile-akn610d3s2gl1",
+   "category": "gpu",
+   "name": "Arktek GT610 2G DDR3 64Bit Low Profile AKN610D3S2GL1",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "asus-gt-730-2gb-gddr5-black",
+   "category": "gpu",
+   "name": "ASUS GT 730 2GB GDDR5 Black",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "sapphire-amd-firepro-2270-512m-ddr3-pci-ex1-black",
+   "category": "gpu",
+   "name": "Sapphire AMD FirePro 2270 512M DDR3 PCI-Ex1 Black",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "gigabyte-rtx-3090-black",
+   "category": "gpu",
+   "name": "Gigabyte RTX 3090 Black",
+   "state": "hide",
+   "reasons": [
+    "better-for-less"
+   ]
+  },
+  {
+   "id": "arktek-gt730-4g-ddr3-128bit-black",
+   "category": "gpu",
+   "name": "Arktek GT730 4G DDR3 128Bit Black",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "pny-quadro-nvs-300-512mb-pci-e-x-16-black",
+   "category": "gpu",
+   "name": "PNY Quadro NVS 300 512MB PCI-E X 16 Black",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "nvidia-quadro-gp100-16gb-dp1-4-x4-dvi-d-dl-x1-gp10016g",
+   "category": "gpu",
+   "name": "Nvidia Quadro GP100 16GB DP1.4 x4 DVI-D DL x1 GP10016G",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "amd-firepro-gl-2270-1gb-pci-e-x16-black",
+   "category": "gpu",
+   "name": "AMD FirePro GL 2270 1GB PCI-E X16 Black",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "seagate-2-5-16mb-cache-st9900805ss",
+   "category": "storage",
+   "name": "Seagate 2.5\" 16MB Cache ST9900805SS",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "seagate-st3400820ace-216208",
+   "category": "storage",
+   "name": "Seagate ST3400820ACE",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "phison-ssd-pascari-sa53p-3-84tb-2-5-sata-iii-s1201y033t84p024t0900",
+   "category": "storage",
+   "name": "Phison SSD Pascari SA53P 3.84TB 2.5\" SATA III S1201Y033T84P024T0900",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "lenovo-ssd-thinksystem-2-5-960gb-sata-6gb-hs-v2-4xb7a90874",
+   "category": "storage",
+   "name": "Lenovo SSD ThinkSystem 2.5\" 960GB SATA 6Gb HS v2 4XB7A90874",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "lenovo-ssd-thinksystem-m-2-va-480gb-sata-6gb-4xb7b07588",
+   "category": "storage",
+   "name": "Lenovo SSD ThinkSystem M.2 VA 480GB SATA 6Gb 4XB7B07588",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "lenovo-ssd-thinksystem-2-5-5400-max-960gb-sata-4xb7a82290",
+   "category": "storage",
+   "name": "Lenovo SSD ThinkSystem 2.5 5400 MAX 960GB SATA 4XB7A82290",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "intel-ssd-750-series-400gb-ssdpedmw400g4x1",
+   "category": "storage",
+   "name": "Intel SSD 750 series 400GB SSDPEDMW400G4X1",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "fsp-twins-700w-redundant-fsp700-50rghbe1-red",
+   "category": "psu",
+   "name": "FSP Twins 700W Redundant FSP700-50RGHBE1 Red",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "fsp-250w-ipc-fsp250-50lc-48803",
+   "category": "psu",
+   "name": "FSP 250W IPC FSP250-50LC",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "nokia-110-198857",
+   "category": "phone",
+   "name": "Nokia 110",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "nokia-110-ta-1559-ds",
+   "category": "phone",
+   "name": "Nokia 110 TA-1559-DS",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "nokia-105-2023-ta-1546-ds",
+   "category": "phone",
+   "name": "Nokia 105 (2023) TA-1546-DS",
+   "state": "hide",
+   "reasons": [
+    "old"
+   ]
+  },
+  {
+   "id": "iiyama-19-prolite-tf1934mc-b7x-ips-capacitive-10-184581",
+   "category": "monitor",
+   "name": "iiyama 19\" ProLite TF1934MC-B7X IPS Capacitive 10",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "viewsonic-cde14-2c-50-4k-black",
+   "category": "monitor",
+   "name": "ViewSonic CDE14-2C 50\" 4K Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "iiyama-prolite-65-4k-ips-lh6565uhsb-b1",
+   "category": "monitor",
+   "name": "iiyama ProLite 65\" 4K IPS LH6565UHSB-B1",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "iiyama-prolite-lh5581uhsg-1ag-55-217586",
+   "category": "monitor",
+   "name": "iiyama ProLite LH5581UHSG-1AG 55\"",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "iiyama-prolite-50-4k-android-24-7-lh5065uhsb-b1ag",
+   "category": "monitor",
+   "name": "iiyama ProLite 50\" 4K Android 24/7 LH5065UHSB-B1AG",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "viewsonic-cde14-2c-55-4k-black-214337",
+   "category": "monitor",
+   "name": "ViewSonic CDE14-2C 55\" 4K Black #214337",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "grandstream-gwn7603-wi-fi-5-tgwgwn7603",
+   "category": "networking",
+   "name": "Grandstream GWN7603 Wi-Fi 5 TGWGWN7603",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "grandstream-ap-indoor-6-wi-fi-tgwgwn7604",
+   "category": "networking",
+   "name": "Grandstream AP INDOOR 6 Wi-Fi TGWGWN7604",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "ruckus-r550-wi-fi-6-indoor-access-point-clr901r550z200",
+   "category": "networking",
+   "name": "RUCKUS R550 Wi-Fi 6 Indoor Access Point CLR901R550Z200",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "grandstream-gwn7664e-wi-fi-6-ax6000-tgwgwn7664e-il",
+   "category": "networking",
+   "name": "Grandstream GWN7664E Wi-Fi 6 AX6000 TGWGWN7664E-IL",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "aruba-hpe-networking-ap-503-il-ap-r8m96a-216701",
+   "category": "networking",
+   "name": "Aruba HPE Networking AP-503-IL AP R8M96A",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "ruckus-r750-wi-fi-6-indoor-access-point-4x4-4-clr901r750z200",
+   "category": "networking",
+   "name": "RUCKUS R750 Wi-Fi 6 Indoor Access Point 4x4:4 CLR901R750Z200",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "ruckus-t350se-black",
+   "category": "networking",
+   "name": "RUCKUS T350SE Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "grandstream-gwn7660lr-black",
+   "category": "networking",
+   "name": "Grandstream GWN7660LR Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "aruba-hpe-networking-instant-on-ap32-s1t26a-167579",
+   "category": "networking",
+   "name": "Aruba HPE Networking Instant On AP32 S1T26A",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "aruba-hpe-networking-instant-on-ap22d-s1u79a-167577",
+   "category": "networking",
+   "name": "Aruba HPE Networking Instant On AP22D S1U79A",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "aruba-instant-on-ap25-il-4x4-wi-fi-6-r9b31a",
+   "category": "networking",
+   "name": "Aruba Instant On AP25 (IL) 4x4 Wi-Fi 6 R9B31A",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "aruba-ap-505-il-unified-ap-r2h26a-white",
+   "category": "networking",
+   "name": "Aruba AP-505 (IL) Unified AP R2H26A White",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "d-link-wirelessn-dwl-3600ap-76861",
+   "category": "networking",
+   "name": "D-Link WirelessN DWL-3600AP",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rutm56-5g-4g-black",
+   "category": "networking",
+   "name": "Teltonika RUTM56 5G 4G Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "fortinet-fortigate-40f-fg-40f-223620",
+   "category": "networking",
+   "name": "Fortinet FortiGate 40F FG-40F",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "fortinet-fortigate-30g-fg-30g-223619",
+   "category": "networking",
+   "name": "Fortinet FortiGate 30G FG-30G",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "cudy-ax3000-gigabit-voip-xpon-gp3000v-1-0-white",
+   "category": "networking",
+   "name": "Cudy AX3000 Gigabit VoIP xPON GP3000V 1.0 White",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-lte-poe-cirrut951poe-221383",
+   "category": "networking",
+   "name": "Teltonika LTE PoE CIRRUT951POE",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rutm09-black",
+   "category": "networking",
+   "name": "Teltonika RUTM09 Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rutx12-black",
+   "category": "networking",
+   "name": "Teltonika RUTX12 Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rutx12-lte-cat-6-black-cirrutx12",
+   "category": "networking",
+   "name": "Teltonika RUTX12 Black CIRRUTX12",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rutm52-dual-5g-router-217776",
+   "category": "networking",
+   "name": "Teltonika RUTM52 Dual 5G Router",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rutx50-5g-dual-sim-wi-fi-5-gigabit-vpn-cirrutx50",
+   "category": "networking",
+   "name": "Teltonika RUTX50 5G Dual SIM Wi-Fi 5 Gigabit VPN CIRRUTX50",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rutm30-5g-dual-sim-esim-wi-fi-5-gigabit-vpn-cirrutm30",
+   "category": "networking",
+   "name": "Teltonika RUTM30 5G Dual SIM eSIM Wi-Fi 5 Gigabit VPN CIRRUTM30",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rut901-lte-4-sim-cirrut901",
+   "category": "networking",
+   "name": "Teltonika RUT901 LTE 4 SIM CIRRUT901",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rut901",
+   "category": "networking",
+   "name": "Teltonika RUT901 LTE 4 SIM",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rutx11-lte-4-6-cat-300mbps-cirrutx11",
+   "category": "networking",
+   "name": "Teltonika RUTX11 LTE 4 6 CAT 300Mbps CIRRUTX11",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-otd140-lte-5-black",
+   "category": "networking",
+   "name": "Teltonika OTD140 LTE 5 Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-otd140-lte-cat-4-poe-dual-sim",
+   "category": "networking",
+   "name": "Teltonika OTD140 LTE 5",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rut906-lte-4-sim-cirrut906",
+   "category": "networking",
+   "name": "Teltonika RUT906 LTE 4 SIM CIRRUT906",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rut906-4g-gray",
+   "category": "networking",
+   "name": "Teltonika RUT906 LTE 4 SIM Gray",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rut206-lte-4-sim-cirrut206",
+   "category": "networking",
+   "name": "Teltonika RUT206 LTE 4 SIM CIRRUT206",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rut206-lte-black",
+   "category": "networking",
+   "name": "Teltonika RUT206 LTE 4 SIM Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rut200-lte-4-sim-cirrut200",
+   "category": "networking",
+   "name": "Teltonika RUT200 LTE 4 SIM CIRRUT200",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rut200-4g-black",
+   "category": "networking",
+   "name": "Teltonika RUT200 LTE 4 SIM Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-otd500-5g-black",
+   "category": "networking",
+   "name": "Teltonika OTD500 5G Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rut241-4g-black",
+   "category": "networking",
+   "name": "Teltonika RUT241 4G Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rut241-lte-esim-gray",
+   "category": "networking",
+   "name": "Teltonika RUT241 4G Gray",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "zte-zxhn-f6705e-gpon-wi-fi-7-black",
+   "category": "networking",
+   "name": "ZTE ZXHN F6705E GPON Wi-Fi 7 Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rutm51-5g-black",
+   "category": "networking",
+   "name": "Teltonika RUTM51 5G Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rut956-4g-gray",
+   "category": "networking",
+   "name": "Teltonika RUT956 4G Gray",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "d-link-dsr-500ac-eil-black",
+   "category": "networking",
+   "name": "D-Link DSR-500AC/EIL Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "corsair-icue-link-ls430-rgb-430-mm-222394",
+   "category": "accessories",
+   "name": "Corsair iCUE LINK LS430 RGB 430 mm (lighting kit)",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "corsair-icue-link-ls350-aurora-rgb-350-mm-222393",
+   "category": "accessories",
+   "name": "Corsair iCUE LINK LS350 Aurora RGB 350 mm (lighting kit)",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "corsair-6500-series-vertical-black",
+   "category": "accessories",
+   "name": "Corsair 6500 Series Vertical (graphics card mount) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "corsair-2500-series-vertical-black",
+   "category": "accessories",
+   "name": "Corsair 2500 Series Vertical (graphics card mount) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "corsair-argb-power-supply-cable-lighting-strips-222369",
+   "category": "accessories",
+   "name": "Corsair ARGB Power Supply Cable Lighting Strips (lighting kit)",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "havn-hs-420-vertical-gpu-mounting-bracket-white",
+   "category": "accessories",
+   "name": "HAVN HS 420 Vertical GPU Mounting Bracket (graphics card mount) White",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "havn-hs-420-vertical-gpu-mounting-bracket-black",
+   "category": "accessories",
+   "name": "HAVN HS 420 Vertical GPU Mounting Bracket (graphics card mount) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "thermal-grizzly-gpu-wireview-pro-ii-12v-2x6-wired-black",
+   "category": "accessories",
+   "name": "Thermal Grizzly GPU WireView Pro II 12V-2x6 Wired (power monitor) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "lian-li-lcd-o11-vision-m-9-2-white",
+   "category": "accessories",
+   "name": "Lian Li LCD O11 Vision-M 9.2\" (display) White",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "lian-li-lcd-o11-vision-m-9-2-black",
+   "category": "accessories",
+   "name": "Lian Li LCD O11 Vision-M 9.2\" (display) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "corsair-lcd-nautilus-rs-black",
+   "category": "accessories",
+   "name": "Corsair LCD NAUTILUS RS (display) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "corsair-lcd-nautilus-rs-white",
+   "category": "accessories",
+   "name": "Corsair LCD NAUTILUS RS (display) White",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "thermal-grizzly-wireview-pro-ii-gpu-12v-2x6-reversed-tft-ips-display-tg-wv-p2-h19r",
+   "category": "accessories",
+   "name": "Thermal Grizzly WireView Pro II GPU 12V-2x6 Reversed TFT-IPS Display (power monitor) TG-WV-P2-H19R",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "thermal-grizzly-wireview-pro-ii-gpu-12v-2x6-reversed-tft-ips-display-tg-wv-p2-h19r-w",
+   "category": "accessories",
+   "name": "Thermal Grizzly WireView Pro II GPU 12V-2x6 Reversed TFT-IPS Display (power monitor) TG-WV-P2-H19R-W",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "thermal-grizzly-wireview-pro-ii-gpu-12v-2x6-tg-wv-p2-h19n",
+   "category": "accessories",
+   "name": "Thermal Grizzly WireView Pro II GPU 12V-2x6 (power monitor) TG-WV-P2-H19N",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "thermal-grizzly-wireview-pro-ii-gpu-12v-2x6-tg-wv-p2-h19n-w",
+   "category": "accessories",
+   "name": "Thermal Grizzly WireView Pro II GPU 12V-2x6 (power monitor) TG-WV-P2-H19N-W",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "lian-li-8-8-ips-sm088w-white",
+   "category": "accessories",
+   "name": "Lian Li 8.8\" IPS SM088W (display) White",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "lian-li-8-8-ips-sm088x-black",
+   "category": "accessories",
+   "name": "Lian Li 8.8\" IPS SM088X (display) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "lian-li-lancool-207-white",
+   "category": "accessories",
+   "name": "Lian Li Lancool 207 (dust filter) White",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "lian-li-lancool-207-lan207-1x",
+   "category": "accessories",
+   "name": "Lian Li Lancool 207 (dust filter) LAN207-1X",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "lian-li-lancool-216-white",
+   "category": "accessories",
+   "name": "Lian Li Lancool 216 (dust filter) White",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "gold-touch-touch-ar-x-gold",
+   "category": "accessories",
+   "name": "Gold Touch Touch AR-X (floor stand) Gold",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "corsair-icue-link-ls430-aurora-rgb-430-cl-9011136-ww",
+   "category": "accessories",
+   "name": "Corsair iCUE LINK LS430 Aurora RGB 430 (lighting kit) CL-9011136-WW",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "corsair-icue-link-ls350-aurora-rgb-350-cl-9011135-ww",
+   "category": "accessories",
+   "name": "Corsair iCUE LINK LS350 Aurora RGB 350 (lighting kit) CL-9011135-WW",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "silverstone-ra02-black",
+   "category": "accessories",
+   "name": "SilverStone RA02 (mounting kit) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "silverstone-ff126-120mm-x4-kit-black",
+   "category": "accessories",
+   "name": "SilverStone FF126 120mm x4 Kit (dust filter) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "corsair-icue-elite-cpu-cooler-lcd-display-cw-9060056-ww",
+   "category": "accessories",
+   "name": "Corsair iCUE ELITE CPU Cooler LCD Display (display) CW-9060056-WW",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "antec-rtx-40-black",
+   "category": "accessories",
+   "name": "Antec RTX 40 (graphics card mount) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "lian-li-lancool-black",
+   "category": "accessories",
+   "name": "Lian Li Lancool (dust filter) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "corsair-icue-link-black",
+   "category": "accessories",
+   "name": "Corsair iCUE LINK (system hub) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "lian-li-o11d-evo-xl-white",
+   "category": "accessories",
+   "name": "Lian Li O11D EVO XL (graphics card mount) White",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "lian-li-push-pull-rad-fan-combo-black",
+   "category": "accessories",
+   "name": "Lian Li Push-Pull Rad/Fan Combo (mounting kit) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "antec-pcie4-vertical-bracket-white",
+   "category": "accessories",
+   "name": "Antec PCIE4 Vertical Bracket (graphics card mount) White",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "lian-li-usb-lancool-argb-white",
+   "category": "accessories",
+   "name": "Lian Li USB LANCOOL ARGB (port module) White",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "fractal-design-type-b-ssd-2-5-black",
+   "category": "accessories",
+   "name": "Fractal Design Type B SSD 2.5\" (drive mount) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "lian-li-o11d-evo-upright-gpu-kit-black",
+   "category": "accessories",
+   "name": "Lian Li O11D EVO Upright GPU Kit (graphics card mount) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "lian-li-o11d-evo-front-mesh-kit-black",
+   "category": "accessories",
+   "name": "Lian Li O11D EVO Front Mesh Kit (front panel) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "lian-li-o11d-evo-front-mesh-kit-white",
+   "category": "accessories",
+   "name": "Lian Li O11D EVO Front Mesh Kit (front panel) White",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "lian-li-o11d-evo-top-i-o-white",
+   "category": "accessories",
+   "name": "Lian Li O11D EVO Top I/O (port module) White",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "fractal-design-hdd-tray-kit-type-b-2pack-fd-a-tray-001",
+   "category": "accessories",
+   "name": "Fractal Design HDD Tray Kit Type-B 2pack (drive mount) FD-A-TRAY-001",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "istarusa-5-25-x2-3-5-x3-black",
+   "category": "accessories",
+   "name": "iStarUSA 5.25\"x2 3.5\"x3 (drive mount) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "corsair-cl-9011109-ww-white",
+   "category": "accessories",
+   "name": "Corsair CL-9011109-WW (lighting kit) White",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  },
+  {
+   "id": "ippon-premium-3-5-black",
+   "category": "accessories",
+   "name": "Ippon Premium 3.5\" (card reader) Black",
+   "state": "hide",
+   "reasons": [
+    "accessory"
+   ]
+  }
+ ]
+}
