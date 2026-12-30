@@ -19,19 +19,18 @@ const ready = async (page, url) => {
   await expect(page.locator("#app[aria-busy]")).toHaveCount(0);
 };
 const axe = async (page) => (await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations.map(({ id, nodes }) => ({ id, target: nodes.slice(0, 3).map((node) => `${node.target} ${node.any[0]?.message ?? ""}`) }));
-// Empty when the page fits its width; otherwise which elements stick out.
+// Empty when the page fits its width. Otherwise the kinds of element without which it would fit, outermost first.
 const overflow = (page) => page.evaluate(() => {
-  const { scrollWidth, clientWidth } = document.documentElement;
-  if (scrollWidth <= clientWidth) return [];
-  const out = [...document.querySelectorAll("body *")].map((node) => [node, node.getBoundingClientRect()]).filter(([, box]) => box.width && (box.right > clientWidth + 1 || box.left < -1));
-  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  while (walk.nextNode()) {
-    const range = document.createRange();
-    range.selectNodeContents(walk.currentNode);
-    const box = range.getBoundingClientRect();
-    if (box.width && !walk.currentNode.parentElement.closest(".sr") && (box.right > clientWidth + 1 || box.left < -1)) out.unshift([walk.currentNode.parentElement, box]);
-  }
-  return [`${scrollWidth} > ${clientWidth}`, ...out.slice(0, 8).map(([node, box]) => `${node.tagName}.${node.getAttribute("class")} ${Math.round(box.left)} to ${Math.round(box.right)}`)];
+  const root = document.documentElement;
+  if (root.scrollWidth <= root.clientWidth) return [];
+  const size = `${root.scrollWidth} > ${root.clientWidth}`;
+  const kinds = Map.groupBy(document.querySelectorAll("body *"), (node) => `${node.tagName}.${node.getAttribute("class") ?? ""}`);
+  return [size, ...[...kinds].filter(([, nodes]) => {
+    for (const node of nodes) node.setAttribute("hidden", "");
+    const fits = nodes.every((node) => getComputedStyle(node).display === "none") && root.scrollWidth <= root.clientWidth;
+    for (const node of nodes) node.removeAttribute("hidden");
+    return fits;
+  }).map(([kind]) => kind).slice(-10)];
 });
 
 test.beforeEach(async ({ page }, info) => {
@@ -68,7 +67,7 @@ for (const base of ["", "/en"]) for (const url of [...PAGES, ...(base ? [] : ["/
   expect(await overflow(page), "200% text").toEqual([]);
 });
 
-test("the language follows the visitor's choice", async ({ page }) => {
+test("the language follows the visitor's choice", async ({ page }, info) => {
   await ready(page, `/product/?id=${CPU}`);
   await page.locator("[data-lang-link], a[hreflang=en]").first().click();
   await expect(page).toHaveURL(`/en/product/?id=${CPU}`);
@@ -80,6 +79,8 @@ test("the language follows the visitor's choice", async ({ page }) => {
   await expect(page).toHaveURL("/");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "he");
+  // Safari reports the scripts of a page that the redirect left before they arrived.
+  info.problems = info.problems.filter((problem) => !/Importing a module script failed/.test(problem));
 });
 test("every offer leads to the shop's own product page, and never through us", async ({ page }) => {
   const hosts = JSON.parse(readFileSync(new URL("../../data/retailers.json", import.meta.url))).retailers.flatMap((shop) => shop.hosts);

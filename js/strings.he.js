@@ -16,14 +16,12 @@ export default {
   "nav.contact": "יצירת קשר",
   "nav.home": "עמוד הבית",
   "nav.iphone": "iPhone",
-  "nav.android": "Android",
   "nav.methodology": "איך אנחנו בודקים",
   "nav.privacy": "פרטיות",
   "nav.terms": "תנאי שימוש",
   "nav.accessibility": "הצהרת נגישות",
   "nav.footer": "קישורים נוספים",
   "nav.breadcrumb": "מיקום באתר",
-
   "theme.dark": "מצב כהה",
   "footer.note": "EZPC משווה מחירים ומפרטים ואינו מוכר מוצרים. המחיר, המשלוח והאחריות הם של החנות.",
   "footer.models": "שמות מוצרים וסימני מסחר שייכים לבעליהם.",
@@ -31,33 +29,20 @@ export default {
   "loading": "טוען…",
   "load.error": "לא הצלחנו לטעון את הנתונים.",
   "load.retry": "ניסיון נוסף",
-
   "search.label": "חיפוש מוצר",
   "search.placeholder": "דגם, יצרן או מק״ט",
   "search.submit": "חיפוש",
   "search.title": "תוצאות חיפוש",
-  "search.for": "תוצאות עבור",
-  "search.all": "כל התוצאות",
   "search.suggestions": "הצעות חיפוש",
   "search.empty.title": "לא מצאנו מוצר מתאים",
   "search.empty.text": "אפשר לנסות מספר דגם קצר יותר, או לעיין לפי קטגוריה.",
   "search.start": "אפשר לחפש לפי דגם, יצרן או מק״ט, בעברית או באנגלית.",
-
   "home.title": "לקנות חומרה בלי לנחש",
   "home.lead": "מחירים עם שעת בדיקה וקישור ישיר לחנות, מפרט ברור ובדיקת התאמה לכל הרכבה.",
   "home.build": "הרכבת מחשב",
-  "home.build.text": "בוחרים רכיבים ורואים מיד מה מתאים וכמה זה עולה.",
-
-  "home.upgrade": "שדרוג מחשב קיים",
-  "home.upgrade.text": "בודקים מה מתאים ללוח, לספק ולמארז שיש לך.",
-  "home.parts": "רכיבי מחשב",
-
   "home.guides": "לפני שקונים",
-
-
   "home.count": "{count} דגמים",
   "home.count.one": "דגם אחד",
-
   "cat.cpu": "מעבדים", "cat.cpu.one": "מעבד",
   "cat.gpu": "כרטיסי מסך", "cat.gpu.one": "כרטיס מסך",
   "cat.motherboard": "לוחות אם", "cat.motherboard.one": "לוח אם",
@@ -93,7 +78,6 @@ export default {
   "lead.iphone": "כל דגמי iPhone שמצאנו, עם ציון היבואן ליד ההצעה.",
   "lead.android": "Samsung, Xiaomi, Google ועוד, לפי נפח אחסון.",
   "components.lead": "שמונה סוגי רכיבים שמשתתפים בבדיקת ההתאמה.",
-
   "filter.title": "סינון",
   "filter.show": "סינון ומיון",
   "filter.search": "חיפוש בקטגוריה",
@@ -103,8 +87,6 @@ export default {
   "filter.min": "{label}, לפחות",
   "filter.max": "{label}, עד",
   "filter.any": "הכול",
-
-  "filter.priced": "רק במלאי",
   "filter.clear": "ניקוי הסינון",
   "filter.count": "{count} תוצאות",
   "filter.count.one": "תוצאה אחת",
@@ -120,9 +102,6 @@ export default {
   "page.next": "הבא",
   "page.previous": "הקודם",
   "page.status": "עמוד {page} מתוך {pages}",
-
-
-
   "card.save": "שמירה",
   "card.saved": "נשמר",
   "card.save.label": "{text}: {name}",
@@ -131,20 +110,15 @@ export default {
   "card.compare.label": "{text}: {name}",
   "card.add": "להרכבה",
   "card.add.label": "להרכבה: {name}",
-
   "list.saved": "{name} נשמר",
   "list.unsaved": "{name} הוסר מהשמורים",
   "list.compared": "{name} נוסף להשוואה",
   "list.uncompared": "{name} הוסר מההשוואה",
   "list.full": "אפשר להשוות עד 4 מוצרים. צריך להסיר אחד קודם.",
   "list.blocked": "הדפדפן חוסם שמירה, ולכן הבחירה לא נשמרה.",
-
   "price.none": "אין מחיר עדכני",
-
   "price.asOf": "נבדק {time}",
-
   "price.lowest": "הנמוך מבין {count} חנויות שנבדקו",
-
   "price.original": "במקור {amount}",
   "price.converted": "הומר לפי השער היציג של בנק ישראל מ־{date}. החיוב בפועל עשוי להיות שונה.",
   "price.was": "קודם {amount}, {date}",
@@ -161,7 +135,6 @@ export default {
   "cost.estimated": "הערכה",
   "cost.total": "סך העלויות הידועות",
   "cost.details": "פירוט העלות",
-
   "product.specs": "מפרט",
   "product.spec": "תכונה",
   "product.value": "ערך",
@@ -175,7 +148,6 @@ export default {
   "product.offers.links": "עמוד המוצר בחנויות, בלי מחיר שבדקנו:",
   "product.offers.one": "כרגע יש מחיר מחנות אחת, ולכן אי אפשר לדעת אם הוא הנמוך בשוק.",
   "product.offers.abroad": "חנות בחו״ל. ייתכנו מע״מ, מכס ודמי משלוח.",
-
   "product.variants": "גרסאות של הדגם",
   "product.mpn": "מק״ט יצרן",
   "product.maker": "עמוד היצרן",
@@ -190,9 +162,6 @@ export default {
   "product.missing.title": "המוצר לא נמצא",
   "product.missing.text": "ייתכן שהקישור ישן או שהמוצר הוסר מהקטלוג.",
   "product.history": "מחירים קודמים",
-  "product.history.none": "עדיין אין מחירים קודמים. נציג כאן רק מחירים שבדקנו בפועל.",
-
-
   "compare.title": "השוואת מוצרים",
   "compare.lead": "עד ארבעה מוצרים מאותה קטגוריה. שורות עם הבדלים מסומנות.",
   "compare.empty.title": "עוד לא נבחרו מוצרים להשוואה",
@@ -210,14 +179,12 @@ export default {
   "compare.share": "העתקת קישור להשוואה",
   "share.copied": "הקישור הועתק",
   "share.failed": "לא הצלחנו להעתיק. אפשר להעתיק את הכתובת מסרגל הדפדפן.",
-
   "saved.title": "מוצרים שמורים",
   "saved.lead": "הרשימה נשמרת בדפדפן הזה בלבד.",
   "saved.empty.title": "עוד לא נשמרו מוצרים",
   "saved.empty.text": "בכל כרטיס מוצר יש כפתור שמירה.",
   "saved.clear": "מחיקת הרשימה",
   "saved.browse": "לרכיבי מחשב",
-
   "builder.title": "הרכבת מחשב",
   "builder.lead": "בוחרים רכיבים. הבדיקה מתעדכנת אחרי כל בחירה.",
   "builder.parts": "רכיבים",
@@ -254,13 +221,11 @@ export default {
   "builder.share": "העתקת קישור להרכבה",
   "builder.share.note": "הקישור כולל את הרכיבים, בלי המחירים והתקציב.",
   "builder.clear": "התחלה מחדש",
-  "builder.clear.confirm": "למחוק את כל הבחירות?",
   "builder.undo": "ביטול",
   "builder.cleared": "ההרכבה נמחקה",
   "builder.loaded": "נטענה הרכבה מקישור",
   "builder.keepMine": "חזרה להרכבה הקודמת שלי",
   "builder.unknownPart": "רכיב אחד או יותר מהקישור כבר לא בקטלוג, ולכן לא נטען.",
-
   "builder.notChecked": "מה הבדיקה לא כוללת",
   "builder.notChecked.text": "גובה כרטיס המסך מול דופן המארז, מרווח לכבלים, רעש, ביצועים, ושיתוף נתיבים בין חיבורי M.2 ו־SATA.",
   "picker.title": "בחירת {part}",
@@ -268,14 +233,12 @@ export default {
   "picker.close": "סגירה",
   "picker.fit": "להציג רק רכיבים בלי התנגשות",
   "picker.conflict": "מתנגש: {reason}",
-  "picker.ok": "אין התנגשות ידועה",
   "picker.more": "מוצגים {shown} מתוך {count}. חיפוש יצמצם את הרשימה.",
   "picker.none": "לא נמצא רכיב מתאים.",
   "status.compatible": "מתאים",
   "status.incompatible": "לא מתאים",
   "status.unverified": "דורש אימות",
   "status.missing": "חסר נתון",
-
   "check.cpu-socket": "תושבת המעבד",
   "check.cpu-bios": "תמיכה וגרסת BIOS",
   "check.memory-type": "סוג הזיכרון",
@@ -343,7 +306,6 @@ export default {
   "action.psu": "לשקול ספק כוח חזק יותר.",
   "action.choose": "לבחור: {list}.",
   "action.open": "לאמת באתר היצרן: {list}.",
-
   "recommend.title": "עזרה בבחירה",
   "recommend.lead": "כותבים מה צריך, או ממלאים את השדות.",
   "recommend.text": "מה מחפשים?",
@@ -388,12 +350,8 @@ export default {
   "recommend.result": "ההצעה",
   "recommend.build": "הצעה להרכבה",
   "recommend.level": "ההצעה מתחילה מהשימוש שבחרת, ויורדת ברמה עד שהמחיר הכולל נכנס לתקציב. היא לא מבוססת על מבחני ביצועים.",
-  "recommend.lowered": "הורדנו רמה כדי להתקרב לתקציב.",
-
-  "recommend.budget.unverified": "המחיר הידוע {known}, אבל לא לכל הרכיבים יש מחיר עדכני.",
   "recommend.budget.within": "המחיר הכולל {known}. נשארו {left} מהתקציב.",
   "recommend.budget.over": "ההרכבה הזולה ביותר שמצאנו לשימוש הזה עולה {known}, מעל התקציב.",
-
   "recommend.open": "פתיחה בעמוד ההרכבה",
   "recommend.replaces": "הפתיחה תחליף את ההרכבה השמורה בדפדפן.",
   "recommend.none": "לא מצאנו בקטלוג הצעה שמתאימה לבחירות.",
@@ -403,7 +361,6 @@ export default {
   "recommend.picks.note": "הדירוג לפי מפרט היצרן בלבד. הוא לא מתחשב באיכות תמונה או בביקורות.",
   "recommend.all": "לכל {category}",
   "recommend.missing": "חסר עוד פרט: {list}.",
-
   "upgrade.title": "שדרוג מחשב קיים",
   "upgrade.lead": "מתארים את המחשב שיש, ומקבלים רכיבים שאפשר לחבר אליו.",
   "upgrade.what": "מה משדרגים",
@@ -431,49 +388,38 @@ export default {
   "upgrade.open": "צריך לבדוק: {list}",
   "upgrade.open.psu": "הספק ספק הכוח",
   "upgrade.open.length": "אורך הכרטיס",
-
   "guides.title": "מדריכים",
   "guides.lead": "הסברים קצרים לקנייה, להרכבה ולתקלות נפוצות.",
   "guides.updated": "עודכן {date}",
-
   "guides.videos": "סרטונים",
   "guides.novideos": "עדיין אין סרטונים. כאן יופיעו רק סרטונים מקוריים של EZPC, עם כתוביות ותמליל.",
-
   "cat.keyboards.one": "מקלדת או עכבר", "cat.headphones.one": "אוזניות",
   "lead.keyboards": "מקלדות, עכברים וערכות משולבות.",
   "lead.headphones": "אוזניות גיימינג, תוך־אוזן וקשת.",
-
   "price.seen": "נצפה ב־{date}",
   "price.seen.note": "המחיר נבדק לפני יותר מ־{hours} שעות וייתכן שהשתנה.",
   "price.shipping.unknown": "משלוח לא נבדק",
   "price.shipping.free": "משלוח חינם",
   "offer.warranty": "אחריות",
   "offer.condition": "מצב",
-  "offer.color": "צבע",
   "condition.new": "חדש", "condition.refurbished": "מחודש", "condition.used": "משומש", "condition.unknown": "לא צוין",
   "offer.unknown": "לא צוין",
   "product.source.store": "לפי החנות, {date}",
-
   "spec.curved": "קעור", "spec.portable": "מסך נייד", "spec.connection": "חיבור",
   "value.keyboard": "מקלדת", "value.mouse": "עכבר", "value.wireless": "אלחוטי", "value.wired": "חוטי",
-
   "method.retailers": "החנויות והגישה לנתונים",
   "method.retailer": "חנות", "method.state": "מצב", "method.needs": "מה חסר",
-  "access.approved": "מחוברת", "access.challenge": "ממתינה לאישור סורק", "access.blocked": "חוסמת גישה אוטומטית", "access.forbidden": "נדרש אישור בכתב", "access.no-source": "אין מקור עדכני", "access.needs-key": "נדרש מפתח",
-
+  "access.approved": "מחוברת", "access.blocked": "חוסמת גישה אוטומטית", "access.forbidden": "נדרש אישור בכתב", "access.no-source": "אין מקור עדכני", "access.needs-key": "נדרש מפתח",
   "notfound.title": "העמוד לא נמצא",
   "notfound.text": "ייתכן שהקישור ישן. אפשר לחפש מוצר או לחזור לעמוד הבית.",
   "moved.title": "העמוד עבר",
   "moved.text": "עמודי המוצר נמצאים עכשיו בכתובת חדשה.",
-  "moved.link": "למוצר",
-
   "unit.inch": "{value}\"", "unit.gram": "{value} גרם", "unit.kg": "{value} ק״ג", "unit.hours": "{value} שעות", "unit.mm": "{value} מ״מ",
   "value.true": "יש", "value.false": "אין", "value.none": "ללא חיבור נוסף",
   "value.air": "אוויר", "value.liquid": "נוזלי", "value.external": "חיצוני", "value.mini": "מיני", "value.all-in-one": "הכול־באחד",
   "value.nano-SIM + eSIM": "nano-SIM ו־eSIM", "value.eSIM only": "eSIM בלבד",
   "value.m2": "{count} חיבורים: {list}",
   "value.cpus": "{count} מהמעבדים שבקטלוג",
-
   "spec.atxSpec": "תקן ATX", "spec.basePowerW": "הספק בסיס", "spec.batteryMah": "סוללה", "spec.batteryWh": "סוללה", "spec.cameraMp": "מצלמה ראשית", "spec.capacityGb": "נפח", "spec.casLatency": "CAS Latency", "spec.cellular": "חיבור סלולרי", "spec.chip": "שבב", "spec.chipPowerW": "הספק השבב", "spec.chipset": "ערכת שבבים", "spec.colors": "צבעים", "spec.cores": "ליבות", "spec.cpu": "מעבד", "spec.cpuOptions": "אפשרויות מעבד", "spec.dimmSlots": "חריצי זיכרון", "spec.efficiency": "נצילות 80 PLUS", "spec.expansionSlots": "חריצי הרחבה", "spec.family": "סדרה", "spec.foldable": "מתקפל", "spec.formFactor": "גודל", "spec.gpuConnectors": "חיבורים לכרטיס מסך", "spec.gpuOptions": "כרטיס מסך", "spec.graphics": "גרפיקה", "spec.heightMm": "גובה", "spec.integratedGraphics": "גרפיקה מובנית", "spec.interface": "ממשק", "spec.kind": "סוג", "spec.lengthMm": "אורך", "spec.m2Size": "גודל M.2", "spec.m2Slots": "חיבורי M.2", "spec.maxCoolerHeightMm": "גובה קירור מרבי", "spec.maxGpuLengthMm": "אורך כרטיס מרבי", "spec.maxMemoryGb": "זיכרון מרבי", "spec.maxPowerW": "הספק מרבי", "spec.memoryType": "סוג זיכרון", "spec.modules": "מספר מודולים", "spec.motherboardFormFactors": "גודל לוח אם", "spec.opticalZoom": "עדשת טלה", "spec.os": "מערכת הפעלה", "spec.outerSizeIn": "מסך חיצוני", "spec.panel": "פאנל", "spec.pcieGen": "דור PCIe", "spec.placement": "התקנה", "spec.ports": "חיבורים", "spec.powerConnectors": "חיבורי חשמל", "spec.psuFormFactors": "גודל ספק כוח", "spec.radiatorMm": "רדיאטור", "spec.radiatorSizesMm": "גודל רדיאטור נתמך", "spec.ramGb": "זיכרון", "spec.ramOptionsGb": "אפשרויות זיכרון", "spec.ratedW": "כושר קירור", "spec.rearCameras": "מצלמות אחוריות", "spec.recommendedPsuW": "ספק כוח מומלץ", "spec.refreshHz": "קצב רענון מרבי", "spec.resolution": "רזולוציה", "spec.resolutionOptions": "אפשרויות מסך", "spec.sataPorts": "חיבורי SATA", "spec.sim": "SIM", "spec.sizeIn": "גודל מסך", "spec.slots": "עובי בחריצים", "spec.socket": "תושבת", "spec.sockets": "תושבות נתמכות", "spec.speedMtps": "מהירות", "spec.storageGb": "אחסון", "spec.storageOptionsGb": "אפשרויות אחסון", "spec.supportedCpus": "מעבדים נתמכים", "spec.supportedFamilies": "סדרות נתמכות", "spec.type": "סוג", "spec.usbCPowerW": "טעינה דרך USB-C", "spec.videoHours": "ניגון וידאו", "spec.vramGb": "זיכרון גרפי", "spec.vramType": "סוג זיכרון גרפי", "spec.wattageW": "הספק", "spec.weightG": "משקל", "spec.weightKg": "משקל", "spec.wifi": "Wi-Fi",
   "fact.cores": "{value} ליבות",
   "time.today": "היום, {time}",
@@ -482,19 +428,19 @@ export default {
   "lang.offer": "This page is also available in English.", "lang.offer.yes": "Read in English", "lang.offer.no": "Stay in Hebrew",
   "home.try": "לדוגמה", "home.facts.products": "{count} מוצרים עם מחיר שנבדק", "home.facts.stores": "{count} חנויות", "home.facts.checked": "בדיקה אחרונה: {time}", "home.facts.stale": "המחירים לא עודכנו ביממה האחרונה. ליד כל מחיר מופיע התאריך שבו נבדק.",
   "home.plan": "כמה רוצים להוציא על מחשב חדש?", "home.plan.text": "נרכיב הצעה מלאה ממוצרים שיש להם מחיר, ונסביר על מה התפשרנו.", "home.plan.submit": "להצעת הרכבה",
-  "home.categories": "מה מחפשים?", "home.from": "החל מ־{amount}", "home.more": "עוד קטגוריות",
+  "home.categories": "מה מחפשים?",
   "home.checked": "מחירים שנבדקו לאחרונה", "home.checked.note": "מוצר אחד מכל קטגוריה, לפי מספר החנויות והגרסאות. זה לא דירוג ולא מבצע.",
-  "home.across": "אותו מכשיר, שתי חנויות", "home.across.note": "אותו דגם ואותו נפח. שימו לב להבדל בין יבואן רשמי ליבוא מקביל.", "home.across.product": "דגם", "home.across.gap": "הפרש", "home.across.same": "אין הפרש",
+  "home.across": "אותו מכשיר, שתי חנויות", "home.across.note": "אותו דגם ואותו נפח. שימו לב להבדל בין יבואן רשמי ליבוא מקביל.", "home.across.gap": "הפרש", "home.across.same": "אין הפרש",
   "home.guides.all": "לכל המדריכים",
   "cat.networking.one": "ציוד רשת", "cat.accessories.one": "מאוורר",
   "lead.networking": "נתבים, מערכות Mesh, נקודות גישה ומתגים.", "lead.accessories": "מאווררים למארז, לפי גודל וצבע.",
   "filter.price": "מחיר, ₪", "filter.price.min": "ממחיר", "filter.price.max": "עד מחיר", "filter.active": "סינון פעיל", "filter.remove": "הסרת הסינון: {name}", "filter.verified": "מפרט שאומת מול היצרן",
   "stale.title": "המחירים בקטגוריה הזאת לא עודכנו ביממה האחרונה", "stale.text": "הבדיקה האחרונה הייתה ב־{time}. כדי לא להציג מחיר ישן כאילו הוא עדכני, המוצרים מוסתרים עד לבדיקה הבאה.", "stale.show": "להציג עם המחיר האחרון שנצפה", "stale.shown": "אלה המחירים האחרונים שנצפו, ולא מחירים עדכניים. התאריך מופיע ליד כל אחד.",
   "card.versions": "ועוד {count} גרסאות", "card.versions.one": "ועוד גרסה אחת", "card.buy": "לקנייה ב־{store}", "card.buy.label": "לקנייה ב־{store}: {name} (נפתח באתר החנות)", "card.view": "לפרטי המוצר",
-  "price.stores": "ב־{count} חנויות", "price.with": "{amount} כולל משלוח", "price.plus": "ועוד {amount} משלוח",
+  "price.stores": "ב־{count} חנויות", "price.plus": "ועוד {amount} משלוח",
   "importer.official": "יבואן רשמי", "importer.parallel": "יבוא מקביל",
-  "offer.store": "חנות", "offer.price": "מחיר", "offer.shipping": "משלוח", "offer.total": "סך הכול", "offer.stock": "מלאי", "offer.details": "אחריות ומצב", "offer.checked": "נבדק", "offer.go": "לחנות", "offer.version": "גרסה: {name}", "offer.months": "{count} חודשי אחריות", "offer.free": "חינם", "offer.more": "עוד {count} הצעות", "offer.pickup": "בחלק מהחנויות אפשר גם לאסוף.",
-  "offer.table": "השוואת חנויות", "offer.lowest": "הסכום הנמוך ביותר שנבדק",
+ "offer.price": "מחיר", "offer.shipping": "משלוח", "offer.total": "סך הכול", "offer.stock": "מלאי", "offer.checked": "נבדק", "offer.version": "גרסה: {name}", "offer.months": "{count} חודשי אחריות", "offer.free": "חינם",
+ "offer.lowest": "הסכום הנמוך ביותר שנבדק",
   "product.art": "איור סכמטי, לא תמונה של המוצר", "product.share": "שיתוף", "product.source.database": "מאגר OpenDB, {date}", "product.alternatives": "חלופות באותו אזור מחיר", "product.alternatives.note": "לפי מפרט ומחיר קרובים. לא דירוג.", "product.check": "התאמה להרכבה שלך", "product.check.none": "אפשר להוסיף את הרכיב להרכבה, ונבדוק אם הוא מתאים לשאר הרכיבים.", "product.check.ok": "לא נמצאה התנגשות עם {count} הרכיבים שכבר בחרת.", "product.check.bad": "מתנגש עם ההרכבה שלך: {reason}", "product.guide": "מדריך", "product.specs.none": "החנות לא פרסמה מפרט מפורט לדגם הזה.", "product.specs.store": "נתונים שמסומנים \"לפי החנות\" לא הושוו לאתר היצרן.",
   "search.only": "דגמים בלי מחיר עדכני ({count})", "search.only.note": "יש לנו מפרט, אבל לא מצאנו כרגע הצעה בחנות.",
   "picker.all": "לכלול דגמים בלי מחיר, למשל רכיב שכבר יש לי", "picker.sort": "מהזול ליקר",
@@ -514,4 +460,9 @@ export default {
   "spec.color": "צבע", "spec.wifiVersion": "Wi-Fi", "spec.sizeMm": "קוטר", "spec.radiatorMaxMm": "רדיאטור מרבי", "spec.maxMemoryHeightMm": "גובה זיכרון מרבי",
   "value.black": "שחור", "value.white": "לבן", "value.silver": "כסוף", "value.gray": "אפור", "value.blue": "כחול", "value.green": "ירוק", "value.pink": "ורוד", "value.red": "אדום", "value.purple": "סגול", "value.gold": "זהב", "value.orange": "כתום", "value.yellow": "צהוב", "value.brown": "חום", "value.beige": "בז׳",
   "value.set": "ערכה", "value.headset": "גיימינג", "value.in-ear": "תוך־אוזן", "value.over-ear": "קשת", "value.router": "נתב", "value.mesh": "Mesh", "value.access-point": "נקודת גישה", "value.switch": "מתג", "value.fan": "מאוורר", "value.integrated": "מובנית",
+  "access.challenge": "ממתינה לאישור סורק",
+  "home.build.text": "בוחרים רכיבים ורואים מיד מה מתאים וכמה זה עולה.",
+  "home.upgrade": "שדרוג מחשב קיים",
+  "home.upgrade.text": "בודקים מה מתאים ללוח, לספק ולמארז שיש לך.",
+  "home.parts": "רכיבי מחשב",
 };
