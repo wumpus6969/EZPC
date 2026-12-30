@@ -15,8 +15,12 @@ const links = await readJson("link-status", { schemaVersion: 1, offers: {} });
 const matcher = createMatcher(files, Object.values(prices.offers));
 const policy = await readJson("update-policy", { popularCategories: [], popularProducts: [] });
 
+// Makers in the catalogue, by category. A shop's product by any other maker is not guessed.
+const brands = Object.fromEntries(Object.entries(files).map(([category, file]) => [category, [...new Set(file.products.map((model) => model.manufacturer))]]));
+
 async function savedPages(folder) {
-  const manifest = JSON.parse(await readFile(join(folder, "manifest.json"), "utf8"));
+  const text = await readFile(join(folder, "manifest.json"), "utf8").catch(() => null);
+  const manifest = text ? JSON.parse(text) : (await readFile(join(folder, "log.jsonl"), "utf8")).trim().split("\n").map((line) => JSON.parse(line));
   return Promise.all(manifest.map(async (page) => ({ ...page, html: await readFile(join(folder, page.file), "utf8") })));
 }
 
@@ -26,11 +30,18 @@ function popularItems(retailerId) {
   return new Set(Object.values(prices.offers).filter((offer) => offer.retailerId === retailerId && (policy.popularProducts.includes(offer.productId) || policy.popularCategories.includes(category.get(offer.productId)))).map((offer) => offer.itemId));
 }
 
+// The same product rarely costs 40% less in one shop. Without a part number or barcode to prove it, a person checks.
+function far(match, record) {
+  if (["item", "gtin", "mpn"].includes(match.by)) return false;
+  const others = Object.values(prices.offers).filter((offer) => offer.productId === match.id && !offer.missingSince && offer.currency === record.currency).map((offer) => offer.price);
+  return others.length > 0 && (record.price < Math.min(...others) * 0.6 || record.price > Math.max(...others) * 1.6);
+}
+
 async function run(retailer) {
   const adapter = ADAPTERS[retailer.adapter];
   const startedAt = new Date().toISOString();
   const report = { lastAttempt: startedAt, result: "failed", mode: options.pages ? "saved-pages" : "live", scope: options.scope === "popular" ? "popular" : "full", discovered: 0, read: 0, published: 0, newProducts: 0, matched: 0, newFacts: 0, skipped: 0, held: [], rejected: [], failed: [], error: null };
-  const context = { discovered: 0, failed: report.failed, limit: options.limit ? Number(options.limit) : undefined, retailer, wanted: options.scope === "popular" ? popularItems(retailer.id) : null, known: new Set(Object.values(prices.offers).filter((offer) => offer.retailerId === retailer.id).map((offer) => offer.itemId)), categories: options.scope === "popular" ? policy.popularCategories : null, details: options.details ? Number(options.details) : undefined };
+  const context = { discovered: 0, failed: report.failed, limit: options.limit ? Number(options.limit) : undefined, retailer, wanted: options.scope === "popular" ? popularItems(retailer.id) : null, known: new Set(Object.values(prices.offers).filter((offer) => offer.retailerId === retailer.id).map((offer) => offer.itemId)), brands, categories: options.scope === "popular" ? policy.popularCategories : null, details: options.details ? Number(options.details) : undefined };
   const seen = new Set();
   const accept = (record) => {
     report.read += 1;
@@ -46,6 +57,7 @@ async function run(retailer) {
     else {
       const match = matcher.find(record, retailer.id);
       if (match?.ambiguous || match?.conflict) return report.held.push({ itemId: record.itemId, name: record.name, reason: match.conflict ? `matched by ${match.by} but ${match.conflict} differs` : `matches ${match.ambiguous.length} products` });
+      if (match && record.fullName && far(match, record)) return report.held.push({ itemId: record.itemId, name: record.name, reason: `matched by ${match.by} but the price is far from the other shops` });
       if (match) { productId = match.id; report.matched += 1; matcher.claim(match, record, retailer.id); report.newFacts += matcher.enrich(match.entry, record, retailer.id); }
       else if (record.matchOnly) return void (report.skipped += 1);
       else { productId = matcher.add(record, retailer.id).variant.id; report.newProducts += 1; }
@@ -60,7 +72,7 @@ async function run(retailer) {
     report.published += 1;
   };
   try {
-    if (options.pages) for (const record of adapter.savedRecords(await savedPages(options.pages))) accept(record);
+    if (options.pages) for (const record of adapter.savedRecords(await savedPages(options.pages), context)) accept(record);
     else for await (const record of adapter.records(context)) accept(record);
     // An empty answer is a broken scan, not an empty shop.
     if (!report.published) throw new Error("no valid offers were read");

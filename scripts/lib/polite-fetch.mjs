@@ -34,13 +34,25 @@ export async function openRetailer(host, { delayMs = 1500, timeoutMs = 30_000, f
       await sleep(delayMs * 2 ** attempt);
       return request(path, attempt + 1);
     }
-    if (response.status !== 200) throw new PageError(`${path}: HTTP ${response.status}`);
+    if (response.status !== 200) throw Object.assign(new PageError(`${path}: HTTP ${response.status}`), { status: response.status, location: response.headers?.get("location") });
     const body = await response.text();
     if (body.length > MAX_BYTES) throw new PageError(`${path}: page too large`);
     if (body.length < 60_000 && CHALLENGE.test(body)) throw new RefusedError(`${host} answered with a challenge page`);
     return body;
   }
-  const robots = robotsRules(parseRobots(await request("/robots.txt")), AGENT);
+  // RFC 9309 2.3.1: no robots.txt (404, 410) or an endless redirect means that nothing is restricted.
+  // Any other failure, a refusal included, stops the scan.
+  async function robotsText(path = "/robots.txt", hops = 0) {
+    try { return await request(path); } catch (error) {
+      if (error.status === 404 || error.status === 410) return "";
+      if (!error.location) throw error;
+      const target = new URL(error.location, origin + path);
+      if (hops >= 5) return "";
+      if (target.origin !== origin) throw error;
+      return robotsText(target.pathname + target.search, hops + 1);
+    }
+  }
+  const robots = robotsRules(parseRobots(await robotsText()), AGENT);
   delayMs = Math.max(delayMs, robots.delay * 1000);
   return {
     get requests() { return requests; },
