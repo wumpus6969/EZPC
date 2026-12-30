@@ -24,6 +24,13 @@ const overflow = (page) => page.evaluate(() => {
   const { scrollWidth, clientWidth } = document.documentElement;
   if (scrollWidth <= clientWidth) return [];
   const out = [...document.querySelectorAll("body *")].map((node) => [node, node.getBoundingClientRect()]).filter(([, box]) => box.width && (box.right > clientWidth + 1 || box.left < -1));
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const range = document.createRange();
+    range.selectNodeContents(walk.currentNode);
+    const box = range.getBoundingClientRect();
+    if (box.width && (box.right > clientWidth + 1 || box.left < -1)) out.unshift([walk.currentNode.parentElement, box]);
+  }
   return [`${scrollWidth} > ${clientWidth}`, ...out.slice(0, 8).map(([node, box]) => `${node.tagName}.${node.getAttribute("class")} ${Math.round(box.left)} to ${Math.round(box.right)}`)];
 });
 

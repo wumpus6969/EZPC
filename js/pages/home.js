@@ -31,7 +31,7 @@ export default async function home() {
     const amounts = offers.map(({ offer }) => offer.price.price);
     const gap = Math.max(...amounts) - Math.min(...amounts);
     return h("li", {},
-      h("h3", {}, ltr(product.name, "a", { href: productUrl(product.id) })),
+      h("h3", {}, ltr(product.name, "a", { href: productUrl(product.id, product.category) })),
       h("ul", {}, ...offers.slice(0, 3).map(({ offer }) => h("li", {}, h("span", {}, h("bdi", {}, storeName(offer.retailer)), offer.record.importer && h("small", {}, t(`importer.${offer.record.importer}`))), h("strong", {}, formatMoney(offer.price.price, offer.price.currency))))),
       h("p", { class: "gap" }, gap ? `${t("home.across.gap")}: ${formatMoney(gap, "ILS")}` : t("home.across.same")));
   }));

@@ -1,4 +1,5 @@
 // Loads only the files a page needs, once.
+import { CATEGORIES } from "./categories.js";
 import { unpackOffer } from "./shop-format.js";
 import { attachOffers, flatten } from "./store-core.js";
 
@@ -38,7 +39,11 @@ export const loadIndex = () => load("search-index");
 export const loadFeatures = () => optional("features", {});
 
 // Finds which categories a list of ids belongs to and loads those only. The full catalogue is read only when it is needed.
-export async function loadByIds(ids) {
+export async function loadByIds(ids, category) {
+  if (Object.hasOwn(CATEGORIES, category ?? "")) {
+    const store = await loadCategories([category]);
+    if (ids.every((id) => store.byId.has(id))) return { ...store, found: ids.map((id) => store.byId.get(id)) };
+  }
   const { items } = await loadIndex();
   const wanted = new Set(ids);
   const rows = items.filter((item) => wanted.has(item[0]));

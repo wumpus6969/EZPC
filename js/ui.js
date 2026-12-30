@@ -13,7 +13,8 @@ export const $ = (selector, root = document) => root.querySelector(selector);
 export const ltr = (text, tag = "span", props = {}) => h(tag, { dir: "ltr", lang: "en", ...props }, text);
 // A Hebrew value that starts with a Latin word still reads from the right.
 export const value = (text) => h("bdi", { dir: /[א-ת]/.test(text) ? "rtl" : null }, text);
-export const productUrl = (id) => path(`/product/?id=${encodeURIComponent(id)}`);
+// The category lets the page load one file less. The address works without it.
+export const productUrl = (id, category) => path(`/product/?id=${encodeURIComponent(id)}${category ? `&in=${category}` : ""}`);
 export const catName = (category) => t(`cat.${category}`);
 export const icon = (name, props = {}) => h("img", { src: `/assets/icons/${name}.svg`, alt: "", width: 40, height: 40, ...props });
 
@@ -109,12 +110,12 @@ export function card(product, rules, { heading = "h3", extra } = {}) {
     h("div", { class: `card-art art-${product.category}` }, art(product)),
     h("div", { class: "card-marks" }, saveButton(product), compareButton(product)),
     h("div", { class: "card-body" },
-      h(heading, { class: "card-title" }, ltr(product.name, "a", { href: productUrl(product.id) })),
+      h(heading, { class: "card-title" }, ltr(product.name, "a", { href: productUrl(product.id, product.category) })),
       specLine(product),
       product.versions > 1 && h("p", { class: "facts" }, plural("card.versions", product.versions - 1)),
       extra),
     priceBlock(product, rules),
-    h("div", { class: "card-actions" }, best ? buyLink(best.offer, product.name) : h("a", { class: "button", href: productUrl(product.id), "aria-label": `${t("card.view")}: ${product.name}` }, t("card.view")), addButton(product)));
+    h("div", { class: "card-actions" }, best ? buyLink(best.offer, product.name) : h("a", { class: "button", href: productUrl(product.id, product.category), "aria-label": `${t("card.view")}: ${product.name}` }, t("card.view")), addButton(product)));
 }
 
 export function sourceCell(spec) {

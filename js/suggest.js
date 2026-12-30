@@ -34,7 +34,7 @@ export function initSuggest() {
     if (input.value.trim() !== query) return;
     const found = search(entries, query, 6);
     if (!found.length) return close();
-    list.replaceChildren(...found.map((entry, index) => h("li", { id: `s-${index}`, role: "option", "aria-selected": "false", "data-href": productUrl(entry.id), onpointerdown: (event) => { event.preventDefault(); open(productUrl(entry.id)); } }, ltr(entry.name), h("span", {}, catName(entry.category)))));
+    list.replaceChildren(...found.map((entry, index) => h("li", { id: `s-${index}`, role: "option", "aria-selected": "false", "data-href": productUrl(entry.id, entry.category), onpointerdown: (event) => { event.preventDefault(); open(productUrl(entry.id, entry.category)); } }, ltr(entry.name), h("span", {}, catName(entry.category)))));
     list.hidden = false;
     active = -1;
     input.setAttribute("aria-expanded", "true");

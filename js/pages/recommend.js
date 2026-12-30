@@ -79,7 +79,7 @@ export default async function recommend(root) {
       h("ul", { class: "slots" }, ...BUILD_SLOTS.filter((slot) => answer.parts[slot]).map((slot) => {
         const product = answer.parts[slot];
         const best = owned[slot] ? null : bestOffer(product, rules);
-        return h("li", { class: "slot filled" }, h("div", { class: "slot-art" }, art(product)), h("div", { class: "slot-main" }, h("h3", {}, one(slot)), ltr(product.name, "a", { href: productUrl(product.id) }), best && buyLink(best.offer, product.name, { class: "text-link" })), h("div", { class: "slot-price" }, best ? priceBlock(product, rules) : h("span", { class: "muted" }, t("builder.owned"))));
+        return h("li", { class: "slot filled" }, h("div", { class: "slot-art" }, art(product)), h("div", { class: "slot-main" }, h("h3", {}, one(slot)), ltr(product.name, "a", { href: productUrl(product.id, product.category) }), best && buyLink(best.offer, product.name, { class: "text-link" })), h("div", { class: "slot-price" }, best ? priceBlock(product, rules) : h("span", { class: "muted" }, t("builder.owned"))));
       })),
       h("section", {}, h("h3", {}, t("recommend.tradeoffs")), h("ul", { class: "trade" }, ...answer.tradeoffs.map((item) => h("li", {}, trade(item)))), h("p", { class: "muted" }, t("recommend.level"))),
       (answer.cheaper || answer.stronger) && h("section", {}, h("h3", {}, t("recommend.alternatives")), h("div", { class: "options" }, option(answer.cheaper, "cheaper"), option(answer.stronger, "stronger"))),

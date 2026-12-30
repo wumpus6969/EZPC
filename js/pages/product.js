@@ -65,8 +65,9 @@ async function buildCheck(item) {
 }
 
 export default async function product(root, data) {
-  const id = new URLSearchParams(location.search).get("id") ?? "";
-  const { found: [item], products, rules, byId } = await loadByIds([id]);
+  const params = new URLSearchParams(location.search);
+  const id = params.get("id") ?? "";
+  const { found: [item], products, rules, byId } = await loadByIds([id], params.get("in"));
   if (!item) {
     document.title = `${t("product.missing.title")} | EZPC`;
     document.head.append(h("meta", { name: "robots", content: "noindex" }));
@@ -106,7 +107,7 @@ export default async function product(root, data) {
         h("div", { class: "buy-box" }, priceBlock(item, rules, { long: true }), best && buyLink(best.offer, item.name)),
         h("div", { class: "row" }, buildable && button(t("product.add"), () => addToBuild(item)), saveButton(item, { text: true }), compareButton(item, { text: true }), button(t("product.share"), () => copyLink(location.href))),
         current && current.id !== item.id && h("p", { class: "muted" }, t("product.replace", { name: current.name })),
-        versions.length > 1 && h("nav", { class: "versions", "aria-labelledby": "versions-title" }, h("h2", { id: "versions-title" }, t("product.variants")), h("ul", {}, ...versions.slice(0, VERSIONS).map((other) => h("li", {}, h("a", { href: productUrl(other.id), "aria-current": other.id === item.id ? "page" : null }, h("bdi", {}, other.label ?? other.name), h("span", {}, priceOf(other) === null ? t("price.none") : formatMoney(priceOf(other), "ILS"))))))))),
+        versions.length > 1 && h("nav", { class: "versions", "aria-labelledby": "versions-title" }, h("h2", { id: "versions-title" }, t("product.variants")), h("ul", {}, ...versions.slice(0, VERSIONS).map((other) => h("li", {}, h("a", { href: productUrl(other.id, other.category), "aria-current": other.id === item.id ? "page" : null }, h("bdi", {}, other.label ?? other.name), h("span", {}, priceOf(other) === null ? t("price.none") : formatMoney(priceOf(other), "ILS"))))))))),
     h("section", { class: "band", "aria-labelledby": "offers-title" },
       h("h2", { id: "offers-title" }, t("product.offers")),
       stores === 1 && h("p", { class: "muted" }, t("product.offers.one")),

@@ -99,7 +99,7 @@ export default async function builder(root) {
     const owned = build.owned.includes(slot);
     const priced = product && priceOf(product) !== null;
     return h("li", { class: product ? "slot filled" : "slot" }, h("div", { class: "slot-art" }, art(product ?? { category: slot, specs: {}, name: "" })),
-      h("div", { class: "slot-main" }, h("h3", {}, one(slot)), product ? [ltr(product.name, "a", { href: productUrl(product.id) }), specLine(product)] : slot === "gpu" ? h("p", { class: "muted" }, t("builder.optional")) : null),
+      h("div", { class: "slot-main" }, h("h3", {}, one(slot)), product ? [ltr(product.name, "a", { href: productUrl(product.id, product.category) }), specLine(product)] : slot === "gpu" ? h("p", { class: "muted" }, t("builder.optional")) : null),
       h("div", { class: "slot-actions" },
         product ? [button(t("builder.change"), () => openPicker(slot), { id: `change-${slot}`, "aria-label": t("builder.change.label", { part: one(slot) }) }), button(t("builder.remove"), () => { delete build.parts[slot]; delete build.prices[slot]; build.owned = build.owned.filter((item) => item !== slot); update(`#change-${slot}`); }, { "aria-label": t("builder.remove.label", { part: one(slot) }) })] : button(t("builder.choose", { part: one(slot) }), () => openPicker(slot), { id: `change-${slot}`, class: "button primary" })),
       product && h("div", { class: "slot-extra" },

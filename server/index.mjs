@@ -70,9 +70,10 @@ export function createApp(config, { assistant = null, advisor = null, budget = n
     if (pathname === "/admin" || pathname === "/admin/") {
       if (!config.adminPassword) return serveFile({ method: "GET", url: "/admin-off", headers: request.headers }, response);
       if (loginLimit.reached(addressOf(request))) return json(response, 429, { error: "too-many" });
-      const given = Buffer.from(request.headers.authorization?.replace(/^Basic /, "") ?? "", "base64").toString("utf8").replace(/^[^:]*:/, "");
-      if (!timingSafeEqual(await digest(given), await adminDigest)) {
-        if (request.headers.authorization) loginLimit(addressOf(request));
+      // Without a password there is nothing to compare, and the slow digest is not spent on it.
+      const given = request.headers.authorization && Buffer.from(request.headers.authorization.replace(/^Basic /, ""), "base64").toString("utf8").replace(/^[^:]*:/, "");
+      if (!given || !timingSafeEqual(await digest(given), await adminDigest)) {
+        if (given) loginLimit(addressOf(request));
         return json(response, 401, { error: "sign-in" }, { "www-authenticate": 'Basic realm="EZPC", charset="UTF-8"' });
       }
       response.writeHead(200, { ...SECURITY_HEADERS, "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" });
