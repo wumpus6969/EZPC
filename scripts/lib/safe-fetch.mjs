@@ -32,9 +32,9 @@ export function guardedLookup(hostname, options, callback, resolve = dnsLookup) 
   });
 }
 
-function send(url, { headers, timeoutMs, maxBytes }) {
+function send(url, { method, body, headers, timeoutMs, maxBytes }) {
   return new Promise((resolve, reject) => {
-    const request = httpsRequest(url, { headers, lookup: guardedLookup, signal: AbortSignal.timeout(timeoutMs) }, (response) => {
+    const request = httpsRequest(url, { method, headers: body ? { ...headers, "content-length": Buffer.byteLength(body) } : headers, lookup: guardedLookup, signal: AbortSignal.timeout(timeoutMs) }, (response) => {
       const chunks = [];
       let size = 0;
       response.on("data", (chunk) => {
@@ -46,19 +46,20 @@ function send(url, { headers, timeoutMs, maxBytes }) {
       response.on("error", reject);
     });
     request.on("error", reject);
-    request.end();
+    request.end(body);
   });
 }
 
-export async function safeFetch(input, { allowedHosts, contentTypes, headers = {}, timeoutMs = 15_000, maxBytes = 2_000_000, maxRedirects = 3, transport = send }) {
+export async function safeFetch(input, { allowedHosts, contentTypes, method = "GET", body, headers = {}, timeoutMs = 15_000, maxBytes = 2_000_000, maxRedirects = 3, transport = send }) {
   if (!allowedHosts?.length || !contentTypes?.length) throw new Error("allowedHosts and contentTypes are required");
   let url = safeHttpsUrl(input, allowedHosts);
   const origin = url && new URL(url).origin;
   for (let hop = 0; hop <= maxRedirects; hop += 1) {
     if (!url) throw new Error("Blocked URL");
     // Credentials in headers must not follow a redirect to another host.
-    const response = await transport(url, { headers: new URL(url).origin === origin ? headers : {}, timeoutMs, maxBytes });
+    const response = await transport(url, { method, body, headers: new URL(url).origin === origin ? headers : {}, timeoutMs, maxBytes });
     if ([301, 302, 303, 307, 308].includes(response.status)) {
+      if (method !== "GET") throw new Error("Unexpected redirect"); // A posted key is never sent on.
       const target = response.headers.location;
       url = target ? safeHttpsUrl(new URL(target, url).href, allowedHosts) : null;
       continue;

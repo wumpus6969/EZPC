@@ -31,21 +31,47 @@ const cpuModel = (text) => key(String(text).match(/(?:Ryzen|Core|Athlon|Pentium|
 const isDevice = (category) => category === "phone" || category === "tablet";
 // Two names are the same model when the same words remain after the maker and words that every product of the
 // kind has. The order of the words does not matter.
-const NOISE = new Set("ssd nvme m.2 m2 pcie sata iii gen gen3 gen4 gen5 3.0 4.0 5.0 2280 internal inch 2.5 edition monitor series cpu cooler case mid-tower tower atx micro-atx 80 plus 80+ fully modular geforce radeon nvidia amd intel wi-fi motherboard".split(" "));
+const NOISE = new Set("ssd nvme m.2 m2 pcie sata iii gen gen3 gen4 gen5 3.0 4.0 5.0 2280 internal inch 2.5 edition monitor series cpu cooler case mid-tower tower atx micro-atx 80 fully modular geforce radeon nvidia amd intel wi-fi motherboard".split(" "));
 const CODED = new Set(["monitor", "networking"]);
 // A laptop comes in an Intel and an AMD version, so there the word matters.
 const COMPUTER = new Set(["laptop", "desktop"]);
-const words = (category, brand, name) => name.toLowerCase().replace(/wi-fi/g, "wifi").replace(/(\d+)g\b/g, "$1gb").split(/[\s,()"]+/).filter((word) => word && word !== "-" && !(NOISE.has(word) && !(COMPUTER.has(category) && /^\W*(?:amd|intel)\W*$/.test(word))) && !brand.toLowerCase().split(" ").includes(word)).map(key).filter(Boolean).sort();
+// "+" and "Plus" are part of a model's name (Galaxy S26 and S26+ are two phones), except in "80 Plus".
+const words = (category, brand, name) => name.toLowerCase().replace(/\b80 ?(?:\+|plus\b)/g, " ").replace(/(?<=[a-z0-9])\+/g, " plus").replace(/wi-fi/g, "wifi").replace(/(\d+)g\b/g, "$1gb").split(/[\s,()"]+/).filter((word) => word && word !== "-" && !(NOISE.has(word) && !(COMPUTER.has(category) && /^\W*(?:amd|intel)\W*$/.test(word))) && !brand.toLowerCase().split(" ").includes(word)).map(key).filter(Boolean).sort();
 export const modelKey = (category, brand, name) => `${category}|${key(brand)}|${category === "cpu" ? cpuModel(name) : words(category, brand, name).join(" ") || key(name)}`;
-const codes = (name) => name.split(/[\s,()"]+/).filter((word) => word.length >= 6 && /\d/.test(word) && /[A-Z]/.test(word) && !/^\d+(?:Hz|GB|TB|mm|ms)$|^DDR|^Wi-?Fi|^[A-Z]{2}\d{4,5}$/i.test(word)).map(key);
-const partNumber = (brand, mpn) => key(/corsair/i.test(brand) ? String(mpn).replace(/-(?:NA|EU|UK|WW|AM)$/i, "") : mpn);
+const codes = (name) => name.split(/[\s,()"]+/).filter((word) => word.length >= 5 && /\d/.test(word) && /[A-Z]/.test(word) && !/^\d[\d.]*(?:Hz|[GT]b?|Gb(?:E|ps)|mm|ms|p|cm|mbps|W|K|nits?)$|^(?:DDR|HDR|VESA|USB|HDMI|DP|PCIe|RJ|LGA)-?\d|^\d+[x×]|^Wi-?Fi|^[A-Z]{2}\d{4,5}$/i.test(word)).map(key);
+// Shops write some part numbers without the maker's own prefix or with the market at the end.
+export const partNumber = (brand, mpn) => {
+  if (/corsair/i.test(brand)) return key(String(mpn).replace(/-(?:NA|EU|UK|WW|AM)$/i, ""));
+  if (/gigabyte/i.test(brand)) return key(String(mpn).replace(/^GV-/i, ""));
+  if (/cudy/i.test(brand)) return key(String(mpn).replace(/^Cudy /i, "").replace(/-IL$/i, ""));
+  return key(mpn);
+};
 const title = (word) => word.replace(/^./, (letter) => letter.toUpperCase());
+
+// Longer names of other shops: "Gigabyte Z790 EAGLE AX 1.2 ATX DDR5 WIFI 2.5GB Lan" is the Z790 EAGLE AX.
+// Every word of the catalogue model must be in the shop's name, and every other word must be a plain specification
+// from this list. A word that is not here (ICE, V2, MAX, PLUS, X3D …) may mean another model, so there is no match.
+const PLAIN = {
+  motherboard: /^(?:ddr[45]|matx|microatx|miniitx|eatx|lan|\d*gb(?:e|ps)?|bt\d*|bluetooth|pcie\d*|hdmi|dp|vga|usb\d*|typec|am[45]|lga\d+|1700|1851|for|socket|series|support|1[0-9]|rev\d*)$/,
+  case: /^(?:midtower|minitower|fulltower|mid|full|mini|matx|microatx|eatx|miniitx|\d+x\d*(?:mm)?|\d+x?argb|\d+mm|\d+|fans?|included?|incl|with|side|panel|glass|tempered|type|typec|usb\w*|c|view|270\w*|degrees|gaming|compact|computer|pc|and|front|x)$/,
+  cooler: /^(?:\d+mm|\d+x\d+(?:mm)?|\d+x?argb|fans?|pwm|\d+w|\d+|tdp|heatpipes?|heat|pipes?|for|liquid|aio|air|x|with|lga\d+|am[45]|and)$/,
+  psu: /^(?:\d+w|80\w*|gold|bronze|platinum|titanium|silver|white|standard|modular|fully|full|non|none|nonmodular|atx\d*|pcie\d*|psu|power|supply|range|gen\d*|eu|cable)$/,
+  gpu: /^(?:gddr\d\w?|\d+gb?|pcie\d*|hdmi\d*|dp\d*|\dx\w*|\dxdp|dlss\d*|bit|\d+bit|graphics|card|fans?|triple)$/,
+  storage: /^(?:\d+(?:gb|tb)|gen\d\w*|\d+mbs?|up|to|read|write|speed|35|25|sataiii|sata\d*|hdd|hard|drive|pcie\d*|40x4|nvme\w*|\d+rpm|cache)$/,
+  keyboards: /^(?:wireless|wired|mouse|keyboard|gaming|24ghz|bt|bluetooth|usb\w*|optical|sensor|\d+dpi|\d+k|hebrew|english|with|and|combo|set|ergonomic|buttons?|mechanical)$/,
+  headphones: /^(?:wireless|wired|gaming|headset|headphones?|earbuds|35mm|jack|bluetooth|bt|usb\w*|mic|microphone|with|pc|xbox|ps5|ps4|for|and|noise|cancell?ing|71|surround|sound|over|on|in|ear|tws)$/,
+  networking: /^(?:wifi\d?\w?|a[cx]\d+|be\d+|n300|gigabit|gb|lan|unmanaged|switch|router|ap|repeater|mesh|\d*ports?|ethernet|desktop|up|to|\d+mbps|dual|band|dualband|il|wireless|access|point|range|extender|and|metal)$/,
+};
+const WIFI = /^(?:wifi\w*|wf\w*|ax|ac)$/;
+// A fact that both sides state and that differs means another product, whatever the names say.
+const DECIDES = ["storageGb", "ramGb", "capacityGb", "vramGb", "chip", "chipset", "wattageW", "efficiency", "radiatorMm", "memoryType", "sizeIn", "refreshHz", "resolution"];
 
 // Finds the catalogue product of a shop record, or adds one. Kept as an index because a scan has thousands of records.
 export function createMatcher(files, offers = []) {
-  const index = { item: new Map(), gtin: new Map(), mpn: new Map(), model: new Map(), code: new Map(), variant: new Map(), ids: new Set() };
+  const index = { maker: new Map(), item: new Map(), gtin: new Map(), mpn: new Map(), model: new Map(), code: new Map(), variant: new Map(), ids: new Set() };
   const put = (map, name, value) => { if (name) (map.get(name) ?? map.set(name, []).get(name)).push(value); };
   const addModel = (category, model) => {
+    if (PLAIN[category]) put(index.maker, `${category}|${key(model.manufacturer)}`, { model, words: new Set(words(category, model.manufacturer, model.name)) });
     put(index.model, modelKey(category, model.manufacturer, model.name), model);
     if (CODED.has(category)) for (const code of codes(model.name)) put(index.code, `${category}|${key(model.manufacturer)}|${code}`, model);
   };
@@ -70,7 +96,9 @@ export function createMatcher(files, offers = []) {
     const exact = index.model.get(modelKey(category, brand, name));
     if (exact) return exact[0];
     const coded = CODED.has(category) ? [...new Set(codes(name).flatMap((code) => index.code.get(`${category}|${key(brand)}|${code}`) ?? []))] : [];
-    return coded.length === 1 ? coded[0] : null;
+    // MSI MAG 274QRFW X32 and 274QRFW E20 share a code, and the short word after it tells them apart.
+    const suffix = (text) => text.split(/[\s,()"]+/).filter((word) => /^[A-Z]{1,2}\d{1,3}$/.test(word)).sort().join();
+    return coded.length === 1 && (!suffix(name) || !suffix(coded[0].name) || suffix(name) === suffix(coded[0].name)) ? coded[0] : null;
   };
 
   // The same shop item, then barcode, then maker and part number. Then the exact model, where the model decides what
@@ -78,6 +106,39 @@ export function createMatcher(files, offers = []) {
   // yet. A similar name is never a match.
   // One shop does not sell the same thing under two item numbers, so a second item is another version.
   const separate = (entry, record, retailerId) => (!(entry.variant.mpn || entry.variant.gtin) || !(record.mpn || record.gtin)) && !sold.has(`${retailerId}|${entry.variant.id}`) && !(specOf(entry, "color") && record.specs.color && specOf(entry, "color") !== record.specs.color);
+  // 981-000475 and 981-000476: two numbers of one series are two products, even under one name.
+  const shape = (code) => code.toUpperCase().replace(/[A-Z]/g, "A").replace(/\d/g, "9");
+  const sibling = (a, b) => Boolean(a && b && a !== b && shape(a) === shape(b) && key(a).slice(0, 4) === key(b).slice(0, 4));
+  const differs = (entry, specs, names) => names.find((name) => specs[name] && specOf(entry, name) && String(specOf(entry, name)) !== String(specs[name]));
+  function byWords(record, retailerId) {
+    const { category, brand, specs } = record;
+    const text = (record.fullName ?? record.name).replace(/\b(?:rev\.? ?)?1\.\d\b/gi, " ");
+    const said = new Set(words(category, brand, text));
+    const wifi = [...said].filter((word) => WIFI.test(word));
+    const fits = (index.maker.get(`${category}|${key(brand)}`) ?? []).filter(({ words: own }) => {
+      if (![...own].some((word) => /\d/.test(word) && !PLAIN[category].test(word)) || ![...own].every((word) => said.has(word))) return false;
+      if (category === "motherboard" && wifi.length && ![...own].some((word) => WIFI.test(word))) return false;
+      return [...said].every((word) => own.has(word) || PLAIN[category].test(word) || (category === "motherboard" && WIFI.test(word)) || word === key(record.mpn) || word === record.gtin);
+    });
+    const most = Math.max(...fits.map((fit) => fit.words.size));
+    const models = fits.filter((fit) => fit.words.size === most);
+    // "PLUS" is dropped from names because of "80 PLUS"; elsewhere it is another model.
+    const plus = (name) => /(?<!80 ?)\bplus\b/i.test(name);
+    if (models.some(({ model }) => plus(model.name) !== plus(text))) return [];
+    if (category === "cooler" && models.some(({ model }) => /\b(?:intel|amd)\b/i.test(model.name))) return [];
+    const colour = specs.color;
+    return models.flatMap(({ model }) => model.variants.map((variant) => ({ category, model, variant }))).filter((entry, _, all) => {
+      const own = specOf(entry, "color");
+      // Without a colour in the name it is the usual black one, unless the catalogue has no choice of colours.
+      if (own && (colour ? own !== colour : own !== "black" && (all.length > 1 || own === "white"))) return false;
+      if (sibling(entry.variant.mpn, record.mpn)) return false;
+      return !differs(entry, specs, DECIDES) && !(specs.connection && specOf(entry, "connection") && specs.connection !== specOf(entry, "connection")) && !sold.has(`${retailerId}|${entry.variant.id}`);
+    });
+  }
+  // V2 and V3 are later versions with the same model name.
+  const revision = (...texts) => [...new Set(texts.join(" ").toUpperCase().match(/(?<![A-Z\d])V[2-9](?![\dA-Z.])/g))].sort().join();
+  // "Sony PULSE" is a family. For a shop that is read by names, a model without a number in its name is not enough.
+  const named = (record) => !record.fullName || /\d/.test(record.name);
   function find(record, retailerId) {
     const { category } = record;
     const own = (list) => (list ?? []).filter((entry) => entry.category === category);
@@ -87,14 +148,16 @@ export function createMatcher(files, offers = []) {
       ["item", own(index.item.get(`${retailerId}|${record.itemId}`))],
       ["gtin", record.gtin ? own(index.gtin.get(`${category}|${record.gtin}`)) : []],
       ["mpn", record.mpn ? own(index.mpn.get(`${category}|${key(record.brand)}|${partNumber(record.brand, record.mpn)}`)) : []],
+      ["part number in the name", !record.gtin && !record.mpn ? own((record.codes ?? []).flatMap((code) => index.mpn.get(`${category}|${key(record.brand)}|${partNumber(record.brand, code)}`) ?? [])) : []],
       ["model and memory", isDevice(category) && record.specs.storageGb ? whole.filter((entry) => specOf(entry, "storageGb") === record.specs.storageGb && (!record.specs.ramGb || !specOf(entry, "ramGb") || specOf(entry, "ramGb") === record.specs.ramGb)) : []],
-      ["model", category === "cpu" ? whole.slice(0, 1) : !isDevice(category) && whole.length === 1 && separate(whole[0], record, retailerId) ? whole : []],
+      ["model", category === "cpu" ? whole.slice(0, 1) : !isDevice(category) && whole.length === 1 && separate(whole[0], record, retailerId) && named(record) && !differs(whole[0], record.specs, DECIDES) ? whole : []],
+      ["model words", record.fullName && PLAIN[category] ? byWords(record, retailerId) : []],
     ];
     for (const [by, found] of steps) {
       const unique = [...new Map(found.map((entry) => [entry.variant.id, entry])).values()];
       if (unique.length > 1) return { by, ambiguous: unique.map((entry) => entry.variant.id) };
       if (unique.length === 1) {
-        const conflict = ["storageGb", "ramGb", "capacityGb", "vramGb"].find((name) => record.specs[name] && specOf(unique[0], name) && specOf(unique[0], name) !== record.specs[name]);
+        const conflict = differs(unique[0], record.specs, ["storageGb", "ramGb", "capacityGb", "vramGb"]) ?? (["item", "gtin"].includes(by) || revision(record.fullName ?? record.name, record.mpn) === revision(unique[0].model.name, unique[0].variant.label, unique[0].variant.mpn) ? undefined : "version");
         return conflict ? { by, conflict } : { by, entry: unique[0], id: unique[0].variant.id };
       }
     }
@@ -157,6 +220,8 @@ export const toPrice = (record, retailerId, productId) => ({
   offerId: `${retailerId}-${record.itemId}`, productId, retailerId, itemId: record.itemId, url: record.url,
   price: record.price, currency: record.currency, vatIncluded: record.vatIncluded, availability: record.availability, condition: record.condition,
   shipping: record.shipping, warranty: warranty(record.warranty), importer: record.importer, variant: record.label,
+  // Only a shop abroad or a marketplace states these.
+  ...Object.fromEntries(["trackedUrl", "seller", "usedFrom", "shipsToIsrael"].filter((name) => record[name] != null).map((name) => [name, record[name]])),
   fetchedAt: record.fetchedAt, source: { retailerId, method: record.method },
 });
 
@@ -179,3 +244,6 @@ export function appendHistory(history, record) {
   const last = points.at(-1);
   if (!last || last.price !== record.price || last.currency !== record.currency) points.push({ at: record.fetchedAt, price: record.price, currency: record.currency });
 }
+
+// Tells a broken link from a broken shop.
+export const shopWide = ({ open, bad }) => bad >= 5 && bad > open;

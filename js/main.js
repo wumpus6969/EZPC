@@ -1,5 +1,6 @@
 // Starts the parts every page shares, then the page's own script.
 import { onListChange, readList } from "./saved.js";
+import { initMenu } from "./menu.js";
 import { initSuggest } from "./suggest.js";
 import { LANG, t } from "./i18n.js";
 import { h } from "./dom.js";
@@ -34,13 +35,7 @@ if (!chosen && wanted && (wanted === "iw" ? "he" : wanted) !== LANG) {
   document.body.append(bar);
 }
 
-const menu = $("#menu");
-menu.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape" || !menu.open) return;
-  menu.open = false;
-  $("summary", menu).focus();
-});
-document.addEventListener("click", (event) => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+initMenu();
 
 const paintCounts = () => {
   for (const name of ["compare", "saved"]) {

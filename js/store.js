@@ -36,6 +36,7 @@ export async function loadHome() {
 }
 
 export const loadIndex = () => load("search-index");
+export const loadModels = () => optional("models-3d", { models: {} });
 export const loadFeatures = () => optional("features", {});
 
 // Finds which categories a list of ids belongs to and loads those only. The full catalogue is read only when it is needed.

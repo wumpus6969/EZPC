@@ -40,3 +40,8 @@ test("products without a price come last when sorting by price", () => {
   assert.deepEqual(sortProducts(list, "price-desc", CATEGORIES.cpu, (item) => price[item.id] ?? null).map((item) => item.id), ["b", "c", "a"]);
 });
 test("every published specification can be shown", () => { for (const product of store.products) for (const [key, spec] of Object.entries(product.specs)) assert.ok(formatSpec(key, spec.value), `${product.id} ${key}`); });
+test("an exact model comes before its stronger relatives, and more shops break a tie", () => {
+  const entries = [["Gigabyte GeForce RTX 5070 Ti AERO", 6], ["MSI GeForce RTX 5070 Shadow", 1], ["Palit GeForce RTX 5070 Infinity", 4]].map(([text, shops]) => ({ text, category: "gpu", shops }));
+  assert.deepEqual(search(entries, "rtx 5070").map((entry) => entry.shops), [4, 1, 6]);
+  assert.equal(search(entries, "rtx 5070 ti")[0].shops, 6);
+});

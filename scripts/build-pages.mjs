@@ -39,13 +39,19 @@ const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 's
 
 const searchForm = (extra = "") => `<form class="find${extra}" action="${path("/search/")}" method="get" role="search"><label class="sr" for="q">${t("search.label")}</label><input id="q" name="q" type="search" placeholder="${esc(t("search.placeholder"))}" autocomplete="off" maxlength="80" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list"><button type="submit">${svg('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>')}<span>${t("search.submit")}</span></button><ul id="suggestions" role="listbox" aria-label="${t("search.suggestions")}" hidden></ul></form>`;
 
+// The menu is a modal dialog: the browser keeps it above the page, anchored to the screen and with the focus inside.
+const drawer = (address) => {
+  const group = (key, items) => `<details name="menu"${items.some(([href]) => href === address) ? " open" : ""}><summary>${t(`nav.${key}`)}${svg('<path d="m6 9 6 6 6-6"/>')}</summary><ul>${li(items.map(([href, text]) => a(href, text, href === address ? ' aria-current="page"' : "")))}</ul></details>`;
+  const of = (name) => inGroup(name).map((item) => [CATEGORIES[item].path, t(`cat.${item}`)]);
+  return `<dialog id="menu" aria-labelledby="menu-title"><div class="menu-head"><h2 id="menu-title">${t("nav.menu")}</h2><button type="button" class="menu-close" aria-label="${t("nav.menu.close")}">${svg('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>
+<nav class="menu-body" aria-label="${t("nav.main")}"><ul class="menu-main">${li([a("/recommend/", t("nav.recommend")), a("/builder/", t("nav.builder")), a("/upgrade/", t("nav.upgrade"))])}</ul>
+${group("devices", [["/phones/", t("cat.phone")], ["/phones/iphone/", t("view.iphone")], ["/phones/android/", t("view.android")], ...of("devices").slice(1)])}
+${group("components", [["/components/", t("nav.components.all")], ...of("parts")])}
+${group("extras", of("extras"))}
+<ul class="menu-main">${li([a("/compare/", t("nav.compare")), a("/saved/", t("nav.saved")), a("/guides/", t("nav.guides")), a("/contact/", t("nav.contact")), a("/accessibility/", t("nav.accessibility"))])}</ul></nav></dialog>`;
+};
 const header = (address, isHome) => `<header class="top"><div class="top-in">
-<details id="menu"><summary>${svg('<path d="M4 7h16M4 12h16M4 17h16"/>')}<span>${t("nav.menu")}</span></summary><nav class="menu-panel" aria-label="${t("nav.main")}"><div class="menu-in">
-<div><h2>${t("nav.components")}</h2><ul>${li(cats("parts"))}</ul></div>
-<div><h2>${t("nav.devices")}</h2><ul>${li([a("/phones/", t("cat.phone")), a("/phones/iphone/", t("view.iphone")), a("/phones/android/", t("view.android")), ...cats("devices").slice(1)])}</ul></div>
-<div><h2>${t("nav.extras")}</h2><ul>${li(cats("extras"))}</ul></div>
-<div><h2>${t("nav.tools")}</h2><ul>${li([a("/builder/", t("nav.builder")), a("/recommend/", t("nav.recommend")), a("/upgrade/", t("nav.upgrade")), a("/guides/", t("nav.guides"))])}</ul></div>
-</div></nav></details>
+<button type="button" id="menu-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">${svg('<path d="M4 7h16M4 12h16M4 17h16"/>')}<span>${t("nav.menu")}</span></button>
 <a class="brand" href="${path("/")}" aria-label="EZPC, ${t("nav.home")}"><bdi>EZ<b>PC</b></bdi></a>
 ${isHome ? '<span class="find-space"></span>' : searchForm()}
 <div class="tools">
@@ -54,8 +60,9 @@ ${isHome ? '<span class="find-space"></span>' : searchForm()}
 <a id="lang" href="${LANGS[other()].base}${address}" lang="${other()}" hreflang="${other()}" aria-label="${t("lang.switch.label")}">${t("lang.switch")}</a>
 <button type="button" id="theme" aria-pressed="false" aria-label="${t("theme.dark")}">${svg('<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>')}</button>
 </div></div>
-<nav class="quick" aria-label="${t("nav.categories")}"><ul>${li([a("/components/", t("nav.components")), ...["phone", "laptop", "desktop", "monitor"].filter((name) => names.includes(name)).map((name) => a(CATEGORIES[name].path, t(`cat.${name}`))), a("/builder/", t("nav.builder")), a("/recommend/", t("nav.recommend")), a("/guides/", t("nav.guides"))])}</ul></nav></header>`;
-const footer = () => `<footer class="foot"><div class="foot-in"><p class="brand"><bdi>EZ<b>PC</b></bdi></p><nav aria-label="${t("nav.footer")}"><ul>${li([a("/guides/", t("nav.guides")), a("/methodology/", t("nav.methodology")), a("/contact/", t("nav.contact")), a("/accessibility/", t("nav.accessibility")), a("/privacy/", t("nav.privacy")), a("/terms/", t("nav.terms"))])}</ul></nav><p>${t("footer.note")} ${t("footer.models")}</p></div></footer>`;
+<nav class="quick" aria-label="${t("nav.categories")}"><ul>${li([a("/components/", t("nav.components")), ...["phone", "laptop", "desktop", "monitor"].filter((name) => names.includes(name)).map((name) => a(CATEGORIES[name].path, t(`cat.${name}`))), a("/builder/", t("nav.builder")), a("/recommend/", t("nav.recommend")), a("/guides/", t("nav.guides"))])}</ul></nav></header>
+${drawer(address)}`;
+const footer = () => `<footer class="foot"><div class="foot-in"><p class="brand"><bdi>EZ<b>PC</b></bdi></p><nav aria-label="${t("nav.categories.all")}"><ul>${li([...cats("devices"), ...cats("parts"), ...cats("extras")])}</ul></nav><nav aria-label="${t("nav.footer")}"><ul>${li([a("/guides/", t("nav.guides")), a("/methodology/", t("nav.methodology")), a("/contact/", t("nav.contact")), a("/accessibility/", t("nav.accessibility")), a("/privacy/", t("nav.privacy")), a("/terms/", t("nav.terms"))])}</ul></nav><p>${t("footer.note")} ${t("footer.models")}</p></div></footer>`;
 
 const FONTS = { he: ["hebrew-400", "hebrew-600"], en: ["latin-400", "latin-600"] };
 function page({ path: address, title, description, lead, crumbs = [], view, data = {}, body = "", app = false, heading = true, noindex = false, canonical = true, single = false }) {
@@ -67,7 +74,7 @@ function page({ path: address, title, description, lead, crumbs = [], view, data
 <html lang="${LANG}" dir="${DIR}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0a1230">
@@ -112,8 +119,9 @@ const homeBody = (guides) => `<div class="hero"><div class="hero-in"><div class=
 <section class="home-block" aria-labelledby="h-categories"><h2 id="h-categories">${t("home.categories")}</h2>${tiles([...inGroup("devices"), ...inGroup("parts"), ...inGroup("extras")], ["phone", "laptop"])}</section>
 <section class="plan" aria-labelledby="h-plan"><div><h2 id="h-plan">${t("home.plan")}</h2><p>${t("home.plan.text")}</p></div>
 <form data-plan action="${path("/recommend/")}" method="get"><input type="hidden" name="type" value="pc"><div class="field"><label for="plan-budget">${t("recommend.budget")}</label><input id="plan-budget" name="budget" type="number" inputmode="numeric" min="1000" max="999999" step="100" value="5000" required></div><div class="field"><label for="plan-use">${t("recommend.use")}</label><select id="plan-use" name="use">${options(["gaming", "office", "study", "content", "workstation"], "recommend.use")}</select></div><div class="field"><label for="plan-resolution">${t("recommend.resolution")}</label><select id="plan-resolution" name="resolution">${options(["1080p", "1440p", "4k"], "recommend.resolution")}</select></div><button class="button primary" type="submit">${t("home.plan.submit")}</button></form></section>
-<section class="home-block" id="picks-block" aria-labelledby="h-picks" hidden><h2 id="h-picks">${t("home.checked")}</h2><p class="muted">${t("home.checked.note")}</p><div class="rail" id="picks" tabindex="0" role="group" aria-labelledby="h-picks"></div></section>
 <section class="home-block" id="across-block" aria-labelledby="h-across" hidden><h2 id="h-across">${t("home.across")}</h2><p class="muted">${t("home.across.note")}</p><ul class="across" id="across"></ul></section>
+<section class="home-block" id="picks-block" aria-labelledby="h-picks" hidden><h2 id="h-picks">${t("home.checked")}</h2><p class="muted">${t("home.checked.note")}</p><div class="rail" id="picks" tabindex="0" role="group" aria-labelledby="h-picks"></div></section>
+<section class="home-block" id="shops-block" aria-labelledby="h-shops" hidden><h2 id="h-shops">${t("home.shops")}</h2><p class="muted">${t("home.shops.note")}</p><ul class="shops" id="shops"></ul></section>
 <section class="duo">${["build", "upgrade"].map((key) => `<a class="duo-${key}" href="${path(key === "build" ? "/builder/" : "/upgrade/")}"><strong>${t(`home.${key}`)}</strong><span>${t(`home.${key}.text`)}</span>${sketch(key === "build" ? "motherboard" : "gpu")}</a>`).join("")}</section>
 <section class="home-block" aria-labelledby="h-guides"><h2 id="h-guides">${t("home.guides")}</h2><ul class="editorial">${["importer", "common-mistakes", "monitor", "power-supply"].map((slug) => guideItem(guides.find((guide) => guide.slug === slug))).join("")}</ul><p>${a("/guides/", t("home.guides.all"))}</p></section><div id="app" data-short hidden></div>`;
 
@@ -161,7 +169,7 @@ const extra = (product) => {
   const words = [product.mpn, product.gtin, product.category === "monitor" && value("sizeIn"), product.category === "monitor" && value("refreshHz") && `${value("refreshHz")}hz`, product.category === "monitor" && resolution, value("chip"), value("socket"), value("kind"), value("memoryType"), product.category === "memory" && value("capacityGb") && `${value("capacityGb")}gb`, value("color"), product.category === "phone" && "smartphone"];
   return words.filter((word) => word && !product.name.toLowerCase().includes(String(word).toLowerCase())).join(" ");
 };
-files.set("data/search-index.json", `${JSON.stringify({ items: products.map((product) => [product.id, product.category, product.name, product.manufacturer, extra(product), onSale.has(product.id) ? 1 : 0]) }).replace(/\],\[/g, "],\n[")}\n`);
+files.set("data/search-index.json", `${JSON.stringify({ items: products.map((product) => [product.id, product.category, product.name, product.manufacturer, extra(product), onSale.has(product.id) ? new Set(product.offers.filter((offer) => offer.record && !offer.record.missingSince && offer.record.availability !== "out-of-stock").map((offer) => offer.retailerId)).size || 1 : 0]) }).replace(/\],\[/g, "],\n[")}\n`);
 for (const [category, file] of Object.entries(shop)) files.set(`data/shop/${category}.json`, shopText(file));
 files.set("data/home.json", `${JSON.stringify(home)}\n`);
 files.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${addresses.map((address) => `<url><loc>${SITE}${address}</loc></url>`).join("\n")}\n</urlset>\n`);

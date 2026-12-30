@@ -11,6 +11,8 @@ function resolveSpecs(raw, sources) {
   }));
 }
 
+const plainCode = (text) => String(text ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
 // file: the content of data/catalog/<category>.json
 export function flatten(file) {
   return file.products.flatMap((model) => model.variants.map((variant) => {
@@ -23,6 +25,8 @@ export function flatten(file) {
       modelName: model.name,
       label,
       name: label ? `${model.name} ${label}` : model.name,
+      // What a person reads. A part number that serves as the version's label is shown on its own line instead.
+      title: label && !(variant.mpn && plainCode(variant.mpn).endsWith(plainCode(label))) ? `${model.name} ${label}` : model.name,
       mpn: variant.mpn ?? null,
       gtin: variant.gtin ?? null,
       mpnSource: safeHttpsUrl(variant.mpnSource),
@@ -46,7 +50,7 @@ export function attachOffers(products, { retailers, prices, rules, now = Date.no
       if (!url) return null;
       const record = prices.offers?.[offer.id];
       const own = record?.productId === product.id ? record : null;
-      return { ...offer, url, retailer, record: own, price: priceState(own, { freshnessHours: rules.freshnessHours, now }) };
+      return { ...offer, url, retailer, record: own, price: priceState(own, { freshnessHours: rules.freshnessHours, now, expires: retailer.cacheOnly }) };
     }).filter(Boolean),
   }));
 }

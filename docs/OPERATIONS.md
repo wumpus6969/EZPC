@@ -18,7 +18,7 @@ There are two ways to run it. Use one, not both, so that a shop is not read twic
 - **On the server** (recommended): `EZPC_UPDATES=1`, see [HOSTING.md](HOSTING.md).
 - **On GitHub:** `.github/workflows/update-data.yml`. The job that reads shops cannot write to the repository. A second job checks the data, builds the pages and commits. Every update adds about half a megabyte to the history, so this suits the first weeks only. It has not run yet.
 
-To start the GitHub job, set the repository variable `EZPC_PRICES_ENABLED` to `true`. This lets the job commit `data/` and generated pages to `main` without a review. If `main` is protected, allow the job in the branch rule. To stop it, delete the variable.
+To start the GitHub job, set the repository variable `EZPC_PRICES_ENABLED` to `true`. This lets the job commit `data/` and generated pages to `main` without a review. If `main` is protected, allow the job in the branch rule. To stop it, delete the variable. After its commit the job asks GitHub Pages for a new build, because a push made with the workflow token does not start one. This was not tried yet: after the first run, check that `data/status.json` on the site has the new time.
 
 | Exit code | Meaning |
 | --- | --- |

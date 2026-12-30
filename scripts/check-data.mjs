@@ -21,6 +21,7 @@ let total = 0;
 
 for (const retailer of retailers) {
   if (retailer.enabled && (!["approved", "open"].includes(retailer.access.status) || !retailer.access.evidence || !retailer.adapter)) fail(retailer.id, "enabled without recorded access and an adapter");
+  if (retailer.cacheOnly && Object.values(prices.offers).some((offer) => offer.retailerId === retailer.id)) fail(retailer.id, "its prices may not be stored in the repository");
   if (!retailer.hosts.length || !day(retailer.access.checkedOn)) fail(retailer.id, "hosts or check date");
 }
 for (const [category, file] of Object.entries(files)) {

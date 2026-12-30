@@ -10,6 +10,8 @@ import { loadCategories } from "../store.js";
 import { announce, button, buyLink, copyLink, ltr, priceBlock, productUrl, specLine } from "../ui.js";
 
 const PICKER_LIMIT = 40;
+// The parts that each check is about, to mark them in the drawing.
+const ABOUT = { cpu: ["cpu", "motherboard"], memory: ["memory", "motherboard"], board: ["motherboard", "case"], gpu: ["gpu", "case"], cooler: ["cooler"], psu: ["psu"], storage: ["storage"], display: ["cpu"] };
 const one = (slot) => t(`cat.${slot}.one`);
 // The sentence next to it says the same, so the bar itself is decoration.
 const meter = (share) => h("div", { class: "meter", "aria-hidden": "true" }, toNode(["svg", { viewBox: "0 0 100 6", preserveAspectRatio: "none" }, ["rect", { width: Math.min(100, share * 100), height: 6, fill: share > 1 ? "#d9455f" : "#2f6bff" }]]));
@@ -68,7 +70,8 @@ export default async function builder(root) {
     let all = false;
     const list = h("ul", { class: "picker-list" });
     const status = h("p", { class: "muted", role: "status" });
-    const choose = (product) => { build.parts[slot] = product.id; delete build.prices[slot]; dialog.close(); update(`#change-${slot}`); };
+    const from = document.activeElement?.closest?.(".scene") ? `#scene-${slot}` : `#change-${slot}`;
+    const choose = (product) => { build.parts[slot] = product.id; delete build.prices[slot]; dialog.close(); update(from); };
     const row = ({ product, conflict }) => {
       const price = priceOf(product);
       return h("li", {}, h("button", { type: "button", class: "pick", onclick: () => choose(product) },
@@ -132,8 +135,32 @@ export default async function builder(root) {
       h("div", { class: "row" }, button(t("builder.share"), () => copyLink(`${location.origin}${location.pathname}?${encode(build, { prices: false })}`)), button(t("builder.clear"), () => { const before = build; build = emptyBuild(); update("#change-cpu"); announce(t("builder.cleared"), button(t("builder.undo"), () => { build = before; update("#change-cpu"); })); })),
       h("p", { class: "muted" }, t("builder.share.note")));
   }
-  const paint = () => { paintSlots(); paintResult(); };
+  // The 3D view is an extra. Its code is fetched only when it is opened, and the page works in full without it.
+  let scene = null;
+  const stage = h("div", { class: "scene", hidden: true });
+  const opener = button(t("scene.open"), async () => {
+    if (scene) { scene.stop(); scene = null; stage.replaceChildren(); stage.hidden = true; opener.textContent = t("scene.open"); opener.setAttribute("aria-expanded", "false"); return; }
+    opener.disabled = true;
+    stage.hidden = false;
+    stage.replaceChildren(h("p", { class: "muted", role: "status" }, t("scene.loading")));
+    try {
+      const { mountScene, supported } = await import("../scene/view.js");
+      if (!supported()) throw new Error("no WebGL");
+      const reason = (slot) => checkBuild(parts()).checks.find((check) => check.status === "incompatible" && ABOUT[check.id.split("-")[0]]?.includes(slot))?.message ?? null;
+      const made = mountScene(stage, { price: (slot) => { const part = parts()[slot]; return part ? priceOf(part) ?? build.prices[slot] ?? null : null; }, reason, change: openPicker });
+      made.update(parts());
+      scene = made;
+      opener.textContent = t("scene.close");
+      opener.setAttribute("aria-expanded", "true");
+    } catch {
+      stage.replaceChildren(h("p", { class: "notice" }, t("scene.failed")));
+    }
+    opener.disabled = false;
+  }, { class: "button primary", "aria-expanded": "false" });
+  stage.addEventListener("scene-lost", () => { scene?.stop(); scene = null; stage.replaceChildren(h("p", { class: "notice" }, t("scene.failed"))); opener.textContent = t("scene.open"); opener.setAttribute("aria-expanded", "false"); });
+  const viewer = h("section", { class: "panel scene-panel", "aria-labelledby": "scene-title" }, h("div", { class: "scene-head" }, h("div", {}, h("h2", { id: "scene-title" }, t("scene.title")), h("p", { class: "muted" }, t("scene.lead"))), opener), stage);
+  const paint = () => { paintSlots(); paintResult(); scene?.update(parts()); };
   const notice = shared && Object.keys(mine.parts).length && encode(mine).toString() !== encode(shared).toString() ? h("p", { class: "notice" }, `${t("builder.loaded")}. `, button(t("builder.keepMine"), () => { build = mine; notice.remove(); update("#change-cpu"); }, { class: "chip" })) : null;
-  root.replaceChildren(...(notice ? [notice] : []), h("div", { class: "builder" }, h("section", { "aria-labelledby": "parts-title" }, h("h2", { id: "parts-title", class: "sr" }, t("builder.parts")), slots), result), dialog);
+  root.replaceChildren(...(notice ? [notice] : []), h("div", { class: "builder" }, viewer, h("section", { "aria-labelledby": "parts-title" }, h("h2", { id: "parts-title", class: "sr" }, t("builder.parts")), slots), result), dialog);
   paint();
 }

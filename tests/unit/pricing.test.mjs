@@ -21,10 +21,18 @@ test("one shop is never called the lowest", () => {
   const best = bestOffer(withOffers([priceRecord(), two({ price: 900 })]), RULES);
   assert.deepEqual([best.offer.retailerId, best.comparable, best.retailers], ["two", true, 2]);
 });
-test("unknown shipping prevents the lowest-price claim and ranks after complete costs", () => {
+test("with an unknown delivery cost the prices before delivery are compared, and the totals are not claimed", () => {
   const product = withOffers([priceRecord(), two({ price: 900, shipping: null })]);
-  assert.equal(bestOffer(product, RULES).comparable, false);
-  assert.equal(rankOffers(product.offers, RULES)[0].offer.retailerId, "one");
+  const best = bestOffer(product, RULES);
+  assert.deepEqual([best.offer.retailerId, best.price, best.comparable, best.totals], ["two", 900, true, false]);
+  assert.equal(rankOffers(product.offers, RULES)[0].offer.retailerId, "two");
+});
+test("a used offer is never compared with new ones", () => {
+  assert.equal(bestOffer(withOffers([priceRecord(), two({ price: 900, condition: "used" })]), RULES).comparable, false);
+});
+test("a boxed processor is not compared with a bare one", () => {
+  const product = { ...withOffers([priceRecord({ variant: "Box" }), two({ price: 900, variant: "Tray" })]), category: "cpu" };
+  assert.deepEqual([bestOffer(product, RULES).price, bestOffer(product, RULES).retailers, bestOffer(product, RULES).comparable], [900, 1, false]);
 });
 test("a sold-out offer is not the best offer", () => assert.equal(bestOffer(withOffers([priceRecord({ availability: "out-of-stock" })]), RULES), null));
 test("costs from abroad stay unknown without a verified tax rule", () => {

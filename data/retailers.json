@@ -53,6 +53,434 @@
    }
   },
   {
+   "id": "nvd",
+   "name": "NVD",
+   "nameEn": "NVD",
+   "region": "IL",
+   "hosts": [
+    "www.nvd.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "adapter": "woo",
+   "source": {
+    "skuIsMaker": true,
+    "adds": []
+   },
+   "access": {
+    "status": "open",
+    "checkedOn": "2026-12-30",
+    "summary": "קטלוג ציבורי ומתועד של החנות (WooCommerce Store API)",
+    "robots": "אין קובץ נגיש (הפניה מעגלית), ולכן אין הגבלה לפי RFC 9309",
+    "terms": "לא נמצא באתר תקנון עם הגבלה על קריאה או על ציטוט מחיר",
+    "evidence": "https://www.nvd.co.il/refund_returns/",
+    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
+    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+   }
+  },
+  {
+   "id": "digitalhouse",
+   "name": "דיגיטל האוס",
+   "nameEn": "Digital House",
+   "region": "IL",
+   "hosts": [
+    "digital-house.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "adapter": "woo",
+   "source": {
+    "adds": []
+   },
+   "access": {
+    "status": "open",
+    "checkedOn": "2026-12-30",
+    "summary": "קטלוג ציבורי ומתועד של החנות (WooCommerce Store API)",
+    "robots": "מתיר הכול",
+    "terms": "לא נמצא באתר תקנון עם הגבלה על קריאה או על ציטוט מחיר",
+    "evidence": "https://digital-house.co.il/refund_returns/",
+    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
+    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+   }
+  },
+  {
+   "id": "aceilat",
+   "name": "אי.סי מחשבים אילת",
+   "nameEn": "AC Computers Eilat",
+   "region": "IL",
+   "hosts": [
+    "aceilat.com"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "adapter": "woo",
+   "source": {
+    "skuIsMaker": true,
+    "priceWithoutVat": true,
+    "shipping": 70,
+    "adds": []
+   },
+   "access": {
+    "status": "open",
+    "checkedOn": "2026-12-30",
+    "summary": "קטלוג ציבורי ומתועד של החנות (WooCommerce Store API)",
+    "robots": "מתיר הכול",
+    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור. המחיר באתר הוא מחיר אילת; כאן מוצג המחיר כולל מע״מ, כפי שהחנות גובה במשלוח לשאר הארץ",
+    "evidence": "https://aceilat.com/refund_returns/",
+    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
+    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+   }
+  },
+  {
+   "id": "kobipc",
+   "name": "KobiPC",
+   "nameEn": "KobiPC",
+   "region": "IL",
+   "hosts": [
+    "kobipc.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "adapter": "woo",
+   "source": {
+    "adds": []
+   },
+   "access": {
+    "status": "open",
+    "checkedOn": "2026-12-30",
+    "summary": "קטלוג ציבורי ומתועד של החנות (WooCommerce Store API)",
+    "robots": "מתיר את דפי המוצר ואת הקטלוג",
+    "terms": "לא נמצא באתר תקנון עם הגבלה על קריאה או על ציטוט מחיר",
+    "evidence": "https://kobipc.co.il/",
+    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
+    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+   }
+  },
+  {
+   "id": "techtalk",
+   "name": "TechTalk",
+   "nameEn": "TechTalk",
+   "region": "IL",
+   "hosts": [
+    "www.tech-talk.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "adapter": "woo",
+   "source": {
+    "adds": [
+     "phone",
+     "tablet"
+    ]
+   },
+   "access": {
+    "status": "open",
+    "checkedOn": "2026-12-30",
+    "summary": "קטלוג ציבורי ומתועד של החנות (WooCommerce Store API)",
+    "robots": "מתיר את דפי המוצר ואת הקטלוג",
+    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
+    "evidence": "https://www.tech-talk.co.il/תקנון/",
+    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
+    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+   }
+  },
+  {
+   "id": "digitalphone",
+   "name": "דיגיטל פון",
+   "nameEn": "Digital Phone",
+   "region": "IL",
+   "hosts": [
+    "digitalphone.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": false,
+   "adapter": "woo",
+   "source": {
+    "perPage": 10,
+    "shipping": 35,
+    "freeFrom": 1000,
+    "adds": [
+     "phone",
+     "tablet"
+    ]
+   },
+   "access": {
+    "status": "no-source",
+    "checkedOn": "2026-12-30",
+    "summary": "הקטלוג הציבורי פתוח, אבל בלי מחירים",
+    "robots": "מתיר את הקטלוג; אוסר לשנות את מספר המוצרים בעמוד, ולכן קוראים בעמודים רגילים",
+    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
+    "evidence": "https://digitalphone.co.il/15533-2/",
+    "needs": "קובץ מוצרים עם מחירים",
+    "needsEn": "A product file with prices"
+   }
+  },
+  {
+   "id": "nexus",
+   "name": "NEXUS",
+   "nameEn": "NEXUS",
+   "region": "IL",
+   "hosts": [
+    "nexuspc.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "adapter": "jsonld",
+   "source": {
+    "sitemap": "/sitemap.xml",
+    "path": "^/product/",
+    "idFrom": "sku",
+    "adds": []
+   },
+   "access": {
+    "status": "open",
+    "checkedOn": "2026-12-30",
+    "summary": "נתונים מובנים בדפי המוצר, לפי מפת האתר",
+    "robots": "מתיר הכול מלבד ‎/api/‎",
+    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
+    "evidence": "https://nexuspc.co.il/terms",
+    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
+    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+   }
+  },
+  {
+   "id": "futurerigs",
+   "name": "Future Rigs",
+   "nameEn": "Future Rigs",
+   "region": "IL",
+   "hosts": [
+    "www.future-rigs.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "adapter": "jsonld",
+   "source": {
+    "sitemap": "/sitemap.xml",
+    "path": "\\.htm$",
+    "namesInPath": true,
+    "adds": []
+   },
+   "access": {
+    "status": "open",
+    "checkedOn": "2026-12-30",
+    "summary": "נתונים מובנים בדפי המוצר, לפי מפת האתר",
+    "robots": "מתיר את דפי המוצר",
+    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
+    "evidence": "https://www.future-rigs.co.il/תקנון.htm",
+    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
+    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+   }
+  },
+  {
+   "id": "labtop",
+   "name": "LabTop",
+   "nameEn": "LabTop",
+   "region": "IL",
+   "hosts": [
+    "labtop.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "adapter": "jsonld",
+   "source": {
+    "sitemap": "/sitemap-products.xml",
+    "path": "^/product/",
+    "idFrom": "sku",
+    "namesInPath": true,
+    "adds": []
+   },
+   "access": {
+    "status": "open",
+    "checkedOn": "2026-12-30",
+    "summary": "נתונים מובנים בדפי המוצר, לפי מפת האתר",
+    "robots": "מתיר את דפי המוצר",
+    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
+    "evidence": "https://labtop.co.il/terms-and-conditions",
+    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
+    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+   }
+  },
+  {
+   "id": "mobilepoint",
+   "name": "Mobile Point",
+   "nameEn": "Mobile Point",
+   "region": "IL",
+   "hosts": [
+    "www.mobilepoint.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "adapter": "jsonld",
+   "source": {
+    "sitemap": "/sitemap.xml",
+    "path": "\\.htm$",
+    "namesInPath": true,
+    "adds": [
+     "phone",
+     "tablet"
+    ]
+   },
+   "access": {
+    "status": "open",
+    "checkedOn": "2026-12-30",
+    "summary": "נתונים מובנים בדפי המוצר, לפי מפת האתר",
+    "robots": "מתיר את דפי המוצר",
+    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
+    "evidence": "https://www.mobilepoint.co.il/policy.htm",
+    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
+    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+   }
+  },
+  {
+   "id": "bardigital",
+   "name": "BAR Digital",
+   "nameEn": "BAR Digital",
+   "region": "IL",
+   "hosts": [
+    "bar-digital.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "adapter": "modulus",
+   "source": {
+    "listings": [
+     "/category/943/x",
+     "/category/544/x",
+     "/category/772/x",
+     "/category/921/x",
+     "/category/769/x",
+     "/category/771/x",
+     "/category/697/x",
+     "/category/948/x",
+     "/category/481/x",
+     "/category/482/x",
+     "/category/922/x",
+     "/category/479/x",
+     "/category/891/x",
+     "/category/537/x",
+     "/category/538/x",
+     "/category/562/x",
+     "/category/502/x",
+     "/category/776/x",
+     "/category/638/x",
+     "/category/777/x",
+     "/category/614/x",
+     "/category/727/x",
+     "/category/881/x",
+     "/category/885/x",
+     "/category/894/x",
+     "/category/740/x",
+     "/category/811/x",
+     "/category/728/x",
+     "/category/729/x",
+     "/category/730/x",
+     "/category/703/x",
+     "/category/704/x",
+     "/category/738/x",
+     "/category/690/x",
+     "/category/651/x",
+     "/category/652/x",
+     "/category/679/x",
+     "/category/936/x",
+     "/category/628/x",
+     "/category/793/x",
+     "/category/794/x",
+     "/category/795/x",
+     "/category/717/x",
+     "/category/784/x",
+     "/category/787/x",
+     "/category/963/x",
+     "/category/964/x",
+     "/category/660/x",
+     "/category/785/x",
+     "/category/658/x",
+     "/category/667/x",
+     "/category/678/x",
+     "/category/743/x",
+     "/category/945/x",
+     "/category/732/x",
+     "/category/876/x",
+     "/category/724/x",
+     "/category/725/x",
+     "/category/898/x",
+     "/category/573/x",
+     "/category/574/x",
+     "/category/576/x",
+     "/category/851/x",
+     "/category/944/x",
+     "/category/937/x",
+     "/category/521/x",
+     "/category/750/x",
+     "/category/767/x",
+     "/category/677/x",
+     "/category/629/x",
+     "/category/768/x",
+     "/category/713/x",
+     "/category/766/x",
+     "/category/504/x",
+     "/category/586/x",
+     "/category/599/x",
+     "/category/459/x",
+     "/category/460/x",
+     "/category/464/x",
+     "/category/465/x",
+     "/category/938/x",
+     "/category/512/x",
+     "/category/462/x",
+     "/category/491/x",
+     "/category/494/x"
+    ],
+    "adds": [],
+    "exclude": [
+     "/category/908/x",
+     "/category/841/x"
+    ]
+   },
+   "access": {
+    "status": "open",
+    "checkedOn": "2026-12-30",
+    "summary": "עמודי הקטגוריה פתוחים לקריאה אוטומטית",
+    "robots": "מתיר את דפי הקטגוריה והמוצר",
+    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
+    "evidence": "https://bar-digital.co.il/page/32",
+    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
+    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+   }
+  },
+  {
    "id": "bug",
    "name": "BUG",
    "region": "IL",
@@ -96,8 +524,8 @@
     "robots": "מתיר קטלוג, אוסר ‎/item/‎ ועמודי עסקה",
     "terms": "לא נבדק, האתר חסום",
     "evidence": "https://ksp.co.il/robots.txt",
-    "needs": "אישור גישה בכתב או קובץ מוצרים",
-    "needsEn": "Written access approval or a product file"
+    "needs": "הצטרפות לתוכנית השותפים של KSP, ואישור לגישה או קובץ מוצרים",
+    "needsEn": "Joining KSP's affiliate program, and access approval or a product file"
    }
   },
   {
@@ -140,13 +568,16 @@
    "access": {
     "status": "forbidden",
     "checkedOn": "2026-12-30",
-    "summary": "התקנון אוסר להעתיק או להשתמש בתכנים בלי אישור בכתב",
+    "summary": "התקנון אוסר להעתיק או להשתמש בתכנים בלי אישור בכתב. הכתובת wellcom.co.il מובילה לאתר הזה",
     "robots": "מתיר עמודי מוצר, אוסר חיפוש, סינון והשוואה",
     "terms": "סעיף 9 אוסר העתקה ושימוש ללא הסכמה בכתב",
     "evidence": "https://tms.co.il/terms_conditions",
     "needs": "אישור בכתב או קובץ מוצרים",
     "needsEn": "Written consent or a product file"
-   }
+   },
+   "alsoKnownAs": [
+    "Wellcom"
+   ]
   },
   {
    "id": "plonter",
@@ -233,17 +664,18 @@
    ],
    "marketplace": true,
    "enabled": false,
-   "adapter": null,
+   "adapter": "amazon",
    "access": {
     "status": "needs-key",
     "checkedOn": "2026-12-30",
-    "summary": "הדרך המאושרת היא Creators API, לחברי תוכנית השותפים בלבד",
+    "summary": "הדרך המאושרת היא Creators API, לשותפים מאושרים בלבד. החיבור כתוב ונבדק על דוגמאות, לא מול השירות",
     "robots": "מתיר חלקית",
-    "terms": null,
-    "evidence": "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/paapiv5-deprecation",
-    "needs": "חשבון Associates פעיל, 10 מכירות מזכות ב־30 יום ומפתח API",
-    "needsEn": "An active Associates account, 10 qualifying sales in 30 days and an API key"
-   }
+    "terms": "מחיר נשמר עד 24 שעות, תמונות לא נשמרות, ובהשוואה מציגים גם את המחיר הנמוך של מוצר משומש",
+    "evidence": "https://affiliate-program.amazon.com/help/operating/policies/",
+    "needs": "חשבון Associates שהתקבל סופית אחרי מכירות מזכות, מפתחות API ושרת פעיל",
+    "needsEn": "An Associates account with final acceptance after qualifying sales, API keys and a running server"
+   },
+   "cacheOnly": true
   },
   {
    "id": "newegg",
@@ -257,16 +689,16 @@
    ],
    "marketplace": true,
    "enabled": false,
-   "adapter": null,
+   "adapter": "rakuten",
    "access": {
-    "status": "blocked",
+    "status": "needs-key",
     "checkedOn": "2026-12-30",
-    "summary": "האתר מחזיר שגיאה 403 לגישה אוטומטית",
+    "summary": "עמודי האתר מחזירים 403. לתוכנית השותפים יש קטלוג מוצרים דרך Rakuten. החיבור כתוב ונבדק על דוגמאות, לא מול השירות",
     "robots": "מתיר עמודי מוצר",
     "terms": null,
-    "evidence": "https://www.newegg.com/robots.txt",
-    "needs": "הצטרפות לתוכנית השותפים וקובץ מוצרים",
-    "needsEn": "Joining the affiliate program and a product file"
+    "evidence": "https://promotions.newegg.com/affiliate_program/affiliate.html",
+    "needs": "אישור לתוכנית השותפים ומפתחות של Rakuten Advertising",
+    "needsEn": "Approval for the affiliate program and Rakuten Advertising keys"
    }
   },
   {

@@ -18,7 +18,7 @@ const ready = async (page, url) => {
   await page.goto(url);
   await expect(page.locator("#app[aria-busy]")).toHaveCount(0);
 };
-const axe = async (page) => (await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations.map(({ id, nodes }) => ({ id, target: nodes.slice(0, 3).map((node) => `${node.target} ${node.any[0]?.message ?? ""}`) }));
+const axe = async (page, off = []) => (await new AxeBuilder({ page }).withTags(TAGS).disableRules(off).analyze()).violations.map(({ id, nodes }) => ({ id, target: nodes.slice(0, 3).map((node) => `${node.target} ${node.any[0]?.message ?? ""}`) }));
 // Empty when the page fits its width. Otherwise the kinds of element without which it would fit, outermost first.
 const overflow = (page) => page.evaluate(() => {
   const root = document.documentElement;
@@ -84,12 +84,47 @@ test("the language follows the visitor's choice", async ({ page }, info) => {
 });
 test("every offer leads to the shop's own product page, and never through us", async ({ page }) => {
   const hosts = JSON.parse(readFileSync(new URL("../../data/retailers.json", import.meta.url))).retailers.flatMap((shop) => shop.hosts);
-  for (const url of ["/", "/components/gpu/", `/product/?id=${SHARED}`]) {
+  for (const url of ["/keyboards/?page=9", "/headphones/?page=9", `/product/?id=${SHARED}`]) {
     await ready(page, url);
     const links = await page.locator("a.buy").evaluateAll((nodes) => nodes.map((node) => [node.href, node.rel]));
     expect(links.length).toBeGreaterThan(1);
     for (const [href, rel] of links) { expect(hosts).toContain(new URL(href).hostname); expect(href).toMatch(/^https:/); expect(rel).toContain("noopener"); }
   }
+});
+const MANY = [...selling].sort((a, b) => bestOffer(b, store.rules).retailers - bestOffer(a, store.rules).retailers)[0];
+const SINGLE = first((product) => new Set(product.offers.filter((offer) => offer.price.state === "fresh").map((offer) => offer.retailerId)).size === 1, "product in one shop");
+for (const base of ["", "/en"]) test(`comparison: cheapest first, gaps, sorting and narrowing ${base || "/he"}`, async ({ page }) => {
+  await ready(page, `${base}/product/?id=${MANY.id}`);
+  const amounts = () => page.locator(".offer .cell-price strong").evaluateAll((nodes) => nodes.map((node) => Number(node.textContent.replace(/[^\d.]/g, ""))));
+  const prices = await amounts();
+  expect(prices.length).toBeGreaterThan(2);
+  expect(prices).toEqual([...prices].sort((a, b) => a - b));
+  expect(Math.round(prices[0])).toBe(Math.round(bestOffer(MANY, store.rules).price));
+  await expect(page.locator(".offer.lowest")).toHaveCount(1);
+  // Each row leads to that shop's own page of this product.
+  const links = await page.locator(".offer .buy").evaluateAll((nodes) => nodes.map((node) => node.href));
+  for (const href of links) expect(MANY.offers.map((offer) => new URL(offer.url).href)).toContain(href);
+  expect(new Set(links).size).toBe(links.length);
+  await page.locator("#offer-sort").selectOption("warranty");
+  expect((await amounts()).sort((a, b) => a - b)).toEqual(prices);
+  const chip = page.locator(".offer-tools .chip").first();
+  if (await chip.count()) {
+    await chip.click();
+    await expect(chip).toHaveAttribute("aria-pressed", "true");
+    expect(await page.locator(".offer").count()).toBeLessThan(prices.length);
+    await chip.click();
+    expect(await page.locator(".offer").count()).toBe(prices.length);
+  }
+  // Part way down, the fixed header covers whatever scrolls under it, and axe counts that as a small target.
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  expect(await axe(page)).toEqual([]);
+  for (const width of [320, 375, 390, 430, 768, 1024, 1280]) { await page.setViewportSize({ width, height: 800 }); expect(await overflow(page), `${width}px`).toEqual([]); }
+});
+test("one shop is shown as a single offer and never as the lowest price", async ({ page }) => {
+  await ready(page, `/product/?id=${SINGLE}`);
+  await expect(page.locator("#offers .notice")).toContainText("הצעה אחת");
+  await expect(page.locator(".buy-box .badge.good, .offer.lowest")).toHaveCount(0);
 });
 test("lists show only products with a current price; two shops are compared on the product page", async ({ page }) => {
   await ready(page, "/components/cpu/");
@@ -120,7 +155,7 @@ test("a build with the keyboard: choose, conflict, replace, own, refresh, share,
     await page.keyboard.type(name);
     await page.locator(".pick").first().focus();
     await page.keyboard.press("Enter");
-    await expect(page.locator("dialog")).toBeHidden();
+    await expect(page.locator(".picker")).toBeHidden();
     await expect(page.locator(`#change-${slot}`)).toBeFocused();
   };
   await pick("cpu", "9800x3d");
@@ -150,6 +185,52 @@ test("a build with the keyboard: choose, conflict, replace, own, refresh, share,
   await page.locator("#toast button").click();
   await expect(page.locator(".slot.filled")).toHaveCount(2);
 });
+const piece = (category) => first((product) => product.category === category, category);
+test("the 3D view: opens on request, a part is chosen and replaced, and the page works without it", async ({ page }) => {
+  test.setTimeout(90_000); // Software drawing on a machine without a graphics card.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const library = [];
+  page.on("request", (request) => request.url().includes("/js/vendor/") && library.push(request.url()));
+  await ready(page, `/builder/?cpu=${CPU}&gpu=${piece("gpu")}&case=${piece("case")}`);
+  expect(library, "nothing is loaded before it is asked for").toEqual([]);
+  const panel = page.locator(".scene-panel");
+  const opener = panel.locator(".scene-head button");
+  await opener.click();
+  // A test machine without WebGL gets the text instead. With WebGL, a missing picture is a failure.
+  if (!(await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2"))))) {
+    test.info().annotations.push({ type: "note", description: "no WebGL here: only the fallback was checked" });
+    await expect(panel).toContainText("אי אפשר להציג");
+    await expect(page.locator("#change-gpu")).toBeVisible();
+    return;
+  }
+  await expect(panel.locator("canvas")).toBeVisible({ timeout: 30_000 });
+  await expect(opener).toHaveAttribute("aria-expanded", "true");
+  await expect(panel).toContainText("לא דגמים רשמיים");
+  await page.locator("#scene-gpu").click();
+  await expect(page.locator("#scene-gpu")).toHaveAttribute("aria-pressed", "true");
+  await expect(panel.locator(".scene-info")).toContainText("₪");
+  await panel.locator(".scene-info button").first().click();
+  await expect(page.locator("dialog[open]")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(panel.locator(".scene-info button").first()).toBeFocused(); // Back to where the visitor was.
+  expect(await overflow(page)).toEqual([]);
+  expect(await axe(page)).toEqual([]);
+  await opener.click();
+  await expect(panel.locator("canvas")).toHaveCount(0);
+  await page.evaluate(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+  await opener.click();
+  await expect(panel).toContainText("אי אפשר להציג");
+  await expect(page.locator("#change-gpu")).toBeVisible();
+});
+
+test("help with choosing: a monitor and a tablet, in both languages", async ({ page }) => {
+  for (const [base, type, extra] of [["", "monitor", "use=gaming&budget=2000"], ["/en", "tablet", "budget=2500"]]) {
+    await ready(page, `${base}/recommend/?type=${type}&${extra}`);
+    await expect(page.locator(".answer .card").first()).toBeVisible();
+    expect(await axe(page)).toEqual([]);
+  }
+});
+
 test("Escape closes the picker and returns to the button", async ({ page }) => {
   await ready(page, "/builder/");
   await page.locator("#change-gpu").click();
@@ -310,17 +391,83 @@ test("skip link, menu and theme with the keyboard", async ({ page }) => {
   await expect(page.locator(".skip")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#main")).toBeFocused();
-  await page.locator("#menu summary").focus();
+  await page.locator("#menu-open").focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator(".menu-panel")).toBeVisible();
-  expect(await axe(page)).toEqual([]);
+  await expect(page.locator(".menu-close")).toBeFocused();
+  // target-size counts a link that is half scrolled out of the menu as too small.
+  expect(await axe(page, ["target-size"])).toEqual([]);
   await page.keyboard.press("Escape");
-  await expect(page.locator("#menu summary")).toBeFocused();
-  await expect(page.locator(".menu-panel")).toBeHidden();
+  await expect(page.locator("#menu-open")).toBeFocused();
+  await expect(page.locator("#menu")).toBeHidden();
   await page.locator("#theme").click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+// Opens the menu from deep inside a page: it has to fill the height of the screen at the edge where reading starts.
+const drawer = async (page) => {
+  const before = await page.evaluate(() => { window.scrollTo({ top: 1400, behavior: "instant" }); return window.scrollY; });
+  await page.waitForTimeout(80);
+  // A press at the button's place on the screen: locator.click() would first scroll the page itself.
+  const spot = await page.locator("#menu-open").boundingBox();
+  expect(spot.y).toBeGreaterThanOrEqual(0);
+  expect(spot.y + spot.height).toBeLessThan(120);
+  await page.mouse.click(spot.x + spot.width / 2, spot.y + spot.height / 2);
+  await expect(page.locator(".menu-close")).toBeFocused();
+  await page.locator("#menu").evaluate((menu) => Promise.all(menu.getAnimations().map((animation) => animation.finished))); // the slide-in
+  const seen = await page.evaluate(() => {
+    const { left, right, top, bottom } = document.querySelector("#menu").getBoundingClientRect();
+    const close = document.querySelector(".menu-close").getBoundingClientRect();
+    return { gap: document.dir === "rtl" ? document.documentElement.clientWidth - right : left, top, below: innerHeight - bottom, width: right - left, closeInside: close.top >= 0 && close.left >= left && close.right <= right, wide: document.querySelector("#menu").scrollWidth - document.querySelector("#menu").clientWidth };
+  });
+  expect(Math.abs(seen.gap)).toBeLessThan(2);
+  expect(Math.abs(seen.top)).toBeLessThan(2);
+  expect(Math.abs(seen.below)).toBeLessThan(2);
+  expect(seen.width).toBeLessThan(page.viewportSize().width - 40);
+  expect(seen.closeInside).toBe(true);
+  expect(seen.wide).toBeLessThanOrEqual(0);
+  return before;
+};
+for (const base of ["", "/en"]) test(`menu: opens on the screen from every scrolled page type ${base || "/he"}`, async ({ page }) => {
+  test.slow();
+  for (const url of ["/", "/components/", "/components/gpu/", `/product/?id=${SHARED}`, `/compare/?ids=${CPU},${CPU2}`, "/builder/", "/recommend/", "/search/?q=rtx", "/guides/power-supply/", "/privacy/"]) {
+    await ready(page, base + url);
+    await page.waitForLoadState("networkidle"); // Rows that load late move the page by themselves.
+    const before = await drawer(page);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#menu")).toBeHidden();
+    await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - before), `scroll position on ${url}`).toBeLessThan(2);
+  }
+});
+test("menu: every phone width, groups, inner scrolling, a still page behind and three ways to close", async ({ page }) => {
+  test.slow();
+  for (const [width, height] of [[320, 568], [375, 667], [390, 664], [430, 740], [768, 1024], [844, 390]]) {
+    await page.setViewportSize({ width, height });
+    await ready(page, `/product/?id=${SHARED}`);
+    await page.waitForLoadState("networkidle");
+    const before = await drawer(page);
+    const body = page.locator(".menu-body");
+    for (const summary of await body.locator("summary").all()) {
+      await summary.click();
+      expect(await body.locator("details[open]").count()).toBe(1);
+    }
+    expect(await axe(page, ["target-size"])).toEqual([]);
+    // The last link can be reached by scrolling inside the menu, and the page behind stays where it was.
+    const place = await page.evaluate(() => document.querySelector("main").getBoundingClientRect().top);
+    await body.locator("a").last().scrollIntoViewIfNeeded();
+    await expect(body.locator("a").last()).toBeInViewport();
+    await page.evaluate(() => window.scrollBy(0, 300));
+    expect(await page.evaluate(() => document.querySelector("main").getBoundingClientRect().top)).toBeCloseTo(place, 0);
+    // The backdrop is on the left, because the menu opens from the right in Hebrew.
+    if (width % 2) await page.locator(".menu-close").click(); else await page.mouse.click(12, height / 2);
+    await expect(page.locator("#menu")).toBeHidden();
+    await expect(page.locator("#menu-open")).toBeFocused();
+    await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - before)).toBeLessThan(2);
+    expect(await overflow(page)).toEqual([]);
+  }
+  await drawer(page);
+  await page.locator("#menu a[href='/compare/']").click();
+  await expect(page).toHaveURL("/compare/");
 });
 test("without JavaScript the text pages work", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
@@ -328,4 +475,12 @@ test("without JavaScript the text pages work", async ({ browser }) => {
   await page.goto("http://127.0.0.1:4173/guides/monitor/");
   await expect(page.locator("article")).toContainText("IPS");
   await context.close();
+});
+
+test("an answer that opens with the page does not push the page down", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "only Chromium measures this");
+  await page.addInitScript(() => { globalThis.shift = 0; new PerformanceObserver((list) => { for (const entry of list.getEntries()) globalThis.shift += entry.value; }).observe({ type: "layout-shift", buffered: true }); });
+  await ready(page, "/recommend/?type=monitor&use=gaming&budget=2000");
+  await expect(page.locator(".answer .card").first()).toBeVisible();
+  expect(await page.evaluate(() => globalThis.shift)).toBeLessThan(0.1);
 });

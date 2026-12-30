@@ -15,7 +15,7 @@ Ordered by urgency. Record completed launch items in `docs/launch-gates.json`.
 ## Before launch
 
 8. Send the logo as SVG, or a PNG at least 1000 pixels wide, in light and dark versions. Until then the site shows the name as text.
-9. Write to 1PC and אבי סופר that their prices are shown, and ask for approval in writing. Then contact the other shops in [RETAILERS.md](RETAILERS.md).
+9. Write to the twelve connected shops that their prices are shown, and ask for approval in writing. Join [KSP's affiliate program](https://ksp.co.il/affiliate/) and ask for a product file. Then contact the other shops in [RETAILERS.md](RETAILERS.md).
 10. Choose a host that runs the server and approve its terms and cost ([HOSTING.md](HOSTING.md)). Then turn on price updates: without them every price expires after 24 hours and the lists are empty.
 11. Provide the operator's legal name, registration number, address, email and phone.
 12. Name a person for accessibility and privacy requests.

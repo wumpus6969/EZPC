@@ -2,12 +2,13 @@
 // no verified rule or source is reported as unknown and the total as incomplete.
 const HOUR = 3_600_000;
 
-export function priceState(record, { now = Date.now(), freshnessHours = 24 } = {}) {
+export function priceState(record, { now = Date.now(), freshnessHours = 24, expires = false } = {}) {
   if (!record || !Number.isFinite(record.price) || record.price <= 0) return { state: "none" };
   const fetched = Date.parse(record.fetchedAt);
   if (!Number.isFinite(fetched) || fetched > now + HOUR || !record.source) return { state: "none" };
   if (record.missingSince) return { state: "none", missingSince: record.missingSince };
   const stale = now - fetched > freshnessHours * HOUR;
+  if (stale && expires) return { state: "none" }; // The shop's terms do not allow an old price to be shown, dated or not.
   return { state: stale ? "stale" : "fresh", price: record.price, currency: record.currency, fetchedAt: record.fetchedAt, availability: record.availability, source: record.source };
 }
 
@@ -64,24 +65,42 @@ export function totalCost(record, retailer, rules) {
   };
 }
 
-// Offers with a complete known cost come first, cheapest first; then partial ones; then links only.
+// A price abroad is a price to compare only when delivery to Israel and every cost on the way are known.
+const landed = ({ offer, cost }) => offer.retailer.region === "IL" || (offer.record.shipsToIsrael === true && cost.complete && cost.ils !== null);
+const buyable = ({ offer }) => offer.price.state === "fresh" && offer.price.availability !== "out-of-stock";
+
+// Current offers in stock come first, cheapest first, and offers from abroad with an unknown cost after them. Totals are compared only when every shop's delivery cost is
+// known. If one is not, the prices of the product itself are compared, and the page says "before delivery".
 export function rankOffers(offers, rules) {
-  const rank = (row) => (row.offer.price.state !== "fresh" ? 3 : row.offer.price.availability === "out-of-stock" ? 2 : row.cost.complete ? 0 : 1);
-  return offers
-    .map((offer) => ({ offer, cost: offer.price.state === "none" ? null : totalCost(offer.record, offer.retailer, rules) }))
-    .sort((a, b) => rank(a) - rank(b) || (a.cost?.ils ?? Infinity) - (b.cost?.ils ?? Infinity) || a.offer.retailer.name.localeCompare(b.offer.retailer.name));
+  const rows = offers.map((offer) => {
+    const cost = offer.price.state === "none" ? null : totalCost(offer.record, offer.retailer, rules);
+    return { offer, cost, itemIls: cost && convert(offer.record.price, offer.record.currency, "ILS", rules.exchangeRates) };
+  });
+  const totals = rows.filter((row) => buyable(row) && landed(row)).every((row) => row.cost.complete && row.cost.ils !== null);
+  const amount = (row) => (totals ? row.cost?.ils : row.itemIls) ?? Infinity;
+  const rank = (row) => (row.offer.price.state === "none" ? 3 : row.offer.price.state !== "fresh" ? 2 : row.offer.price.availability === "out-of-stock" || row.offer.record.shipsToIsrael === false ? 1.5 : landed(row) ? 0 : 1);
+  return rows.sort((a, b) => rank(a) - rank(b) || amount(a) - amount(b) || (a.cost?.ils ?? Infinity) - (b.cost?.ils ?? Infinity) || a.offer.retailer.name.localeCompare(b.offer.retailer.name));
 }
 
-// The one price to show for a product. It is called the lowest only when at
-// least two retailers have a fresh price for the same variant.
-export function bestOffer(product, rules) {
-  const live = rankOffers(product.offers, rules).filter(({ offer, cost }) => offer.price.state === "fresh" && offer.price.availability !== "out-of-stock" && cost.ils !== null);
-  if (!live.length) return null;
+// A boxed processor comes with a box, sometimes a cooler, and another warranty. It is not compared with a bare one.
+export const samePack = (product, a, b) => product.category !== "cpu" || (a.offer.record.variant ?? null) === (b.offer.record.variant ?? null);
+
+// The one price to show for a product. It is called the lowest only among the shops that were checked, only when
+// at least two of them have a current price for the same variant, and only when prices are comparable: new against
+// new, and shops in Israel against shops in Israel unless every cost is known.
+export function bestOffer(product, rules, { abroad = false } = {}) {
+  const open = rankOffers(product.offers, rules).filter((row) => buyable(row) && row.itemIls !== null && row.offer.record.shipsToIsrael !== false);
+  // An offer from abroad whose full cost is not known is listed, but it does not take part in the comparison,
+  // in a budget or in a total. Only a page that explains this asks for it.
+  const near = open.filter(landed);
+  const all = near.length || !abroad ? near : open;
+  if (!all.length) return null;
+  const live = all.filter((row) => samePack(product, row, all[0]));
   const retailers = new Set(live.map(({ offer }) => offer.retailerId)).size;
-  const { record } = live[0].offer;
-  // What the shop charges for the product itself, before delivery.
-  const price = round(convert(record.price, record.currency, "ILS", rules.exchangeRates));
-  return { ...live[0], price, retailers, comparable: retailers > 1 && live.every(({ cost }) => cost.complete) };
+  const price = round(live[0].itemIls);
+  const totals = live.every(({ cost }) => cost.complete);
+  const alike = live.every(({ offer }) => offer.record.condition !== "used" && offer.record.condition !== "refurbished") && (totals || live.every(({ offer }) => offer.retailer.region === "IL" && offer.record.vatIncluded === true));
+  return { ...live[0], price, highest: round(Math.max(...live.map((row) => row.itemIls))), retailers, totals, landed: landed(live[0]), comparable: retailers > 1 && alike };
 }
 
 // A previous price needs its own dated evidence for the same offer. It is never derived.

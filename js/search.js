@@ -79,6 +79,9 @@ export function prepare(text) {
   return { tokens: [...new Set(joined.split(" ").flatMap((token) => (/^\d+x\d/.test(token) ? [token, ...token.split("x")] : [token])))], compact: normalize(text).replace(/ /g, "") };
 }
 
+// "RTX 5070" asks for that card, not for the 5070 Ti, which has its own name.
+const VARIANT = /^(?:ti|super|xt|xtx|gre|pro|max|plus|ultra|mini|fe|\d{3,4}(?:ti|xt|super))$/;
+
 // entries: [{ text, category, ... }]. Every word of the query must match.
 export function search(entries, query, limit = Infinity) {
   const words = tokenize(query);
@@ -92,10 +95,12 @@ export function search(entries, query, limit = Infinity) {
       if (!points) { score = 0; break; }
       score += points;
     }
-    if (score) results.push({ entry, score: score - entry.prepared.tokens.length * 0.05 });
+    const others = entry.prepared.tokens.filter((token) => VARIANT.test(token) && !words.includes(token)).length;
+    // Among equal results, a product that more shops sell is the more useful one.
+    if (score) results.push({ entry, score: score - others - entry.prepared.tokens.length * 0.05 + (entry.shops ? 0.5 : 0) + Math.min(entry.shops ?? 0, 5) * 0.1 });
   }
   return results.sort((a, b) => b.score - a.score || a.entry.text.localeCompare(b.entry.text, "en")).slice(0, limit).map(({ entry }) => entry);
 }
 
-// index item: [id, category, name, manufacturer, part numbers, 1 when a shop offers it]
-export const indexEntries = ({ items }) => items.map(([id, category, name, manufacturer, codes, sold]) => ({ id, category, name, sold: sold === 1, text: `${manufacturer} ${name} ${codes ?? ""}` }));
+// index item: [id, category, name, manufacturer, part numbers, how many shops offer it]
+export const indexEntries = ({ items }) => items.map(([id, category, name, manufacturer, codes, sold]) => ({ id, category, name, sold: Boolean(sold), shops: Number(sold) || 0, text: `${manufacturer} ${name} ${codes ?? ""}` }));
