@@ -116572,48 +116572,6 @@
     "method": "category-page"
    }
   },
-  "onepc-221448": {
-   "offerId": "onepc-221448",
-   "productId": "lian-li-b4-matx-vertical-aerodeck-white",
-   "retailerId": "onepc",
-   "itemId": "221448",
-   "url": "https://1pc.co.il/web/item/221448",
-   "price": 170,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "unknown",
-   "shipping": null,
-   "warranty": null,
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:11:38.207Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
-  "onepc-221447": {
-   "offerId": "onepc-221447",
-   "productId": "lian-li-b4-matx-vertical-aerodeck-black",
-   "retailerId": "onepc",
-   "itemId": "221447",
-   "url": "https://1pc.co.il/web/item/221447",
-   "price": 170,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "unknown",
-   "shipping": null,
-   "warranty": null,
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:11:38.207Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-218352": {
    "offerId": "onepc-218352",
    "productId": "lian-li-lcd-o11-vision-m-9-2-white",

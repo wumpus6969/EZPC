@@ -71,6 +71,7 @@ export function toRecord(card, listing, page, fetchedAt) {
   for (const key of conflict) delete specs[key];
   if (DESKTOP_KIND[listing]) specs.kind = DESKTOP_KIND[listing];
   if (category === "cooler" && !specs.type && specs.heightMm && !specs.radiatorMm) specs.type = "air";
+  if (category === "accessories" && !specs.kind) return null;
   const offer = page ? [page.product.offers].flat()[0] : null;
   const condition = /משומש|PULL/.test(card.name) ? "used" : /מחודש|refurb/i.test(card.name) ? "refurbished" : { NewCondition: "new", RefurbishedCondition: "refurbished", UsedCondition: "used" }[String(offer?.itemCondition ?? "").split("/").at(-1)] ?? "unknown";
   const value = (pattern) => rows.find(([label]) => pattern.test(label))?.[1]?.trim();

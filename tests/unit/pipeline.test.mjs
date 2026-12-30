@@ -176,3 +176,11 @@ test("the scan job, end to end on a copy of the data", async () => {
     await rm(folder, { recursive: true });
   }
 });
+
+test("a case accessory says what it is, and one that cannot be identified is not listed", () => {
+  const name = 'מסנן אבק קדמי Lian-Li Lancool 207 בצבע לבן';
+  assert.equal(titleSpecs("accessories", name).kind, "dust-filter");
+  assert.equal(canonicalName("accessories", name, "Lian Li", null), "Lian Li Lancool 207 (dust filter)");
+  const card = { itemId: "1", name: "Lian-Li B4-mATX Vertical AeroDeck אביזר למארז לבן", brand: "LIAN-LI", mpn: "B4-1W", price: 170, stock: "in-stock" };
+  assert.equal(onepc.toRecord(card, 493, null, "2026-12-30T12:00:00.000Z"), null);
+});

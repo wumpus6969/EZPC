@@ -11,7 +11,7 @@ export const plain = (text) => String(text ?? "").replace(/[\u2010\u2011]/g, "-"
 
 // The first colour that is named. "Black/Red" is black: the body colour comes first.
 export function colorOf(...texts) {
-  const text = plain(texts.filter(Boolean).join(" "));
+  const text = plain(texts.filter(Boolean).join(" ")).replace(/\bgold[- ]?touch\b/gi, " "); // a brand, not a colour
   const found = COLOR_WORDS.map(([name, pattern]) => [name, text.search(pattern)]).filter(([, at]) => at >= 0).sort((a, b) => a[1] - b[1]);
   return found[0]?.[0];
 }
@@ -109,7 +109,7 @@ export function titleSpecs(category, raw) {
   if (category === "keyboards") Object.assign(s, { kind: /סט |מקלדת ועכבר|combo|ערכת/i.test(text) ? "set" : /מקלדת|keyboard|\bkeys\b/i.test(text) ? "keyboard" : "mouse", connection: wireless(text) });
   if (category === "headphones") Object.assign(s, { kind: /תוך|earbud|\bbuds\b|airpods|in-ear/i.test(text) ? "in-ear" : /גיימינג|gaming|headset|מיקרופון/i.test(text) ? "headset" : "over-ear", connection: wireless(text) });
   if (category === "networking") Object.assign(s, { kind: /switch|סוויץ|מתג/i.test(text) ? "switch" : /mesh|deco|מש\b/i.test(text) ? "mesh" : /access point|נקודת גישה|\bAP\b|extender|מגדיל|range/i.test(text) ? "access-point" : "router", wifiVersion: text.match(/wi-?fi ?([4-7]E?)\b/i) ? `Wi-Fi ${text.match(/wi-?fi ?([4-7]E?)\b/i)[1].toUpperCase()}` : /\bBE\d{4,5}\b/.test(text) ? "Wi-Fi 7" : /\bAX\d{4,5}\b/.test(text) ? "Wi-Fi 6" : /\bAC\d{3,4}\b/.test(text) ? "Wi-Fi 5" : undefined, cellular: /(?<![.\d])[45]G\b|LTE|סלולרי/i.test(text) ? true : undefined });
-  if (category === "accessories") Object.assign(s, { kind: "fan", sizeMm: num(text, /\b(80|92|120|140|200) ?(?:mm|מ)/i) });
+  if (category === "accessories") Object.assign(s, { kind: accessoryKind(text), sizeMm: accessoryKind(text) !== "fan" ? undefined : num(text, /\b(80|92|120|140|200) ?(?:mm|מ)/i) });
   return drop(s);
 }
 
@@ -197,7 +197,21 @@ export function complete(category, specs, name = "") {
 }
 
 // Names whose shape the kind of product decides. Phones and processors are the same product whatever words a shop adds.
+// What a case accessory is, from the words the shop used. Without such a word the kind stays unknown and the product is not listed.
+const ACCESSORY = [
+  ["dust-filter", /מסנן|פילטר/], ["display", /\bLCD\b|מסך אוניברסלי/i], ["monitoring", /ניטור/], ["ports", /מודול USB|\bTop I\/O\b/i], ["gpu-mount", /כרטיס מסך|\bGPU\b/i], ["lighting", /תאורה|לייטינג|\blighting\b/i],
+  ["drive-mount", /לכונני|כלוב החלפה|\bHDD Tray\b/i], ["stand", /מעמד רצפתי/], ["card-reader", /קורא כרטיסים/], ["hub", /האב מערכת/], ["mounting", /ברגים|ידיות הרכבה/], ["panel", /\bFront Mesh\b/i], ["fan", /מאוורר|\bcase fan|\bfan kit/i],
+];
+const accessoryKind = (text) => ACCESSORY.find(([, pattern]) => pattern.test(plain(text)))?.[0];
+const ACCESSORY_NAME = { "dust-filter": "dust filter", display: "display", monitoring: "power monitor", ports: "port module", "gpu-mount": "graphics card mount", lighting: "lighting kit", "drive-mount": "drive mount", stand: "floor stand", "card-reader": "card reader", hub: "system hub", mounting: "mounting kit", panel: "front panel", fan: "fan" };
+
 export function canonicalName(category, raw, brand, mpn) {
+  // The shop says in Hebrew that it is a filter for a case, not the case. The English name has to say so too.
+  if (category === "accessories") {
+    const name = productName(raw, brand, mpn);
+    const kind = ACCESSORY_NAME[accessoryKind(raw)];
+    return kind ? `${name} (${kind})` : name;
+  }
   if (category === "cpu" && brand === "Intel") raw = plain(raw).replace(/(?<!Core )\bi([3579])[- ](?=\d{4,5})/, "Core i$1-");
   if (category === "cpu") { const model = cpuName(raw); return model && !/^M\d/.test(model) ? `${brand} ${model}` : productName(raw, brand, mpn, { keepCode: true }).replace(/\b(?:AM[45]|(?:FC)?LGA ?\d{4}|1851|1700|1200|115[015]|tray|box)\b/gi, " ").replace(/\s+/g, " ").trim(); }
   if (category === "phone" || category === "tablet") {

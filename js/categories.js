@@ -21,7 +21,7 @@ export const CATEGORIES = {
   keyboards: { group: "extras", path: "/keyboards/", icon: "keyboard", key: ["kind", "connection", "color"], filters: [enumField("kind"), enumField("connection"), enumField("color")] },
   headphones: { group: "extras", path: "/headphones/", icon: "headphones", key: ["kind", "connection", "color"], filters: [enumField("kind"), enumField("connection"), enumField("color")] },
   networking: { group: "extras", path: "/networking/", icon: "networking", key: ["kind", "wifiVersion", "cellular"], filters: [enumField("kind"), enumField("wifiVersion"), enumField("cellular")] },
-  accessories: { group: "extras", path: "/fans/", icon: "fan", key: ["kind", "sizeMm", "color"], filters: [enumField("sizeMm"), enumField("color")] },
+  accessories: { group: "extras", path: "/accessories/", icon: "fan", key: ["kind", "sizeMm", "color"], filters: [enumField("kind"), enumField("color")] },
 };
 
 // Sub-pages: a category with a filter already applied.
