@@ -220,6 +220,8 @@ export const toPrice = (record, retailerId, productId) => ({
   offerId: `${retailerId}-${record.itemId}`, productId, retailerId, itemId: record.itemId, url: record.url,
   price: record.price, currency: record.currency, vatIncluded: record.vatIncluded, availability: record.availability, condition: record.condition,
   shipping: record.shipping, warranty: warranty(record.warranty), importer: record.importer, variant: record.label,
+  // Only a shop abroad or a marketplace states these.
+  ...Object.fromEntries(["trackedUrl", "seller", "usedFrom", "shipsToIsrael"].filter((name) => record[name] != null).map((name) => [name, record[name]])),
   fetchedAt: record.fetchedAt, source: { retailerId, method: record.method },
 });
 

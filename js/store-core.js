@@ -50,7 +50,7 @@ export function attachOffers(products, { retailers, prices, rules, now = Date.no
       if (!url) return null;
       const record = prices.offers?.[offer.id];
       const own = record?.productId === product.id ? record : null;
-      return { ...offer, url, retailer, record: own, price: priceState(own, { freshnessHours: rules.freshnessHours, now }) };
+      return { ...offer, url, retailer, record: own, price: priceState(own, { freshnessHours: rules.freshnessHours, now, expires: retailer.cacheOnly }) };
     }).filter(Boolean),
   }));
 }

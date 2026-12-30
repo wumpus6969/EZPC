@@ -26,6 +26,9 @@ export function hasTrackingId(value) {
 // {url} is the encoded address of the product. The link must lead to a host that is listed with the agreement.
 export function outLink(offer) {
   const { affiliate } = offer.retailer;
+  // A programme's own service returns a finished link for each product.
+  const own = affiliate?.approvedOn && safeHttpsUrl(offer.record?.trackedUrl, affiliate.hosts ?? offer.retailer.hosts);
+  if (own) return { href: own, sponsored: true };
   if (!affiliate?.approvedOn || !affiliate.link?.includes("{url}")) return { href: offer.url, sponsored: false };
   const href = safeHttpsUrl(affiliate.link.replace("{url}", encodeURIComponent(offer.url)), affiliate.hosts ?? offer.retailer.hosts);
   return href ? { href, sponsored: true } : { href: offer.url, sponsored: false };

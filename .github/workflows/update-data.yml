@@ -32,6 +32,9 @@ jobs:
         env:
           SCHEDULE: ${{ github.event.schedule }}
           BESTBUY_API_KEY: ${{ secrets.BESTBUY_API_KEY }}
+          RAKUTEN_CLIENT_ID: ${{ secrets.RAKUTEN_CLIENT_ID }}
+          RAKUTEN_CLIENT_SECRET: ${{ secrets.RAKUTEN_CLIENT_SECRET }}
+          RAKUTEN_ACCOUNT_ID: ${{ secrets.RAKUTEN_ACCOUNT_ID }}
           FEED_BUG: ${{ secrets.FEED_BUG }}
           FEED_IVORY: ${{ secrets.FEED_IVORY }}
           FEED_KSP: ${{ secrets.FEED_KSP }}

@@ -568,13 +568,16 @@
    "access": {
     "status": "forbidden",
     "checkedOn": "2026-12-30",
-    "summary": "התקנון אוסר להעתיק או להשתמש בתכנים בלי אישור בכתב",
+    "summary": "התקנון אוסר להעתיק או להשתמש בתכנים בלי אישור בכתב. הכתובת wellcom.co.il מובילה לאתר הזה",
     "robots": "מתיר עמודי מוצר, אוסר חיפוש, סינון והשוואה",
     "terms": "סעיף 9 אוסר העתקה ושימוש ללא הסכמה בכתב",
     "evidence": "https://tms.co.il/terms_conditions",
     "needs": "אישור בכתב או קובץ מוצרים",
     "needsEn": "Written consent or a product file"
-   }
+   },
+   "alsoKnownAs": [
+    "Wellcom"
+   ]
   },
   {
    "id": "plonter",
@@ -661,17 +664,18 @@
    ],
    "marketplace": true,
    "enabled": false,
-   "adapter": null,
+   "adapter": "amazon",
    "access": {
     "status": "needs-key",
     "checkedOn": "2026-12-30",
-    "summary": "הדרך המאושרת היא Creators API, לחברי תוכנית השותפים בלבד",
+    "summary": "הדרך המאושרת היא Creators API, לשותפים מאושרים בלבד. החיבור כתוב ונבדק על דוגמאות, לא מול השירות",
     "robots": "מתיר חלקית",
-    "terms": null,
-    "evidence": "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/paapiv5-deprecation",
-    "needs": "חשבון Associates פעיל, 10 מכירות מזכות ב־30 יום ומפתח API",
-    "needsEn": "An active Associates account, 10 qualifying sales in 30 days and an API key"
-   }
+    "terms": "מחיר נשמר עד 24 שעות, תמונות לא נשמרות, ובהשוואה מציגים גם את המחיר הנמוך של מוצר משומש",
+    "evidence": "https://affiliate-program.amazon.com/help/operating/policies/",
+    "needs": "חשבון Associates שהתקבל סופית אחרי מכירות מזכות, מפתחות API ושרת פעיל",
+    "needsEn": "An Associates account with final acceptance after qualifying sales, API keys and a running server"
+   },
+   "cacheOnly": true
   },
   {
    "id": "newegg",
@@ -685,16 +689,16 @@
    ],
    "marketplace": true,
    "enabled": false,
-   "adapter": null,
+   "adapter": "rakuten",
    "access": {
-    "status": "blocked",
+    "status": "needs-key",
     "checkedOn": "2026-12-30",
-    "summary": "האתר מחזיר שגיאה 403 לגישה אוטומטית",
+    "summary": "עמודי האתר מחזירים 403. לתוכנית השותפים יש קטלוג מוצרים דרך Rakuten. החיבור כתוב ונבדק על דוגמאות, לא מול השירות",
     "robots": "מתיר עמודי מוצר",
     "terms": null,
-    "evidence": "https://www.newegg.com/robots.txt",
-    "needs": "הצטרפות לתוכנית השותפים וקובץ מוצרים",
-    "needsEn": "Joining the affiliate program and a product file"
+    "evidence": "https://promotions.newegg.com/affiliate_program/affiliate.html",
+    "needs": "אישור לתוכנית השותפים ומפתחות של Rakuten Advertising",
+    "needsEn": "Approval for the affiliate program and Rakuten Advertising keys"
    }
   },
   {

@@ -7,7 +7,7 @@ import { dataDir, readJson } from "../scripts/lib/catalog.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const HOUR = 3_600_000;
-const PASS = /^(PATH|HOME|LANG|TZ|NODE_ENV|NODE_EXTRA_CA_CERTS|NODE_USE_ENV_PROXY|HTTPS_PROXY|NO_PROXY|EZPC_DATA_DIR|FEED_\w+|BESTBUY_API_KEY)$/;
+const PASS = /^(PATH|HOME|LANG|TZ|NODE_ENV|NODE_EXTRA_CA_CERTS|NODE_USE_ENV_PROXY|HTTPS_PROXY|NO_PROXY|EZPC_DATA_DIR|FEED_\w+|BESTBUY_API_KEY|AMAZON_(CLIENT_ID|CLIENT_SECRET|PARTNER_TAG)|RAKUTEN_(CLIENT_ID|CLIENT_SECRET|ACCOUNT_ID))$/;
 export const scanEnvironment = (env) => Object.fromEntries(Object.entries(env).filter(([name]) => PASS.test(name)));
 
 // An empty volume starts from the data that came with the release.

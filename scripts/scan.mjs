@@ -28,6 +28,8 @@ async function savedPages(folder) {
 // The short scans reread offers that are already known: the popular ones, or all of them. New and missing products
 // are left to the full scan.
 const short = ["popular", "known"].includes(options.scope) ? options.scope : null;
+// The programmes that are asked product by product get the products instead.
+const wantedProducts = (retailerId) => new Set(Object.values(files).flatMap((file) => file.products.flatMap((model) => model.variants.map((variant) => variant.id).filter((id) => (short === "known" ? Object.values(prices.offers).some((offer) => offer.retailerId === retailerId && offer.productId === id) : policy.popularProducts.includes(id) || policy.popularCategories.includes(file.category))))));
 function wantedItems(retailerId) {
   const category = new Map(Object.values(files).flatMap((file) => file.products.flatMap((model) => model.variants.map((variant) => [variant.id, file.category]))));
   return new Set(Object.values(prices.offers).filter((offer) => offer.retailerId === retailerId && (short === "known" || policy.popularProducts.includes(offer.productId) || policy.popularCategories.includes(category.get(offer.productId)))).map((offer) => offer.itemId));
@@ -48,7 +50,7 @@ async function run(retailer) {
   const adapter = ADAPTERS[retailer.adapter];
   const startedAt = new Date().toISOString();
   const report = { lastAttempt: startedAt, result: "failed", mode: options.pages ? "saved-pages" : "live", scope: short ?? "full", discovered: 0, read: 0, published: 0, newProducts: 0, matched: 0, newFacts: 0, skipped: 0, held: [], rejected: [], failed: [], error: null };
-  const context = { discovered: 0, failed: report.failed, limit: options.limit ? Number(options.limit) : undefined, retailer, wanted: short ? wantedItems(retailer.id) : null, known: new Set(Object.values(prices.offers).filter((offer) => offer.retailerId === retailer.id).map((offer) => offer.itemId)), brands, paths: short ? Object.values(prices.offers).filter((offer) => offer.retailerId === retailer.id).map((offer) => [offer.itemId, new URL(offer.url).pathname]) : null, categories: short === "popular" ? policy.popularCategories : null, details: options.details ? Number(options.details) : undefined };
+  const context = { files, products: short ? wantedProducts(retailer.id) : null, discovered: 0, failed: report.failed, limit: options.limit ? Number(options.limit) : undefined, retailer, wanted: short ? wantedItems(retailer.id) : null, known: new Set(Object.values(prices.offers).filter((offer) => offer.retailerId === retailer.id).map((offer) => offer.itemId)), brands, paths: short ? Object.values(prices.offers).filter((offer) => offer.retailerId === retailer.id).map((offer) => [offer.itemId, new URL(offer.url).pathname]) : null, categories: short === "popular" ? policy.popularCategories : null, details: options.details ? Number(options.details) : undefined };
   const seen = new Set();
   const accept = (record, shared = false) => {
     if (!shared) report.read += 1;
@@ -78,7 +80,7 @@ async function run(retailer) {
     if (record.method === "product-page") links.offers[offerId] = { at: record.fetchedAt, ok: true };
     if (links.offers[offerId]?.ok === false) merged.record.missingSince = links.offers[offerId].at;
     prices.offers[offerId] = merged.record;
-    appendHistory(history, merged.record);
+    if (!retailer.cacheOnly) appendHistory(history, merged.record);
     report.published += 1;
   };
   try {
@@ -111,6 +113,12 @@ if (!chosen.length) {
 }
 for (const retailer of chosen) if (!options.pages && !retailer.enabled) {
   console.error(`${retailer.id} is not enabled: ${retailer.access.summary}`);
+  process.exit(2);
+}
+// The terms of such a shop allow its prices to be kept for a day only. A commit keeps them for good, so they may be
+// read only by the server, which stores its data outside the repository.
+for (const retailer of chosen) if (retailer.cacheOnly && !process.env.EZPC_DATA_DIR) {
+  console.error(`${retailer.id}: its prices may not be stored in the repository. Run it on the server (EZPC_DATA_DIR).`);
   process.exit(2);
 }
 function addShared() {

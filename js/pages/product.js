@@ -12,6 +12,9 @@ import { outLink } from "../urls.js";
 import { addToBuild, button, buyLink, card, catName, compareButton, copyLink, link, ltr, priceBlock, productUrl, saveButton, select, sourceCell, storeName, value } from "../ui.js";
 
 const VERSIONS = 24;
+// The wording that the Associates programme requires next to its prices and texts.
+const AMAZON_PRICES = "Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon.com at the time of purchase will apply to the purchase of this product.";
+const AMAZON_CONTENT = "CERTAIN CONTENT THAT APPEARS ON THIS SITE COMES FROM AMAZON. THIS CONTENT IS PROVIDED ‘AS IS’ AND IS SUBJECT TO CHANGE OR REMOVAL AT ANY TIME.";
 
 function warranty(record) {
   const months = record.warranty?.months ? t("offer.months", { count: record.warranty.months }) : null;
@@ -30,7 +33,9 @@ function offerRow({ offer, cost, itemIls }, item, rules, { lowest, best }) {
   const gap = best && fresh && !lowest && itemIls !== null && samePack(item, { offer }, best) ? Math.round(itemIls - best.price) : 0;
   const total = cost.complete && cost.ils !== null && Math.round(cost.ils) !== Math.round(itemIls);
   return h("li", { class: lowest ? "offer lowest" : "offer" },
-    h("div", { class: "offer-store" }, h("h3", {}, h("bdi", {}, storeName(retailer))), record.importer && h("p", { class: `tag tag-${record.importer}` }, t(`importer.${record.importer}`)), ["refurbished", "used"].includes(record.condition) && h("p", { class: "tag tag-used" }, t(`condition.${record.condition}`)), version && h("p", { class: "muted" }, t("offer.version", { name: version })), retailer.region !== "IL" && h("p", { class: "muted" }, t("product.offers.abroad"))),
+    h("div", { class: "offer-store" }, h("h3", {}, h("bdi", {}, storeName(retailer))), record.importer && h("p", { class: `tag tag-${record.importer}` }, t(`importer.${record.importer}`)), ["refurbished", "used"].includes(record.condition) && h("p", { class: "tag tag-used" }, t(`condition.${record.condition}`)), version && h("p", { class: "muted" }, t("offer.version", { name: version })), record.seller && h("p", { class: "muted" }, `${t("offer.seller")}: `, h("bdi", {}, record.seller)),
+      retailer.region !== "IL" && h("p", { class: "muted" }, t(record.shipsToIsrael === true ? "product.offers.abroad" : record.shipsToIsrael === false ? "offer.noDelivery" : "offer.askDelivery")),
+      record.usedFrom && h("p", { class: "muted" }, t("offer.usedFrom", { amount: formatMoney(record.usedFrom.amount, record.usedFrom.currency) }))),
     h("dl", { class: "offer-facts" },
       fact(t("offer.price"), "price", h("strong", { class: fresh ? null : "seen" }, formatMoney(price.price, price.currency)), lowest ? h("small", { class: "good" }, t("offer.lowest")) : gap > 0 ? h("small", {}, t("offer.gap", { amount: formatMoney(gap, "ILS") })) : null),
       fact(t("offer.shipping"), "shipping", shipping.status === "unknown" ? t("cost.unknown") : shipping.amount === 0 ? t("offer.free") : formatMoney(shipping.amount, cost.currency), total && h("small", {}, `${t("offer.total")} ${formatMoney(cost.ils, "ILS")}`)),
@@ -110,7 +115,7 @@ export default async function product(root, data) {
   document.querySelector("#crumbs").append(h("li", {}, h("a", { href: path(definition.path) }, catName(item.category))), h("li", { "aria-current": "page" }, ltr(item.title)));
   const priceOf = (other) => bestOffer(other, rules)?.price ?? null;
   const versions = products.filter((other) => other.modelId === item.modelId).sort((a, b) => (a.id === item.id ? -1 : b.id === item.id ? 1 : (priceOf(a) ?? Infinity) - (priceOf(b) ?? Infinity)));
-  const best = bestOffer(item, rules);
+  const best = bestOffer(item, rules, { abroad: true });
   const offers = rankOffers(item.offers, rules);
   const known = offers.filter(({ offer }) => offer.price.state !== "none");
   const links = offers.filter(({ offer }) => offer.price.state === "none");
@@ -152,6 +157,8 @@ export default async function product(root, data) {
       item.category === "cpu" && known.some(({ offer }) => offer.record.variant === "Tray") && h("p", { class: "muted" }, t("offers.tray")),
       silent.length > 0 && h("p", { class: "muted" }, t("offers.condition", { stores: silent.join(", ") })),
       offers.length > 0 && h("p", { class: "muted" }, t("product.offers.note"), " ", t(offers.some(({ offer }) => outLink(offer).sponsored) ? "offers.paid" : "offers.unpaid")),
+      known.some(({ offer }) => offer.retailer.region !== "IL") && h("p", { class: "muted" }, t("offers.abroad")),
+      known.some(({ offer }) => offer.retailerId === "amazon") && h("div", { class: "muted", lang: "en", dir: "ltr" }, h("p", {}, AMAZON_PRICES), h("p", {}, AMAZON_CONTENT)),
       points.length > 1 && h("details", {}, h("summary", {}, t("product.history")), h("ul", { class: "plain" }, ...points.map((point) => h("li", {}, `${formatDate(point.at)}: ${formatMoney(point.price, point.currency)}, `, h("bdi", {}, point.store)))))),
     h("div", { class: "product-more" },
       h("section", { "aria-labelledby": "specs-title" },

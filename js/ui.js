@@ -49,13 +49,13 @@ const shippingText = ({ cost }) => {
 
 // What is known about the price, in one short block. Never an amount without a date and a store.
 export function priceBlock(product, rules, { long = false } = {}) {
-  const best = bestOffer(product, rules);
+  const best = bestOffer(product, rules, { abroad: true });
   if (best) {
     const { offer, cost } = best;
     return h("div", { class: "price" },
       best.retailers > 1 && h("span", { class: best.comparable ? "badge good" : "badge" }, t(best.comparable ? "price.lowest" : "price.stores", { count: best.retailers })),
       h("strong", {}, formatMoney(best.price, "ILS")),
-      h("span", {}, shippingText(best)),
+      h("span", {}, best.landed ? shippingText(best) : t("price.abroad")),
       cost.converted && h("span", {}, t("price.original", { amount: formatMoney(offer.price.price, offer.price.currency) })),
       h("span", { class: "when" }, h("bdi", {}, storeName(offer.retailer)), `, ${t("price.asOf", { time: formatWhen(offer.price.fetchedAt) })}`));
   }

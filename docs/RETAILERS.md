@@ -20,12 +20,12 @@ DigitalPhone also has a public Store API, but every price in it is empty, so it 
 | BUG | Sent 46 prices in the first version, now expired. Terms and `/llms.txt` allow use with a link back. The site firewall answered EZPCBot with a browser challenge. | Written. Tested on 4 received pages, not live | BUG allows the scanner by user agent or IP address, or sends a feed |
 | KSP | `robots.txt` allows the catalog. Pages return 403 to automated visits. An [affiliate program](https://ksp.co.il/affiliate/) exists; joining is by a form and needs approval. | Feed adapter, not run live. Affiliate links are ready (below) | Join the program, then ask for a feed or access |
 | Ivory | Terms 2.1.1 to 2.1.3, 2.1.7, 12.1 and 15.3 forbid crawlers, copying, commercial use and building a database. | Feed adapter, not run live | Written consent or a feed |
-| TMS | Terms 9 forbid copying or using content without written consent. | Feed adapter, not run live | Written consent or a feed |
+| TMS (wellcom.co.il leads to this shop) | Terms 9 forbid copying or using content without written consent. | Feed adapter, not run live | Written consent or a feed |
 | Plonter | Every automated visit is blocked, `robots.txt` included. | Feed adapter, not run live | Written access or a feed |
 | StartPC | No current, dated price list on the site. | Feed adapter, not run live | A feed |
 | מחסני חשמל | Every automated visit is blocked, `robots.txt` included. | Feed adapter, not run live | Written access or a feed |
-| Amazon | The approved route is the Creators API, for affiliates only. | Not written | An Associates account with 10 qualifying sales in 30 days, and a key |
-| Newegg | Pages return 403 to automated visits. | Feed adapter, not run live | Affiliate program and its product feed |
+| Amazon | The approved route is the [Creators API](https://affiliate-program.amazon.com/creatorsapi/docs/en-us/introduction), for affiliates only. [Policies](https://affiliate-program.amazon.com/help/operating/policies/): prices may be kept for 24 hours, pictures not at all. | `amazon.mjs`, written from the documentation and tested on made-up answers, not run live | An Associates account with final acceptance after qualifying sales, its keys, and the server (below) |
+| Newegg | Pages return 403 to automated visits. The [affiliate program](https://promotions.newegg.com/affiliate_program/affiliate.html) runs on Rakuten Advertising and has a product catalog. | `rakuten.mjs`, written from the documentation and tested on made-up answers, not run live | Approval for the program and Rakuten keys |
 | B&H | Pages return 403 to automated visits. | Feed adapter, not run live | Affiliate program and its product feed |
 | Best Buy | Official products API. | Written from the API documentation, not run live | An API key and accepted terms. Check delivery to Israel first |
 | eBay | Official Browse API. Its licence limits showing results beside other sellers. | Not written | Developer account, commercial approval, licence review |
@@ -49,6 +49,22 @@ A refusal (HTTP 401, 403 or 429, or a challenge page) stops the scan. The scanne
    `"feed": { "secret": "FEED_KSP", "hosts": ["files.example.com"], "categoryMap": { "their category text": "cpu" } }`
 2. Store the file's address as a repository secret with that name.
 3. Continue from step 3 above.
+
+**Amazon**
+
+1. Get an Associates account with final acceptance, then create an application under Tools > Creators API.
+2. Run the server (docs/HOSTING.md) with `EZPC_DATA_DIR`, `AMAZON_CLIENT_ID`, `AMAZON_CLIENT_SECRET` and `AMAZON_PARTNER_TAG`. The scan refuses to run without `EZPC_DATA_DIR`: a price in a commit is kept for good, and the programme allows 24 hours.
+3. Set `access.status` to `approved`, `enabled: true` and `"affiliate": { "approvedOn": "…", "hosts": ["www.amazon.com"] }`. Links then use the address that the API returned.
+4. The version of the keys decides the token address. The code uses 3.1 (North America).
+
+**Newegg**
+
+1. Join the program through Rakuten Advertising and get Newegg's approval. Ask whether its prices may be stored; if not, set `"cacheOnly": true`.
+2. Add the secrets `RAKUTEN_CLIENT_ID`, `RAKUTEN_CLIENT_SECRET` and `RAKUTEN_ACCOUNT_ID`.
+3. In `data/retailers.json` add `"rakuten": { "advertiserId": "…" }`, `"affiliate": { "approvedOn": "…", "hosts": ["click.linksynergy.com"] }` (check the host in a real link), `access.status` and `enabled: true`.
+4. Try it: `npm run scan -- --retailer newegg --limit 5`.
+
+Both ask about products that are already in the catalog and accept an answer only with the same barcode or part number. An offer from abroad stays out of the comparison until delivery to Israel and all costs are known (`landed` in `js/pricing.js`).
 
 ## Affiliate links
 
