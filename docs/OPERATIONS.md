@@ -9,6 +9,10 @@
 
 Development runs on a local copy. Staging needs the host described in [HOSTING.md](HOSTING.md); until then, reviewers run the branch locally.
 
+## Price update workflow
+
+It has not been run yet, because no source is authorised. Before the first run, turn on **Settings > Actions > General > Allow GitHub Actions to create and approve pull requests**. GitHub does not start CI on a pull request opened this way: close and reopen it to run the checks before approving.
+
 ## Roll back
 
 ```sh
