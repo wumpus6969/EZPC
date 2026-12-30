@@ -1,0 +1,61 @@
+name: Update prices
+# Off until an owner sets the repository variable EZPC_PRICES_ENABLED to "true". Setting it allows this job
+# to commit files under data/ and the pages generated from them to the default branch. See docs/OPERATIONS.md.
+on:
+  schedule:
+    - cron: "20 4,10,16,22 * * *" # popular products
+    - cron: "50 1 * * *" # every product
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: update-data
+jobs:
+  update:
+    if: vars.EZPC_PRICES_ENABLED == 'true' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+      - name: Scan
+        id: scan
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          BESTBUY_API_KEY: ${{ secrets.BESTBUY_API_KEY }}
+          FEED_BUG: ${{ secrets.FEED_BUG }}
+          FEED_IVORY: ${{ secrets.FEED_IVORY }}
+          FEED_KSP: ${{ secrets.FEED_KSP }}
+          FEED_PAYNGO: ${{ secrets.FEED_PAYNGO }}
+          FEED_PLONTER: ${{ secrets.FEED_PLONTER }}
+          FEED_STARTPC: ${{ secrets.FEED_STARTPC }}
+          FEED_TMS: ${{ secrets.FEED_TMS }}
+        run: |
+          scope=(); [ "$SCHEDULE" = "20 4,10,16,22 * * *" ] && scope=(--scope popular)
+          { node scripts/update-rates.mjs || echo "Exchange rates were not updated"; } 2>&1 | tee run.log
+          code=0; node scripts/scan.mjs "${scope[@]}" 2>&1 | tee -a run.log || code=${PIPESTATUS[0]}
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Check
+        run: |
+          set -o pipefail
+          node scripts/build-pages.mjs 2>&1 | tee -a run.log
+          node scripts/check-data.mjs 2>&1 | tee -a run.log
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- data '*.html' sitemap.xml
+          git diff --cached --quiet || { git commit -q -m "Update prices"; git push; }
+      - name: Report
+        if: failure() || steps.scan.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/open-issue.sh "Price update needs attention" run.log
+      - name: Fail when a retailer failed
+        if: steps.scan.outputs.code == '1' || steps.scan.outputs.code == '2'
+        run: exit 1

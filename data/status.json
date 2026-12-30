@@ -1,0 +1,20 @@
+{
+ "schemaVersion": 1,
+ "retailers": {
+  "bug": {
+   "lastAttempt": "2026-12-30T12:54:09.362Z",
+   "result": "ok",
+   "mode": "saved-pages",
+   "discovered": 46,
+   "read": 46,
+   "published": 46,
+   "newProducts": 46,
+   "held": [],
+   "rejected": [],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2026-12-30T12:54:09.488Z"
+  }
+ },
+ "generatedAt": "2026-12-30T12:54:09.489Z"
+}

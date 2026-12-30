@@ -1,13 +1,282 @@
 {
-  "schemaVersion": 1,
-  "note": "authorization.status must stay 'not-established' until an owner records a signed agreement, an approved API or an approved feed in authorization.evidence. No automated price source runs without it.",
-  "retailers": [
-    { "id": "amazon", "name": "Amazon", "region": "INTL", "hosts": ["www.amazon.com"], "currencies": ["USD"], "marketplace": true, "authorization": { "status": "not-established", "evidence": null }, "adapter": null },
-    { "id": "bh", "name": "B&H", "region": "INTL", "hosts": ["www.bhphotovideo.com"], "currencies": ["USD"], "marketplace": false, "authorization": { "status": "not-established", "evidence": null }, "adapter": null },
-    { "id": "newegg", "name": "Newegg", "region": "INTL", "hosts": ["www.newegg.com"], "currencies": ["USD"], "marketplace": true, "authorization": { "status": "not-established", "evidence": null }, "adapter": null },
-    { "id": "tms", "name": "TMS", "region": "IL", "hosts": ["tms.co.il"], "currencies": ["ILS"], "marketplace": false, "authorization": { "status": "not-established", "evidence": null }, "adapter": null },
-    { "id": "ksp", "name": "KSP", "region": "IL", "hosts": ["ksp.co.il"], "currencies": ["ILS"], "marketplace": false, "authorization": { "status": "not-established", "evidence": null }, "adapter": null },
-    { "id": "ivory", "name": "Ivory", "region": "IL", "hosts": ["www.ivory.co.il"], "currencies": ["ILS"], "marketplace": false, "authorization": { "status": "not-established", "evidence": null }, "adapter": null },
-    { "id": "bug", "name": "Bug", "region": "IL", "hosts": ["www.bug.co.il"], "currencies": ["ILS"], "marketplace": false, "authorization": { "status": "not-established", "evidence": null }, "adapter": null }
-  ]
+ "schemaVersion": 2,
+ "note": "access.status: approved | challenge | blocked | forbidden | no-source | needs-key. A retailer is enabled only when the owner has recorded permission in access.evidence.",
+ "retailers": [
+  {
+   "id": "bug",
+   "name": "BUG",
+   "region": "IL",
+   "hosts": [
+    "www.bug.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": false,
+   "adapter": "bug",
+   "access": {
+    "status": "challenge",
+    "checkedOn": "2026-12-30",
+    "summary": "התוכן מותר לשימוש, אבל חומת האתר עוצרת את הסורק של EZPC באתגר דפדפן",
+    "robots": "מתיר עמודי קטגוריה ומוצר",
+    "terms": "אין בתקנון איסור על קריאה אוטומטית. קובץ llms.txt מתיר להציג מפרט, מחיר, זמינות ואחריות עם קישור לעמוד המוצר",
+    "evidence": "https://www.bug.co.il/llms.txt",
+    "needs": "אישור של BUG לסורק EZPCBot (User-Agent או כתובת IP), או קובץ מוצרים"
+   }
+  },
+  {
+   "id": "ksp",
+   "name": "KSP",
+   "region": "IL",
+   "hosts": [
+    "ksp.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": false,
+   "adapter": null,
+   "access": {
+    "status": "blocked",
+    "checkedOn": "2026-12-30",
+    "summary": "robots.txt מתיר את הקטלוג, אבל האתר מחזיר שגיאה 403 לגישה אוטומטית",
+    "robots": "מתיר קטלוג, אוסר ‎/item/‎ ועמודי עסקה",
+    "terms": "לא נבדק, האתר חסום",
+    "evidence": "https://ksp.co.il/robots.txt",
+    "needs": "אישור גישה בכתב או קובץ מוצרים"
+   }
+  },
+  {
+   "id": "ivory",
+   "name": "Ivory",
+   "region": "IL",
+   "hosts": [
+    "www.ivory.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": false,
+   "adapter": null,
+   "access": {
+    "status": "forbidden",
+    "checkedOn": "2026-12-30",
+    "summary": "התקנון אוסר סריקה, העתקה, שימוש מסחרי ובניית מאגר בלי אישור בכתב",
+    "robots": "מתיר כמעט הכול",
+    "terms": "סעיפים 2.1.1–2.1.3, 2.1.7, 12.1 ו־15.3 אוסרים",
+    "evidence": "https://www.ivory.co.il/content.php?id=1015",
+    "needs": "אישור בכתב או קובץ מוצרים"
+   }
+  },
+  {
+   "id": "tms",
+   "name": "TMS",
+   "region": "IL",
+   "hosts": [
+    "tms.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": false,
+   "adapter": null,
+   "access": {
+    "status": "forbidden",
+    "checkedOn": "2026-12-30",
+    "summary": "התקנון אוסר להעתיק או להשתמש בתכנים בלי אישור בכתב",
+    "robots": "מתיר עמודי מוצר, אוסר חיפוש, סינון והשוואה",
+    "terms": "סעיף 9 אוסר העתקה ושימוש ללא הסכמה בכתב",
+    "evidence": "https://tms.co.il/terms_conditions",
+    "needs": "אישור בכתב או קובץ מוצרים"
+   }
+  },
+  {
+   "id": "plonter",
+   "name": "Plonter",
+   "region": "IL",
+   "hosts": [
+    "www.plonter.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": false,
+   "adapter": null,
+   "access": {
+    "status": "blocked",
+    "checkedOn": "2026-12-30",
+    "summary": "האתר חוסם גישה אוטומטית, כולל robots.txt",
+    "robots": null,
+    "terms": null,
+    "evidence": null,
+    "needs": "אישור גישה בכתב או קובץ מוצרים"
+   }
+  },
+  {
+   "id": "startpc",
+   "name": "StartPC",
+   "region": "IL",
+   "hosts": [
+    "startpc.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": false,
+   "adapter": null,
+   "access": {
+    "status": "no-source",
+    "checkedOn": "2026-12-30",
+    "summary": "באתר אין קטלוג מחירים עדכני שאפשר להסתמך עליו: עמוד הבית מציג דגמים ישנים ללא תאריך",
+    "robots": "מתיר",
+    "terms": "לא נמצא תקנון שימוש",
+    "evidence": "https://startpc.co.il/robots.txt",
+    "needs": "קובץ מוצרים מהחנות"
+   }
+  },
+  {
+   "id": "payngo",
+   "name": "מחסני חשמל",
+   "region": "IL",
+   "hosts": [
+    "www.payngo.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": false,
+   "adapter": null,
+   "access": {
+    "status": "blocked",
+    "checkedOn": "2026-12-30",
+    "summary": "האתר חוסם גישה אוטומטית, כולל robots.txt",
+    "robots": null,
+    "terms": null,
+    "evidence": null,
+    "needs": "אישור גישה בכתב או קובץ מוצרים"
+   }
+  },
+  {
+   "id": "amazon",
+   "name": "Amazon",
+   "region": "INTL",
+   "hosts": [
+    "www.amazon.com"
+   ],
+   "currencies": [
+    "USD"
+   ],
+   "marketplace": true,
+   "enabled": false,
+   "adapter": null,
+   "access": {
+    "status": "needs-key",
+    "checkedOn": "2026-12-30",
+    "summary": "הדרך המאושרת היא Creators API, לחברי תוכנית השותפים בלבד",
+    "robots": "מתיר חלקית",
+    "terms": null,
+    "evidence": "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/paapiv5-deprecation",
+    "needs": "חשבון Associates פעיל, 10 מכירות מזכות ב־30 יום ומפתח API"
+   }
+  },
+  {
+   "id": "newegg",
+   "name": "Newegg",
+   "region": "INTL",
+   "hosts": [
+    "www.newegg.com"
+   ],
+   "currencies": [
+    "USD"
+   ],
+   "marketplace": true,
+   "enabled": false,
+   "adapter": null,
+   "access": {
+    "status": "blocked",
+    "checkedOn": "2026-12-30",
+    "summary": "האתר מחזיר שגיאה 403 לגישה אוטומטית",
+    "robots": "מתיר עמודי מוצר",
+    "terms": null,
+    "evidence": "https://www.newegg.com/robots.txt",
+    "needs": "הצטרפות לתוכנית השותפים וקובץ מוצרים"
+   }
+  },
+  {
+   "id": "bh",
+   "name": "B&H",
+   "region": "INTL",
+   "hosts": [
+    "www.bhphotovideo.com"
+   ],
+   "currencies": [
+    "USD"
+   ],
+   "marketplace": false,
+   "enabled": false,
+   "adapter": null,
+   "access": {
+    "status": "blocked",
+    "checkedOn": "2026-12-30",
+    "summary": "האתר מחזיר שגיאה 403 לגישה אוטומטית",
+    "robots": "מתיר עמודי מוצר, אוסר חיפוש וסינון",
+    "terms": null,
+    "evidence": "https://www.bhphotovideo.com/robots.txt",
+    "needs": "הצטרפות לתוכנית השותפים וקובץ מוצרים"
+   }
+  },
+  {
+   "id": "bestbuy",
+   "name": "Best Buy",
+   "region": "INTL",
+   "hosts": [
+    "www.bestbuy.com"
+   ],
+   "currencies": [
+    "USD"
+   ],
+   "marketplace": false,
+   "enabled": false,
+   "adapter": "bestbuy",
+   "access": {
+    "status": "needs-key",
+    "checkedOn": "2026-12-30",
+    "summary": "יש API רשמי למוצרים, מחירים ומלאי",
+    "robots": null,
+    "terms": null,
+    "evidence": "https://developer.bestbuy.com/documentation/products-api",
+    "needs": "מפתח API ואישור התנאים. צריך לבדוק משלוח לישראל"
+   }
+  },
+  {
+   "id": "ebay",
+   "name": "eBay",
+   "region": "INTL",
+   "hosts": [
+    "www.ebay.com"
+   ],
+   "currencies": [
+    "USD"
+   ],
+   "marketplace": true,
+   "enabled": false,
+   "adapter": null,
+   "access": {
+    "status": "needs-key",
+    "checkedOn": "2026-12-30",
+    "summary": "יש Browse API, אבל הרישיון מגביל הצגה לצד מוכרים אחרים",
+    "robots": null,
+    "terms": null,
+    "evidence": "https://developer.ebay.com/develop/api-license-agreement",
+    "needs": "חשבון מפתח, אישור לשימוש מסחרי ובדיקת הרישיון"
+   }
+  }
+ ]
 }

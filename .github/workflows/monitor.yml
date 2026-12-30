@@ -1,0 +1,32 @@
+name: Monitor
+# Off until an owner sets the repository variable EZPC_MONITOR_ENABLED to "true".
+on:
+  schedule:
+    - cron: "35 5 * * *" # the site
+    - cron: "15 6 * * 0" # manufacturer links
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: vars.EZPC_MONITOR_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+      - name: Site
+        if: github.event.schedule != '15 6 * * 0'
+        run: node scripts/check-site.mjs > site.log 2>&1 || { cat site.log; scripts/open-issue.sh "The site needs attention" site.log; exit 1; }
+      - name: Manufacturer links
+        if: always() && github.event.schedule != '35 5 * * *'
+        run: node scripts/check-links.mjs > links.log 2>&1 || { cat links.log; scripts/open-issue.sh "Manufacturer links need attention" links.log; exit 1; }

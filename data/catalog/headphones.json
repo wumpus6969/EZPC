@@ -1,0 +1,9 @@
+{
+ "schemaVersion": 2,
+ "category": "headphones",
+ "products": [
+  {"id":"apple-airpods-5","manufacturer":"Apple","name":"Apple AirPods 5","lifecycle":{"status":"on-sale","source":"https://www.bug.co.il/brand/apple/airpods/5"},"sources":{"bug":{"url":"https://www.bug.co.il/brand/apple/airpods/5","checkedOn":"2026-12-30","kind":"store"}},"specs":{"connection":["wireless","bug"]},"variants":[{"id":"apple-airpods-5","offers":[]}]},
+  {"id":"jbl-tune-t310c","manufacturer":"JBL","name":"JBL Tune T310C","lifecycle":{"status":"on-sale","source":"https://www.bug.co.il/brand/jbl/black/tune/t/310c/type/c"},"sources":{"bug":{"url":"https://www.bug.co.il/brand/jbl/black/tune/t/310c/type/c","checkedOn":"2026-12-30","kind":"store"}},"specs":{},"variants":[{"id":"jbl-tune-t310c","offers":[]}]},
+  {"id":"jbl-tune-770nc","manufacturer":"JBL","name":"JBL Tune 770NC","lifecycle":{"status":"on-sale","source":"https://www.bug.co.il/brand/jbl/color/black/tune/770nc/overear/headphones"},"sources":{"bug":{"url":"https://www.bug.co.il/brand/jbl/color/black/tune/770nc/overear/headphones","checkedOn":"2026-12-30","kind":"store"}},"specs":{"connection":["wireless","bug"]},"variants":[{"id":"jbl-tune-770nc","offers":[]}]}
+ ]
+}

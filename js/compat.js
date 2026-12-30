@@ -4,208 +4,164 @@
 //   compatible    every fact used was verified against a manufacturer source and matches
 //   incompatible  the known facts conflict
 //   unverified    the known facts match, but at least one was not verified
-//   missing       a fact needed for the rule is not in the catalog
+//   missing       a fact needed for the rule is not in the catalogue
 //
 // Missing data never becomes a positive result.
-export const REQUIRED = ["CPU", "Motherboard", "Memory", "Storage", "PSU", "Case"];
+import { t } from "./i18n.js";
+import { isVerified } from "./store-core.js";
+
+export const REQUIRED = ["cpu", "motherboard", "memory", "storage", "psu", "case", "cooler"];
 export const POWER_HEADROOM = 1.3; // EZPC engineering margin, not a manufacturer figure.
 const BOARD_SIZE = ["Mini-ITX", "Micro-ATX", "ATX", "E-ATX"];
 
 const isKnown = (spec) => spec !== undefined && spec !== null && spec.value !== null && spec.value !== undefined && spec.value !== "";
-const isVerified = (spec) => Boolean(spec.verifiedOn && /^https:\/\//.test(spec.source ?? ""));
-
-function rule(id, label, facts, test) {
-  const absent = Object.entries(facts).filter(([, spec]) => !isKnown(spec)).map(([name]) => name);
-  if (absent.length) return { id, label, status: "missing", message: `Not checked. Missing: ${absent.join(", ")}.` };
-  const values = Object.fromEntries(Object.entries(facts).map(([name, spec]) => [name, spec.value]));
-  const { ok, message } = test(values);
-  if (!ok) return { id, label, status: "incompatible", message };
-  if (ok === "unsure" || !Object.values(facts).every(isVerified)) {
-    return { id, label, status: "unverified", message: `${message} Confirm with the manufacturer before buying.` };
-  }
-  return { id, label, status: "compatible", message };
-}
-
 const spec = (part, name) => part?.specs?.[name];
 
+// facts: { name: [part category, spec] }. The names are used by the test and in "missing" messages.
+function rule(id, facts, test) {
+  const label = t(`check.${id}`);
+  const absent = Object.entries(facts).filter(([, [, fact]]) => !isKnown(fact));
+  if (absent.length) return { id, label, status: "missing", message: t("compat.missing", { facts: absent.map(([, [category]]) => t(`cat.${category}.one`)).filter((name, index, all) => all.indexOf(name) === index).join(", ") }) };
+  const { ok, message, action } = test(Object.fromEntries(Object.entries(facts).map(([name, [, fact]]) => [name, fact.value])));
+  if (!ok) return { id, label, status: "incompatible", message, action };
+  const verified = Object.values(facts).every(([, fact]) => isVerified(fact));
+  return { id, label, status: ok === "unsure" || !verified ? "unverified" : "compatible", message, action };
+}
+
 function cpuBoard(cpu, board) {
-  const checks = [
-    rule("cpu-socket", "CPU socket", { "CPU socket": spec(cpu, "socket"), "motherboard socket": spec(board, "socket") }, (v) => ({
-      ok: v["CPU socket"] === v["motherboard socket"],
-      message: v["CPU socket"] === v["motherboard socket"]
-        ? `Both use ${v["CPU socket"]}.`
-        : `The CPU uses ${v["CPU socket"]} but the motherboard uses ${v["motherboard socket"]}.`,
-    })),
-  ];
-  // supportedCpus maps a CPU catalog id to the first BIOS version that supports it.
-  if (checks[0].status !== "incompatible") {
-    checks.push(rule("cpu-bios", "CPU support and BIOS version", { "motherboard CPU support list": spec(board, "supportedCpus") }, (v) => {
-      const bios = v["motherboard CPU support list"][cpu.id];
-      return bios
-        ? { ok: true, message: `Supported from BIOS ${bios}. Check which version the board ships with.` }
-        : { ok: false, message: "This CPU is not on the motherboard's CPU support list." };
-    }));
+  const socket = rule("cpu-socket", { a: ["cpu", spec(cpu, "socket")], b: ["motherboard", spec(board, "socket")] }, ({ a, b }) => ({ ok: a === b, message: a === b ? t("compat.socket.ok", { a }) : t("compat.socket.bad", { a, b }) }));
+  if (socket.status === "incompatible") return [socket];
+  const list = spec(board, "supportedCpus");
+  const families = spec(board, "supportedFamilies");
+  if (isKnown(list)) {
+    return [socket, rule("cpu-bios", { list: ["motherboard", list] }, ({ list: supported }) => {
+      if (!(cpu.id in supported)) return isKnown(families) ? familyCheck(cpu, families.value) : { ok: false, message: t("compat.bios.unlisted") };
+      const bios = supported[cpu.id];
+      return bios ? { ok: true, message: t("compat.bios.from", { bios }), action: t("action.bios", { bios }) } : { ok: true, message: t("compat.bios.all") };
+    })];
   }
-  return checks;
+  return [socket, rule("cpu-bios", { families: ["motherboard", families], family: ["cpu", spec(cpu, "family")] }, (facts) => familyCheck(cpu, facts.families))];
+}
+
+function familyCheck(cpu, families) {
+  const family = spec(cpu, "family")?.value;
+  return families.includes(family) ? { ok: "unsure", message: t("compat.bios.family", { family }), action: t("action.biosUnknown") } : { ok: false, message: t("compat.bios.unlisted") };
 }
 
 function memoryBoard(memory, board) {
-  const checks = [
-    rule("memory-type", "Memory type", { "memory type": spec(memory, "memoryType"), "motherboard memory type": spec(board, "memoryType") }, (v) => ({
-      ok: v["memory type"] === v["motherboard memory type"],
-      message: v["memory type"] === v["motherboard memory type"]
-        ? `Both use ${v["memory type"]}.`
-        : `The kit is ${v["memory type"]} but the motherboard takes ${v["motherboard memory type"]}.`,
-    })),
-    rule("memory-slots", "Memory slots", { "number of modules": spec(memory, "modules"), "number of memory slots": spec(board, "dimmSlots") }, (v) => ({
-      ok: v["number of modules"] <= v["number of memory slots"],
-      message: `${v["number of modules"]} modules for ${v["number of memory slots"]} slots.`,
-    })),
-    rule("memory-capacity", "Memory capacity", { "kit capacity": spec(memory, "capacityGb"), "maximum motherboard memory": spec(board, "maxMemoryGb") }, (v) => ({
-      ok: v["kit capacity"] <= v["maximum motherboard memory"],
-      message: `${v["kit capacity"]} GB kit, board maximum ${v["maximum motherboard memory"]} GB.`,
-    })),
+  return [
+    rule("memory-type", { a: ["memory", spec(memory, "memoryType")], b: ["motherboard", spec(board, "memoryType")] }, ({ a, b }) => ({ ok: a === b, message: a === b ? t("compat.memory.ok", { a }) : t("compat.memory.bad", { a, b }) })),
+    rule("memory-slots", { a: ["memory", spec(memory, "modules")], b: ["motherboard", spec(board, "dimmSlots")] }, ({ a, b }) => ({ ok: a <= b, message: t("compat.memory.slots", { a, b }) })),
+    rule("memory-capacity", { a: ["memory", spec(memory, "capacityGb")], b: ["motherboard", spec(board, "maxMemoryGb")] }, ({ a, b }) => ({ ok: a <= b, message: t("compat.memory.capacity", { a, b }) })),
   ];
-  return checks;
 }
 
 function boardCase(board, chassis) {
-  return rule("board-case", "Motherboard size", { "motherboard form factor": spec(board, "formFactor"), "case motherboard support": spec(chassis, "motherboardFormFactors") }, (v) => {
-    const size = v["motherboard form factor"];
-    const list = v["case motherboard support"];
-    if (list.includes(size)) return { ok: true, message: `The case lists ${size} support.` };
+  return rule("board-case", { size: ["motherboard", spec(board, "formFactor")], list: ["case", spec(chassis, "motherboardFormFactors")] }, ({ size, list }) => {
+    if (list.includes(size)) return { ok: true, message: t("compat.board.ok", { size }) };
     const largest = Math.max(...list.map((item) => BOARD_SIZE.indexOf(item)));
-    if (BOARD_SIZE.indexOf(size) > largest) return { ok: false, message: `The motherboard is ${size} but the largest size listed for the case is ${BOARD_SIZE[largest]}.` };
-    return { ok: "unsure", message: `The case does not list ${size} explicitly, although it lists a larger size.` };
+    if (BOARD_SIZE.indexOf(size) > largest) return { ok: false, message: t("compat.board.bad", { size, largest: BOARD_SIZE[largest] }) };
+    return { ok: "unsure", message: t("compat.board.unsure", { size }) };
   });
 }
 
 function gpuCase(gpu, chassis) {
   return [
-    rule("gpu-length", "Graphics card length", { "graphics card length": spec(gpu, "lengthMm"), "case graphics card clearance": spec(chassis, "maxGpuLengthMm") }, (v) => ({
-      ok: v["graphics card length"] <= v["case graphics card clearance"],
-      message: `Card ${v["graphics card length"]} mm, clearance ${v["case graphics card clearance"]} mm.`,
-    })),
-    rule("gpu-height", "Graphics card height", { "graphics card height": spec(gpu, "heightMm"), "case card height clearance": spec(chassis, "maxGpuHeightMm") }, (v) => ({
-      ok: v["graphics card height"] <= v["case card height clearance"],
-      message: `Card ${v["graphics card height"]} mm, clearance ${v["case card height clearance"]} mm.`,
-    })),
-    rule("gpu-slots", "Expansion slots", { "graphics card slot width": spec(gpu, "slots"), "case expansion slots": spec(chassis, "expansionSlots") }, (v) => ({
-      ok: Math.ceil(v["graphics card slot width"]) <= v["case expansion slots"],
-      message: `Card takes ${v["graphics card slot width"]} slots, the case has ${v["case expansion slots"]}.`,
-    })),
+    rule("gpu-length", { a: ["gpu", spec(gpu, "lengthMm")], b: ["case", spec(chassis, "maxGpuLengthMm")] }, ({ a, b }) => ({ ok: a <= b, message: t(a <= b ? "compat.gpu.length" : "compat.gpu.long", { a, b }) })),
+    rule("gpu-slots", { a: ["gpu", spec(gpu, "slots")], b: ["case", spec(chassis, "expansionSlots")] }, ({ a, b }) => ({ ok: Math.ceil(a) <= b, message: t("compat.gpu.slots", { a, b }) })),
   ];
 }
 
-function cooling({ CPU, Cooler, Case, Memory }) {
-  if (!Cooler) {
-    return [{ id: "cooler", label: "CPU cooler", status: "missing", message: "Not checked. EZPC does not list CPU coolers yet. Choose one that fits the CPU socket and the case." }];
-  }
+function cooling({ cpu, cooler, case: chassis, memory }) {
   const checks = [];
-  if (CPU) {
-    checks.push(
-      rule("cooler-socket", "Cooler mounting", { "CPU socket": spec(CPU, "socket"), "cooler sockets": spec(Cooler, "sockets") }, (v) => ({
-        ok: v["cooler sockets"].includes(v["CPU socket"]),
-        message: v["cooler sockets"].includes(v["CPU socket"]) ? `The cooler supports ${v["CPU socket"]}.` : `The cooler does not list ${v["CPU socket"]}.`,
-      })),
-      rule("cooler-thermal", "Cooling capacity", { "CPU power": spec(CPU, "tdpW"), "cooler rated capacity": spec(Cooler, "ratedW") }, (v) => ({
-        ok: v["CPU power"] <= v["cooler rated capacity"],
-        message: `CPU ${v["CPU power"]} W, cooler rated for ${v["cooler rated capacity"]} W.`,
-      })),
-    );
+  if (cpu) {
+    checks.push(rule("cooler-socket", { a: ["cpu", spec(cpu, "socket")], list: ["cooler", spec(cooler, "sockets")] }, ({ a, list }) => ({ ok: list.includes(a), message: t(list.includes(a) ? "compat.cooler.ok" : "compat.cooler.bad", { a }) })));
+    const heat = isKnown(spec(cpu, "maxPowerW")) ? spec(cpu, "maxPowerW") : spec(cpu, "basePowerW");
+    checks.push(rule("cooler-thermal", { a: ["cpu", heat], b: ["cooler", spec(cooler, "ratedW")] }, ({ a, b }) => {
+      if (a <= b) return { ok: true, message: t("compat.cooler.watts", { a, b }) };
+      const base = spec(cpu, "basePowerW")?.value;
+      return base && base <= b ? { ok: "unsure", message: t("compat.cooler.peak", { a, b, base }), action: t("action.cooler") } : { ok: false, message: t("compat.cooler.weak", { a, b }) };
+    }));
   }
-  if (Case) {
-    if (Cooler.specs.type?.value === "liquid") {
-      checks.push(rule("cooler-radiator", "Radiator support", { "radiator size": spec(Cooler, "radiatorMm"), "case radiator support": spec(Case, "radiatorSizesMm") }, (v) => ({
-        ok: v["case radiator support"].includes(v["radiator size"]),
-        message: `${v["radiator size"]} mm radiator; the case lists ${v["case radiator support"].join(", ")} mm.`,
-      })));
-    } else {
-      checks.push(rule("cooler-height", "Cooler height", { "cooler height": spec(Cooler, "heightMm"), "case cooler clearance": spec(Case, "maxCoolerHeightMm") }, (v) => ({
-        ok: v["cooler height"] <= v["case cooler clearance"],
-        message: `Cooler ${v["cooler height"]} mm, clearance ${v["case cooler clearance"]} mm.`,
-      })));
-    }
+  if (chassis) {
+    checks.push(spec(cooler, "type")?.value === "liquid"
+      ? rule("cooler-radiator", { a: ["cooler", spec(cooler, "radiatorMm")], list: ["case", spec(chassis, "radiatorSizesMm")] }, ({ a, list }) => ({ ok: list.includes(a), message: t(list.includes(a) ? "compat.radiator.ok" : "compat.radiator.bad", { a, list: list.join(", ") }) }))
+      : rule("cooler-height", { a: ["cooler", spec(cooler, "heightMm")], b: ["case", spec(chassis, "maxCoolerHeightMm")] }, ({ a, b }) => ({ ok: a <= b, message: t(a <= b ? "compat.cooler.height" : "compat.cooler.tall", { a, b }) })));
   }
-  if (Memory && Cooler.specs.type?.value !== "liquid") {
-    checks.push(rule("cooler-memory", "Memory height under the cooler", { "memory height": spec(Memory, "heightMm"), "cooler memory clearance": spec(Cooler, "maxMemoryHeightMm") }, (v) => ({
-      ok: v["memory height"] <= v["cooler memory clearance"],
-      message: `Memory ${v["memory height"]} mm, clearance ${v["cooler memory clearance"]} mm.`,
-    })));
+  if (memory && spec(cooler, "type")?.value === "air") {
+    checks.push(rule("cooler-memory", { a: ["memory", spec(memory, "heightMm")], b: ["cooler", spec(cooler, "maxMemoryHeightMm")] }, ({ a, b }) => ({ ok: a <= b, message: t("compat.cooler.memory", { a, b }) })));
   }
   return checks;
 }
 
-function power({ CPU, GPU, PSU, Case }) {
+function power({ cpu, gpu, psu, case: chassis }) {
   const checks = [];
-  if (CPU) {
-    const facts = { "CPU power": spec(CPU, "tdpW"), "power supply rating": spec(PSU, "wattageW") };
-    if (GPU) facts["graphics card power"] = spec(GPU, "powerW");
-    checks.push(rule("psu-load", "Power supply rating", facts, (v) => {
-      const load = v["CPU power"] + (v["graphics card power"] ?? 0);
-      const rating = v["power supply rating"];
-      const text = `CPU${GPU ? " and graphics card" : ""}: ${load} W listed, power supply: ${rating} W.`;
-      if (rating < load) return { ok: false, message: `${text} The power supply is too small.` };
-      if (rating < load * POWER_HEADROOM) return { ok: "unsure", message: `${text} This is below the 30% margin EZPC uses for peaks and other parts.` };
-      return { ok: true, message: text };
+  const rating = spec(psu, "wattageW");
+  const heat = isKnown(spec(cpu, "maxPowerW")) ? spec(cpu, "maxPowerW") : spec(cpu, "basePowerW");
+  // Without the card's own power figure, the card maker's supply recommendation below is the check.
+  if (cpu && (!gpu || isKnown(spec(gpu, "chipPowerW")))) {
+    checks.push(rule("psu-load", { a: ["cpu", heat], ...(gpu ? { g: ["gpu", spec(gpu, "chipPowerW")] } : {}), b: ["psu", rating] }, ({ a, g = 0, b }) => {
+      const load = a + g;
+      if (b < load) return { ok: false, message: t("compat.psu.small", { load, b }) };
+      if (b < load * POWER_HEADROOM) return { ok: "unsure", message: t("compat.psu.margin", { load, b }), action: t("action.psu") };
+      return { ok: true, message: t("compat.psu.ok", { load, b }) };
     }));
   }
-  if (GPU) {
+  if (gpu) {
     checks.push(
-      rule("psu-gpu-recommendation", "Graphics card maker's power supply recommendation", { "recommended power supply": spec(GPU, "recommendedPsuW"), "power supply rating": spec(PSU, "wattageW") }, (v) => ({
-        ok: v["power supply rating"] >= v["recommended power supply"],
-        message: `Recommended ${v["recommended power supply"]} W, selected ${v["power supply rating"]} W.`,
-      })),
-      rule("psu-connectors", "Power connectors", { "graphics card connectors": spec(GPU, "powerConnectors"), "power supply connectors": spec(PSU, "gpuConnectors") }, (v) => {
-        const lacking = Object.entries(v["graphics card connectors"]).filter(([type, count]) => (v["power supply connectors"][type] ?? 0) < count);
-        return { ok: lacking.length === 0, message: lacking.length ? `Missing connectors: ${lacking.map(([type, count]) => `${count} x ${type}`).join(", ")}.` : "The required connectors are listed." };
+      rule("psu-gpu-recommendation", { a: ["gpu", spec(gpu, "recommendedPsuW")], b: ["psu", rating] }, ({ a, b }) => ({ ok: b >= a, message: t(b >= a ? "compat.psu.recommended" : "compat.psu.below", { a, b }) })),
+      rule("psu-connectors", { need: ["gpu", spec(gpu, "powerConnectors")], have: ["psu", spec(psu, "gpuConnectors")] }, ({ need, have }) => {
+        const lacking = Object.entries(need).filter(([type, count]) => (have[type] ?? 0) < count);
+        return { ok: !lacking.length, message: lacking.length ? t("compat.psu.connectors", { list: lacking.map(([type, count]) => `${count} × ${type}`).join(", ") }) : t("compat.psu.connected") };
       }),
     );
   }
-  if (Case) {
-    checks.push(rule("psu-case", "Power supply size", { "power supply form factor": spec(PSU, "formFactor"), "case power supply support": spec(Case, "psuFormFactors") }, (v) => ({
-      ok: v["case power supply support"].includes(v["power supply form factor"]),
-      message: `Power supply ${v["power supply form factor"]}; the case lists ${v["case power supply support"].join(", ")}.`,
-    })));
-  }
+  if (chassis) checks.push(rule("psu-case", { a: ["psu", spec(psu, "formFactor")], list: ["case", spec(chassis, "psuFormFactors")] }, ({ a, list }) => ({ ok: list.includes(a), message: t(list.includes(a) ? "compat.psu.size" : "compat.psu.wrongSize", { a, list: list.join(", ") }) })));
   return checks;
 }
 
 function storageBoard(storage, board) {
-  const placement = spec(storage, "placement");
-  if (placement?.value === "external") {
-    return [{ id: "storage", label: "Storage connection", status: "incompatible", message: "This is an external drive. Choose an internal drive for the build." }];
-  }
-  if (spec(storage, "interface")?.value === "SATA") {
-    return [rule("storage-sata", "SATA ports", { "motherboard SATA ports": spec(board, "sataPorts") }, (v) => ({ ok: v["motherboard SATA ports"] > 0, message: `${v["motherboard SATA ports"]} SATA ports.` }))];
-  }
-  // m2Slots: [{ sizes: ["2280"], interfaces: ["NVMe"], sharesLanesWith: "..." }]
-  return [
-    rule("storage-m2", "M.2 slot", { "drive interface": spec(storage, "interface"), "drive M.2 size": spec(storage, "m2Size"), "motherboard M.2 slots": spec(board, "m2Slots") }, (v) => {
-      const fit = v["motherboard M.2 slots"].filter((slot) => slot.sizes.includes(v["drive M.2 size"]) && slot.interfaces.includes(v["drive interface"]));
-      if (!fit.length) return { ok: false, message: `No M.2 slot is listed for a ${v["drive M.2 size"]} ${v["drive interface"]} drive.` };
-      const free = fit.find((slot) => !slot.sharesLanesWith);
-      return free ? { ok: true, message: "A matching M.2 slot is listed." } : { ok: "unsure", message: `The matching M.2 slot shares lanes with ${fit[0].sharesLanesWith}.` };
-    }),
-  ];
+  if (spec(storage, "placement")?.value === "external") return [{ id: "storage", label: t("check.storage"), status: "incompatible", message: t("compat.storage.external") }];
+  if (spec(storage, "interface")?.value === "SATA") return [rule("storage", { a: ["motherboard", spec(board, "sataPorts")] }, ({ a }) => ({ ok: a > 0, message: t("compat.storage.sata", { a }) }))];
+  return [rule("storage", { type: ["storage", spec(storage, "interface")], size: ["storage", spec(storage, "m2Size")], slots: ["motherboard", spec(board, "m2Slots")] }, ({ type, size, slots }) => {
+    const fit = slots.filter((slot) => slot.sizes.includes(size) && slot.interfaces.includes(type));
+    return { ok: fit.length > 0, message: fit.length ? t("compat.storage.m2", { size }) : t("compat.storage.none", { size }) };
+  })];
 }
 
-// parts: { CPU, Motherboard, Memory, GPU, Storage, PSU, Case, Cooler } (catalog products or undefined)
-export function checkBuild(parts) {
-  const { CPU, Motherboard, Memory, GPU, Storage, PSU, Case } = parts;
-  const checks = [];
-  if (CPU && Motherboard) checks.push(...cpuBoard(CPU, Motherboard));
-  if (Memory && Motherboard) checks.push(...memoryBoard(Memory, Motherboard));
-  if (Motherboard && Case) checks.push(boardCase(Motherboard, Case));
-  if (GPU && Case) checks.push(...gpuCase(GPU, Case));
-  if (Storage && Motherboard) checks.push(...storageBoard(Storage, Motherboard));
-  if (PSU) checks.push(...power(parts));
-  if (CPU && (Case || parts.Cooler)) checks.push(...cooling(parts));
+// A build without a graphics card needs a processor with graphics of its own.
+function display(cpu) {
+  return rule("display", { a: ["cpu", spec(cpu, "integratedGraphics")] }, ({ a }) => ({ ok: a === true, message: t(a ? "compat.display.ok" : "compat.display.none") }));
+}
 
+// parts: { cpu, motherboard, memory, gpu, storage, psu, case, cooler } (products or undefined)
+export function checkBuild(parts) {
+  const { cpu, motherboard, memory, gpu, storage, psu, case: chassis, cooler } = parts;
+  const checks = [];
+  if (cpu && motherboard) checks.push(...cpuBoard(cpu, motherboard));
+  if (memory && motherboard) checks.push(...memoryBoard(memory, motherboard));
+  if (motherboard && chassis) checks.push(boardCase(motherboard, chassis));
+  if (gpu && chassis) checks.push(...gpuCase(gpu, chassis));
+  if (storage && motherboard) checks.push(...storageBoard(storage, motherboard));
+  if (psu) checks.push(...power(parts));
+  if (cooler) checks.push(...cooling(parts));
   const unselected = REQUIRED.filter((category) => !parts[category]);
+  if (cpu && !gpu && !unselected.length) checks.push(display(cpu));
+
   let status = "compatible";
   if (checks.some((check) => check.status === "incompatible")) status = "incompatible";
   else if (unselected.length) status = "incomplete";
   else if (checks.some((check) => check.status !== "compatible")) status = "not-verified";
   return { status, unselected, checks };
+}
+
+// The most useful next steps, at most three: conflicts, then missing parts, then what to confirm.
+export function nextActions({ checks, unselected }, limit = 3) {
+  const by = (status) => checks.filter((check) => check.status === status);
+  const actions = by("incompatible").map((check) => ({ kind: "fix", id: check.id, text: check.message }));
+  if (unselected.length) actions.push({ kind: "choose", id: "choose", text: t("action.choose", { list: unselected.map((category) => t(`cat.${category}.one`)).join(", ") }) });
+  for (const check of checks) if (check.action && check.status !== "incompatible") actions.push({ kind: "confirm", id: check.id, text: check.action });
+  const open = [...by("missing"), ...by("unverified").filter((check) => !check.action)];
+  if (open.length) actions.push({ kind: "confirm", id: "open", text: t("action.open", { list: open.map((check) => check.label).filter((label, index, all) => all.indexOf(label) === index).join(", ") }) });
+  return actions.slice(0, limit);
 }

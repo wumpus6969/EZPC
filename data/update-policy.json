@@ -1,0 +1,8 @@
+{
+ "schemaVersion": 1,
+ "note": "The popular scan runs every popularHours, the full scan every fullHours. The schedule itself is in .github/workflows/update-data.yml.",
+ "popularHours": 6,
+ "fullHours": 24,
+ "popularCategories": ["phone", "gpu", "cpu", "laptop"],
+ "popularProducts": []
+}
