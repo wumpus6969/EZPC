@@ -196,6 +196,13 @@ test("the 3D view: opens on request, a part is chosen and replaced, and the page
   const panel = page.locator(".scene-panel");
   const opener = panel.locator(".scene-head button");
   await opener.click();
+  // A test machine without WebGL gets the text instead. With WebGL, a missing picture is a failure.
+  if (!(await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2"))))) {
+    test.info().annotations.push({ type: "note", description: "no WebGL here: only the fallback was checked" });
+    await expect(panel).toContainText("אי אפשר להציג");
+    await expect(page.locator("#change-gpu")).toBeVisible();
+    return;
+  }
   await expect(panel.locator("canvas")).toBeVisible({ timeout: 30_000 });
   await expect(opener).toHaveAttribute("aria-expanded", "true");
   await expect(panel).toContainText("לא דגמים רשמיים");
