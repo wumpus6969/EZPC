@@ -1,4 +1,4 @@
-// Reads a request in plain Hebrew with fixed rules. This is not artificial intelligence and
+// Reads a request in plain Hebrew or English with fixed rules. This is not artificial intelligence and
 // the page says so. The result is only a filled-in form: products are chosen by recommend.js.
 // The optional server (server/) returns the same shape from a language model.
 import { normalize } from "./search.js";
@@ -13,11 +13,11 @@ const has = (text, ...patterns) => patterns.some((pattern) => pattern.test(text)
 
 function readBudget(text) {
   const clean = text.replace(/(\d),(?=\d{3}\b)/g, "$1");
-  const thousands = clean.match(/(\d+(?:\.\d+)?)\s*(?:אלפ|אלף|k\b)/);
+  const thousands = clean.match(/(\d+(?:\.\d+)?)\s*(?:אלפ|אלף|thousand|k\b)/i);
   if (thousands) return Math.round(Number(thousands[1]) * 1000);
   const words = { אלפיים: 2000, "שלושת אלפים": 3000, "ארבעת אלפים": 4000, "חמשת אלפים": 5000, "ששת אלפים": 6000, "שבעת אלפים": 7000, "שמונת אלפים": 8000, "עשרת אלפים": 10000 };
   for (const [word, value] of Object.entries(words)) if (clean.includes(word)) return value;
-  const marked = clean.match(/(\d{3,6})\s*(?:₪|ש["״׳']?ח|שקל|שקלים|nis|ils)/i) ?? clean.match(/(?:תקציב|עד|₪)\D{0,14}(\d{3,6})/);
+  const marked = clean.match(/(\d{3,6})\s*(?:₪|ש["״׳']?ח|שקל|שקלים|shekels?|nis|ils)/i) ?? clean.match(/(?:תקציב|עד|₪|budget|under|up to|below)\D{0,14}(\d{3,6})/i);
   return marked ? Number(marked[1]) : null;
 }
 
@@ -30,25 +30,25 @@ export function understand(input) {
   if (has(plain, /איפונ|אייפונ|אפונ|iphone/)) Object.assign(request, { type: "phone", os: "iOS" });
   else if (has(plain, /אנדרואיד|android|פיקסל|pixel|גלקסי/)) Object.assign(request, { type: "phone", os: "Android" });
   else if (has(plain, /טלפונ|סמארטפונ|phone/)) request.type = "phone";
-  else if (has(plain, /לפטופ|נייד|laptop|macbook|מקבוק/)) request.type = "laptop";
-  else if (has(plain, /שדרג|שדרוג|להחליפ|החלפת|upgrade/)) request.type = "upgrade";
-  else if (has(plain, /מחשב|הרכב|מפרט|גיימינג|gaming|\bpc\b/)) request.type = "pc";
+  else if (has(plain, /לפטופ|נייד|laptop|notebook|macbook|מקבוק/)) request.type = "laptop";
+  else if (has(plain, /שדרג|שדרוג|להחליפ|החלפת|upgrade|replace my/)) request.type = "upgrade";
+  else if (has(plain, /מחשב|הרכב|מפרט|גיימינג|gaming|\bpc\b|computer|desktop/)) request.type = "pc";
 
-  if (has(plain, /גיימינג|משחק|gaming|gamer/)) request.use = "gaming";
-  else if (has(plain, /עריכ|וידאו|יוצרי תוכנ|פוטושופ|premiere|סטרימ/)) request.use = "content";
-  else if (has(plain, /רינדור|תלת|הנדס|תחנת עבודה|cad|סולידוורקס/)) request.use = "workstation";
-  else if (has(plain, /לימוד|סטודנט|אוניברסיטה|תואר/)) request.use = "study";
-  else if (has(plain, /עבודה|משרד|אופיס|office|גלישה/)) request.use = "office";
+  if (has(plain, /גיימינג|משחק|gaming|gamer|\bgames?\b/)) request.use = "gaming";
+  else if (has(plain, /עריכ|וידאו|יוצרי תוכנ|פוטושופ|premiere|סטרימ|editing|video|photoshop|streaming|content/)) request.use = "content";
+  else if (has(plain, /רינדור|תלת|הנדס|תחנת עבודה|\bcad\b|סולידוורקס|render|3d model|solidworks|workstation|engineering/)) request.use = "workstation";
+  else if (has(plain, /לימוד|סטודנט|אוניברסיטה|תואר|student|studies|school|university/)) request.use = "study";
+  else if (has(plain, /עבודה|משרד|אופיס|office|גלישה|\bwork\b|browsing/)) request.use = "office";
 
   if (has(plain, /4k|2160/)) request.resolution = "4k";
   else if (has(plain, /1440|2k|qhd/)) request.resolution = "1440p";
   else if (has(plain, /1080|full ?hd|fhd/)) request.resolution = "1080p";
 
   if (request.type === "phone" || request.type === "laptop") {
-    if (has(plain, /מצלמ|צילומ/)) request.priority = "camera";
-    else if (has(plain, /סוללה/)) request.priority = "battery";
-    else if (has(plain, /קטנ|קומפקט|קל\b|קלה/)) request.priority = "small";
-    else if (has(plain, /גדול/)) request.priority = "large";
+    if (has(plain, /מצלמ|צילומ|camera|photo/)) request.priority = "camera";
+    else if (has(plain, /סוללה|battery/)) request.priority = "battery";
+    else if (has(plain, /קטנ|קומפקט|קל\b|קלה|small|compact|\blight/)) request.priority = "small";
+    else if (has(plain, /גדול|large|\bbig\b/)) request.priority = "large";
   }
 
   const gpu = plain.match(/\b(rtx|gtx|rx) ?(\d{3,4}) ?(ti|xt|super)?\b/);
@@ -56,8 +56,8 @@ export function understand(input) {
   const cpu = plain.match(/\b(?:ryzen|רייזנ) ?\d? ?(\d{4}x?3?d?g?f?)\b|\b(i[3579]) ?(\d{4,5}[a-z]{0,2})\b/);
   if (cpu) request.current.cpu = cpu[1] ? `Ryzen ${cpu[1].toUpperCase()}` : `Core ${cpu[2]}-${cpu[3].toUpperCase()}`;
   if (request.type === "upgrade") {
-    const after = plain.slice(Math.max(0, plain.search(/שדרג|שדרוג|להחליפ|החלפת/)));
-    request.upgrade = has(after, /מעבד|cpu/) ? "cpu" : has(after, /כרטיס|gpu|מסכ/) ? "gpu" : null;
+    const after = plain.slice(Math.max(0, plain.search(/שדרג|שדרוג|להחליפ|החלפת|upgrade|replace/)));
+    request.upgrade = has(after, /מעבד|cpu|processor/) ? "cpu" : has(after, /כרטיס|gpu|מסכ|graphics/) ? "gpu" : null;
   }
   return request;
 }

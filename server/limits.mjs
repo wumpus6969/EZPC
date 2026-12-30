@@ -8,10 +8,13 @@ const day = (now) => new Date(now).toISOString().slice(0, 10);
 export function createBudget({ path = ":memory:", dailyUsd, monthlyUsd, now = Date.now }) {
   const db = new DatabaseSync(path);
   db.exec("CREATE TABLE IF NOT EXISTS spending (id INTEGER PRIMARY KEY, day TEXT NOT NULL, usd REAL NOT NULL)");
+  db.exec("CREATE TABLE IF NOT EXISTS outcomes (day TEXT NOT NULL, kind TEXT NOT NULL, code TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, kind, code))");
+  const note = db.prepare("INSERT INTO outcomes VALUES (?, ?, ?, 1) ON CONFLICT DO UPDATE SET n = n + 1");
+  const outcomes = db.prepare("SELECT kind, code, SUM(n) AS n FROM outcomes WHERE day LIKE ? GROUP BY kind, code ORDER BY kind, n DESC");
   const total = db.prepare("SELECT COALESCE(SUM(usd), 0) AS usd, COUNT(*) AS calls FROM spending WHERE day LIKE ?");
   const insert = db.prepare("INSERT INTO spending (day, usd) VALUES (?, ?)");
   const update = db.prepare("UPDATE spending SET usd = ? WHERE id = ?");
-  const usage = () => ({ today: total.get(day(now())), month: total.get(`${month(now())}%`), dailyUsd, monthlyUsd });
+  const usage = () => ({ today: total.get(day(now())), month: total.get(`${month(now())}%`), dailyUsd, monthlyUsd, outcomes: outcomes.all(`${month(now())}%`) });
   return {
     usage,
     // Synchronous on purpose: two requests cannot both take the last of the budget.
@@ -21,6 +24,8 @@ export function createBudget({ path = ":memory:", dailyUsd, monthlyUsd, now = Da
       return insert.run(day(now()), usd).lastInsertRowid;
     },
     settle: (receipt, usd) => { update.run(usd, receipt); },
+    // How requests ended. Never what was asked.
+    note: (kind, code) => { note.run(day(now()), kind, code); },
     close: () => db.close(),
   };
 }

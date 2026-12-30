@@ -16,8 +16,9 @@ Engineering notes, not legal advice. "Read" means the official text was opened o
 | Import VAT and customs | Tax Authority import guide | Summary only; sources conflict on the limit (USD 75 or 150) | Yes, for orders from abroad | Shown as unknown; no rate in `cost-rules.json` | Read the current order before entering a rule |
 | Disclosure of paid links | Consumer Protection Law, 1981 | Summary only | Not now; no affiliate links | Statement in the terms | Wording if links become paid |
 | GitHub Pages use | [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) | Read 30 Dec 2026 | Yes | Migration plan in HOSTING.md | Owner's choice of host |
+| Reuse of a specifications database | BuildCores OpenDB licence file, ODC-By 1.0 | Read 30 Dec 2026 | Yes | Credit on `/methodology/`, one commit only, see ASSETS.md | Lawyer to confirm |
 | Page security policy | [W3C CSP Level 3](https://www.w3.org/TR/CSP3/): `frame-ancestors` is not supported in a meta element | Read 30 Dec 2026 | Yes | Meta policy without it; header file ready | Needs a host with headers |
-| Retailer data and links | Each retailer's terms | Read or attempted 30 Dec 2026, see RETAILERS.md | Yes | No retailer enabled; the scanner stops when refused | Written permission |
+| Retailer data and links | Each retailer's terms | Read or attempted 30 Dec 2026, see RETAILERS.md | Yes | Two shops whose terms and robots.txt do not restrict reading are enabled; the scanner stops when refused | Lawyer to confirm; written permission is safer |
 
 ## Gates for future features
 

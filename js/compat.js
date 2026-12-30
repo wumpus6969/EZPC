@@ -85,7 +85,9 @@ function cooling({ cpu, cooler, case: chassis, memory }) {
   }
   if (chassis) {
     checks.push(spec(cooler, "type")?.value === "liquid"
-      ? rule("cooler-radiator", { a: ["cooler", spec(cooler, "radiatorMm")], list: ["case", spec(chassis, "radiatorSizesMm")] }, ({ a, list }) => ({ ok: list.includes(a), message: t(list.includes(a) ? "compat.radiator.ok" : "compat.radiator.bad", { a, list: list.join(", ") }) }))
+      ? isKnown(spec(chassis, "radiatorSizesMm")) || !isKnown(spec(chassis, "radiatorMaxMm")) ? rule("cooler-radiator", { a: ["cooler", spec(cooler, "radiatorMm")], list: ["case", spec(chassis, "radiatorSizesMm")] }, ({ a, list }) => ({ ok: list.includes(a), message: t(list.includes(a) ? "compat.radiator.ok" : "compat.radiator.bad", { a, list: list.join(", ") }) }))
+        // Only the largest size is known. A smaller one usually fits, but 120 mm and 140 mm mounts differ.
+        : rule("cooler-radiator", { a: ["cooler", spec(cooler, "radiatorMm")], b: ["case", spec(chassis, "radiatorMaxMm")] }, ({ a, b }) => ({ ok: a > b ? false : a === b ? true : "unsure", message: a > b ? t("compat.radiator.bad", { a, list: b }) : t("compat.radiator.ok", { a }) }))
       : rule("cooler-height", { a: ["cooler", spec(cooler, "heightMm")], b: ["case", spec(chassis, "maxCoolerHeightMm")] }, ({ a, b }) => ({ ok: a <= b, message: t(a <= b ? "compat.cooler.height" : "compat.cooler.tall", { a, b }) })));
   }
   if (memory && spec(cooler, "type")?.value === "air") {

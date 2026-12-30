@@ -7,9 +7,11 @@ const LISTS = ["brand", "store"];
 const valueOf = (product, key) => (key === "modelName" ? product.modelName : specValue(product, key));
 const asList = (value) => (Array.isArray(value) ? value : value === undefined || value === null ? [] : [value]).filter((item) => typeof item !== "object").map(String);
 
+const amount = (text) => { const number = Math.round(Number(text)); return number > 0 && number < 1_000_000 ? number : null; };
+
 export function readState(params, definition) {
   const list = (key) => [...new Set(params.getAll(key).filter((value) => value.length <= 80))];
-  const state = { q: (params.get("q") ?? "").slice(0, 80), sort: params.get("sort") ?? "", page: Math.max(1, Number.parseInt(params.get("page"), 10) || 1), verified: params.get("verified") === "1", priced: params.get("priced") === "1", values: {}, limits: {} };
+  const state = { q: (params.get("q") ?? "").slice(0, 80), sort: params.get("sort") ?? "", page: Math.max(1, Number.parseInt(params.get("page"), 10) || 1), verified: params.get("verified") === "1", seen: params.get("seen") === "1", min: amount(params.get("min")), max: amount(params.get("max")), values: {}, limits: {} };
   for (const key of LISTS) state.values[key] = list(key);
   for (const filter of definition.filters) {
     if (filter.type === "enum") state.values[filter.key] = list(filter.key);
@@ -27,7 +29,9 @@ export function writeState(state) {
   for (const [key, values] of Object.entries(state.values)) for (const value of values) params.append(key, value);
   for (const [key, limit] of Object.entries(state.limits)) if (limit) params.set(key, limit);
   if (state.verified) params.set("verified", "1");
-  if (state.priced) params.set("priced", "1");
+  if (state.seen) params.set("seen", "1");
+  if (state.min) params.set("min", state.min);
+  if (state.max) params.set("max", state.max);
   if (state.sort) params.set("sort", state.sort);
   if (state.page > 1) params.set("page", state.page);
   return params;
@@ -38,11 +42,14 @@ const matches = {
   store: (product, values) => product.offers.some((offer) => values.includes(offer.retailerId)),
 };
 
-export function apply(products, state, definition, { except = null, searchFn = null } = {}) {
+export function apply(products, state, definition, { except = null, searchFn = null, priceOf = () => null } = {}) {
   const base = state.q && searchFn ? searchFn(products, state.q) : products;
   return base.filter((product) => {
     if (state.verified && !definition.key.some((key) => isVerified(product.specs[key]))) return false;
-    if (state.priced && !product.offers.some((offer) => offer.price.state === "fresh")) return false;
+    if (state.min || state.max) {
+      const price = priceOf(product);
+      if (price === null || price < (state.min ?? 0) || price > (state.max ?? Infinity)) return false;
+    }
     for (const [key, values] of Object.entries(state.values)) {
       if (!values.length || key === except) continue;
       if (matches[key] ? !matches[key](product, values) : !asList(valueOf(product, key)).some((value) => values.includes(value))) return false;
@@ -57,13 +64,13 @@ export function apply(products, state, definition, { except = null, searchFn = n
   });
 }
 
-const natural = (a, b) => a.localeCompare(b, "he", { numeric: true });
+const natural = new Intl.Collator("en", { numeric: true }).compare;
 
 // Options with the number of products each would leave, given the other filters.
-export function facets(products, state, definition, searchFn) {
+export function facets(products, state, definition, searchFn, priceOf) {
   const count = (key, values) => {
     const counts = new Map(values.map((value) => [value, 0]));
-    const pool = apply(products, state, definition, { except: key, searchFn });
+    const pool = apply(products, state, definition, { except: key, searchFn, priceOf });
     for (const product of pool) {
       const own = key === "brand" ? [product.manufacturer] : key === "store" ? [...new Set(product.offers.map((offer) => offer.retailerId))] : asList(valueOf(product, key));
       for (const value of own) if (counts.has(value)) counts.set(value, counts.get(value) + 1);

@@ -10,8 +10,9 @@ GitHub says Pages is "not intended for or allowed to be used as a free web-hosti
 | Security headers | `docs/hosting/_headers` | Built in |
 | Dashboard at `/admin/` | No, only locally with `npm start` | Yes, with a password |
 | Assistant | No | Yes, when turned on |
+| Price updates | A GitHub job that commits to `main` | On the server, without write access to the repository |
 
-Start with a static host that allows commercial use. Move to the server when you want the online dashboard or the assistant. No host was bought or checked for price; the owner chooses and approves its terms.
+Recommended: the server, on any host that runs a container with HTTPS and a persistent disk. Prices then update without commits, and the dashboard and assistant are available. A static host is enough for a first launch without them. No host was bought or checked for price; the owner chooses and approves its terms.
 
 ## Static host
 
@@ -21,14 +22,24 @@ Publish the HTML pages and folders, `assets/`, `js/`, `data/`, `robots.txt`, `si
 
 `docker build -t ezpc . && docker run -p 8080:8080 -v ezpc-data:/data --env-file .env ezpc`
 
-Put it behind the host's HTTPS proxy. Health check: `/healthz`. The files are part of the image, so a price update needs a new deployment.
+Put it behind the host's HTTPS proxy. Health check: `/healthz`. The server runs as one instance: its schedule and database are on one disk.
+
+With `EZPC_UPDATES=1` it copies `data/` to the disk at the first start, reads the shops every 6 or 24 hours and rebuilds the data files. Data that fails the checks is not published. Reviewed changes to the catalogue in a later image do not replace the copy on the disk; to take them over, stop the server, back up the disk, remove `EZPC_DATA_DIR` and start.
 
 | Variable | Use |
 | --- | --- |
 | `EZPC_ADMIN_PASSWORD` | Turns on `/admin/`. 16 characters or more |
 | `EZPC_TRUST_PROXY=1` | Only behind one proxy that adds the visitor's address |
 | `EZPC_ORIGIN` | `https://ezpc.co.il` |
+| `EZPC_UPDATES=1` | Turns on scheduled updates. Needs `EZPC_DATA_DIR` |
+| `EZPC_DATA_DIR` | `/data/catalogue`, on the persistent disk |
 | `EZPC_AI_*`, `ANTHROPIC_API_KEY` | See [ASSISTANT.md](ASSISTANT.md) |
+
+## Staging, backup and rollback
+
+- **Staging:** a second container from the pull request, with its own disk, a password at the proxy and no production keys.
+- **Backup:** a daily snapshot of `/data`, kept for 14 days. Restore one to staging before launch.
+- **Rollback:** start the previous image. Keep the last three. For bad data, restore the last snapshot.
 
 ## Move the domain
 
@@ -37,4 +48,4 @@ Put it behind the host's HTTPS proxy. Health check: `/healthz`. The files are pa
 3. Export the current DNS records and lower their TTL a day ahead.
 4. Point the domain to the new host. Wait for the certificate, then check that `http://` redirects.
 5. Keep Pages configured for a week as the way back, then turn it off.
-6. Update the host named in `content/legal.mjs` and run `npm run build`.
+6. Update the host named in `content/legal.mjs` and `content/legal.en.mjs` and run `npm run build`.

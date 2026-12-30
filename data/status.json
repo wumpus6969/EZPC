@@ -14,7 +14,47 @@
    "failed": [],
    "error": null,
    "lastSuccess": "2026-12-30T12:54:09.488Z"
+  },
+  "onepc": {
+   "lastAttempt": "2026-12-30T13:52:33.085Z",
+   "result": "partial",
+   "mode": "saved-pages",
+   "discovered": 4218,
+   "read": 4218,
+   "published": 4175,
+   "newProducts": 4057,
+   "matched": 118,
+   "newFacts": 52,
+   "skipped": 0,
+   "held": [],
+   "rejected": [
+    {
+     "itemId": "162707",
+     "name": "Acer Nitro",
+     "reason": "price outside the plausible range for monitor"
+    }
+   ],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2026-12-30T13:52:34.731Z"
+  },
+  "avisofer": {
+   "lastAttempt": "2026-12-30T13:52:35.030Z",
+   "result": "ok",
+   "mode": "saved-pages",
+   "discovered": 41,
+   "read": 41,
+   "published": 23,
+   "newProducts": 2,
+   "matched": 21,
+   "newFacts": 1,
+   "skipped": 17,
+   "held": [],
+   "rejected": [],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2026-12-30T13:52:35.393Z"
   }
  },
- "generatedAt": "2026-12-30T12:54:09.489Z"
+ "generatedAt": "2026-12-30T13:52:35.395Z"
 }

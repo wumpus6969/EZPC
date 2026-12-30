@@ -8,5 +8,9 @@
   { "title": "Accessibility professional reviewed the site and the statement", "confirmedOn": null, "confirmedBy": null },
   { "title": "Business and tax registration settled with an accountant", "confirmedOn": null, "confirmedBy": null },
   { "title": "Trademark search completed by a professional", "confirmedOn": null, "confirmedBy": null },
+  { "title": "Scheduled price updates ran on the production host for 7 days", "confirmedOn": null, "confirmedBy": null },
+  { "title": "Checked on a real iPhone and a real Android phone, with VoiceOver and TalkBack", "confirmedOn": null, "confirmedBy": null },
+  { "title": "Owner supplied or approved the logo", "confirmedOn": null, "confirmedBy": null },
+  { "title": "Backup restored on staging", "confirmedOn": null, "confirmedBy": null },
   { "title": "Rollback rehearsed", "confirmedOn": null, "confirmedBy": null }
 ]

@@ -5,11 +5,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { appendHistory, matchProduct, mergePrice, newModel, problem } from "../../scripts/lib/offers.mjs";
+import { appendHistory, createMatcher, mergePrice, problem } from "../../scripts/lib/offers.mjs";
 import { openRetailer } from "../../scripts/lib/polite-fetch.mjs";
 import { parseRobots, robotsRules } from "../../scripts/lib/robots.mjs";
 import { toRecord as fromBestBuy } from "../../scripts/retailers/bestbuy.mjs";
 import * as bug from "../../scripts/retailers/bug.mjs";
+import * as onepc from "../../scripts/retailers/onepc.mjs";
+import { canonicalName, titleSpecs } from "../../scripts/lib/product-text.mjs";
 import { parseDelimited, parseXml, toRecord as fromFeed } from "../../scripts/retailers/feed.mjs";
 import { readRates } from "../../scripts/update-rates.mjs";
 import { hoursAgo, NOW, RATES, SHOPS } from "./helpers.mjs";
@@ -21,23 +23,61 @@ test("a record is rejected for each bad field", () => {
   assert.equal(check(), null);
   for (const bad of [{ itemId: "a b" }, { name: "<b>x" }, { category: "food" }, { url: "https://evil.test/7" }, { url: "http://one.test/7" }, { currency: "USD" }, { price: 0 }, { price: 9_999_999 }, { fetchedAt: hoursAgo(-9) }, { availability: "maybe" }, { shipping: { amount: -1, currency: "ILS" } }]) assert.ok(check(bad), JSON.stringify(bad));
 });
-const variant = (extra) => ({ id: "v", category: "phone", manufacturer: "Apple", name: "iPhone 17", mpn: "MG123LL/A", gtin: "4006381333931", specs: { storageGb: { value: 256 } }, offers: [], ...extra });
-test("matching uses barcode or part number, never the name", () => {
-  const phone = (extra) => record({ category: "phone", brand: "Apple", name: "iPhone 17", ...extra });
-  assert.equal(matchProduct(phone({ gtin: "4006381333931" }), "one", [variant()]).by, "gtin");
-  assert.equal(matchProduct(phone({ mpn: "mg123ll-a" }), "one", [variant()]).by, "mpn");
-  assert.equal(matchProduct(phone(), "one", [variant()]), null);
-  assert.equal(matchProduct(phone({ mpn: "MG123LL/A", brand: "Other" }), "one", [variant()]), null);
+// One phone with a barcode and a part number, in the shape of a catalogue file.
+const phoneFile = (variants) => ({ phone: { category: "phone", products: [{ id: "iphone-17", manufacturer: "Apple", name: "iPhone 17", sources: { m: { url: "https://maker.test", checkedOn: "2026-12-30" } }, specs: {}, variants: variants ?? [{ id: "v", mpn: "MG123LL/A", gtin: "4006381333931", specs: { storageGb: [256, "m"] }, offers: [] }] }] }, cpu: { category: "cpu", products: [] }, laptop: { category: "laptop", products: [] } });
+const phone = (extra) => record({ category: "phone", brand: "Apple", name: "Apple iPhone 17", ...extra });
+test("matching: barcode, then part number, then the exact model with the same memory", () => {
+  const find = (extra) => createMatcher(phoneFile()).find(phone(extra), "one");
+  assert.equal(find({ gtin: "4006381333931" }).by, "gtin");
+  assert.equal(find({ mpn: "mg123ll-a" }).by, "mpn");
+  assert.equal(find({ specs: { storageGb: 256 } }).by, "model and memory");
+  assert.equal(find({}), null, "a name without the memory is not enough");
+  assert.equal(find({ name: "Apple iPhone 17 Pro", specs: { storageGb: 256 } }), null, "a similar name is another product");
+  assert.equal(find({ mpn: "MG123LL/A", brand: "Other" }), null);
 });
 test("a storage conflict or two candidates are held", () => {
-  const phone = record({ category: "phone", brand: "Apple", gtin: "4006381333931", specs: { storageGb: 512 } });
-  assert.equal(matchProduct(phone, "one", [variant()]).conflict, "storageGb");
-  assert.equal(matchProduct({ ...phone, specs: {} }, "one", [variant(), variant({ id: "w" })]).ambiguous.length, 2);
+  assert.equal(createMatcher(phoneFile()).find(phone({ gtin: "4006381333931", specs: { storageGb: 512 } }), "one").conflict, "storageGb");
+  const twins = phoneFile(["v", "w"].map((id) => ({ id, gtin: "4006381333931", specs: {}, offers: [] })));
+  assert.equal(createMatcher(twins).find(phone({ gtin: "4006381333931" }), "one").ambiguous.length, 2);
 });
-test("a new product never takes an existing id, and its facts belong to the store", () => {
-  const model = newModel(record({ specs: { cores: 8 } }), "one", new Set(["test-1"]));
-  assert.equal(model.id, "test-1-7");
-  assert.equal(model.sources.one.kind, "store");
+test("a new product gets its own id, its facts belong to the store, and colours share a model", () => {
+  const files = phoneFile();
+  const matcher = createMatcher(files);
+  const first = matcher.add(record({ category: "laptop", brand: "Lenovo", name: "Lenovo ThinkPad P16s (Intel)", mpn: "AAA111", specs: { ramGb: 16 } }), "one");
+  assert.deepEqual(first.model.sources[Object.keys(first.model.sources)[0]].kind, "store");
+  const second = matcher.add(record({ itemId: "8", category: "laptop", brand: "Lenovo", name: "Lenovo ThinkPad P16s (Intel)", mpn: "BBB222", specs: { ramGb: 32 } }), "one");
+  const third = matcher.add(record({ itemId: "9", category: "laptop", brand: "Lenovo", name: "Lenovo ThinkPad P16s (AMD)", mpn: "CCC333", specs: {} }), "one");
+  assert.equal(first.model, second.model);
+  assert.notEqual(first.model, third.model, "Intel and AMD versions are different models");
+  assert.equal(new Set([first, second, third].map((entry) => entry.variant.id)).size, 3);
+});
+test("shop names become clean names and facts", () => {
+  assert.equal(titleSpecs("storage", "Verbatim Vi7000G NVMe M.2 SSD 1TB").capacityGb, 1000, "a speed is not a size");
+  assert.equal(titleSpecs("keyboards", "Logitech MX Keys S").kind, "keyboard");
+  assert.equal(titleSpecs("psu", "Corsair RM850x 850W 80 PLUS Gold").color, undefined, "a grade is not a colour");
+  assert.equal(canonicalName("cpu", "מעבד AMD Ryzen 7 9800X3D AM5 Box", "AMD", "100-100001084WOF"), "AMD Ryzen 7 9800X3D");
+});
+
+const cardHtml = (id, price = 1000, sku = "AB-1") => `<article class="pcard x" data-product-id="${id}" data-analytics-item="${JSON.stringify({ item_name: "כרטיס מסך MSI GeForce RTX 5070 Ventus 12GB", sku, item_brand: "MSI", price }).replace(/"/g, "&quot;")}"><span class="pcard-stock is-wh"></span></article>`;
+const itemHtml = (id) => `<script type="application/ld+json">${JSON.stringify({ "@type": "Product", url: `https://1pc.co.il/web/item/${id}`, additionalProperty: [{ name: "אחריות", value: "3 שנים" }], offers: { itemCondition: "https://schema.org/NewCondition" } })}</script><p>משלוח עד הבית: ₪35</p>`;
+test("1PC: card, product page and link identity", () => {
+  const [card] = onepc.cards(cardHtml(77));
+  const made = onepc.toRecord(card, 192, onepc.details(itemHtml(77)), hoursAgo(1));
+  assert.partialDeepStrictEqual(made, { itemId: "77", category: "gpu", brand: "MSI", mpn: "AB-1", price: 1000, availability: "in-stock", condition: "new", shipping: { amount: 35, currency: "ILS" }, warranty: { months: 36 } });
+  assert.equal(made.specs.chip, "RTX 5070");
+  assert.equal(onepc.toRecord(card, 192, null, hoursAgo(1)).shipping, null, "unknown delivery is not zero");
+  assert.equal(onepc.toRecord(onepc.cards(cardHtml(77, 2000))[0], 192, null, hoursAgo(1)).shipping.amount, 0);
+  assert.equal(onepc.identify(itemHtml(77)), "77");
+});
+test("1PC: a live scan reads every category page and stops at a refusal", async () => {
+  const pages = { "/robots.txt": [200, "User-agent: *\nAllow: /web/"], "/web/cat/192": [200, cardHtml(1) + '<a href="?page=2">'], "/web/cat/192?page=2": [200, cardHtml(2, 1500, "AB-2")], "/web/item/1": [200, itemHtml(1)], "/web/item/2": [404, ""] };
+  const fetchFn = async (url) => { const { pathname, search } = new URL(url); const [status, body] = pages[pathname + search]; return new Response(body, { status }); };
+  const context = { discovered: 0, failed: [], categories: ["gpu"], fetchOptions: { fetchFn, sleep: async () => {} } };
+  const made = await Array.fromAsync(onepc.records(context));
+  assert.deepEqual(made.map((item) => [item.itemId, item.method]), [["1", "product-page"], ["2", "category-page"]]);
+  assert.equal(context.failed.length, 1, "the missing page is reported");
+  pages["/web/cat/192"] = [403, ""];
+  await assert.rejects(Array.fromAsync(onepc.records({ ...context, failed: [] })), { name: "RefusedError" });
 });
 test("sudden changes and older data are held; history keeps changes only", () => {
   const before = { price: 1000, currency: "ILS", fetchedAt: hoursAgo(5) };
@@ -112,7 +152,11 @@ test("the scan job, end to end on a copy of the data", async () => {
     await cp(new URL("../../data", import.meta.url), data, { recursive: true });
     const read = async (name) => JSON.parse(await readFile(join(data, `${name}.json`), "utf8"));
     const before = await read("prices");
+    // The test never reads a real shop: every retailer is switched off in the copy.
+    const shops = await read("retailers");
+    await writeFile(join(data, "retailers.json"), JSON.stringify({ ...shops, retailers: shops.retailers.map((shop) => ({ ...shop, enabled: false })) }));
     assert.equal((await scan(data)).code, 2, "nothing is enabled");
+    assert.equal((await scan(data, "--retailer", "onepc")).code, 2, "a retailer that is off is not read");
 
     const pages = async (html) => { await writeFile(join(folder, "list.html"), html); await writeFile(join(folder, "manifest.json"), JSON.stringify([{ type: "listing", path: "/computerscreens/", file: "list.html", fetchedAt: new Date().toISOString() }])); };
     await pages("<html>changed layout</html>");

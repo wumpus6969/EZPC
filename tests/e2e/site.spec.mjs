@@ -1,8 +1,18 @@
 import AxeBuilder from "@axe-core/playwright";
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { store, priceOf, DATA_TIME } from "../unit/helpers.mjs";
+import { bestOffer } from "../../js/pricing.js";
 
-const CPU = "amd-ryzen-7-9800x3d-8-core-am5-processor";
-const PAGES = ["/", "/components/", "/monitors/", "/components/cpu/", "/phones/iphone/", "/product/?id=" + CPU, "/product/?id=aoc-q27g3xmn-bk", "/product/?id=missing", `/compare/?ids=${CPU},intel-core-i5-14400`, "/saved/", "/search/?q=9800x3d", "/search/?q=zzzz", `/builder/?cpu=${CPU}`, "/recommend/?type=pc&use=gaming&resolution=1440p", "/upgrade/?part=cpu&socket=AM4", "/guides/", "/guides/power-supply/", "/methodology/", "/contact/", "/privacy/", "/terms/", "/accessibility/", "/missing-page/", "/admin/"];
+// Products are chosen from the data, so a daily price update does not break the tests.
+const selling = store.products.filter((product) => priceOf(product) !== null);
+const first = (test, what) => { const found = selling.find(test); if (!found) throw new Error(`no ${what} on sale`); return found.id; };
+const CPU = first((product) => product.category === "cpu" && /9800X3D$/.test(product.name), "9800X3D");
+const CPU2 = first((product) => product.category === "cpu" && /i5-14400\b/.test(product.name), "i5-14400");
+const SHARED = first((product) => bestOffer(product, store.rules).retailers > 1, "product in two shops");
+const UNPRICED = store.products.find((product) => product.category === "monitor" && !product.offers.length)?.id;
+const PHONES = selling.filter((product) => product.modelName.endsWith("iPhone 18 Pro")).slice(0, 2).map((product) => product.id);
+const PAGES = ["/", "/components/", "/monitors/", "/components/cpu/", "/components/cpu/?brand=AMD&max=1500&sort=price-asc", "/phones/iphone/", `/product/?id=${CPU}`, `/product/?id=${SHARED}`, `/product/?id=${UNPRICED}`, "/product/?id=missing", `/compare/?ids=${CPU},${CPU2}`, "/saved/", "/search/?q=9800x3d", "/search/?q=zzzz", `/builder/?cpu=${CPU}&budget=5000`, "/recommend/?type=pc&use=gaming&resolution=1440p&budget=8000", "/recommend/?type=phone&budget=3000", "/upgrade/?part=cpu&socket=AM4", "/guides/", "/guides/power-supply/", "/methodology/", "/contact/", "/privacy/", "/terms/", "/accessibility/"];
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const ready = async (page, url) => {
   await page.goto(url);
@@ -12,6 +22,7 @@ const axe = async (page) => (await new AxeBuilder({ page }).withTags(TAGS).analy
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
 test.beforeEach(async ({ page }, info) => {
+  await page.clock.setFixedTime(DATA_TIME + 60_000); // Prices are current at this time.
   const problems = (info.problems = []);
   page.on("pageerror", (error) => problems.push(error.message));
   page.on("dialog", async (dialog) => { problems.push("dialog"); await dialog.dismiss(); });
@@ -20,12 +31,15 @@ test.beforeEach(async ({ page }, info) => {
 });
 test.afterEach(({}, info) => expect(info.problems).toEqual([]));
 
-for (const url of PAGES) test(`page: ${url}`, async ({ page }) => {
+for (const base of ["", "/en"]) for (const url of [...PAGES, ...(base ? [] : ["/missing-page/", "/admin/"])]) test(`page: ${base}${url}`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.addInitScript(() => { globalThis.shift = 0; new PerformanceObserver((list) => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) globalThis.shift += entry.value; }).observe({ type: "layout-shift", buffered: true }); });
-  await ready(page, url);
+  await page.addInitScript(() => { globalThis.shift = 0; try { new PerformanceObserver((list) => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) globalThis.shift += entry.value; }).observe({ type: "layout-shift", buffered: true }); } catch { /* Chromium only. */ } });
+  await ready(page, base + url);
+  await expect(page.locator("html")).toHaveAttribute("dir", base ? "ltr" : "rtl");
   await expect(page.locator("h1")).toHaveCount(1);
   expect(await page.title()).toMatch(/EZPC/);
+  // English pages hold no Hebrew, except the name of the other language and words marked as Hebrew, such as a shop's own warranty text.
+  if (base) expect(await page.evaluate(() => { const found = []; const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (walk.nextNode()) if (/[א-ת]/.test(walk.currentNode.data) && !walk.currentNode.parentElement.closest("[lang=he], script")) found.push(walk.currentNode.data.trim()); for (const node of document.querySelectorAll("[aria-label],[title],[placeholder],[alt]")) for (const name of ["aria-label", "title", "placeholder", "alt"]) if (/[א-ת]/.test(node.getAttribute(name) ?? "") && !node.closest("[lang=he]")) found.push(node.getAttribute(name)); return found.slice(0, 5); }), "Hebrew on an English page").toEqual([]);
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => globalThis.shift)).toBeLessThan(0.1);
   expect(await overflow(page)).toBe(0);
@@ -33,10 +47,54 @@ for (const url of PAGES) test(`page: ${url}`, async ({ page }) => {
   await page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
   expect(await axe(page), "dark").toEqual([]);
   // 320 px is also what 400% zoom gives on a 1280 px screen; 200% text comes on top.
-  await page.setViewportSize({ width: 320, height: 640 });
-  expect(await overflow(page), "320 px").toBe(0);
+  for (const width of [768, 1440, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await overflow(page), `${width} px`).toBe(0);
+  }
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
   expect(await overflow(page), "200% text").toBeLessThanOrEqual(0);
+});
+
+test("the language follows the visitor's choice", async ({ page }) => {
+  await ready(page, `/product/?id=${CPU}`);
+  await page.locator("[data-lang-link], a[hreflang=en]").first().click();
+  await expect(page).toHaveURL(`/en/product/?id=${CPU}`);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator(".buy").first()).toContainText("Buy at");
+  await page.goto("/");
+  await page.waitForURL("/en/");
+  await page.locator("a[hreflang=he]").first().click();
+  await expect(page).toHaveURL("/");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "he");
+});
+test("every offer leads to the shop's own product page, and never through us", async ({ page }) => {
+  const hosts = JSON.parse(readFileSync(new URL("../../data/retailers.json", import.meta.url))).retailers.flatMap((shop) => shop.hosts);
+  for (const url of ["/", "/components/gpu/", `/product/?id=${SHARED}`]) {
+    await ready(page, url);
+    const links = await page.locator("a.buy").evaluateAll((nodes) => nodes.map((node) => [node.href, node.rel]));
+    expect(links.length).toBeGreaterThan(1);
+    for (const [href, rel] of links) { expect(hosts).toContain(new URL(href).hostname); expect(href).toMatch(/^https:/); expect(rel).toContain("noopener"); }
+  }
+});
+test("lists show only products with a current price; two shops are compared on the product page", async ({ page }) => {
+  await ready(page, "/components/cpu/");
+  await expect(page.locator(".card")).not.toHaveCount(0);
+  await expect(page.locator(".card .price.none, .card .price.seen")).toHaveCount(0);
+  expect(await page.locator(".card .price strong").count()).toBe(await page.locator(".card").count());
+  await ready(page, `/product/?id=${SHARED}`);
+  expect(await page.locator(".offer").count()).toBeGreaterThan(1);
+});
+test("the price range and the sort order", async ({ page, isMobile }) => {
+  await ready(page, "/components/gpu/");
+  if (isMobile) await page.locator(".filter-open").click();
+  await page.locator("#price-max").fill("3000");
+  await page.locator("#price-max").press("Tab");
+  await expect(page).toHaveURL(/max=3000/);
+  await page.locator("#sort").selectOption("price-asc");
+  const prices = await page.locator(".card .price strong").evaluateAll((nodes) => nodes.map((node) => Number(node.textContent.replace(/[^\d]/g, ""))));
+  expect(prices.every((price) => price <= 3000)).toBe(true);
+  expect(prices).toEqual([...prices].sort((a, b) => a - b));
 });
 
 test("a build with the keyboard: choose, conflict, replace, own, refresh, share, undo", async ({ page }) => {
@@ -58,19 +116,18 @@ test("a build with the keyboard: choose, conflict, replace, own, refresh, share,
   await page.locator("#picker-q").fill("Z790");
   await expect(page.locator(".pick .bad").first()).toBeVisible();
   expect(await axe(page)).toEqual([]);
-  await page.locator(".pick").first().click();
+  await page.locator(".pick:has(.bad)").first().click();
   await expect(page.locator(".verdict-incompatible")).toBeVisible();
   expect(await axe(page)).toEqual([]);
   await pick("motherboard", "B650");
   await expect(page.locator(".verdict-incompatible")).toHaveCount(0);
-  await page.locator("#price-cpu").fill("1900");
-  await page.locator("#price-cpu").press("Tab");
-  await expect(page.locator(".cost")).toContainText("1,900");
-  await page.locator("#budget").fill("1500");
+  const total = async () => Number((await page.locator(".sum strong").textContent()).replace(/[^\d]/g, ""));
+  const both = await total();
+  await page.locator("#budget").fill("500");
   await page.locator("#budget").press("Tab");
-  await expect(page.locator(".result .bad")).toContainText("400");
+  await expect(page.locator(".result .bad")).toBeVisible();
   await page.locator("#own-cpu").check();
-  await expect(page.locator(".cost")).toContainText("0");
+  expect(await total()).toBeLessThan(both);
   await page.reload();
   await expect(page.locator("#own-cpu")).toBeChecked();
   await expect(page.locator(".slot.filled")).toHaveCount(2);
@@ -86,11 +143,11 @@ test("Escape closes the picker and returns to the button", async ({ page }) => {
   await expect(page.locator("#change-gpu")).toBeFocused();
 });
 test("a shared build opens for someone else, and does not silently replace theirs", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => test.skip(true, "This browser has no clipboard permission"));
   await ready(page, `/builder/?cpu=${CPU}`);
   await page.getByRole("button", { name: "העתקת קישור להרכבה" }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(`cpu=${CPU}`);
-  await page.evaluate(() => localStorage.setItem("ezpc-build", JSON.stringify({ parts: { cpu: "intel-core-i5-14400" } })));
+  await page.evaluate((id) => localStorage.setItem("ezpc-build", JSON.stringify({ parts: { cpu: id } })), CPU2);
   await page.reload();
   await expect(page.locator(".slot").first()).toContainText("9800X3D");
   await page.locator(".notice button").click();
@@ -132,7 +189,7 @@ test("search: suggestions with the keyboard, results, nothing found", async ({ p
 });
 test("compare: four at most, differences only, shared address", async ({ page }) => {
   await ready(page, "/components/gpu/");
-  const buttons = page.locator(".card button", { hasText: "להשוואה" });
+  const buttons = page.locator('.card button[aria-pressed=false][aria-label^="להשוואה"]');
   for (let index = 0; index < 4; index += 1) await buttons.first().click();
   await expect(page.locator("#count-compare")).toHaveText("4");
   await buttons.first().click();
@@ -140,7 +197,7 @@ test("compare: four at most, differences only, shared address", async ({ page })
   await expect(page.locator("#count-compare")).toHaveText("4");
   await ready(page, "/compare/");
   await expect(page.locator("thead th")).toHaveCount(5);
-  await ready(page, "/compare/?ids=iphone-18-pro-256gb,iphone-18-pro-512gb");
+  await ready(page, `/compare/?ids=${PHONES}`);
   await expect(page.locator("thead th")).toHaveCount(3);
   const rows = await page.locator("tbody tr").count();
   await page.locator("#diff").check();
@@ -149,7 +206,7 @@ test("compare: four at most, differences only, shared address", async ({ page })
 });
 test("save, add to a build and open it", async ({ page }) => {
   await ready(page, `/product/?id=${CPU}`);
-  await page.getByRole("button", { name: /^שמירה/ }).click();
+  await page.getByRole("button", { name: /^שמירה/ }).first().click();
   await page.getByRole("button", { name: "הוספה להרכבה" }).click();
   await page.locator("#toast a").click();
   await expect(page.locator(".slot.filled")).toHaveCount(1);
@@ -165,23 +222,51 @@ test("help with choosing: Hebrew text, missing details, a build that opens", asy
   await page.locator("#r-resolution").selectOption("1080p");
   await page.locator("form.panel button[type=submit]").click();
   await expect(page.locator(".answer .slot")).toHaveCount(8);
-  await expect(page.locator(".answer .notice")).toContainText("5,000");
+  await expect(page.locator(".answer .notice")).toHaveCount(0);
+  expect(Number((await page.locator(".sum strong").textContent()).replace(/[^\d]/g, ""))).toBeLessThanOrEqual(5000);
+  await expect(page.locator(".option")).not.toHaveCount(0);
   await page.locator(".answer .button.primary").click();
   await expect(page.locator(".slot.filled")).toHaveCount(8);
   await expect(page.locator(".verdict-incompatible")).toHaveCount(0);
 });
+test("English text fills the form too, and the assistant panel stays away while the server is off", async ({ page }) => {
+  await ready(page, "/en/recommend/");
+  await page.locator("#need").fill("gaming pc for 1440p, budget 8000 shekels");
+  await page.getByRole("button", { name: "Fill in the fields" }).click();
+  await expect(page.locator("#r-budget")).toHaveValue("8000");
+  await page.locator("form.panel button[type=submit]").click();
+  await expect(page.locator(".answer .slot")).toHaveCount(8);
+  await expect(page.locator(".assist")).toHaveCount(0);
+});
+test("the assistant panel: an answer with a product link, a limit and a failure", async ({ page }, info) => {
+  await page.route("**/data/features.json", (route) => route.fulfill({ json: { assistant: true } }));
+  let status = 200;
+  await page.route("**/api/advise", (route) => route.fulfill(status === 200 ? { json: { answer: "<b>טקסט</b> פשוט", products: [{ id: CPU, name: "AMD Ryzen 7 9800X3D" }, { id: "../x", name: "x" }] } } : { status, json: { error: "x" } }));
+  await ready(page, "/recommend/?type=pc&use=gaming&resolution=1440p&budget=8000");
+  const ask = async () => { await page.locator("#ask").fill("מה ההבדל?"); await page.locator(".assist button").click(); };
+  await ask();
+  await expect(page.locator(".assist-log")).toContainText("<b>טקסט</b> פשוט");
+  await expect(page.locator(".assist-log a")).toHaveCount(1);
+  expect(await axe(page)).toEqual([]);
+  status = 429; await ask();
+  await expect(page.locator(".assist-log")).toContainText("מגבלת השאלות");
+  status = 502; await ask();
+  await expect(page.locator(".assist-log")).toContainText("לא זמין כרגע");
+  info.problems.length = 0; // The refused requests are the point of this step.
+});
 test("a price has a shop and a time; an old one is marked and does not count", async ({ page }) => {
-  const fetched = Date.parse("2026-12-30T12:40:00Z");
-  await page.clock.setFixedTime(fetched + 3_600_000);
-  await ready(page, "/product/?id=aoc-q27g3xmn-bk");
-  await expect(page.locator(".product-offers .price")).toContainText(/1,299.*BUG.*נבדק/s);
-  await expect(page.locator(".product-offers")).toContainText("חנות אחת בלבד");
-  await page.clock.setFixedTime(fetched + 48 * 3_600_000);
-  await ready(page, "/product/?id=aoc-q27g3xmn-bk");
-  await expect(page.locator(".price.seen")).toContainText("ייתכן שהשתנה");
-  await page.clock.setFixedTime(fetched + 20 * 24 * 3_600_000);
-  await ready(page, "/product/?id=aoc-q27g3xmn-bk");
-  await expect(page.locator(".product-offers .price")).toContainText("אין מחיר מאומת");
+  await ready(page, `/product/?id=${CPU}`);
+  await expect(page.locator(".price").first()).toContainText(/₪.*נבדק היום/s);
+  await page.clock.setFixedTime(DATA_TIME + 48 * 3_600_000);
+  await ready(page, `/product/?id=${CPU}`);
+  await expect(page.locator(".price.seen").first()).toBeVisible();
+  await ready(page, "/components/cpu/");
+  await expect(page.locator(".card")).toHaveCount(0);
+  await page.locator("#app .empty button").click();
+  await expect(page.locator(".card .price.seen").first()).toBeVisible();
+  await page.clock.setFixedTime(DATA_TIME + 20 * 24 * 3_600_000);
+  await ready(page, `/product/?id=${CPU}`);
+  await expect(page.locator(".price.none").first()).toBeVisible();
 });
 test("old addresses lead to the new pages; blocked storage and failed data are handled", async ({ page }, info) => {
   await page.goto(`/product.html?id=${CPU}`);
@@ -189,7 +274,7 @@ test("old addresses lead to the new pages; blocked storage and failed data are h
   await page.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new Error("blocked"); } }));
   await ready(page, `/builder/?cpu=${CPU}`);
   await expect(page.locator(".slot.filled")).toHaveCount(1);
-  await page.route("**/data/catalog/monitor.json", (route) => route.abort());
+  await page.route("**/data/shop/monitor.json", (route) => route.abort());
   await page.goto("/monitors/");
   await expect(page.locator("[role=alert] button")).toBeVisible();
   info.problems.length = 0; // The failed request is the point of this step.

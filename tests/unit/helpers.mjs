@@ -1,6 +1,12 @@
-import { readStore } from "../../scripts/lib/catalog.mjs";
+import { readJson, readStore } from "../../scripts/lib/catalog.mjs";
 import { attachOffers } from "../../js/store-core.js";
-export const store = await readStore();
+import { bestOffer } from "../../js/pricing.js";
+// The catalogue as it was at the last scan, so the tests give the same answer on any day.
+const { offers } = await readJson("prices");
+export const DATA_TIME = Math.max(...Object.values(offers).map((offer) => Date.parse(offer.fetchedAt)));
+export const store = await readStore({ now: DATA_TIME });
+const prices = new Map(store.products.map((product) => [product, bestOffer(product, store.rules)?.price ?? null]));
+export const priceOf = (product) => prices.get(product) ?? null;
 export const byId = new Map(store.products.map((product) => [product.id, product]));
 export const NOW = Date.parse("2027-01-15T12:00:00Z");
 export const hoursAgo = (hours) => new Date(NOW - hours * 3_600_000).toISOString();

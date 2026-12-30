@@ -51,8 +51,19 @@ export function attachOffers(products, { retailers, prices, rules, now = Date.no
   }));
 }
 
+// Colours and part numbers of one configuration are versions of the same product, so a list shows them once.
+export const groupKey = (product) => [product.modelId, ...["storageGb", "ramGb", "cpu", "gpuOptions", "capacityGb"].map((key) => JSON.stringify(product.specs[key]?.value ?? ""))].join("|");
+
+// products in display order; priceOf decides which version represents the group.
+export function groupVersions(products, priceOf) {
+  return [...Map.groupBy(products, groupKey).values()].map((versions) => {
+    const cheapest = versions.reduce((best, item) => ((priceOf(item) ?? Infinity) < (priceOf(best) ?? Infinity) ? item : best));
+    return Object.assign(cheapest, { versions: versions.length });
+  });
+}
+
 export const specValue = (product, name) => product?.specs?.[name]?.value;
-export const isVerified = (spec) => Boolean(spec?.verifiedOn && spec.source && spec.by !== "store");
+export const isVerified = (spec) => Boolean(spec?.verifiedOn && spec.source && spec.by === "maker");
 export function verifiedShare(product) {
   const specs = Object.values(product.specs);
   return { verified: specs.filter(isVerified).length, total: specs.length };

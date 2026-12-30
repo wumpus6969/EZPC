@@ -78,7 +78,10 @@ export function bestOffer(product, rules) {
   const live = rankOffers(product.offers, rules).filter(({ offer, cost }) => offer.price.state === "fresh" && offer.price.availability !== "out-of-stock" && cost.ils !== null);
   if (!live.length) return null;
   const retailers = new Set(live.map(({ offer }) => offer.retailerId)).size;
-  return { ...live[0], retailers, comparable: retailers > 1 && live.every(({ cost }) => cost.complete) };
+  const { record } = live[0].offer;
+  // What the shop charges for the product itself, before delivery.
+  const price = round(convert(record.price, record.currency, "ILS", rules.exchangeRates));
+  return { ...live[0], price, retailers, comparable: retailers > 1 && live.every(({ cost }) => cost.complete) };
 }
 
 // A previous price needs its own dated evidence for the same offer. It is never derived.

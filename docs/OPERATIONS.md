@@ -11,16 +11,21 @@ Development runs on a local copy. Staging needs the host described in [HOSTING.m
 
 ## Price updates
 
-`.github/workflows/update-data.yml` scans popular categories every 6 hours and everything once a day. `data/update-policy.json` lists what counts as popular. It has not run yet.
+Popular categories are read every 6 hours and everything once a day. The full run also opens 150 product pages, the ones checked longest ago, to confirm that each link still leads to the same product. `data/update-policy.json` lists what counts as popular.
 
-To start it, connect a retailer ([RETAILERS.md](RETAILERS.md)), then set the repository variable `EZPC_PRICES_ENABLED` to `true`. This lets the job commit `data/` and generated pages to `main` without a review. If `main` is protected, allow the job in the branch rule. To stop it, delete the variable.
+There are two ways to run it. Use one, not both, so that a shop is not read twice:
+
+- **On the server** (recommended): `EZPC_UPDATES=1`, see [HOSTING.md](HOSTING.md).
+- **On GitHub:** `.github/workflows/update-data.yml`. The job that reads shops cannot write to the repository. A second job checks the data, builds the pages and commits. Every update adds about half a megabyte to the history, so this suits the first weeks only. It has not run yet.
+
+To start the GitHub job, set the repository variable `EZPC_PRICES_ENABLED` to `true`. This lets the job commit `data/` and generated pages to `main` without a review. If `main` is protected, allow the job in the branch rule. To stop it, delete the variable.
 
 | Exit code | Meaning |
 | --- | --- |
 | 0 | Published |
 | 1 | A retailer failed or refused. Its old prices stay and go out of date |
 | 2 | No retailer is enabled |
-| 3 | Published, with records to review |
+| 3 | Published, with records or links to review |
 
 Any code except 0 opens or updates a GitHub issue. The dashboard shows the details: `npm start`, then `/admin/`.
 
@@ -58,6 +63,6 @@ Wrong price or compatibility result: set the record aside, correct it, and check
 
 ## Data governance
 
-The site holds no user accounts or personal data. The theme, build, saved and compared products stay in the visitor's browser. The host processes IP addresses. Before adding analytics, forms, accounts, email or AI, list the data, purpose, recipients, storage time and deletion method, update the privacy page and get a legal review.
+The site holds no user accounts or personal data. The theme, build, saved and compared products stay in the visitor's browser. The host processes IP addresses. Before adding analytics, forms, accounts or email, or turning on the assistant, list the data, purpose, recipients, storage time and deletion method, update the privacy page and get a legal review.
 
 Two people should hold access to GitHub, the domain and DNS, each with two-factor sign-in. Remove access the day someone leaves.

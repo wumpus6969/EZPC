@@ -14,6 +14,7 @@
     "check:data": "node scripts/check-data.mjs",
     "check:pages": "node scripts/build-pages.mjs --check",
     "check:launch": "node scripts/check-launch.mjs",
+    "check:offers": "node scripts/check-offers.mjs",
     "check:links": "node scripts/check-links.mjs",
     "scan": "node scripts/scan.mjs",
     "update:rates": "node scripts/update-rates.mjs"

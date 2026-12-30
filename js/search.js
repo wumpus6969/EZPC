@@ -9,7 +9,7 @@ const HEBREW = {
   סמסונג: "samsung", דל: "dell", אנבידיה: "geforce", נבידיה: "geforce", ראדאון: "radeon", רדאון: "radeon", אינטל: "intel", רייזן: "ryzen", ריזן: "ryzen", קור: "core",
   פרו: "pro", מקס: "max", אייר: "air", אולטרה: "ultra", מיני: "mini", פלוס: "plus", נאו: "neo", דואו: "duo", פולד: "fold",
   מעבד: "cpu", מעבדים: "cpu", מסכים: "monitor", מסכ: "monitor", צג: "monitor", זיכרונ: "memory", זכרונ: "memory", ראמ: "memory", לוח: "motherboard", אמ: "", כרטיס: "gpu", גרפי: "gpu", ספק: "psu", כוח: "",
-  מארז: "case", מארזים: "case", קירור: "cooler", מאוורר: "cooler", אחסונ: "storage", כוננ: "storage", כונני: "storage", טלפונ: "phone", טלפונימ: "phone", סמארטפונ: "phone", ניידימ: "laptop", נייד: "laptop", לפטופ: "laptop", לפטופימ: "laptop", טאבלט: "tablet", טאבלטימ: "tablet", מחשב: "", מקלדת: "keyboard",
+  מארז: "case", מארזים: "case", קירור: "cooler", מאוורר: "fan", אחסונ: "storage", כוננ: "storage", כונני: "storage", טלפונ: "phone", טלפונימ: "phone", סמארטפונ: "phone", ניידימ: "laptop", נייד: "laptop", לפטופ: "laptop", לפטופימ: "laptop", טאבלט: "tablet", טאבלטימ: "tablet", מחשב: "", מקלדת: "keyboard", מקלדות: "keyboard", עכבר: "mouse", עכברימ: "mouse", אוזניות: "headphones", אוזניה: "headphones", נתב: "router", ראוטר: "router", נתבימ: "router", מתג: "switch", מאווררימ: "fan", שיאומי: "xiaomi", לנובו: "lenovo", לוגיטק: "logitech", אייסר: "acer", סוני: "sony", נוקיה: "nokia", וואנפלוס: "oneplus",
   שחור: "שחור", לבנ: "לבנ",
 };
 const ALIASES = { nvidia: "geforce", ram: "memory", ssd: "storage", processor: "cpu", graphics: "gpu", vga: "gpu", mobo: "motherboard", mainboard: "motherboard", phones: "phone", smartphone: "phone", notebook: "laptop", screen: "monitor", display: "monitor", chassis: "case", cooling: "cooler", aio: "liquid" };
@@ -97,5 +97,5 @@ export function search(entries, query, limit = Infinity) {
   return results.sort((a, b) => b.score - a.score || a.entry.text.localeCompare(b.entry.text, "en")).slice(0, limit).map(({ entry }) => entry);
 }
 
-// index item: [id, category, name, manufacturer, part numbers]
-export const indexEntries = ({ items }) => items.map(([id, category, name, manufacturer, codes]) => ({ id, category, name, text: `${manufacturer} ${name} ${codes ?? ""}` }));
+// index item: [id, category, name, manufacturer, part numbers, 1 when a shop offers it]
+export const indexEntries = ({ items }) => items.map(([id, category, name, manufacturer, codes, sold]) => ({ id, category, name, sold: sold === 1, text: `${manufacturer} ${name} ${codes ?? ""}` }));

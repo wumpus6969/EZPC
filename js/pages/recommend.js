@@ -1,14 +1,16 @@
+import { assistPanel } from "../assist.js";
+import { art } from "../art.js";
 import { emptyBuild, encode, loadBuild } from "../build-state.js";
 import { BUILD_SLOTS, CATEGORIES } from "../categories.js";
 import { nextActions } from "../compat.js";
 import { h } from "../dom.js";
 import { formatSpec } from "../format.js";
-import { formatMoney, plural, t } from "../i18n.js";
+import { formatMoney, path, plural, t } from "../i18n.js";
 import { bestOffer } from "../pricing.js";
 import { recommendBuild, recommendLaptops, recommendPhones } from "../recommend.js";
 import { loadCategories, loadFeatures } from "../store.js";
 import { cleanRequest, missingInfo, RESOLUTIONS, TYPES, understand, USES } from "../understand.js";
-import { announce, button, card, catName, field, link, ltr, priceBlock, productUrl, select, value } from "../ui.js";
+import { announce, button, buyLink, card, catName, field, link, ltr, priceBlock, productUrl, select, value } from "../ui.js";
 
 const one = (slot) => t(`cat.${slot}.one`);
 const named = (prefix, keys) => keys.map((key) => [key, t(`${prefix}.${key}`)]);
@@ -24,6 +26,7 @@ export default async function recommend(root) {
   const features = await loadFeatures();
   const params = new URLSearchParams(location.search);
   let request = cleanRequest({ ...Object.fromEntries(params), current: {} });
+  let assist = [];
   let extra = { cpuBrand: params.get("cpuBrand"), gpuBrand: params.get("gpuBrand"), size: params.get("size") };
   const text = h("textarea", { id: "need", rows: "2", maxlength: "500", "aria-describedby": "need-help" });
   const form = h("form", { class: "panel" });
@@ -50,42 +53,52 @@ export default async function recommend(root) {
     if (focus) document.querySelector(focus)?.focus();
   }
 
-  const priceOf = (rules) => (product) => bestOffer(product, rules)?.cost.ils ?? null;
-  const budgetNote = (state, known) => state !== "none" && h("p", { class: state === "within" ? "good" : "notice" }, t(`recommend.budget.${state}`, { amount: formatMoney(state === "over" ? known : request.budget, "ILS") }));
+  const priceOf = (rules) => { const known = new Map(); return (product) => { if (!known.has(product.id)) known.set(product.id, bestOffer(product, rules)?.price ?? null); return known.get(product.id); }; };
+  const money = (amount) => formatMoney(amount, "ILS");
 
   async function showBuild() {
-    const { products, byId, rules } = await loadCategories(BUILD_SLOTS);
     const saved = loadBuild();
+    // A part the visitor already owns may be a model that no shop sells now.
+    const { products, byId, rules } = await loadCategories(BUILD_SLOTS, { all: saved.owned.length > 0 });
     const owned = Object.fromEntries(saved.owned.map((slot) => [slot, byId.get(saved.parts[slot])]).filter(([, product]) => product));
     const answer = recommendBuild(request, { products, owned, preferences: extra, priceOf: priceOf(rules) });
     if (!answer.ok) return [h("p", { class: "notice" }, t(answer.reason === "conflict" ? "recommend.conflict" : "recommend.none"))];
-    const build = { ...emptyBuild(), parts: Object.fromEntries(Object.entries(answer.parts).map(([slot, product]) => [slot, product.id])), owned: Object.keys(owned), budget: request.budget };
+    const build = (row) => encode({ ...emptyBuild(), parts: Object.fromEntries(Object.entries(row.parts).filter(([, product]) => product).map(([slot, product]) => [slot, product.id])), owned: Object.keys(owned), budget: request.budget });
     const actions = nextActions(answer.compatibility);
+    const option = (row, key) => row && h("div", { class: "option" }, h("span", { class: "muted" }, t(`recommend.alternative.${key}`)), h("strong", {}, ltr(row.label)), h("span", {}, money(row.total)), h("a", { href: path(`/builder/?${build(row)}`), "aria-label": `${t("recommend.alternative.open")}: ${row.label}` }, t("recommend.alternative.open")));
+    const trade = ({ key, share, amount, slots: free, name, next }) => t(`recommend.trade.${key}`, { share, amount: key === "lower" ? money(amount) : amount, slots: free, name, next });
+    assist = [...Object.values(answer.parts)].filter(Boolean).map((product) => product.id);
     return [
-      h("h2", {}, t("recommend.build")),
-      h("p", {}, t("recommend.level"), " ", answer.lowered && t("recommend.lowered")),
-      budgetNote(answer.budget, answer.known),
+      h("div", { class: "result static" },
+        h("h2", {}, t("recommend.build")),
+        h("p", { class: "sum" }, h("span", {}, t("recommend.total")), h("strong", {}, money(answer.known)), h("span", { class: "muted" }, t("builder.shipping"))),
+        request.budget && h("p", { class: answer.budget === "over" ? "bad" : "good" }, t(`recommend.budget.${answer.budget}`, { known: money(answer.known), left: money(request.budget - answer.known) })),
+        h("p", { class: "row" }, link(t("recommend.open"), `/builder/?${build(answer)}`, { class: "button primary" })),
+        Object.keys(saved.parts).length > 0 && h("p", { class: "muted" }, t("recommend.replaces"))),
       Object.keys(owned).length > 0 && h("p", {}, t("recommend.owned.text", { list: Object.keys(owned).map(one).join(", ") })),
-      h("ul", { class: "slots compact" }, ...BUILD_SLOTS.filter((slot) => answer.parts[slot]).map((slot) => h("li", { class: "slot" }, h("div", { class: "slot-main" }, h("h3", {}, one(slot)), ltr(answer.parts[slot].name, "a", { href: productUrl(answer.parts[slot].id) })), h("div", { class: "slot-share" }, answer.shares?.[slot] ? h("span", {}, `${t("recommend.share")}: ${formatMoney(answer.shares[slot], "ILS")}`) : priceBlock(answer.parts[slot], rules))))),
-      answer.shares && h("p", { class: "muted" }, t("recommend.share.note")),
-      h("div", { class: `verdict verdict-${answer.compatibility.status}` }, h("strong", {}, t(`builder.verdict.${answer.compatibility.status}`)), h("p", {}, plural("builder.verdict.not-verified.text", answer.compatibility.checks.filter((check) => ["missing", "unverified"].includes(check.status)).length))),
-      actions.length > 0 && h("ol", { class: "actions" }, ...actions.map((action) => h("li", {}, action.text))),
-      link(t("recommend.open"), `/builder/?${encode(build)}`, { class: "button primary" }),
-      Object.keys(saved.parts).length > 0 && h("p", { class: "muted" }, t("recommend.replaces")),
+      h("ul", { class: "slots" }, ...BUILD_SLOTS.filter((slot) => answer.parts[slot]).map((slot) => {
+        const product = answer.parts[slot];
+        const best = owned[slot] ? null : bestOffer(product, rules);
+        return h("li", { class: "slot filled" }, h("div", { class: "slot-art" }, art(product)), h("div", { class: "slot-main" }, h("h3", {}, one(slot)), ltr(product.name, "a", { href: productUrl(product.id) }), best && buyLink(best.offer, product.name, { class: "text-link" })), h("div", { class: "slot-price" }, best ? priceBlock(product, rules) : h("span", { class: "muted" }, t("builder.owned"))));
+      })),
+      h("section", {}, h("h3", {}, t("recommend.tradeoffs")), h("ul", { class: "trade" }, ...answer.tradeoffs.map((item) => h("li", {}, trade(item)))), h("p", { class: "muted" }, t("recommend.level"))),
+      (answer.cheaper || answer.stronger) && h("section", {}, h("h3", {}, t("recommend.alternatives")), h("div", { class: "options" }, option(answer.cheaper, "cheaper"), option(answer.stronger, "stronger"))),
+      h("div", { class: `verdict verdict-${answer.compatibility.status}` }, h("strong", {}, t(`builder.verdict.${answer.compatibility.status}`)), h("p", {}, plural("builder.verdict.not-verified.text", answer.compatibility.checks.filter((check) => ["missing", "unverified"].includes(check.status)).length)), actions.length > 0 && h("ol", { class: "actions" }, ...actions.map((action) => h("li", {}, action.text)))),
     ];
   }
   async function showDevices(category, engine) {
     const { products, rules } = await loadCategories([category]);
     const answer = engine(request, { products, priceOf: priceOf(rules) });
     if (!answer.ok) return [h("p", { class: "notice" }, t(answer.reason === "os" ? "recommend.os.needed" : "recommend.none"))];
+    assist = answer.picks.map(({ product }) => product.id);
     return [
-      h("h2", {}, t("recommend.picks")), h("p", {}, t("recommend.picks.note")), budgetNote(answer.budget, 0),
+      h("h2", {}, t("recommend.picks")), h("p", {}, t(request.priority ? "recommend.picks.note" : "recommend.picks.price")),
       h("div", { class: "grid" }, ...answer.picks.map(({ product, reasons }) => card(product, rules, { extra: h("ul", { class: "reasons" }, ...reasons.map((key) => h("li", {}, `${t(`spec.${key}`)}: `, value(formatSpec(key, product.specs[key].value))))) }))),
       link(t("recommend.all", { category: catName(category) }), CATEGORIES[category].path),
     ];
   }
   async function submit() {
-    if (request.type === "upgrade") { location.href = `/upgrade/?${new URLSearchParams(Object.entries({ part: request.upgrade, cpu: request.current.cpu, gpu: request.current.gpu }).filter(([, value]) => value))}`; return; }
+    if (request.type === "upgrade") { location.href = path(`/upgrade/?${new URLSearchParams(Object.entries({ part: request.upgrade, cpu: request.current.cpu, gpu: request.current.gpu }).filter(([, value]) => value))}`); return; }
     const missing = missingInfo(request).filter((key) => ["type", "use", "resolution"].includes(key));
     if (missing.length) {
       output.replaceChildren(h("p", { class: "notice" }, t("recommend.missing", { list: missing.map((key) => t(`recommend.${key}`)).join(", ") })));
@@ -94,8 +107,9 @@ export default async function recommend(root) {
     }
     const query = new URLSearchParams(Object.entries({ type: request.type, use: request.use, resolution: request.resolution, os: request.os, priority: request.priority, budget: request.budget, ...extra }).filter(([, value]) => value));
     history.replaceState(null, "", `?${query}`);
+    assist = [];
     const content = request.type === "pc" ? await showBuild() : request.type === "phone" ? await showDevices("phone", recommendPhones) : await showDevices("laptop", recommendLaptops);
-    output.replaceChildren(...content.filter(Boolean));
+    output.replaceChildren(...[...content, features.assistant && assist.length && assistPanel(assist)].filter(Boolean));
   }
   form.addEventListener("submit", async (event) => { event.preventDefault(); await submit(); output.focus({ preventScroll: true }); output.scrollIntoView({ block: "start" }); });
   const parse = async () => {

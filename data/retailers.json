@@ -1,7 +1,57 @@
 {
  "schemaVersion": 2,
- "note": "access.status: approved | challenge | blocked | forbidden | no-source | needs-key. A retailer is enabled only when the owner has recorded permission in access.evidence.",
+ "note": "access.status: approved (written permission) | open (robots.txt and the terms allow reading, no written agreement) | challenge | blocked | forbidden | no-source | needs-key. Only approved or open retailers may be enabled, and the evidence is recorded in access.",
  "retailers": [
+  {
+   "id": "onepc",
+   "name": "1PC",
+   "region": "IL",
+   "hosts": [
+    "1pc.co.il"
+   ],
+   "itemUrl": "https://1pc.co.il/web/item/{id}",
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "adapter": "onepc",
+   "access": {
+    "status": "open",
+    "checkedOn": "2026-12-30",
+    "summary": "עמודי הקטגוריה והמוצר פתוחים לקריאה אוטומטית בקצב נמוך",
+    "robots": "מתיר את ‎/web/‎ לכל הסורקים",
+    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור. מחיר תקף עד סוף יום העסקים (סעיף 4.11)",
+    "evidence": "https://1pc.co.il/web/page/shipping#terms",
+    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
+    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+   }
+  },
+  {
+   "id": "avisofer",
+   "name": "אבי סופר",
+   "nameEn": "Avi Sofer",
+   "region": "IL",
+   "hosts": [
+    "www.soferavi.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "adapter": "avisofer",
+   "access": {
+    "status": "open",
+    "checkedOn": "2026-12-30",
+    "summary": "עמודי הקטגוריה והמוצר פתוחים לקריאה אוטומטית בקצב נמוך",
+    "robots": "מתיר הכול מלבד ‎/shop/‎",
+    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
+    "evidence": "https://www.soferavi.co.il/תקנון/",
+    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
+    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+   }
+  },
   {
    "id": "bug",
    "name": "BUG",
@@ -22,7 +72,8 @@
     "robots": "מתיר עמודי קטגוריה ומוצר",
     "terms": "אין בתקנון איסור על קריאה אוטומטית. קובץ llms.txt מתיר להציג מפרט, מחיר, זמינות ואחריות עם קישור לעמוד המוצר",
     "evidence": "https://www.bug.co.il/llms.txt",
-    "needs": "אישור של BUG לסורק EZPCBot (User-Agent או כתובת IP), או קובץ מוצרים"
+    "needs": "אישור של BUG לסורק EZPCBot (User-Agent או כתובת IP), או קובץ מוצרים",
+    "needsEn": "BUG's approval for the EZPCBot scanner (User-Agent or IP address), or a product file"
    }
   },
   {
@@ -45,7 +96,8 @@
     "robots": "מתיר קטלוג, אוסר ‎/item/‎ ועמודי עסקה",
     "terms": "לא נבדק, האתר חסום",
     "evidence": "https://ksp.co.il/robots.txt",
-    "needs": "אישור גישה בכתב או קובץ מוצרים"
+    "needs": "אישור גישה בכתב או קובץ מוצרים",
+    "needsEn": "Written access approval or a product file"
    }
   },
   {
@@ -68,7 +120,8 @@
     "robots": "מתיר כמעט הכול",
     "terms": "סעיפים 2.1.1–2.1.3, 2.1.7, 12.1 ו־15.3 אוסרים",
     "evidence": "https://www.ivory.co.il/content.php?id=1015",
-    "needs": "אישור בכתב או קובץ מוצרים"
+    "needs": "אישור בכתב או קובץ מוצרים",
+    "needsEn": "Written consent or a product file"
    }
   },
   {
@@ -91,7 +144,8 @@
     "robots": "מתיר עמודי מוצר, אוסר חיפוש, סינון והשוואה",
     "terms": "סעיף 9 אוסר העתקה ושימוש ללא הסכמה בכתב",
     "evidence": "https://tms.co.il/terms_conditions",
-    "needs": "אישור בכתב או קובץ מוצרים"
+    "needs": "אישור בכתב או קובץ מוצרים",
+    "needsEn": "Written consent or a product file"
    }
   },
   {
@@ -114,7 +168,8 @@
     "robots": null,
     "terms": null,
     "evidence": null,
-    "needs": "אישור גישה בכתב או קובץ מוצרים"
+    "needs": "אישור גישה בכתב או קובץ מוצרים",
+    "needsEn": "Written access approval or a product file"
    }
   },
   {
@@ -137,7 +192,8 @@
     "robots": "מתיר",
     "terms": "לא נמצא תקנון שימוש",
     "evidence": "https://startpc.co.il/robots.txt",
-    "needs": "קובץ מוצרים מהחנות"
+    "needs": "קובץ מוצרים מהחנות",
+    "needsEn": "A product file from the store"
    }
   },
   {
@@ -160,8 +216,10 @@
     "robots": null,
     "terms": null,
     "evidence": null,
-    "needs": "אישור גישה בכתב או קובץ מוצרים"
-   }
+    "needs": "אישור גישה בכתב או קובץ מוצרים",
+    "needsEn": "Written access approval or a product file"
+   },
+   "nameEn": "Machsanei Hashmal"
   },
   {
    "id": "amazon",
@@ -183,7 +241,8 @@
     "robots": "מתיר חלקית",
     "terms": null,
     "evidence": "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/paapiv5-deprecation",
-    "needs": "חשבון Associates פעיל, 10 מכירות מזכות ב־30 יום ומפתח API"
+    "needs": "חשבון Associates פעיל, 10 מכירות מזכות ב־30 יום ומפתח API",
+    "needsEn": "An active Associates account, 10 qualifying sales in 30 days and an API key"
    }
   },
   {
@@ -206,7 +265,8 @@
     "robots": "מתיר עמודי מוצר",
     "terms": null,
     "evidence": "https://www.newegg.com/robots.txt",
-    "needs": "הצטרפות לתוכנית השותפים וקובץ מוצרים"
+    "needs": "הצטרפות לתוכנית השותפים וקובץ מוצרים",
+    "needsEn": "Joining the affiliate program and a product file"
    }
   },
   {
@@ -229,7 +289,8 @@
     "robots": "מתיר עמודי מוצר, אוסר חיפוש וסינון",
     "terms": null,
     "evidence": "https://www.bhphotovideo.com/robots.txt",
-    "needs": "הצטרפות לתוכנית השותפים וקובץ מוצרים"
+    "needs": "הצטרפות לתוכנית השותפים וקובץ מוצרים",
+    "needsEn": "Joining the affiliate program and a product file"
    }
   },
   {
@@ -252,7 +313,8 @@
     "robots": null,
     "terms": null,
     "evidence": "https://developer.bestbuy.com/documentation/products-api",
-    "needs": "מפתח API ואישור התנאים. צריך לבדוק משלוח לישראל"
+    "needs": "מפתח API ואישור התנאים. צריך לבדוק משלוח לישראל",
+    "needsEn": "An API key and accepted terms. Shipping to Israel has to be checked"
    }
   },
   {
@@ -275,7 +337,8 @@
     "robots": null,
     "terms": null,
     "evidence": "https://developer.ebay.com/develop/api-license-agreement",
-    "needs": "חשבון מפתח, אישור לשימוש מסחרי ובדיקת הרישיון"
+    "needs": "חשבון מפתח, אישור לשימוש מסחרי ובדיקת הרישיון",
+    "needsEn": "A developer account, approval for commercial use and a license review"
    }
   }
  ]

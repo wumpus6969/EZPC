@@ -1,4 +1,5 @@
 // Loads only the files a page needs, once.
+import { unpackOffer } from "./shop-format.js";
 import { attachOffers, flatten } from "./store-core.js";
 
 const cache = new Map();
@@ -11,31 +12,36 @@ function load(path) {
   }
   return cache.get(path);
 }
-
-// Prices are optional: without them the catalogue still works and shows no amounts.
 const optional = (path, fallback) => load(path).catch(() => fallback);
 
-export async function loadCommerce() {
-  const [{ retailers }, prices, rules] = await Promise.all([load("retailers"), optional("prices", { offers: {} }), optional("cost-rules", { freshnessHours: 24 })]);
-  return { retailers, prices, rules };
+const loadCommon = async () => {
+  const [{ retailers }, rules] = await Promise.all([load("retailers"), optional("cost-rules", { freshnessHours: 24 })]);
+  return { retailers, rules };
+};
+const pricesOf = (packed, retailers) => ({ offers: Object.fromEntries(packed.map((offer) => unpackOffer(offer, retailers)).map((record) => [record.offerId, record])) });
+
+// Products on sale. With all: true, also models that no shop offers right now, for a part the visitor already owns.
+export async function loadCategories(categories, { all = false } = {}) {
+  const [common, shops, catalogs] = await Promise.all([loadCommon(), Promise.all(categories.map((category) => load(`shop/${category}`))), all ? Promise.all(categories.map((category) => load(`catalog/${category}`))) : null]);
+  const prices = pricesOf(shops.flatMap((shop) => shop.offers), common.retailers);
+  const products = attachOffers((catalogs ?? shops).flatMap(flatten), { ...common, prices });
+  return { ...common, products, byId: new Map(products.map((product) => [product.id, product])) };
 }
 
-export async function loadCategories(categories) {
-  const [commerce, ...files] = await Promise.all([loadCommerce(), ...categories.map((category) => load(`catalog/${category}`))]);
-  const products = attachOffers(files.flatMap(flatten), commerce);
-  return { ...commerce, products, byId: new Map(products.map((product) => [product.id, product])) };
+export async function loadHome() {
+  const [common, home] = await Promise.all([loadCommon(), load("home")]);
+  const read = (rows) => rows.map((row) => attachOffers(flatten({ category: row.category, products: [row.product] }), { ...common, prices: pricesOf(row.offers, common.retailers) })[0]);
+  return { ...common, ...home, picks: read(home.picks), across: read(home.across) };
 }
 
 export const loadIndex = () => load("search-index");
 export const loadFeatures = () => optional("features", {});
-export const loadHistory = () => optional("price-history", { offers: {} });
-export const loadStatus = () => optional("status", null);
 
-// Finds which categories a list of ids belongs to, then loads those only.
+// Finds which categories a list of ids belongs to and loads those only. The full catalogue is read only when it is needed.
 export async function loadByIds(ids) {
   const { items } = await loadIndex();
   const wanted = new Set(ids);
-  const categories = [...new Set(items.filter((item) => wanted.has(item[0])).map((item) => item[1]))];
-  const store = await loadCategories(categories);
+  const rows = items.filter((item) => wanted.has(item[0]));
+  const store = await loadCategories([...new Set(rows.map((item) => item[1]))], { all: rows.some((item) => !item[5]) });
   return { ...store, found: ids.map((id) => store.byId.get(id)).filter(Boolean) };
 }

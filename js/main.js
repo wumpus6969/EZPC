@@ -1,7 +1,9 @@
 // Starts the parts every page shares, then the page's own script.
 import { onListChange, readList } from "./saved.js";
 import { initSuggest } from "./suggest.js";
-import { $, failure } from "./ui.js";
+import { LANG, t } from "./i18n.js";
+import { h } from "./dom.js";
+import { $, button, failure } from "./ui.js";
 
 const theme = $("#theme");
 const paintTheme = () => theme.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "dark"));
@@ -12,6 +14,25 @@ theme.addEventListener("click", () => {
   paintTheme();
 });
 paintTheme();
+
+// The language link leads to the same page, with the same product, filters or build.
+const keepLang = (lang) => { try { localStorage.setItem("ezpc-lang", lang); } catch { /* The address holds the language. */ } };
+const lang = $("#lang");
+lang.addEventListener("click", () => {
+  keepLang(lang.lang);
+  lang.href = `${new URL(lang.href).pathname}${location.search}`;
+});
+// Offered once, and only when the browser asks for the other language. Nothing switches by itself.
+let chosen = LANG;
+try { chosen = localStorage.getItem("ezpc-lang"); } catch { /* No offer without storage: it would return on every page. */ }
+const wanted = (navigator.languages ?? [navigator.language]).map((code) => code.slice(0, 2)).find((code) => ["he", "iw", "en"].includes(code));
+if (!chosen && wanted && (wanted === "iw" ? "he" : wanted) !== LANG) {
+  const target = lang.lang;
+  // These strings are written in the other language, for the person who reads it.
+  const bar = h("section", { class: "lang-offer", "aria-label": t("lang.switch"), lang: target, dir: target === "he" ? "rtl" : "ltr" },
+    h("p", {}, t("lang.offer")), h("a", { class: "button primary", href: `${new URL(lang.href).pathname}${location.search}`, onclick: () => keepLang(target) }, t("lang.offer.yes")), button(t("lang.offer.no"), () => { keepLang(LANG); bar.remove(); }));
+  document.body.append(bar);
+}
 
 const menu = $("#menu");
 menu.addEventListener("keydown", (event) => {

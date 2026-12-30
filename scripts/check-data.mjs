@@ -2,7 +2,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { CATEGORIES } from "../js/categories.js";
 import { formatSpec } from "../js/format.js";
-import { flatten } from "../js/store-core.js";
+import { flatten, isVerified } from "../js/store-core.js";
 import { safeHttpsUrl } from "../js/urls.js";
 import { readCatalog, readJson } from "./lib/catalog.mjs";
 import { problem } from "./lib/offers.mjs";
@@ -20,7 +20,7 @@ let verified = 0;
 let total = 0;
 
 for (const retailer of retailers) {
-  if (retailer.enabled && (retailer.access.status !== "approved" || !retailer.access.evidence || !retailer.adapter)) fail(retailer.id, "enabled without recorded permission and an adapter");
+  if (retailer.enabled && (!["approved", "open"].includes(retailer.access.status) || !retailer.access.evidence || !retailer.adapter)) fail(retailer.id, "enabled without recorded access and an adapter");
   if (!retailer.hosts.length || !day(retailer.access.checkedOn)) fail(retailer.id, "hosts or check date");
 }
 for (const [category, file] of Object.entries(files)) {
@@ -48,7 +48,7 @@ for (const [category, file] of Object.entries(files)) {
     if (code) numbers.set(code, product.id);
     for (const [name, spec] of Object.entries(product.specs)) {
       total += 1;
-      if (spec.verifiedOn && spec.by !== "store") verified += 1;
+      if (isVerified(spec)) verified += 1;
       try {
         if (!formatSpec(name, spec.value)) fail(product.id, `${name} is empty`);
       } catch (error) {

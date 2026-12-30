@@ -1,114 +1,133 @@
-// The deterministic recommendation engine. Same input, same answer, no model involved.
+// The deterministic recommendation engine. Same input and same prices, same answer, no model involved.
 //
-// The candidate lists are EZPC's own editorial order, from entry level up. They are not
-// benchmark results. A candidate is used only if it is in the catalogue and has no known
-// conflict with the rest of the build.
+// A suggestion is made only of products a shop offers right now. The ladders below are EZPC's own
+// editorial order, from basic to strong. They are not benchmark results. The engine prices every step
+// and takes the highest one that fits the budget with no known conflict.
 import { checkBuild } from "./compat.js";
 import { isVerified, specValue } from "./store-core.js";
 
-const GPU_LEVELS = [["RTX 3050", "RTX 5050"], ["RTX 5060", "RX 9060 XT"], ["RTX 5060 Ti", "RX 9060 XT"], ["RTX 5070", "RX 9070"], ["RTX 5070 Ti", "RX 9070 XT"], ["RTX 5080"]];
-const CPU_LEVELS = {
-  desk: ["intel-core-i3-14100", "intel-core-i5-14400"],
-  gaming: ["amd-ryzen-5-5600", "amd-ryzen-5-7500f", "amd-ryzen-5-9600x-6-core-am5-processor", "amd-ryzen-7-9700x-8-core-am5-processor", "amd-ryzen-7-7800x3d-8-core-am5-processor", "amd-ryzen-7-9800x3d-8-core-am5-processor"],
-  work: ["amd-ryzen-7-9700x-8-core-am5-processor", "amd-ryzen-9-9900x-12-core-am5-processor", "amd-ryzen-9-9950x-16-core-am5-processor"],
+const CPUS = {
+  igpu1: ["Core i3-12100", "Core i3-14100", "Ryzen 5 8500G"],
+  igpu2: ["Core i5-12400", "Core i5-14400", "Core Ultra 5 225", "Ryzen 5 8600G", "Ryzen 5 7600"],
+  igpu3: ["Core Ultra 5 245K", "Core i5-14600K", "Ryzen 7 9700X", "Ryzen 7 7700"],
+  game1: ["Ryzen 5 5500", "Ryzen 5 5600", "Core i5-12400F", "Core i3-14100F"],
+  game2: ["Ryzen 5 7500F", "Ryzen 5 8400F", "Ryzen 5 9500F", "Ryzen 5 7600X", "Core Ultra 5 225F", "Core i5-14400F"],
+  game3: ["Ryzen 5 9600X", "Ryzen 5 7500X3D", "Core i5-14600KF", "Core Ultra 5 245KF", "Core Ultra 5 250KF Plus"],
+  game4: ["Ryzen 7 7800X3D"],
+  game5: ["Ryzen 7 9800X3D", "Ryzen 7 9850X3D"],
+  work1: ["Core i5-14600K", "Core Ultra 5 245K", "Core Ultra 5 250K Plus", "Ryzen 7 9700X", "Ryzen 7 7700X"],
+  work2: ["Core Ultra 7 265KF", "Core Ultra 7 265K", "Core Ultra 7 270K Plus", "Ryzen 9 9900X", "Ryzen 9 7900X"],
+  work3: ["Ryzen 9 9950X", "Core Ultra 9 285K"],
 };
-// Starting level by need. Budget, when it can be checked, only moves the level down.
-const PROFILES = {
-  office: { cpu: "desk", cpuLevel: 0, gpu: null, memory: 16, storage: 500 },
-  study: { cpu: "desk", cpuLevel: 1, gpu: null, memory: 16, storage: 500 },
-  gaming: { cpu: "gaming", memory: 32, storage: 1000, byResolution: { "1080p": { gpu: 1, cpuLevel: 1 }, "1440p": { gpu: 3, cpuLevel: 3 }, "4k": { gpu: 5, cpuLevel: 5 } } },
-  content: { cpu: "work", cpuLevel: 1, gpu: 3, memory: 64, storage: 2000 },
-  workstation: { cpu: "work", cpuLevel: 2, gpu: 4, memory: 64, storage: 2000 },
-};
-// A budget below this is planned one step lower. EZPC planning rule, not a price.
-const LOW_BUDGET = { office: 2500, study: 2500, gaming: { "1080p": 4500, "1440p": 8000, "4k": 13000 }, content: 10000, workstation: 15000 };
-// How a budget is split for planning. EZPC guidance, not prices.
-export const SHARES = {
-  desk: { cpu: 0.22, motherboard: 0.18, memory: 0.18, storage: 0.13, psu: 0.11, case: 0.11, cooler: 0.07 },
-  gaming: { gpu: 0.38, cpu: 0.17, motherboard: 0.11, memory: 0.13, storage: 0.07, psu: 0.07, case: 0.05, cooler: 0.02 },
-  work: { gpu: 0.27, cpu: 0.21, motherboard: 0.12, memory: 0.18, storage: 0.09, psu: 0.06, case: 0.04, cooler: 0.03 },
-};
-const STATUS_COST = { compatible: 0, unverified: 1, missing: 2, incompatible: Infinity };
+const GPUS = [["RTX 3050"], ["RX 7600", "RTX 5060"], ["RTX 5060 Ti", "RX 9060 XT"], ["RX 9070 GRE", "RTX 5070", "RX 9070"], ["RX 9070 XT", "RTX 5070 Ti"], ["RTX 5080"], ["RTX 5090"]];
+// Used when neither the card nor another card with the same chip states a recommended supply. EZPC planning margin, not a maker figure.
+const PSU_FLOOR = [550, 600, 650, 750, 850, 850, 1200];
 
-function plan({ use, resolution, budget }) {
-  const profile = PROFILES[use];
-  const level = { cpuLevel: profile.cpuLevel, gpu: profile.gpu, ...profile.byResolution?.[resolution ?? "1080p"] };
-  const threshold = typeof LOW_BUDGET[use] === "object" ? LOW_BUDGET[use][resolution ?? "1080p"] : LOW_BUDGET[use];
-  const steps = budget && budget < threshold ? 1 : 0;
-  return { list: profile.cpu, cpuLevel: Math.max(0, level.cpuLevel - steps), gpuLevel: level.gpu === null ? null : Math.max(0, level.gpu - steps), memory: steps ? Math.max(16, profile.memory / 2) : profile.memory, storage: steps ? Math.max(500, profile.storage / 2) : profile.storage, lowered: steps > 0 };
+const step = (cpu, gpu, memory, storage) => ({ cpu, gpu, memory, storage });
+const OFFICE = [step("igpu1", null, 16, 500), step("igpu2", null, 16, 1000), step("igpu3", null, 32, 1000)];
+const GAMING = [step("game1", 0, 16, 500), step("game1", 1, 16, 1000), step("game2", 1, 16, 1000), step("game2", 1, 32, 1000), step("game2", 2, 32, 1000), step("game3", 3, 32, 1000), step("game4", 3, 32, 1000), step("game4", 4, 32, 1000), step("game5", 4, 32, 2000), step("game5", 5, 32, 2000), step("game5", 6, 64, 2000)];
+const WORK = [step("work1", 1, 32, 1000), step("work2", 1, 32, 2000), step("work2", 2, 64, 2000), step("work2", 3, 64, 2000), step("work3", 4, 64, 2000), step("work3", 5, 64, 4000)];
+// from: the lowest step that suits the use. to: a higher one would not be noticed. start: the step without a budget.
+const PROFILES = {
+  office: { ladder: OFFICE, from: 0, to: 1, start: 0 },
+  study: { ladder: OFFICE, from: 0, to: 2, start: 1 },
+  gaming: { ladder: GAMING, "1080p": { from: 0, to: 6, start: 3 }, "1440p": { from: 1, to: 9, start: 5 }, "4k": { from: 4, to: 10, start: 9 } },
+  content: { ladder: WORK, from: 0, to: 5, start: 2 },
+  workstation: { ladder: WORK, from: 1, to: 5, start: 4 },
+};
+// A question the data leaves open costs this many shekels in the choice, so a slightly dearer part we know more about wins.
+const OPEN_QUESTION = 70;
+const bareName = (cpu) => cpu.modelName.replace(/^(AMD|Intel) /, "");
+
+function makeContext(products, priceOf) {
+  const bySlot = Map.groupBy(products.filter((product) => product.lifecycle !== "discontinued" && priceOf(product) !== null), (product) => product.category);
+  const supply = new Map();
+  for (const gpu of products) if (gpu.category === "gpu") supply.set(specValue(gpu, "chip"), Math.max(supply.get(specValue(gpu, "chip")) ?? 0, specValue(gpu, "recommendedPsuW") ?? 0));
+  return { of: (slot) => bySlot.get(slot) ?? [], supply, priceOf };
 }
 
-const score = (parts) => checkBuild(parts).checks.reduce((sum, check) => sum + STATUS_COST[check.status], 0);
-const verifiedCount = (product) => Object.values(product.specs).filter(isVerified).length;
-
-// Picks the option that adds the fewest open questions; a conflict is never accepted.
-function choose(parts, slot, options, priceOf) {
+// The cheapest option once open questions are counted. A conflict is never accepted.
+function choose(context, parts, slot, options) {
   let best = null;
   for (const product of options) {
-    const points = score({ ...parts, [slot]: product });
-    if (points === Infinity) continue;
-    const price = priceOf(product);
-    const key = [points, price === null ? 1 : 0, price ?? 0];
-    if (!best || key.some((value, index) => value < best.key[index] && key.slice(0, index).every((item, i) => item === best.key[i]))) best = { product, key };
+    const price = context.priceOf(product);
+    if (best && price >= best.cost) continue;
+    const { checks } = checkBuild({ ...parts, [slot]: product });
+    if (checks.some((check) => check.status === "incompatible")) continue;
+    const cost = price + checks.filter((check) => check.status === "missing").length * OPEN_QUESTION;
+    if (!best || cost < best.cost) best = { product, cost };
   }
   return best?.product;
 }
 
-function assemble({ target, owned, preferences, products, priceOf }) {
-  const of = (slot) => products.filter((product) => product.category === slot && product.lifecycle !== "discontinued").sort((a, b) => verifiedCount(b) - verifiedCount(a));
-  const parts = { ...owned };
-  const cpus = CPU_LEVELS[target.list];
-  const byId = new Map(products.map((product) => [product.id, product]));
-  if (!parts.cpu) {
-    const wanted = [target.cpuLevel, ...cpus.keys()].map((index) => byId.get(cpus[index])).filter(Boolean);
-    parts.cpu = wanted.find((cpu) => (!preferences.cpuBrand || cpu.manufacturer === preferences.cpuBrand) && score({ ...parts, cpu }) !== Infinity) ?? wanted.find((cpu) => score({ ...parts, cpu }) !== Infinity);
-  }
-  if (!parts.gpu && target.gpuLevel !== null) {
-    const chips = GPU_LEVELS[target.gpuLevel].filter((chip) => !preferences.gpuBrand || chip.startsWith(preferences.gpuBrand === "AMD" ? "RX" : "RTX"));
-    for (const chip of chips.length ? chips : GPU_LEVELS[target.gpuLevel]) {
-      parts.gpu = choose(parts, "gpu", of("gpu").filter((gpu) => specValue(gpu, "chip") === chip && isVerified(gpu.specs.lengthMm)), priceOf);
-      if (parts.gpu) break;
+function assemble(context, target, owned, preferences) {
+  const { of } = context;
+  const has = (...keys) => (product) => keys.every((key) => specValue(product, key) !== undefined);
+  const complete = (cpu) => {
+    const parts = { ...owned, cpu };
+    if (!parts.gpu && target.gpu !== null) {
+      const chips = GPUS[target.gpu].filter((chip) => !preferences.gpuBrand || chip.startsWith(preferences.gpuBrand === "AMD" ? "RX" : "RTX"));
+      parts.gpu = choose(context, parts, "gpu", of("gpu").filter((gpu) => chips.includes(specValue(gpu, "chip")) && (target.gpu !== 2 || (specValue(gpu, "vramGb") ?? 0) >= 8)));
+      if (!parts.gpu) return null;
     }
-  }
-  const near = (key, value) => (a, b) => Math.abs((specValue(a, key) ?? 1e9) - value) - Math.abs((specValue(b, key) ?? 1e9) - value);
-  const only = (list, key, value) => { const exact = list.filter((product) => specValue(product, key) === value); return exact.length ? exact : list.sort(near(key, value)); };
-  if (!parts.motherboard) parts.motherboard = choose(parts, "motherboard", of("motherboard").filter((board) => preferences.size !== "small" || specValue(board, "formFactor") !== "ATX"), priceOf);
-  if (!parts.memory) parts.memory = choose(parts, "memory", only(of("memory").filter((memory) => !parts.motherboard || specValue(memory, "memoryType") === specValue(parts.motherboard, "memoryType")), "capacityGb", target.memory), priceOf);
-  if (!parts.storage) parts.storage = choose(parts, "storage", of("storage").filter((drive) => specValue(drive, "placement") === "M.2").sort(near("capacityGb", target.storage)).filter((drive, _, all) => specValue(drive, "capacityGb") === specValue(all[0], "capacityGb")), priceOf);
-  if (!parts.case) parts.case = choose(parts, "case", of("case"), priceOf);
-  if (!parts.psu) {
-    const need = Math.max(specValue(parts.gpu, "recommendedPsuW") ?? 0, 550);
-    const fits = of("psu").filter((psu) => specValue(psu, "wattageW") >= need).sort((a, b) => specValue(a, "wattageW") - specValue(b, "wattageW"));
-    parts.psu = choose(parts, "psu", fits, priceOf);
-  }
-  if (!parts.cooler) parts.cooler = choose(parts, "cooler", of("cooler").sort((a, b) => (specValue(a, "ratedW") ?? 1e4) - (specValue(b, "ratedW") ?? 1e4)), priceOf);
-  return Object.fromEntries(Object.entries(parts).filter(([, product]) => product));
+    const pick = (slot, options) => { if (!parts[slot]) parts[slot] = choose(context, parts, slot, options); return parts[slot]; };
+    const small = preferences.size === "small";
+    if (!pick("motherboard", of("motherboard").filter(has("socket", "memoryType")).filter((board) => (small ? ["Micro-ATX", "Mini-ITX"].includes(specValue(board, "formFactor")) : true)))) return null;
+    if (!pick("memory", of("memory").filter((memory) => specValue(memory, "capacityGb") === target.memory && specValue(memory, "memoryType") === specValue(parts.motherboard, "memoryType")))) return null;
+    if (!pick("storage", of("storage").filter((drive) => specValue(drive, "placement") === "M.2" && specValue(drive, "interface") === "NVMe" && specValue(drive, "capacityGb") >= target.storage * 0.9))) return null;
+    if (!pick("case", of("case").filter(has("motherboardFormFactors")).filter((chassis) => !parts.gpu || specValue(chassis, "maxGpuLengthMm") !== undefined))) return null;
+    if (!pick("cooler", of("cooler").filter(has("sockets", "type")))) return null;
+    const load = (specValue(cpu, "maxPowerW") ?? specValue(cpu, "basePowerW") ?? 100) + (specValue(parts.gpu, "chipPowerW") ?? 0);
+    const wanted = parts.gpu ? Math.max(specValue(parts.gpu, "recommendedPsuW") ?? context.supply.get(specValue(parts.gpu, "chip")) ?? 0, target.gpu === null ? 0 : context.supply.get(specValue(parts.gpu, "chip")) ? 0 : PSU_FLOOR[target.gpu], load * 1.3) : Math.max(450, load * 1.3);
+    if (!pick("psu", of("psu").filter((psu) => specValue(psu, "wattageW") >= wanted && specValue(psu, "efficiency") !== undefined))) return null;
+    return parts;
+  };
+  if (owned.cpu) return complete(owned.cpu);
+  // Every processor of the step gets its own full build, because the board and memory it needs also cost money.
+  const cpus = of("cpu").filter((cpu) => CPUS[target.cpu].includes(bareName(cpu)) && (!preferences.cpuBrand || cpu.manufacturer === preferences.cpuBrand) && (target.gpu !== null || owned.gpu || specValue(cpu, "integratedGraphics") === true));
+  return cpus.map(complete).filter(Boolean).map((parts) => ({ parts, total: sum(context, parts, owned) })).sort((a, b) => a.total - b.total)[0]?.parts ?? null;
 }
+const sum = (context, parts, owned) => Object.entries(parts).reduce((total, [slot, product]) => total + (owned[slot] || !product ? 0 : context.priceOf(product) ?? 0), 0);
+
+const label = (parts) => [bareName(parts.cpu), specValue(parts.gpu, "chip")].filter(Boolean).join(" + ");
 
 // request: { use, resolution, budget }; owned: { cpu: product, ... }; priceOf(product) → ILS or null
 export function recommendBuild(request, { products, owned = {}, preferences = {}, priceOf = () => null }) {
-  if (!PROFILES[request.use]) return { ok: false, reason: "use" };
-  const target = plan(request);
-  const toBuy = (parts) => Object.entries(parts).filter(([slot]) => !owned[slot]).map(([, product]) => product);
-  let result;
-  for (;;) {
-    const parts = assemble({ target, owned, preferences, products, priceOf });
-    const prices = toBuy(parts).map(priceOf);
-    const known = prices.reduce((sum, price) => sum + (price ?? 0), 0);
-    const complete = prices.every((price) => price !== null);
-    result = { ok: true, parts, target, known, complete, compatibility: checkBuild(parts), lowered: target.lowered };
-    // Known prices already above the budget: step down and try again.
-    if (!request.budget || known <= request.budget) break;
-    if ((target.gpuLevel ?? 0) === 0 && target.cpuLevel === 0 && target.memory === 16) break;
-    if (target.gpuLevel) target.gpuLevel -= 1;
-    else if (target.cpuLevel) target.cpuLevel -= 1;
-    else target.memory = 16;
-    target.lowered = true;
+  const profile = PROFILES[request.use];
+  if (!profile) return { ok: false, reason: "use" };
+  const range = profile[request.resolution ?? "1080p"] ?? profile;
+  const context = makeContext(products, priceOf);
+  const steps = [];
+  const at = (index) => {
+    if (index < range.from || index > range.to) return null;
+    steps[index] ??= (() => { const parts = assemble(context, profile.ladder[index], owned, preferences); return parts ? { index, target: profile.ladder[index], parts, total: sum(context, parts, owned), label: label(parts) } : { index }; })();
+    return steps[index].parts ? steps[index] : null;
+  };
+  const all = () => Array.from({ length: range.to - range.from + 1 }, (_, i) => at(range.from + i)).filter(Boolean);
+  let chosen;
+  if (request.budget) {
+    const priced = all();
+    chosen = priced.findLast((row) => row.total <= request.budget) ?? priced.reduce((low, row) => (!low || row.total < low.total ? row : low), null);
+  } else {
+    chosen = at(range.start) ?? all()[0];
   }
-  result.budget = !request.budget ? "none" : result.known > request.budget ? "over" : result.complete ? "within" : "unverified";
-  if (result.compatibility.status === "incompatible") return { ok: false, reason: "conflict", ...result };
-  result.shares = request.budget ? Object.fromEntries(Object.entries(SHARES[target.list]).filter(([slot]) => !owned[slot]).map(([slot, share], _, all) => [slot, Math.round((request.budget * share) / all.reduce((sum, [, value]) => sum + value, 0) / 10) * 10])) : null;
-  return result;
+  if (!chosen) return { ok: false, reason: Object.keys(owned).length ? "conflict" : "none" };
+  const compatibility = checkBuild(chosen.parts);
+  if (compatibility.status === "incompatible") return { ok: false, reason: "conflict" };
+  const differs = (row) => row && row.label !== chosen.label && row.total !== chosen.total;
+  const cheaper = all().filter((row) => row.index < chosen.index && row.total < chosen.total * 0.96 && differs(row)).at(-1) ?? null;
+  const stronger = all().find((row) => row.index > chosen.index && row.total > chosen.total && differs(row)) ?? null;
+  const over = Boolean(request.budget) && chosen.total > request.budget;
+  const { gpu, memory, motherboard } = chosen.parts;
+  const free = (specValue(motherboard, "dimmSlots") ?? 0) - (specValue(memory, "modules") ?? Infinity);
+  const tradeoffs = [
+    gpu && !owned.gpu && request.use === "gaming" && { key: "gpu", share: Math.round((priceOf(gpu) / chosen.total) * 100) },
+    !gpu && { key: "nogpu" },
+    ["content", "workstation"].includes(request.use) && { key: "work" },
+    free > 0 && !owned.memory && { key: "memory", amount: specValue(memory, "capacityGb"), slots: free },
+    request.budget && stronger && !over && { key: "lower", name: chosen.label, next: stronger.label, amount: stronger.total },
+  ].filter(Boolean);
+  return { ok: true, parts: chosen.parts, known: chosen.total, label: chosen.label, compatibility, cheaper, stronger, tradeoffs, budget: !request.budget ? "none" : over ? "over" : "within" };
 }
 
 const distinctModels = (products) => {
@@ -122,31 +141,34 @@ const PHONE_ORDER = {
   large: (phone) => specValue(phone, "sizeIn") ?? 0,
 };
 const REASONS = { camera: ["rearCameras", "opticalZoom", "cameraMp"], battery: ["videoHours", "batteryMah"], small: ["sizeIn", "weightG"], large: ["sizeIn", "resolution"] };
+const PICKS = 6;
+// Without a stated priority: the most the budget buys, or the middle of the range when there is no budget.
+const byPrice = (budget, priceOf) => (budget ? (a, b) => priceOf(b) - priceOf(a) : (a, b) => priceOf(a) - priceOf(b));
+
+function finish(rows, keys, request) {
+  return { ok: rows.length > 0, picks: rows.map((product) => ({ product, reasons: keys.filter((key) => product.specs[key]).slice(0, 3) })), budget: request.budget ? "within" : "none" };
+}
 
 // Battery figures from different makers are measured differently, so iPhone and Android are never ranked together by battery.
 export function recommendPhones(request, { products, priceOf = () => null }) {
-  const priced = products.filter((phone) => phone.category === "phone" && (!request.os || specValue(phone, "os") === request.os) && specValue(phone, "foldable") !== true);
-  const mixed = request.priority === "battery" && !request.os;
-  if (mixed) return { ok: false, reason: "os" };
-  const within = priced.filter((phone) => { const price = priceOf(phone); return !request.budget || price === null || price <= request.budget; });
-  const rank = PHONE_ORDER[request.priority] ?? ((phone) => (specValue(phone, "refreshHz") ?? 0) * 10 + (specValue(phone, "rearCameras") ?? 0));
-  const picks = distinctModels([...within].sort((a, b) => rank(b) - rank(a) || a.specs.storageGb.value - b.specs.storageGb.value)).slice(0, 3);
-  return { ok: picks.length > 0, picks: picks.map((product) => ({ product, reasons: (REASONS[request.priority] ?? ["sizeIn", "refreshHz", "sim"]).filter((key) => product.specs[key]) })), budget: !request.budget ? "none" : picks.every((phone) => priceOf(phone) !== null) ? "within" : "unverified" };
+  if (request.priority === "battery" && !request.os) return { ok: false, reason: "os" };
+  const pool = products.filter((phone) => phone.category === "phone" && priceOf(phone) !== null && (!request.os || specValue(phone, "os") === request.os) && specValue(phone, "os") && specValue(phone, "foldable") !== true && (!request.budget || priceOf(phone) <= request.budget));
+  const rank = PHONE_ORDER[request.priority];
+  const known = rank ? pool.filter((phone) => REASONS[request.priority].some((key) => phone.specs[key])) : pool;
+  const order = byPrice(request.budget, priceOf);
+  return finish(distinctModels([...known].sort((a, b) => (rank ? rank(b) - rank(a) : 0) || order(a, b))).slice(0, PICKS), REASONS[request.priority] ?? ["sizeIn", "ramGb", "batteryMah", "sim"], request);
 }
 
 export function recommendLaptops(request, { products, priceOf = () => null }) {
   const wantsGpu = ["gaming", "content", "workstation"].includes(request.use);
-  const pool = products.filter((laptop) => laptop.category === "laptop" && (!request.os || specValue(laptop, "os") === request.os) && (!wantsGpu || specValue(laptop, "gpuOptions")) && (wantsGpu || !specValue(laptop, "gpuOptions")));
-  const within = pool.filter((laptop) => { const price = priceOf(laptop); return !request.budget || price === null || price <= request.budget; });
-  // Study and office: at least 16 GB of memory first, then the lighter machine.
-  const memory = (laptop) => (specValue(laptop, "ramGb") ?? Math.max(0, ...(specValue(laptop, "ramOptionsGb") ?? []))) >= 16;
-  const picks = distinctModels([...within].sort((a, b) => memory(b) - memory(a) || (specValue(a, "weightKg") ?? 9) - (specValue(b, "weightKg") ?? 9))).slice(0, 3);
-  const keys = wantsGpu ? ["gpuOptions", "resolutionOptions", "ramOptionsGb"] : ["weightKg", "ramGb", "ramOptionsGb", "videoHours", "sizeIn"];
-  return { ok: picks.length > 0, picks: picks.map((product) => ({ product, reasons: keys.filter((key) => product.specs[key]).slice(0, 3) })), budget: !request.budget ? "none" : picks.every((laptop) => priceOf(laptop) !== null) ? "within" : "unverified" };
+  const gpuOf = (laptop) => specValue(laptop, "gpuOptions") ?? (specValue(laptop, "graphics") === "integrated" ? undefined : specValue(laptop, "graphics"));
+  // At least 16 GB of memory, where the memory is known. A machine whose memory we do not know is not suggested.
+  const pool = products.filter((laptop) => laptop.category === "laptop" && priceOf(laptop) !== null && (!request.os || specValue(laptop, "os") === request.os) && (specValue(laptop, "ramGb") ?? 0) >= 16 && (!wantsGpu || gpuOf(laptop) || (request.use === "content" && specValue(laptop, "os") === "macOS")) && (!request.budget || priceOf(laptop) <= request.budget));
+  return finish(distinctModels([...pool].sort(byPrice(request.budget, priceOf))).slice(0, PICKS), wantsGpu ? ["gpuOptions", "graphics", "cpu", "ramGb"] : ["cpu", "ramGb", "storageGb", "weightKg"], request);
 }
 
 // platform: { socket, memoryType, psuW, maxGpuLengthMm, connectors } as the visitor describes the computer they have.
-export function upgradeOptions(kind, platform, products) {
+export function upgradeOptions(kind, platform, products, priceOf = () => 0) {
   if (kind === "cpu") {
     const all = products.filter((product) => product.category === "cpu" && product.lifecycle !== "discontinued");
     const same = all.filter((cpu) => specValue(cpu, "socket") === platform.socket).sort((a, b) => (specValue(b, "cores") ?? 0) - (specValue(a, "cores") ?? 0) || a.name.localeCompare(b.name));
@@ -165,6 +187,6 @@ export function upgradeOptions(kind, platform, products) {
     test("lengthMm", platform.maxGpuLengthMm, (need, have) => need <= have, "length");
     return { product: gpu, blockers, open };
   });
-  const order = (row) => GPU_LEVELS.findLastIndex((chips) => chips.includes(specValue(row.product, "chip")));
+  const order = (row) => GPUS.findLastIndex((chips) => chips.includes(specValue(row.product, "chip")));
   return { fits: rows.filter((row) => !row.blockers.length && order(row) >= 0).sort((a, b) => a.open.length - b.open.length || order(b) - order(a)), blocked: rows.filter((row) => row.blockers.length).length };
 }

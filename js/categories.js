@@ -11,19 +11,18 @@ export const CATEGORIES = {
   memory: { group: "parts", path: "/components/memory/", icon: "memory", key: ["memoryType", "capacityGb", "speedMtps"], filters: [enumField("memoryType"), enumField("capacityGb"), rangeField("speedMtps")], sort: "capacityGb" },
   storage: { group: "parts", path: "/components/storage/", icon: "storage", key: ["interface", "placement", "capacityGb"], filters: [enumField("placement"), enumField("interface"), enumField("capacityGb"), enumField("pcieGen")] },
   psu: { group: "parts", path: "/components/psu/", icon: "psu", key: ["wattageW", "efficiency", "formFactor"], filters: [rangeField("wattageW"), enumField("efficiency"), enumField("formFactor")], sort: "wattageW" },
-  case: { group: "parts", path: "/components/case/", icon: "case", key: ["motherboardFormFactors", "maxGpuLengthMm", "maxCoolerHeightMm"], filters: [enumField("motherboardFormFactors"), rangeField("maxGpuLengthMm"), rangeField("maxCoolerHeightMm"), enumField("radiatorSizesMm")], sort: "maxGpuLengthMm" },
+  case: { group: "parts", path: "/components/case/", icon: "case", key: ["motherboardFormFactors", "maxGpuLengthMm", "maxCoolerHeightMm", "color"], filters: [enumField("color"), enumField("motherboardFormFactors"), rangeField("maxGpuLengthMm"), rangeField("maxCoolerHeightMm"), enumField("radiatorSizesMm")], sort: "maxGpuLengthMm" },
   cooler: { group: "parts", path: "/components/cooler/", icon: "cooler", key: ["type", "ratedW", "heightMm", "radiatorMm"], filters: [enumField("type"), enumField("sockets"), rangeField("ratedW"), enumField("radiatorMm")] },
   phone: { group: "devices", path: "/phones/", icon: "phone", key: ["os", "sizeIn", "storageGb", "sim"], filters: [enumField("os"), enumField("modelName"), enumField("storageGb"), rangeField("sizeIn"), rangeField("videoHours"), rangeField("batteryMah"), enumField("sim"), enumField("foldable")], sort: "storageGb" },
   tablet: { group: "devices", path: "/tablets/", icon: "tablet", key: ["sizeIn", "chip", "storageGb"], filters: [enumField("modelName"), enumField("storageGb"), rangeField("sizeIn"), enumField("panel")], sort: "sizeIn" },
   laptop: { group: "devices", path: "/laptops/", icon: "laptop", key: ["sizeIn", "cpu", "cpuOptions", "gpuOptions", "ramGb", "ramOptionsGb"], filters: [enumField("os"), rangeField("sizeIn"), enumField("panel"), enumField("cpu"), enumField("cpuOptions"), enumField("gpuOptions"), rangeField("ramGb")], sort: "sizeIn" },
   desktop: { group: "devices", path: "/desktops/", icon: "case", key: ["cpu", "ramGb", "storageGb"], filters: [enumField("kind"), enumField("cpu"), enumField("ramGb"), enumField("storageGb")], sort: "ramGb" },
   monitor: { group: "devices", path: "/monitors/", icon: "monitor", key: ["sizeIn", "resolution", "refreshHz"], filters: [enumField("sizeIn"), enumField("resolution"), rangeField("refreshHz"), enumField("panel"), enumField("curved"), enumField("portable"), rangeField("usbCPowerW")], sort: "refreshHz" },
-  keyboards: { group: "extras", path: "/keyboards/", icon: "keyboard", key: ["kind", "connection"], filters: [enumField("kind"), enumField("connection")] },
-  headphones: { group: "extras", path: "/headphones/", icon: "headphones", key: ["connection"], filters: [enumField("connection")] },
+  keyboards: { group: "extras", path: "/keyboards/", icon: "keyboard", key: ["kind", "connection", "color"], filters: [enumField("kind"), enumField("connection"), enumField("color")] },
+  headphones: { group: "extras", path: "/headphones/", icon: "headphones", key: ["kind", "connection", "color"], filters: [enumField("kind"), enumField("connection"), enumField("color")] },
+  networking: { group: "extras", path: "/networking/", icon: "networking", key: ["kind", "wifiVersion", "cellular"], filters: [enumField("kind"), enumField("wifiVersion"), enumField("cellular")] },
+  accessories: { group: "extras", path: "/fans/", icon: "fan", key: ["kind", "sizeMm", "color"], filters: [enumField("sizeMm"), enumField("color")] },
 };
-
-// Asked for, but there is no verified product data. Shown as unavailable, never as an empty page.
-export const PLANNED = ["networking", "accessories"];
 
 // Sub-pages: a category with a filter already applied.
 export const VIEWS = {
@@ -35,13 +34,13 @@ export const BUILD_SLOTS = ["cpu", "motherboard", "memory", "gpu", "storage", "p
 
 export const UNITS = {
   basePowerW: "W", maxPowerW: "W", chipPowerW: "W", recommendedPsuW: "W", wattageW: "W", ratedW: "W", usbCPowerW: "W",
-  lengthMm: "mm", heightMm: "mm", maxGpuLengthMm: "mm", maxCoolerHeightMm: "mm", radiatorMm: "mm", radiatorSizesMm: "mm",
+  lengthMm: "mm", heightMm: "mm", maxGpuLengthMm: "mm", maxCoolerHeightMm: "mm", radiatorMm: "mm", radiatorSizesMm: "mm", radiatorMaxMm: "mm", sizeMm: "mm",
   capacityGb: "storage", storageGb: "storage", vramGb: "GB", maxMemoryGb: "GB", ramGb: "GB", ramOptionsGb: "GB", storageOptionsGb: "storage",
   speedMtps: "MT/s", refreshHz: "Hz", sizeIn: "inch", outerSizeIn: "inch", weightG: "gram", weightKg: "kg", batteryMah: "mAh", batteryWh: "Wh", videoHours: "hours", cameraMp: "MP", opticalZoom: "x",
 };
 
 // Wide limits that catch a wrong currency, a missing digit or an accessory listed as the product.
 export const PRICE_RANGE_ILS = {
-  cpu: [150, 8000], gpu: [250, 25000], motherboard: [150, 7000], memory: [60, 9000], storage: [50, 9000], psu: [100, 4500], case: [80, 5000], cooler: [40, 3000],
-  phone: [200, 15000], tablet: [250, 15000], laptop: [700, 40000], desktop: [700, 40000], monitor: [200, 20000], keyboards: [20, 3000], headphones: [15, 6000],
+  cpu: [60, 12000], gpu: [120, 60000], motherboard: [150, 9000], memory: [40, 30000], storage: [50, 30000], psu: [70, 4500], case: [80, 6000], cooler: [20, 3000],
+  phone: [90, 15000], tablet: [200, 15000], laptop: [700, 60000], desktop: [400, 90000], monitor: [200, 40000], keyboards: [15, 4000], headphones: [15, 6000], networking: [40, 40000], accessories: [10, 1500],
 };

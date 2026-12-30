@@ -5,13 +5,14 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { flatten } from "../js/store-core.js";
-import { appendHistory, matchProduct, mergePrice, newModel, problem, toPrice } from "./lib/offers.mjs";
+import { appendHistory, carryOver, createMatcher, mergePrice, problem, toPrice } from "./lib/offers.mjs";
 import { readCatalog, readJson, writeJson } from "./lib/catalog.mjs";
 import { ADAPTERS } from "./retailers/index.mjs";
 
-const { values: options } = parseArgs({ options: { retailer: { type: "string" }, limit: { type: "string" }, pages: { type: "string" }, scope: { type: "string" } } });
+const { values: options } = parseArgs({ options: { retailer: { type: "string" }, limit: { type: "string" }, pages: { type: "string" }, scope: { type: "string" }, details: { type: "string" } } });
 const [files, { retailers }, prices, history, status, rules] = await Promise.all([readCatalog(), readJson("retailers"), readJson("prices"), readJson("price-history", { schemaVersion: 1, offers: {} }), readJson("status", { schemaVersion: 1, retailers: {} }), readJson("cost-rules")]);
+const links = await readJson("link-status", { schemaVersion: 1, offers: {} });
+const matcher = createMatcher(files, Object.values(prices.offers));
 const policy = await readJson("update-policy", { popularCategories: [], popularProducts: [] });
 
 async function savedPages(folder) {
@@ -28,8 +29,8 @@ function popularItems(retailerId) {
 async function run(retailer) {
   const adapter = ADAPTERS[retailer.adapter];
   const startedAt = new Date().toISOString();
-  const report = { lastAttempt: startedAt, result: "failed", mode: options.pages ? "saved-pages" : "live", discovered: 0, read: 0, published: 0, newProducts: 0, held: [], rejected: [], failed: [], error: null };
-  const context = { discovered: 0, failed: report.failed, limit: options.limit ? Number(options.limit) : undefined, retailer, wanted: options.scope === "popular" ? popularItems(retailer.id) : null };
+  const report = { lastAttempt: startedAt, result: "failed", mode: options.pages ? "saved-pages" : "live", scope: options.scope === "popular" ? "popular" : "full", discovered: 0, read: 0, published: 0, newProducts: 0, matched: 0, newFacts: 0, skipped: 0, held: [], rejected: [], failed: [], error: null };
+  const context = { discovered: 0, failed: report.failed, limit: options.limit ? Number(options.limit) : undefined, retailer, wanted: options.scope === "popular" ? popularItems(retailer.id) : null, known: new Set(Object.values(prices.offers).filter((offer) => offer.retailerId === retailer.id).map((offer) => offer.itemId)), categories: options.scope === "popular" ? policy.popularCategories : null, details: options.details ? Number(options.details) : undefined };
   const seen = new Set();
   const accept = (record) => {
     report.read += 1;
@@ -39,22 +40,21 @@ async function run(retailer) {
     seen.add(offerId);
     const reason = problem(record, retailer, { rates: rules.exchangeRates });
     if (reason) return report.rejected.push({ itemId: record.itemId, name: record.name, reason });
-    const products = Object.values(files).flatMap(flatten);
     const previous = prices.offers[offerId];
     let productId = previous?.productId;
-    if (!productId) {
-      const match = matchProduct(record, retailer.id, products);
+    if (productId) { if (record.method === "product-page") { const entry = matcher.byId(productId); if (entry) report.newFacts += matcher.enrich(entry, record, retailer.id); } }
+    else {
+      const match = matcher.find(record, retailer.id);
       if (match?.ambiguous || match?.conflict) return report.held.push({ itemId: record.itemId, name: record.name, reason: match.conflict ? `matched by ${match.by} but ${match.conflict} differs` : `matches ${match.ambiguous.length} products` });
-      if (match) productId = match.product.id;
-      else {
-        const model = newModel(record, retailer.id, new Set(products.flatMap((product) => [product.id, product.modelId])));
-        files[record.category].products.push(model);
-        productId = model.variants[0].id;
-        report.newProducts += 1;
-      }
+      if (match) { productId = match.id; report.matched += 1; matcher.claim(match, record, retailer.id); report.newFacts += matcher.enrich(match.entry, record, retailer.id); }
+      else if (record.matchOnly) return void (report.skipped += 1);
+      else { productId = matcher.add(record, retailer.id).variant.id; report.newProducts += 1; }
     }
-    const merged = mergePrice(previous, toPrice(record, retailer.id, productId));
+    const merged = mergePrice(previous, carryOver(toPrice(record, retailer.id, productId), previous));
     if (merged.held) return report.held.push({ itemId: record.itemId, name: record.name, reason: merged.reason });
+    // The product page was read just now and holds this item, so the link is good. A link that failed stays off the site until it opens.
+    if (record.method === "product-page") links.offers[offerId] = { at: record.fetchedAt, ok: true };
+    if (links.offers[offerId]?.ok === false) merged.record.missingSince = links.offers[offerId].at;
     prices.offers[offerId] = merged.record;
     appendHistory(history, merged.record);
     report.published += 1;
@@ -66,7 +66,9 @@ async function run(retailer) {
     if (!report.published) throw new Error("no valid offers were read");
     report.result = report.failed.length || report.held.length || report.rejected.length ? "partial" : "ok";
     report.lastSuccess = new Date().toISOString();
-    if (!options.pages && !context.limit && !context.wanted) for (const offer of Object.values(prices.offers)) if (offer.retailerId === retailer.id && !seen.has(offer.offerId)) offer.missingSince ??= startedAt;
+    // A category page that could not be read may hold products we did not see, so nothing is called missing then.
+    const unread = report.failed.some((item) => /^page /.test(item.itemId));
+    if (!options.pages && !context.limit && !context.wanted && !unread) for (const offer of Object.values(prices.offers)) if (offer.retailerId === retailer.id && !seen.has(offer.offerId)) offer.missingSince ??= startedAt;
   } catch (error) {
     report.error = error.message;
     report.result = error.name === "RefusedError" ? "refused" : "failed";
@@ -74,7 +76,7 @@ async function run(retailer) {
   report.discovered = context.discovered || report.read;
   report.lastSuccess ??= status.retailers[retailer.id]?.lastSuccess ?? null;
   status.retailers[retailer.id] = report;
-  console.log(`${retailer.id}: ${report.result}; ${report.published} published, ${report.newProducts} new, ${report.held.length} held, ${report.rejected.length} rejected, ${report.failed.length} failed${report.error ? ` (${report.error})` : ""}`);
+  console.log(`${retailer.id}: ${report.result}; ${report.published} published, ${report.newProducts} new, ${report.matched} matched, ${report.held.length} held, ${report.rejected.length} rejected, ${report.failed.length} failed${report.error ? ` (${report.error})` : ""}`);
   return report;
 }
 
@@ -95,5 +97,6 @@ if (reports.some((report) => report.published)) {
   for (const [category, file] of Object.entries(files)) await writeJson(`catalog/${category}`, file);
   await writeJson("prices", prices);
   await writeJson("price-history", history);
+  await writeJson("link-status", links);
 }
 process.exitCode = reports.some((report) => ["failed", "refused"].includes(report.result)) ? 1 : reports.some((report) => report.result === "partial") ? 3 : 0;

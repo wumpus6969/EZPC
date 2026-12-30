@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a1230">
 <title>איך בוחרים מסך מחשב | EZPC</title>
 <meta name="description" content="גודל, רזולוציה וקצב רענון שמתאימים למחשב.">
 <link rel="canonical" href="https://ezpc.co.il/guides/monitor/">
+<link rel="alternate" hreflang="he" href="https://ezpc.co.il/guides/monitor/">
+<link rel="alternate" hreflang="en" href="https://ezpc.co.il/en/guides/monitor/">
+<link rel="alternate" hreflang="x-default" href="https://ezpc.co.il/guides/monitor/">
 <script src="/js/theme.js"></script>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-hebrew-hebrew-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,19 +22,21 @@
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="top"><div class="top-in">
-<details id="menu"><summary>תפריט</summary><nav class="menu-panel" aria-label="ניווט ראשי"><div class="menu-in">
-<div><h2>לקבל המלצה</h2><ul><li><a href="/builder/">הרכבת מחשב</a></li><li><a href="/recommend/">עזרה בבחירה</a></li><li><a href="/upgrade/">שדרוג מחשב</a></li><li><a href="/guides/">מדריכים</a></li></ul></div>
+<details id="menu"><summary><svg class="sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>תפריט</span></summary><nav class="menu-panel" aria-label="ניווט ראשי"><div class="menu-in">
 <div><h2>רכיבי מחשב</h2><ul><li><a href="/components/cpu/">מעבדים</a></li><li><a href="/components/gpu/">כרטיסי מסך</a></li><li><a href="/components/motherboard/">לוחות אם</a></li><li><a href="/components/memory/">זיכרון RAM</a></li><li><a href="/components/storage/">אחסון</a></li><li><a href="/components/psu/">ספקי כוח</a></li><li><a href="/components/case/">מארזים</a></li><li><a href="/components/cooler/">קירור למעבד</a></li></ul></div>
 <div><h2>מכשירים</h2><ul><li><a href="/phones/">סמארטפונים</a></li><li><a href="/phones/iphone/">iPhone</a></li><li><a href="/phones/android/">טלפונים עם Android</a></li><li><a href="/tablets/">טאבלטים</a></li><li><a href="/laptops/">מחשבים ניידים</a></li><li><a href="/desktops/">מחשבים מוכנים</a></li><li><a href="/monitors/">מסכים</a></li></ul></div>
-<div><h2>ציוד היקפי</h2><ul><li><a href="/keyboards/">מקלדות ועכברים</a></li><li><a href="/headphones/">אוזניות</a></li></ul></div>
+<div><h2>ציוד היקפי</h2><ul><li><a href="/keyboards/">מקלדות ועכברים</a></li><li><a href="/headphones/">אוזניות</a></li><li><a href="/networking/">ציוד רשת</a></li></ul></div>
+<div><h2>כלים</h2><ul><li><a href="/builder/">הרכבת מחשב</a></li><li><a href="/recommend/">עזרה בבחירה</a></li><li><a href="/upgrade/">שדרוג מחשב</a></li><li><a href="/guides/">מדריכים</a></li></ul></div>
 </div></nav></details>
 <a class="brand" href="/" aria-label="EZPC, עמוד הבית"><bdi>EZ<b>PC</b></bdi></a>
-<form class="find" action="/search/" method="get" role="search"><label class="sr" for="q">חיפוש מוצר</label><input id="q" name="q" type="search" placeholder="דגם, יצרן או מק״ט" autocomplete="off" maxlength="80" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list"><button type="submit">חיפוש</button><ul id="suggestions" role="listbox" aria-label="הצעות חיפוש" hidden></ul></form>
+<form class="find" action="/search/" method="get" role="search"><label class="sr" for="q">חיפוש מוצר</label><input id="q" name="q" type="search" placeholder="דגם, יצרן או מק״ט" autocomplete="off" maxlength="80" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list"><button type="submit"><svg class="sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>חיפוש</span></button><ul id="suggestions" role="listbox" aria-label="הצעות חיפוש" hidden></ul></form>
 <div class="tools">
-<a href="/compare/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h8M12 16h8"/></svg><span class="word">השוואה</span><span class="badge" id="count-compare" hidden></span></a>
-<a href="/saved/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span class="word">שמורים</span><span class="badge" id="count-saved" hidden></span></a>
-<button type="button" id="theme" aria-pressed="false" aria-label="מצב כהה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg></button>
-</div></div></header>
+<a href="/compare/"><svg class="sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5v14M8 5 5 8m3-3 3 3M16 19V5m0 14-3-3m3 3 3-3"/></svg><span class="word">השוואה</span><span class="badge" id="count-compare" hidden></span></a>
+<a href="/saved/"><svg class="sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 4h11v16l-5.5-4-5.5 4z"/></svg><span class="word">שמורים</span><span class="badge" id="count-saved" hidden></span></a>
+<a id="lang" href="/en/guides/monitor/" lang="en" hreflang="en" aria-label="English: switch to the English site">English</a>
+<button type="button" id="theme" aria-pressed="false" aria-label="מצב כהה"><svg class="sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg></button>
+</div></div>
+<nav class="quick" aria-label="קטגוריות"><ul><li><a href="/components/">רכיבי מחשב</a></li><li><a href="/phones/">סמארטפונים</a></li><li><a href="/laptops/">מחשבים ניידים</a></li><li><a href="/desktops/">מחשבים מוכנים</a></li><li><a href="/monitors/">מסכים</a></li><li><a href="/builder/">הרכבת מחשב</a></li><li><a href="/recommend/">עזרה בבחירה</a></li><li><a href="/guides/">מדריכים</a></li></ul></nav></header>
 <main id="main" tabindex="-1">
 <nav class="crumbs" aria-label="מיקום באתר"><ol id="crumbs"><li><a href="/">עמוד הבית</a></li><li><a href="/guides/">מדריכים</a></li></ol></nav><div class="page-head"><h1>איך בוחרים מסך מחשב</h1><p>גודל, רזולוציה וקצב רענון שמתאימים למחשב.</p></div>
 <noscript><p class="notice">הקטלוג, החיפוש והרכבת המחשב דורשים JavaScript. המדריכים, הצהרת הנגישות, מדיניות הפרטיות ותנאי השימוש זמינים בלעדיו.</p></noscript>
@@ -42,7 +48,7 @@
 <ul><li><strong>IPS:</strong> צבעים יציבים וזוויות צפייה רחבות.</li><li><strong>VA:</strong> שחור עמוק יותר, ולעיתים מריחה בתנועה.</li><li><strong>OLED:</strong> ניגודיות גבוהה מאוד. צריך לבדוק מה האחריות אומרת על צריבת מסך.</li></ul>
 <p>לפני קנייה בודקים גם שהחיבור במחשב, HDMI או DisplayPort, תומך ברזולוציה ובקצב של המסך.</p><p><a class="button primary" href="/monitors/">למסכים</a></p><p class="muted">עודכן 30 בדצמ׳ 2026</p></article>
 </main>
-<footer class="foot"><div class="foot-in"><nav aria-label="קישורים נוספים"><ul><li><a href="/guides/">מדריכים</a></li><li><a href="/methodology/">איך אנחנו בודקים</a></li><li><a href="/contact/">יצירת קשר</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li><li><a href="/privacy/">פרטיות</a></li><li><a href="/terms/">תנאי שימוש</a></li></ul></nav><p>EZPC עוזר לבחור ולהשוות. האתר אינו מוכר מוצרים. המחיר, המשלוח והאחריות הם של החנות.</p><p>שמות מוצרים וסימני מסחר שייכים לבעליהם.</p></div></footer>
+<footer class="foot"><div class="foot-in"><p class="brand"><bdi>EZ<b>PC</b></bdi></p><nav aria-label="קישורים נוספים"><ul><li><a href="/guides/">מדריכים</a></li><li><a href="/methodology/">איך אנחנו בודקים</a></li><li><a href="/contact/">יצירת קשר</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li><li><a href="/privacy/">פרטיות</a></li><li><a href="/terms/">תנאי שימוש</a></li></ul></nav><p>EZPC משווה מחירים ומפרטים ואינו מוכר מוצרים. המחיר, המשלוח והאחריות הם של החנות. שמות מוצרים וסימני מסחר שייכים לבעליהם.</p></div></footer>
 <div id="toast" role="status"></div>
 </body>
 </html>

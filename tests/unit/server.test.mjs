@@ -4,8 +4,13 @@ import { createServer } from "node:http";
 import { after, test } from "node:test";
 import { createAssistant, SCHEMA } from "../../server/assistant.mjs";
 import { createApp, readConfig } from "../../server/index.mjs";
+import { createAdvisor, createTools, unknownAmount } from "../../server/advisor.mjs";
+import { createScheduler, scanEnvironment } from "../../server/scheduler.mjs";
+import { alerts, adminData } from "../../server/admin.mjs";
+import { store, priceOf } from "./helpers.mjs";
 import { createBudget, createRateLimit } from "../../server/limits.mjs";
 
+const tools = createTools(store);
 const open = [];
 after(() => open.forEach((server) => server.close()));
 const listen = async (server) => { server.listen(0, "127.0.0.1"); await once(server, "listening"); open.push(server); return `http://127.0.0.1:${server.address().port}`; };
@@ -49,9 +54,10 @@ async function setup(respond, { budget = createBudget({ dailyUsd: 1, monthlyUsd:
   const { default: Anthropic } = await import("../../server/node_modules/@anthropic-ai/sdk/index.mjs");
   const client = new Anthropic({ apiKey: "test-key", baseURL: provider, maxRetries: 0, timeout: 3000 });
   const lines = [];
-  const site = await listen(createApp({ ...base, ai: SETTINGS }, { assistant: createAssistant({ client, budget, settings: SETTINGS }), budget, log: (line) => lines.push(line) }));
+  const site = await listen(createApp({ ...base, ai: SETTINGS }, { assistant: createAssistant({ client, budget, settings: SETTINGS }), advisor: createAdvisor({ client, budget, settings: SETTINGS, getTools: () => tools }), budget, log: (line) => lines.push(line) }));
   const ask = (text, headers = {}) => fetch(`${site}/api/understand`, { method: "POST", headers: { "content-type": "application/json", origin: ORIGIN, ...headers }, body: JSON.stringify({ text }) });
-  return { ask, seen, budget, lines, site };
+  const advise = (body) => fetch(`${site}/api/advise`, { method: "POST", headers: { "content-type": "application/json", origin: ORIGIN }, body: JSON.stringify({ lang: "he", products: [], ...body }) });
+  return { advise, ask, seen, budget, lines, site };
 }
 
 test("a request goes to the provider and comes back as a checked form", async () => {
@@ -106,3 +112,69 @@ test("the server: files, headers, private paths, sign-in", async () => {
   assert.equal((await sign("correct horse battery")).status, 429, "a right guess does not get through while blocked");
 });
 test("the dashboard does not exist without a password", async () => assert.equal((await fetch(`${await listen(createApp(base))}/admin/`)).status, 404));
+
+const reply = (content, stop_reason = "end_turn") => [200, answer({}, { stop_reason, content })];
+const say = (text) => reply([{ type: "text", text }]);
+const use = (name, input) => reply([{ type: "tool_use", id: "tu_1", name, input }], "tool_use");
+const cpu = store.products.find((product) => product.category === "cpu" && /9800X3D$/.test(product.name) && priceOf(product));
+test("a question: the model searches the catalogue, and the answer links to a real product", async () => {
+  const { advise, seen, budget } = await setup((n) => (n === 1 ? use("search_products", { query: "9800x3d", category: "cpu" }) : say(`המעבד הזה [[${cpu.id}]] עולה ₪${priceOf(cpu)}.`)));
+  const response = await advise({ question: "כמה עולה 9800X3D?" });
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { answer: `המעבד הזה עולה ₪${priceOf(cpu)}.`, products: [{ id: cpu.id, name: cpu.name }] });
+  assert.ok(seen[1].body.messages[2].content[0].content.includes(cpu.id), "the tool result came from the catalogue");
+  assert.deepEqual(seen[0].body.tools.map((tool) => tool.name), ["search_products", "product_details", "check_build", "suggest_build"]);
+  assert.equal(budget.usage().today.calls, 2, "every call is paid from the budget");
+  assert.deepEqual(budget.usage().outcomes.map(({ kind, code, n }) => [kind, code, n]), [["advise", "ok", 1]]);
+});
+test("an invented price or product is not shown", async () => {
+  for (const text of ["הוא עולה ₪123,456.", `[[${cpu.id}]] מתאים.`, "[[made-up-product]] is good."]) assert.equal((await (await setup(() => say(text))).advise({ question: "מה כדאי?" })).status, 502, text);
+  assert.equal(unknownAmount("₪300 more, 1,300 ₪ in total", new Set([1000, 1300])), null);
+  assert.equal(unknownAmount("₪301.5", new Set([1000, 1300])), 301.5);
+});
+test("bad questions never reach the provider, and a loop of tool calls ends", async () => {
+  const { advise, seen } = await setup(() => use("no_such_tool", {}));
+  for (const bad of [{ question: "" }, { question: "x".repeat(501) }]) assert.equal((await advise(bad)).status, 400);
+  assert.equal(seen.length, 0);
+  assert.equal((await advise({ question: "hi", lang: "en", turns: [{ question: "a", answer: "b" }] })).status, 502);
+  assert.equal(seen.length, 6);
+  assert.match(seen[0].body.messages[0].content, /earlier_questions/);
+});
+test("the tools: only products on sale, honest compatibility, no surprise input", () => {
+  const { products } = tools.run("search_products", { query: "", category: "gpu", max_price: 3000 });
+  assert.ok(products.length && products.every((row) => row.price_ils > 0 && row.price_ils <= 3000));
+  const { parts } = tools.run("suggest_build", { use: "gaming", resolution: "1440p", budget: 8000 });
+  assert.notEqual(tools.run("check_build", { ids: parts.map((part) => part.id) }).status, "incompatible");
+  for (const [name, input] of [["constructor", {}], ["search_products", { query: "x", category: "__proto__" }], ["check_build", { ids: "x" }], ["suggest_build", { use: "x", budget: 1 }], ["search_products", null]]) assert.ok(tools.run(name, input).error, name);
+});
+
+test("scheduled updates: full and popular in turn, never two at once, no server secrets in the scan", async () => {
+  let clock = Date.parse("2027-01-01T00:00:00Z");
+  const runs = [];
+  let updates = 0;
+  const codes = {};
+  const scheduler = createScheduler({ now: () => clock, log: () => {}, onUpdate: () => { updates += 1; }, run: async ([script, ...args]) => { runs.push([script.replace("scripts/", ""), ...args].join(" ")); return codes[script] ?? 0; } });
+  await Promise.all([scheduler.tick(), scheduler.tick()]);
+  assert.deepEqual(runs, ["update-rates.mjs", "scan.mjs", "check-offers.mjs", "check-data.mjs", "build-pages.mjs --data-only"]);
+  await scheduler.tick();
+  assert.equal(runs.length, 5, "nothing is due");
+  clock += 7 * 3_600_000;
+  codes["scripts/check-data.mjs"] = 1;
+  await scheduler.tick();
+  assert.deepEqual(runs.slice(5), ["scan.mjs --scope popular", "check-data.mjs"]);
+  assert.equal(updates, 1, "data that fails the check is not published");
+  assert.deepEqual(scanEnvironment({ PATH: "p", ANTHROPIC_API_KEY: "k", EZPC_ADMIN_PASSWORD: "x", FEED_KSP: "f" }), { PATH: "p", FEED_KSP: "f" });
+});
+test("the dashboard says what needs a person", async () => {
+  const data = await adminData();
+  const [first] = data.retailers;
+  const failed = { ...data, retailers: [{ ...first, retailer: { ...first.retailer, enabled: true }, scan: { result: "refused", error: "HTTP 403", lastSuccess: "2026-01-01T00:00:00Z" } }], links: { broken: [[]] } };
+  assert.equal(alerts(failed, { last: { published: false } }).length, 4);
+});
+test("scan reports and other owner files are not public", async () => {
+  const site = await listen(createApp(base));
+  for (const name of ["status", "prices", "quarantine", "price-history", "update-policy", "../server/index"]) assert.equal((await fetch(`${site}/data/${name}.json`)).status, 404, name);
+  for (const name of ["shop/cpu", "home", "retailers", "search-index", "cost-rules", "features"]) assert.equal((await fetch(`${site}/data/${name}.json`)).status, 200, name);
+  const { headers } = await fetch(`${site}/data/home.json`);
+  assert.equal((await fetch(`${site}/data/home.json`, { headers: { "if-none-match": headers.get("etag") } })).status, 304, "an unchanged file is not sent again");
+});

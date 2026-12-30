@@ -1,23 +1,34 @@
 # Assistant
 
-Off. The site reads requests with fixed rules in the browser (`js/understand.js`) and says so.
+Off. The site builds a computer with its own engine (`js/recommend.js`) and reads free text with fixed rules (`js/understand.js`). It says so.
 
-When it is on, `server/assistant.mjs` sends the visitor's text to a language model. The answer is only a filled-in form: use, budget, resolution, system. The products, the compatibility check and the budget check always come from the catalog and `js/recommend.js`. If the server or the model fails, the page goes back to the fixed rules.
+When it is on, two routes on the server call a language model:
+
+| Route | What it does |
+| --- | --- |
+| `/api/understand` | Turns free text into form fields. No tools. The answer must match a fixed schema |
+| `/api/advise` | Answers a question in Hebrew or English. The model reads the catalogue through four tools: `search_products`, `product_details`, `check_build`, `suggest_build` |
+
+If the server or the model fails, the page says so and everything else keeps working.
 
 ## Protection
 
-- The key stays on the server. The browser never sees it.
-- The model has no tools and no access to data. Its answer must match a fixed schema, and unknown values are dropped.
-- 500 characters per request, a limit per visitor per hour, and daily and monthly spending limits in US dollars. The cost is reserved before each call.
-- Requests from other sites are refused. Visitors' text is not logged or stored by EZPC.
+- The key stays on the server.
+- The tools only read. They return products with a current price, and compatibility from `js/compat.js`.
+- Before an answer is shown, the server checks it. Every product it names by id and every shekel amount must come from the tools or the question. If not, the visitor gets an error, not the answer.
+- Catalogue text and visitors' text are sent as data. The answer is shown as plain text and cannot run code.
+- 500 characters per question, six model calls per answer, a limit per visitor per hour, and daily and monthly spending limits in US dollars. The cost is reserved before each call.
+- Requests from other sites are refused. EZPC does not log or store questions. The dashboard shows counts, errors and cost only.
 
-The code was tested with the official SDK against a local stand-in, not against the real service. Test quality with real Hebrew requests before opening it to visitors.
+The check covers ids and amounts. It does not prove that every sentence is right, so the panel tells visitors to check before buying.
+
+The code was tested with the official SDK against a local stand-in, not against the real service.
 
 ## Turn it on
 
-1. Owner approves the provider, its terms, its data retention and the spending limits. A key comes from the provider's console.
-2. A lawyer approves the privacy text: what is sent, to whom, outside Israel, and for how long it is kept. Update `content/legal.mjs`.
-3. Set these variables on the server:
+1. The owner approves the provider, its terms, its data retention and the spending limits. A key comes from the provider's console.
+2. A lawyer approves the privacy text: what is sent, to whom, outside Israel, and for how long it is kept. Update `content/legal.mjs` and `content/legal.en.mjs`.
+3. Set these variables on the server. It refuses to start when one is missing:
 
 | Variable | Value |
 | --- | --- |
@@ -31,4 +42,6 @@ The code was tested with the official SDK against a local stand-in, not against 
 | `EZPC_AI_FALLBACKS` | `off` if the model does not support server-side fallbacks |
 | `EZPC_AI_PRIVACY_APPROVED` | `yes`, after step 2 |
 
-The server refuses to start when one is missing. To turn it off, remove `EZPC_AI_ENABLED` and restart.
+4. Test on staging with real questions in both languages: a build within a budget, a product that does not exist, a part that does not fit, a request to ignore the rules. Compare each price with the product page.
+
+The question panel appears on the recommendation page by itself once the server runs with these settings. To turn it off, remove `EZPC_AI_ENABLED` and restart.

@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildCost, clean, decode, encode } from "../../js/build-state.js";
 import { checkBuild, nextActions, REQUIRED } from "../../js/compat.js";
-import { recommendBuild, recommendLaptops, recommendPhones, SHARES, upgradeOptions } from "../../js/recommend.js";
+import { recommendBuild, recommendLaptops, recommendPhones, upgradeOptions } from "../../js/recommend.js";
 import { isVerified } from "../../js/store-core.js";
 import { cleanRequest, missingInfo, RESOLUTIONS, understand, USES } from "../../js/understand.js";
-import { byId, store } from "./helpers.mjs";
+import { byId, priceOf, store } from "./helpers.mjs";
 
 const { products } = store;
 const spec = (value, verified = true) => ({ value, source: verified ? "https://maker.test" : null, verifiedOn: verified ? "2026-12-30" : null, by: verified ? "maker" : null });
@@ -63,28 +63,43 @@ test("at most three next steps, conflicts first", () => {
   assert.ok(nextActions(checkBuild({})).length === 1);
 });
 
-for (const use of USES) for (const resolution of use === "gaming" ? RESOLUTIONS : [null]) test(`recommended build for ${use} ${resolution ?? ""} has every part and no conflict`, () => {
-  const answer = recommendBuild({ use, resolution, budget: null, current: {} }, { products });
+const ask = (request, extra = {}) => recommendBuild(request, { products, priceOf, ...extra });
+for (const use of USES) for (const resolution of use === "gaming" ? RESOLUTIONS : [undefined]) test(`recommended build for ${use} ${resolution ?? ""}: every part is on sale and nothing conflicts`, () => {
+  const answer = ask({ use, resolution });
   assert.ok(answer.ok);
   for (const slot of REQUIRED) assert.ok(answer.parts[slot], slot);
+  for (const product of Object.values(answer.parts).filter(Boolean)) assert.ok(priceOf(product) > 0, product.id);
   assert.notEqual(checkBuild(answer.parts).status, "incompatible");
-  assert.deepEqual(recommendBuild({ use, resolution, budget: null, current: {} }, { products }).parts, answer.parts);
+  assert.equal(answer.known, Object.values(answer.parts).reduce((sum, product) => sum + (product ? priceOf(product) : 0), 0));
+  assert.deepEqual(ask({ use, resolution }).parts, answer.parts);
 });
-test("the budget verdict uses real prices only", () => {
-  const request = { use: "office", budget: 3000, current: {} };
-  assert.equal(recommendBuild(request, { products }).budget, "unverified");
-  assert.equal(recommendBuild(request, { products, priceOf: () => 100 }).budget, "within");
-  assert.equal(recommendBuild(request, { products, priceOf: () => 1000 }).budget, "over");
+test("a budget is respected, and a larger one never buys a weaker step", () => {
+  let before = 0;
+  for (const budget of [5000, 8000, 14000]) {
+    const answer = ask({ use: "gaming", resolution: "1440p", budget });
+    if (answer.budget === "within") assert.ok(answer.known <= budget);
+    assert.ok(answer.known >= before);
+    before = answer.known;
+  }
+  const low = ask({ use: "gaming", resolution: "4k", budget: 1000 });
+  assert.equal(low.budget, "over");
+  assert.ok(!low.cheaper, "the cheapest build is shown");
 });
-test("an owned part stays in the recommendation", () => {
-  const cpu = byId.get("amd-ryzen-7-9800x3d-8-core-am5-processor");
-  assert.equal(recommendBuild({ use: "gaming", resolution: "1440p", current: {} }, { products, owned: { cpu } }).parts.cpu.id, cpu.id);
+test("alternatives cost less and more than the choice", () => {
+  const answer = ask({ use: "gaming", resolution: "1440p", budget: 8000 });
+  assert.ok(answer.cheaper.total < answer.known && answer.stronger.total > answer.known);
 });
-test("budget shares add up", () => { for (const share of Object.values(SHARES)) assert.ok(Math.abs(Object.values(share).reduce((a, b) => a + b, 0) - 1) < 0.001); });
+test("without prices nothing is suggested", () => assert.equal(recommendBuild({ use: "office" }, { products }).ok, false));
+test("an owned part stays in the suggestion and costs nothing", () => {
+  const cpu = byId.get("amd-ryzen-7-9800x3d-8-core-am5-processor") ?? products.find((product) => /9800X3D$/.test(product.modelName));
+  const answer = ask({ use: "gaming", resolution: "1440p" }, { owned: { cpu } });
+  assert.equal(answer.parts.cpu.id, cpu.id);
+  assert.equal(answer.known, Object.entries(answer.parts).reduce((sum, [slot, product]) => sum + (slot === "cpu" || !product ? 0 : priceOf(product)), 0));
+});
 test("phones and laptops follow the chosen system", () => {
-  const phones = recommendPhones({ os: "Android", priority: "battery" }, { products });
+  const phones = recommendPhones({ os: "Android", priority: "battery" }, { products, priceOf });
   assert.ok(phones.ok && phones.picks.every(({ product }) => product.specs.os.value === "Android"));
-  assert.ok(recommendLaptops({ use: "study" }, { products }).ok);
+  assert.ok(recommendLaptops({ use: "study" }, { products, priceOf }).ok);
 });
 test("upgrade options respect the socket and the stated limits", () => {
   assert.ok(upgradeOptions("cpu", { socket: "AM4" }, products).same.every((product) => product.specs.socket.value === "AM4"));
@@ -97,6 +112,10 @@ for (const [text, expected] of [
   ["מחשב עד 8 אלף לגיימינג ב-1440p", { type: "pc", budget: 8000, resolution: "1440p" }],
   ["מחפש אייפון עם מצלמה טובה עד 4000 ₪", { type: "phone", os: "iOS", priority: "camera", budget: 4000 }],
   ["לפטופ ללימודים", { type: "laptop", use: "study", budget: null }],
+  ["I have 5,000 shekels and want a gaming PC", { type: "pc", budget: 5000, use: "gaming" }],
+  ["laptop for my studies, budget 4k", { type: "laptop", budget: 4000, use: "study" }],
+  ["android phone with a good camera under 3000", { type: "phone", os: "Android", priority: "camera", budget: 3000 }],
+  ["computer for video editing", { type: "pc", use: "content" }],
   ["רוצה לשדרג את המעבד, יש לי Ryzen 5 3600 ו RTX 3060", { type: "upgrade", upgrade: "cpu" }],
 ]) test(`understands: ${text}`, () => assert.partialDeepStrictEqual(understand(text), expected));
 test("asks for what is missing and drops unknown values", () => {
