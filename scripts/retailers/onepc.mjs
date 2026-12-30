@@ -8,7 +8,7 @@ const HOST = "1pc.co.il";
 const FREE_SHIPPING_FROM = 2000; // https://1pc.co.il/web/page/shipping
 export const LISTINGS = { 158: "cpu", 192: "gpu", 167: "motherboard", 45: "memory", 358: "storage", 356: "storage", 88: "psu", 118: "case", 429: "cooler", 367: "phone", 302: "laptop", 408: "monitor", 327: "tablet", 114: "desktop", 336: "desktop", 406: "desktop", 403: "desktop", 119: "keyboards", 8035: "keyboards", 8045: "keyboards", 120: "keyboards", 8043: "headphones", 736: "headphones", 122: "headphones", 360: "networking", 259: "networking", 493: "accessories" };
 const DESKTOP_KIND = { 114: "mini", 406: "all-in-one" };
-const NOT = { psu: /אל[- ]?פסק|\bUPS\b/i, memory: /sodimm|so-dimm|למחשב נייד|ללפטופ|ddr3|ddr2|מאוורר|קירור/i, case: /^(?!.*(?:מארז|מגדל)).*(?:מאוורר|רגלי|כבל|מתאם|riser|פאנל)/i, phone: /כיסוי|מגן|מטען|שעון/i, laptop: /^(?!.*מחשב)/, monitor: /זרוע|מעמד|טלוויזיה|כבל/i, tablet: /^(?!.*(?:טאבלט|אייפד|ipad|tab)).*|קורא ספרים|לוח ציור|huion/i, headphones: /מעמד|stand|כריות|רמקול/i, keyboards: /bungee|משטח|כיסוי/i, networking: /כבל|אנטנה|מתאם/i, storage: /מתאם|מארז לכונן|תחנת עגינה/i, gpu: /מעמד|תומך|riser/i, motherboard: /מתאם/i, cpu: /משחה/i, desktop: /תיק|מעמד/i, cooler: /משחה|מסגרת|מתאם/i, accessories: /כבל|מתאם|רגלי|פאנל|riser|בקר/i };
+const NOT = { psu: /אל[- ]?פסק|\bUPS\b/i, memory: /sodimm|so-dimm|למחשב נייד|ללפטופ|ddr3|ddr2|מאוורר|קירור/i, case: /^(?!.*(?:מארז|מגדל)).*(?:מאוורר|רגלי|כבל|מתאם|riser|פאנל)/i, phone: /כיסוי|מגן|מטען|שעון/i, laptop: /^(?!.*מחשב)/, monitor: /זרוע|מעמד|טלוויזיה|כבל/i, tablet: /^(?!.*(?:טאבלט|אייפד|ipad|tab)).*|קורא ספרים|לוח ציור|huion/i, headphones: /מעמד|stand|כריות|רמקול|כיסוי|נרתיק|silicone|carrying|meta quest/i, keyboards: /bungee|משטח|כיסוי/i, networking: /כבל|אנטנה|מתאם/i, storage: /מתאם|מארז לכונן|תחנת עגינה/i, gpu: /מעמד|תומך|riser/i, motherboard: /מתאם/i, cpu: /משחה/i, desktop: /תיק|מעמד/i, cooler: /משחה|מסגרת|מתאם/i, accessories: /כבל|מתאם|רגלי|פאנל|riser|בקר/i };
 
 const decode = (text) => text.replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(Number.parseInt(code, 16))).replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code))).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 
@@ -61,6 +61,7 @@ export function toRecord(card, listing, page, fetchedAt) {
   // A long number that is not a valid barcode identifies nothing outside the shop.
   const mpn = !code || /^\d{9,}(-\w+)?$/.test(code) ? null : code;
   const name = canonicalName(category, card.name, brand, code);
+  if (/^OEM [\d-]+$/.test(name)) return null; // no name at all, only a shop number
   const pack = /tray|טריי/i.test(card.name) ? "Tray" : /box|WOF/i.test(card.name + code) ? "Box" : null;
   const device = category === "phone" || category === "tablet";
   const title = titleSpecs(category, card.name);

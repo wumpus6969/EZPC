@@ -177,6 +177,12 @@ test("the scan job, end to end on a copy of the data", async () => {
   }
 });
 
+test("the type of headphones is stated only when the shop states it", () => {
+  assert.equal(titleSpecs("headphones", "אוזניות JBL Endurance Peak 4").kind, undefined);
+  assert.equal(titleSpecs("headphones", "אוזניות JBL Tune Beam 2 TWS").kind, "in-ear");
+  assert.equal(titleSpecs("headphones", "אוזניות קשת JBL Tune 770NC").kind, "over-ear");
+});
+
 test("a case accessory says what it is, and one that cannot be identified is not listed", () => {
   const name = 'מסנן אבק קדמי Lian-Li Lancool 207 בצבע לבן';
   assert.equal(titleSpecs("accessories", name).kind, "dust-filter");

@@ -90247,30 +90247,6 @@
     "method": "category-page"
    }
   },
-  "onepc-223326": {
-   "offerId": "onepc-223326",
-   "productId": "amvr-meta-quest-3-white",
-   "retailerId": "onepc",
-   "itemId": "223326",
-   "url": "https://1pc.co.il/web/item/223326",
-   "price": 79,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": null,
-   "warranty": {
-    "months": 12,
-    "text": "Alfa"
-   },
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:08:03.704Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-222734": {
    "offerId": "onepc-222734",
    "productId": "xiaomi-redmi-buds-8-black",
@@ -106807,87 +106783,6 @@
     "method": "product-page"
    }
   },
-  "onepc-206812": {
-   "offerId": "onepc-206812",
-   "productId": "oem-99999999-4-black",
-   "retailerId": "onepc",
-   "itemId": "206812",
-   "url": "https://1pc.co.il/web/item/206812",
-   "price": 30,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 12,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:07:49.666Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "product-page"
-   }
-  },
-  "onepc-206809": {
-   "offerId": "onepc-206809",
-   "productId": "oem-99999999-1-black",
-   "retailerId": "onepc",
-   "itemId": "206809",
-   "url": "https://1pc.co.il/web/item/206809",
-   "price": 30,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 12,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:07:49.666Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "product-page"
-   }
-  },
-  "onepc-206808": {
-   "offerId": "onepc-206808",
-   "productId": "oem-99999999-2-black",
-   "retailerId": "onepc",
-   "itemId": "206808",
-   "url": "https://1pc.co.il/web/item/206808",
-   "price": 30,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": {
-    "months": 12,
-    "text": ""
-   },
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:07:49.666Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "product-page"
-   }
-  },
   "onepc-206105": {
    "offerId": "onepc-206105",
    "productId": "lenovo-800-self-charging-bluetooth-212-white",
@@ -110716,108 +110611,12 @@
     "method": "product-page"
    }
   },
-  "onepc-218739": {
-   "offerId": "onepc-218739",
-   "productId": "target-air-pods-3-pro-silicone-white",
-   "retailerId": "onepc",
-   "itemId": "218739",
-   "url": "https://1pc.co.il/web/item/218739",
-   "price": 39,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": null,
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:08:06.665Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "product-page"
-   }
-  },
-  "onepc-218738": {
-   "offerId": "onepc-218738",
-   "productId": "target-air-pods-3-pro-silicone-powder-218738",
-   "retailerId": "onepc",
-   "itemId": "218738",
-   "url": "https://1pc.co.il/web/item/218738",
-   "price": 39,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": null,
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:08:08.141Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "product-page"
-   }
-  },
   "onepc-218737": {
    "offerId": "onepc-218737",
    "productId": "target-airpods-pro-3-pink",
    "retailerId": "onepc",
    "itemId": "218737",
    "url": "https://1pc.co.il/web/item/218737",
-   "price": 39,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": null,
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:08:08.141Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "product-page"
-   }
-  },
-  "onepc-218736": {
-   "offerId": "onepc-218736",
-   "productId": "target-air-pods-3-pro-silicone-mint-green",
-   "retailerId": "onepc",
-   "itemId": "218736",
-   "url": "https://1pc.co.il/web/item/218736",
-   "price": 39,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "new",
-   "shipping": {
-    "amount": 35,
-    "currency": "ILS"
-   },
-   "warranty": null,
-   "importer": "official",
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:08:08.141Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "product-page"
-   }
-  },
-  "onepc-218734": {
-   "offerId": "onepc-218734",
-   "productId": "target-air-pods-3-pro-silicone-black",
-   "retailerId": "onepc",
-   "itemId": "218734",
-   "url": "https://1pc.co.il/web/item/218734",
    "price": 39,
    "currency": "ILS",
    "vatIncluded": true,
@@ -115837,27 +115636,6 @@
     "method": "category-page"
    }
   },
-  "onepc-140756": {
-   "offerId": "onepc-140756",
-   "productId": "oem-703815-140756",
-   "retailerId": "onepc",
-   "itemId": "140756",
-   "url": "https://1pc.co.il/web/item/140756",
-   "price": 99,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "unknown",
-   "shipping": null,
-   "warranty": null,
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:08:33.280Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
   "onepc-130682": {
    "offerId": "onepc-130682",
    "productId": "corsair-st100-rgb-7-1-ca-9011167-na",
@@ -115865,27 +115643,6 @@
    "itemId": "130682",
    "url": "https://1pc.co.il/web/item/130682",
    "price": 509,
-   "currency": "ILS",
-   "vatIncluded": true,
-   "availability": "in-stock",
-   "condition": "unknown",
-   "shipping": null,
-   "warranty": null,
-   "importer": null,
-   "variant": null,
-   "fetchedAt": "2026-12-30T15:08:33.280Z",
-   "source": {
-    "retailerId": "onepc",
-    "method": "category-page"
-   }
-  },
-  "onepc-125651": {
-   "offerId": "onepc-125651",
-   "productId": "oem-airpods-pro-metro-leather-carrying-esr-case-black",
-   "retailerId": "onepc",
-   "itemId": "125651",
-   "url": "https://1pc.co.il/web/item/125651",
-   "price": 20,
    "currency": "ILS",
    "vatIncluded": true,
    "availability": "in-stock",
