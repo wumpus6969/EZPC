@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "note": "authorization.status must stay 'not-established' until an owner records a signed agreement, an approved API or an approved feed in authorization.evidence. No automated price source runs without it.",
+  "retailers": [
+    { "id": "amazon", "name": "Amazon", "region": "INTL", "hosts": ["www.amazon.com"], "currencies": ["USD"], "marketplace": true, "authorization": { "status": "not-established", "evidence": null }, "adapter": null },
+    { "id": "bh", "name": "B&H", "region": "INTL", "hosts": ["www.bhphotovideo.com"], "currencies": ["USD"], "marketplace": false, "authorization": { "status": "not-established", "evidence": null }, "adapter": null },
+    { "id": "newegg", "name": "Newegg", "region": "INTL", "hosts": ["www.newegg.com"], "currencies": ["USD"], "marketplace": true, "authorization": { "status": "not-established", "evidence": null }, "adapter": null },
+    { "id": "tms", "name": "TMS", "region": "IL", "hosts": ["tms.co.il"], "currencies": ["ILS"], "marketplace": false, "authorization": { "status": "not-established", "evidence": null }, "adapter": null },
+    { "id": "ksp", "name": "KSP", "region": "IL", "hosts": ["ksp.co.il"], "currencies": ["ILS"], "marketplace": false, "authorization": { "status": "not-established", "evidence": null }, "adapter": null },
+    { "id": "ivory", "name": "Ivory", "region": "IL", "hosts": ["www.ivory.co.il"], "currencies": ["ILS"], "marketplace": false, "authorization": { "status": "not-established", "evidence": null }, "adapter": null },
+    { "id": "bug", "name": "Bug", "region": "IL", "hosts": ["www.bug.co.il"], "currencies": ["ILS"], "marketplace": false, "authorization": { "status": "not-established", "evidence": null }, "adapter": null }
+  ]
+}

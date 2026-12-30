@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "note": "A rule is applied only when verifiedOn and source are filled in from an official source. Until then the matching cost line is shown as unknown.",
+  "freshnessHours": 24,
+  "importVat": { "rate": null, "exemptUpToUsd": null, "source": null, "verifiedOn": null },
+  "importDuties": { "freeUpToUsd": null, "source": null, "verifiedOn": null },
+  "exchangeRates": { "base": "ILS", "perUnit": {}, "source": null, "asOf": null }
+}
