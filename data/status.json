@@ -16,267 +16,125 @@
    "lastSuccess": "2026-12-30T12:54:09.488Z"
   },
   "onepc": {
-   "lastAttempt": "2026-12-30T15:06:24.593Z",
-   "result": "partial",
-   "mode": "live",
-   "scope": "full",
-   "discovered": 5134,
-   "read": 4713,
-   "published": 4650,
-   "newProducts": 472,
-   "matched": 3,
-   "newFacts": 3,
-   "skipped": 0,
-   "held": [],
-   "rejected": [
-    {
-     "itemId": "162707",
-     "name": "Acer Nitro",
-     "reason": "price outside the plausible range for monitor"
-    }
-   ],
-   "failed": [],
-   "error": null,
-   "lastSuccess": "2026-12-30T15:19:37.072Z"
-  },
-  "avisofer": {
-   "lastAttempt": "2026-12-30T15:19:37.076Z",
+   "lastAttempt": "2026-12-30T18:55:30.317Z",
    "result": "ok",
    "mode": "live",
-   "scope": "full",
-   "discovered": 46,
-   "read": 46,
+   "scope": "known",
+   "discovered": 5139,
+   "read": 4638,
+   "published": 4633,
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 0,
+   "held": [],
+   "rejected": [],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2026-12-30T19:02:48.352Z"
+  },
+  "avisofer": {
+   "lastAttempt": "2026-12-30T18:55:37.921Z",
+   "result": "ok",
+   "mode": "live",
+   "scope": "known",
+   "discovered": 42,
+   "read": 42,
    "published": 23,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
-   "skipped": 22,
+   "skipped": 18,
    "held": [],
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T15:20:50.380Z"
+   "lastSuccess": "2026-12-30T18:58:14.737Z"
   },
   "futurerigs": {
-   "lastAttempt": "2026-12-30T16:50:04.435Z",
-   "result": "partial",
-   "mode": "saved-pages",
-   "scope": "full",
-   "discovered": 850,
-   "read": 899,
+   "lastAttempt": "2026-12-30T18:56:33.810Z",
+   "result": "ok",
+   "mode": "live",
+   "scope": "known",
+   "discovered": 448,
+   "read": 448,
    "published": 448,
-   "newProducts": 134,
-   "matched": 314,
-   "newFacts": 49,
-   "skipped": 174,
-   "held": [
-    {
-     "itemId": "bf4e39b493ba",
-     "name": "Gigabyte B860M E Gen5 DDR5 PCIE5.0",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "479c76291c3f",
-     "name": "Gigabyte UD1000GM PG5 ICE 1000W ATX3.1",
-     "reason": "matched by mpn but version differs"
-    },
-    {
-     "itemId": "b98c6ad4ac48",
-     "name": "Cooler Master MWE 80 Plus Gold V4 850W Full Modular ATX 3.1",
-     "reason": "matched by mpn but version differs"
-    },
-    {
-     "itemId": "7f8ebd14b4e4",
-     "name": "Gigabyte UD850GM PG5 ICE 850W 80 Plus Gold ATX 3.1",
-     "reason": "matched by mpn but version differs"
-    },
-    {
-     "itemId": "4a2f2aaacb88",
-     "name": "Cooler Master V4 ALPHA 3DHP 240W TDP Air Cooler",
-     "reason": "matched by mpn but version differs"
-    },
-    {
-     "itemId": "d0c2c5fa0396",
-     "name": "Razer VIPER V3 PRO",
-     "reason": "matches 3 products"
-    },
-    {
-     "itemId": "aa5e585bec51",
-     "name": "Razer VIPER V3 PRO",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "05fed4888f00",
-     "name": "Razer BLACKSHARK V2 HYPERSPEED",
-     "reason": "matched by model words but the price is far from the other shops"
-    },
-    {
-     "itemId": "1bd0f76c49b4",
-     "name": "Gigabyte B860M E DDR5",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "be171b25d36d",
-     "name": "Gigabyte B760 DS3H DDR5 Gen5 ATX DP HDMI",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "e798b8a9af41",
-     "name": "Intel 14 I5-14600K 14 Cores UHD770",
-     "reason": "matched by model but the price is far from the other shops"
-    }
-   ],
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 0,
+   "held": [],
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T16:50:06.325Z"
+   "lastSuccess": "2026-12-30T19:12:01.056Z"
   },
   "nexus": {
-   "lastAttempt": "2026-12-30T16:50:04.434Z",
-   "result": "partial",
-   "mode": "saved-pages",
-   "scope": "full",
-   "discovered": 602,
-   "read": 967,
+   "lastAttempt": "2026-12-30T18:56:24.368Z",
+   "result": "ok",
+   "mode": "live",
+   "scope": "known",
+   "discovered": 216,
+   "read": 216,
    "published": 216,
    "newProducts": 0,
-   "matched": 216,
-   "newFacts": 1,
-   "skipped": 263,
-   "held": [
-    {
-     "itemId": "MOR-20086",
-     "name": "Corsair CX650 Non modular 650W 80 Plus Bronze PSU",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "MOR-23530",
-     "name": "Antec GSK850 V2 80 Plus Gold Modular ATX 3.1 PCIE 5.1",
-     "reason": "matched by part number in the name but version differs"
-    },
-    {
-     "itemId": "MOR-24151",
-     "name": "Gigabyte B860M E Gen5 DDR5 PCIE5.0",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "MOR-22463",
-     "name": "Gigabyte B760 DS3H DDR5 Gen5 ATX DP HDMI",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "MOR-25159",
-     "name": "Gigabyte X299 UD4 Pro",
-     "reason": "matched by model but the price is far from the other shops"
-    },
-    {
-     "itemId": "MOR-19543",
-     "name": "Intel 14 I5-14600K 14 Cores UHD770",
-     "reason": "matched by model but the price is far from the other shops"
-    }
-   ],
-   "rejected": [
-    {
-     "itemId": "MOR-5263",
-     "name": "ASUS Vivibook Vivobook S warranty update to 3 Years",
-     "reason": "price outside the plausible range for laptop"
-    }
-   ],
-   "failed": [],
-   "error": null,
-   "lastSuccess": "2026-12-30T16:50:06.693Z"
-  },
-  "mobilepoint": {
-   "lastAttempt": "2026-12-30T16:50:04.437Z",
-   "result": "partial",
-   "mode": "saved-pages",
-   "scope": "full",
-   "discovered": 324,
-   "read": 349,
-   "published": 27,
-   "newProducts": 9,
-   "matched": 18,
-   "newFacts": 1,
-   "skipped": 25,
-   "held": [
-    {
-     "itemId": "b89af6d08d42",
-     "name": "JBL In Ear Tune T215 BT",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "2e7a001860cc",
-     "name": "JBL In Ear Tune T310C",
-     "reason": "matched by model words but the price is far from the other shops"
-    },
-    {
-     "itemId": "3abab1995ea6",
-     "name": "JBL Endurance Peak 3",
-     "reason": "matched by model but the price is far from the other shops"
-    },
-    {
-     "itemId": "42a9e3fd72e6",
-     "name": "JBL In Ear Tune T125 BT",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "ceb899f34756",
-     "name": "Anker soundcore R60i True Wireless",
-     "reason": "matched by model but the price is far from the other shops"
-    }
-   ],
-   "rejected": [
-    {
-     "itemId": "ea5c3699de88",
-     "name": "SanDisk Cruzer Blade 16GB",
-     "reason": "price outside the plausible range for storage"
-    }
-   ],
-   "failed": [],
-   "error": null,
-   "lastSuccess": "2026-12-30T16:50:06.836Z"
-  },
-  "labtop": {
-   "lastAttempt": "2026-12-30T16:50:04.436Z",
-   "result": "partial",
-   "mode": "saved-pages",
-   "scope": "full",
-   "discovered": 568,
-   "read": 643,
-   "published": 34,
-   "newProducts": 0,
-   "matched": 34,
-   "newFacts": 10,
-   "skipped": 120,
-   "held": [
-    {
-     "itemId": "4711387539729",
-     "name": "ASUS CW100",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "4711081303831",
-     "name": "ASUS MD100 Marshmallow",
-     "reason": "matched by model words but the price is far from the other shops"
-    }
-   ],
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 0,
+   "held": [],
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T16:50:07.413Z"
+   "lastSuccess": "2026-12-30T19:04:21.824Z"
+  },
+  "mobilepoint": {
+   "lastAttempt": "2026-12-30T18:56:49.679Z",
+   "result": "ok",
+   "mode": "live",
+   "scope": "known",
+   "discovered": 27,
+   "read": 27,
+   "published": 27,
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 0,
+   "held": [],
+   "rejected": [],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2026-12-30T18:57:58.951Z"
+  },
+  "labtop": {
+   "lastAttempt": "2026-12-30T18:56:41.501Z",
+   "result": "ok",
+   "mode": "live",
+   "scope": "known",
+   "discovered": 34,
+   "read": 34,
+   "published": 34,
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 0,
+   "held": [],
+   "rejected": [],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2026-12-30T18:58:12.830Z"
   },
   "nvd": {
-   "lastAttempt": "2026-12-30T16:50:04.427Z",
+   "lastAttempt": "2026-12-30T18:55:45.436Z",
    "result": "partial",
-   "mode": "saved-pages",
-   "scope": "full",
+   "mode": "live",
+   "scope": "known",
    "discovered": 1444,
-   "read": 1489,
-   "published": 507,
-   "newProducts": 74,
-   "matched": 433,
-   "newFacts": 5,
-   "skipped": 411,
+   "read": 1444,
+   "published": 512,
+   "newProducts": 0,
+   "matched": 5,
+   "newFacts": 0,
+   "skipped": 407,
    "held": [
     {
      "itemId": "53431",
@@ -322,120 +180,50 @@
      "itemId": "4071",
      "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
      "reason": "matches 2 products"
-    },
-    {
-     "itemId": "6350",
-     "name": "Intel 14 I5-14600K 14 Cores UHD770",
-     "reason": "matched by model but the price is far from the other shops"
     }
    ],
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T16:50:07.715Z"
+   "lastSuccess": "2026-12-30T18:57:53.732Z"
   },
   "bardigital": {
-   "lastAttempt": "2026-12-30T16:50:04.439Z",
+   "lastAttempt": "2026-12-30T18:56:57.408Z",
    "result": "partial",
-   "mode": "saved-pages",
-   "scope": "full",
-   "discovered": 895,
-   "read": 1272,
+   "mode": "live",
+   "scope": "known",
+   "discovered": 905,
+   "read": 593,
    "published": 265,
-   "newProducts": 2,
-   "matched": 263,
-   "newFacts": 2,
-   "skipped": 291,
-   "held": [
-    {
-     "itemId": "14442",
-     "name": "Cudy M3000 V2 Dual Band Wi-Fi 6 Mesh System AX3000 1Pa",
-     "reason": "matched by model but version differs"
-    },
-    {
-     "itemId": "19051",
-     "name": "Gigabyte B860M E Gen5 DDR5 PCIE5.0",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "15639",
-     "name": "Gigabyte B760 DS3H DDR5 Gen5 ATX DP HDMI",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "18818",
-     "name": "Antec GSK850 V2 80 Plus Gold Modular ATX 3.1 PCIE 5.1",
-     "reason": "matched by part number in the name but version differs"
-    },
-    {
-     "itemId": "13749",
-     "name": "Corsair CX650 Non modular 650W 80 Plus Bronze PSU",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "15695",
-     "name": "Razer DeathAdder V3 30K Optical Sensor Wired Gaming Mouse",
-     "reason": "matched by model words but the price is far from the other shops"
-    },
-    {
-     "itemId": "19281",
-     "name": "ASUS MW105 Bluetooth Silent Mouse",
-     "reason": "matched by model but the price is far from the other shops"
-    },
-    {
-     "itemId": "12360",
-     "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "13461",
-     "name": "Intel 14 I5-14600K 14 Cores UHD770",
-     "reason": "matched by model but the price is far from the other shops"
-    },
-    {
-     "itemId": "15381",
-     "name": "Cudy AX3000 2.5G Mesh Wi-Fi 6 System 2 Pack",
-     "reason": "matched by model but version differs"
-    }
-   ],
-   "rejected": [
-    {
-     "itemId": "20400",
-     "name": "Lexar 32GB DDR4 3200 CL22 1.2V",
-     "reason": "price"
-    }
-   ],
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 0,
+   "held": [],
+   "rejected": [],
    "failed": [
     {
+     "itemId": "card /category/943/x",
+     "reason": "unreadable card"
+    },
+    {
+     "itemId": "card /category/943/x",
+     "reason": "unreadable card"
+    },
+    {
+     "itemId": "card /category/943/x",
+     "reason": "unreadable card"
+    },
+    {
+     "itemId": "card /category/943/x",
+     "reason": "unreadable card"
+    },
+    {
      "itemId": "card /category/948/x",
      "reason": "unreadable card"
     },
     {
      "itemId": "card /category/948/x",
-     "reason": "unreadable card"
-    },
-    {
-     "itemId": "card /category/512/x",
-     "reason": "unreadable card"
-    },
-    {
-     "itemId": "card /category/494/x",
-     "reason": "unreadable card"
-    },
-    {
-     "itemId": "card /category/943/x",
-     "reason": "unreadable card"
-    },
-    {
-     "itemId": "card /category/943/x",
-     "reason": "unreadable card"
-    },
-    {
-     "itemId": "card /category/943/x",
-     "reason": "unreadable card"
-    },
-    {
-     "itemId": "card /category/943/x",
      "reason": "unreadable card"
     },
     {
@@ -445,38 +233,41 @@
     {
      "itemId": "card /category/504/x",
      "reason": "unreadable card"
+    },
+    {
+     "itemId": "card /category/512/x",
+     "reason": "unreadable card"
+    },
+    {
+     "itemId": "card /category/494/x",
+     "reason": "unreadable card"
     }
    ],
    "error": null,
-   "lastSuccess": "2026-12-30T16:50:09.121Z"
+   "lastSuccess": "2026-12-30T19:00:00.105Z"
   },
   "kobipc": {
-   "lastAttempt": "2026-12-30T16:50:04.432Z",
+   "lastAttempt": "2026-12-30T18:56:08.079Z",
    "result": "partial",
-   "mode": "saved-pages",
-   "scope": "full",
+   "mode": "live",
+   "scope": "known",
    "discovered": 213,
-   "read": 272,
+   "read": 213,
    "published": 46,
    "newProducts": 0,
-   "matched": 46,
-   "newFacts": 1,
+   "matched": 0,
+   "newFacts": 0,
    "skipped": 42,
    "held": [
-    {
-     "itemId": "1352",
-     "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "755",
-     "name": "Razer DeathAdder V3 30K Optical Sensor Wired Gaming Mouse",
-     "reason": "matched by model words but the price is far from the other shops"
-    },
     {
      "itemId": "1687",
      "name": "ASUS WT425 Silent Mouse",
      "reason": "matched by model but the price is far from the other shops"
+    },
+    {
+     "itemId": "1352",
+     "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
+     "reason": "matches 2 products"
     },
     {
      "itemId": "1336",
@@ -507,24 +298,29 @@
      "itemId": "1298",
      "name": "ASUS MU101C",
      "reason": "matched by model but the price is far from the other shops"
+    },
+    {
+     "itemId": "755",
+     "name": "Razer DeathAdder V3 30K Optical Sensor Wired Gaming Mouse",
+     "reason": "matched by model words but the price is far from the other shops"
     }
    ],
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T16:50:09.212Z"
+   "lastSuccess": "2026-12-30T18:57:15.687Z"
   },
   "digitalhouse": {
-   "lastAttempt": "2026-12-30T16:50:04.429Z",
+   "lastAttempt": "2026-12-30T18:55:53.220Z",
    "result": "partial",
-   "mode": "saved-pages",
-   "scope": "full",
+   "mode": "live",
+   "scope": "known",
    "discovered": 4957,
-   "read": 4996,
+   "read": 4957,
    "published": 385,
-   "newProducts": 4,
-   "matched": 381,
-   "newFacts": 2,
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
    "skipped": 1959,
    "held": [
     {
@@ -573,6 +369,11 @@
      "reason": "matched by model words but the price is far from the other shops"
     },
     {
+     "itemId": "48793",
+     "name": "Cudy M3000 V2 Dual Band Wi-Fi 6 Mesh System AX3000 1Pa",
+     "reason": "matched by mpn but version differs"
+    },
+    {
      "itemId": "44884",
      "name": "Genius KM-8101",
      "reason": "matched by model but the price is far from the other shops"
@@ -611,11 +412,6 @@
      "itemId": "34830",
      "name": "Cooler Master MWE 1250W V2 80 Plus Gold Full Modular",
      "reason": "matched by mpn but version differs"
-    },
-    {
-     "itemId": "48793",
-     "name": "Cudy M3000 V2 Dual Band Wi-Fi 6 Mesh System AX3000 1Pa",
-     "reason": "matched by mpn but version differs"
     }
    ],
    "rejected": [
@@ -632,19 +428,19 @@
    ],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T16:50:10.341Z"
+   "lastSuccess": "2026-12-30T18:59:25.752Z"
   },
   "aceilat": {
-   "lastAttempt": "2026-12-30T16:50:04.431Z",
+   "lastAttempt": "2026-12-30T18:56:00.671Z",
    "result": "partial",
-   "mode": "saved-pages",
-   "scope": "full",
+   "mode": "live",
+   "scope": "known",
    "discovered": 1392,
-   "read": 1445,
+   "read": 1392,
    "published": 46,
-   "newProducts": 2,
-   "matched": 44,
-   "newFacts": 2,
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
    "skipped": 661,
    "held": [
     {
@@ -681,18 +477,18 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T16:50:10.614Z"
+   "lastSuccess": "2026-12-30T18:58:16.793Z"
   },
   "techtalk": {
-   "lastAttempt": "2026-12-30T16:50:04.433Z",
+   "lastAttempt": "2026-12-30T18:56:15.587Z",
    "result": "partial",
-   "mode": "saved-pages",
-   "scope": "full",
+   "mode": "live",
+   "scope": "known",
    "discovered": 467,
-   "read": 476,
+   "read": 467,
    "published": 76,
-   "newProducts": 26,
-   "matched": 50,
+   "newProducts": 0,
+   "matched": 0,
    "newFacts": 0,
    "skipped": 176,
    "held": [
@@ -705,8 +501,8 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T16:50:10.858Z"
+   "lastSuccess": "2026-12-30T18:57:23.278Z"
   }
  },
- "generatedAt": "2026-12-30T16:50:11.371Z"
+ "generatedAt": "2026-12-30T19:12:01.058Z"
 }
