@@ -38,7 +38,13 @@ const COMPUTER = new Set(["laptop", "desktop"]);
 const words = (category, brand, name) => name.toLowerCase().replace(/wi-fi/g, "wifi").replace(/(\d+)g\b/g, "$1gb").split(/[\s,()"]+/).filter((word) => word && word !== "-" && !(NOISE.has(word) && !(COMPUTER.has(category) && /^\W*(?:amd|intel)\W*$/.test(word))) && !brand.toLowerCase().split(" ").includes(word)).map(key).filter(Boolean).sort();
 export const modelKey = (category, brand, name) => `${category}|${key(brand)}|${category === "cpu" ? cpuModel(name) : words(category, brand, name).join(" ") || key(name)}`;
 const codes = (name) => name.split(/[\s,()"]+/).filter((word) => word.length >= 5 && /\d/.test(word) && /[A-Z]/.test(word) && !/^\d+(?:Hz|GB|TB|mm|ms|p|cm|mbps)$|^(?:DDR|HDR|VESA|USB|HDMI|DP|PCIe|RJ)-?\d|^\d+[x×]|^Wi-?Fi|^[A-Z]{2}\d{4,5}$/i.test(word)).map(key);
-const partNumber = (brand, mpn) => key(/corsair/i.test(brand) ? String(mpn).replace(/-(?:NA|EU|UK|WW|AM)$/i, "") : mpn);
+// Shops write some part numbers without the maker's own prefix or with the market at the end.
+export const partNumber = (brand, mpn) => {
+  if (/corsair/i.test(brand)) return key(String(mpn).replace(/-(?:NA|EU|UK|WW|AM)$/i, ""));
+  if (/gigabyte/i.test(brand)) return key(String(mpn).replace(/^GV-/i, ""));
+  if (/cudy/i.test(brand)) return key(String(mpn).replace(/^Cudy /i, "").replace(/-IL$/i, ""));
+  return key(mpn);
+};
 const title = (word) => word.replace(/^./, (letter) => letter.toUpperCase());
 
 // Longer names of other shops: "Gigabyte Z790 EAGLE AX 1.2 ATX DDR5 WIFI 2.5GB Lan" is the Z790 EAGLE AX.

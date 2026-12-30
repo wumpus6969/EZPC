@@ -8,6 +8,7 @@ import { formatDate, formatMoney, formatWhen, has, LANG, path, plural, t } from 
 import { bestOffer, seenOffer } from "./pricing.js";
 import { COMPARE_LIMIT, readList, toggle } from "./saved.js";
 import { isVerified } from "./store-core.js";
+import { outLink } from "./urls.js";
 
 export const $ = (selector, root = document) => root.querySelector(selector);
 export const ltr = (text, tag = "span", props = {}) => h(tag, { dir: "ltr", lang: "en", ...props }, text);
@@ -52,18 +53,23 @@ export function priceBlock(product, rules, { long = false } = {}) {
   if (best) {
     const { offer, cost } = best;
     return h("div", { class: "price" },
+      best.retailers > 1 && h("span", { class: best.comparable ? "badge good" : "badge" }, t(best.comparable ? "price.lowest" : "price.stores", { count: best.retailers })),
       h("strong", {}, formatMoney(best.price, "ILS")),
       h("span", {}, shippingText(best)),
       cost.converted && h("span", {}, t("price.original", { amount: formatMoney(offer.price.price, offer.price.currency) })),
-      best.comparable ? h("span", { class: "good" }, t("price.lowest", { count: best.retailers })) : best.retailers > 1 && h("span", {}, t("price.stores", { count: best.retailers })),
       h("span", { class: "when" }, h("bdi", {}, storeName(offer.retailer)), `, ${t("price.asOf", { time: formatWhen(offer.price.fetchedAt) })}`));
   }
   const seen = seenOffer(product);
-  if (seen) return h("div", { class: "price seen" }, h("strong", {}, formatMoney(seen.price.price, seen.price.currency)), h("span", { class: "when" }, h("bdi", {}, storeName(seen.retailer)), `, ${t("price.seen", { date: formatDate(seen.price.fetchedAt) })}`), long && h("span", {}, t("price.seen.note", { hours: rules.freshnessHours })));
+  if (seen) return h("div", { class: "price seen" }, h("strong", {}, formatMoney(seen.price.price, seen.price.currency)), h("span", { class: "when" }, h("bdi", {}, storeName(seen.retailer)), `, ${t("price.seen", { date: formatDate(seen.price.fetchedAt) })}`), long && h("span", {}, t("price.seen.note", { hours: rules.freshnessHours ?? 24 })));
   return h("div", { class: "price none" }, h("span", {}, t("price.none")));
 }
 
-export const buyLink = (offer, name, props = {}) => h("a", { href: offer.url, class: "button primary buy", rel: "noopener noreferrer external", "aria-label": t("card.buy.label", { store: storeName(offer.retailer), name }), ...props }, h("span", {}, t("card.buy", { store: storeName(offer.retailer) })), sign("out"));
+// A paid link says so next to the button, and search engines are told as well.
+export function buyLink(offer, name, { short = false, ...props } = {}) {
+  const { href, sponsored } = outLink(offer);
+  const store = storeName(offer.retailer);
+  return h("a", { href, class: "button primary buy", rel: `noopener noreferrer external${sponsored ? " sponsored" : ""}`, "aria-label": `${short ? `${t("offer.go")}: ${store}, ${name}` : t("card.buy.label", { store, name })}${sponsored ? `. ${t("offer.sponsored")}` : ""}`, ...props }, h("span", {}, t(short ? "offer.go" : "card.buy", { store })), sponsored && h("small", {}, t("offer.sponsored")), sign("out"));
+}
 
 function listButton(name, product, words, { text = false } = {}) {
   const node = h("button", { type: "button", class: text ? "button toggle" : "icon-button toggle" }, sign(name === "saved" ? "save" : "compare"));
@@ -110,12 +116,12 @@ export function card(product, rules, { heading = "h3", extra } = {}) {
     h("div", { class: `card-art art-${product.category}` }, art(product)),
     h("div", { class: "card-marks" }, saveButton(product), compareButton(product)),
     h("div", { class: "card-body" },
-      h(heading, { class: "card-title" }, ltr(product.name, "a", { href: productUrl(product.id, product.category) })),
+      h(heading, { class: "card-title" }, ltr(product.title, "a", { href: productUrl(product.id, product.category) })),
       specLine(product),
       product.versions > 1 && h("p", { class: "facts" }, plural("card.versions", product.versions - 1)),
       extra),
     priceBlock(product, rules),
-    h("div", { class: "card-actions" }, best ? buyLink(best.offer, product.name) : h("a", { class: "button", href: productUrl(product.id, product.category), "aria-label": `${t("card.view")}: ${product.name}` }, t("card.view")), addButton(product)));
+    h("div", { class: "card-actions" }, best && best.retailers < 2 ? buyLink(best.offer, product.name, { class: "button strong buy" }) : h("a", { class: best ? "button primary" : "button", href: `${productUrl(product.id, product.category)}${best ? "#offers" : ""}`, "aria-label": `${best ? t("card.prices", { count: best.retailers }) : t("card.view")}: ${product.name}` }, best ? t("card.prices", { count: best.retailers }) : t("card.view")), addButton(product)));
 }
 
 export function sourceCell(spec) {

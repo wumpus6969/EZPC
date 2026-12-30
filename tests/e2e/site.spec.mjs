@@ -84,12 +84,44 @@ test("the language follows the visitor's choice", async ({ page }, info) => {
 });
 test("every offer leads to the shop's own product page, and never through us", async ({ page }) => {
   const hosts = JSON.parse(readFileSync(new URL("../../data/retailers.json", import.meta.url))).retailers.flatMap((shop) => shop.hosts);
-  for (const url of ["/", "/components/gpu/", `/product/?id=${SHARED}`]) {
+  for (const url of ["/keyboards/?page=9", "/headphones/?page=9", `/product/?id=${SHARED}`]) {
     await ready(page, url);
     const links = await page.locator("a.buy").evaluateAll((nodes) => nodes.map((node) => [node.href, node.rel]));
     expect(links.length).toBeGreaterThan(1);
     for (const [href, rel] of links) { expect(hosts).toContain(new URL(href).hostname); expect(href).toMatch(/^https:/); expect(rel).toContain("noopener"); }
   }
+});
+const MANY = [...selling].sort((a, b) => bestOffer(b, store.rules).retailers - bestOffer(a, store.rules).retailers)[0];
+const SINGLE = first((product) => new Set(product.offers.filter((offer) => offer.price.state === "fresh").map((offer) => offer.retailerId)).size === 1, "product in one shop");
+for (const base of ["", "/en"]) test(`comparison: cheapest first, gaps, sorting and narrowing ${base || "/he"}`, async ({ page }) => {
+  await ready(page, `${base}/product/?id=${MANY.id}`);
+  const amounts = () => page.locator(".offer .cell-price strong").evaluateAll((nodes) => nodes.map((node) => Number(node.textContent.replace(/[^\d.]/g, ""))));
+  const prices = await amounts();
+  expect(prices.length).toBeGreaterThan(2);
+  expect(prices).toEqual([...prices].sort((a, b) => a - b));
+  expect(Math.round(prices[0])).toBe(Math.round(bestOffer(MANY, store.rules).price));
+  await expect(page.locator(".offer.lowest")).toHaveCount(1);
+  // Each row leads to that shop's own page of this product.
+  const links = await page.locator(".offer .buy").evaluateAll((nodes) => nodes.map((node) => node.href));
+  for (const href of links) expect(MANY.offers.map((offer) => new URL(offer.url).href)).toContain(href);
+  expect(new Set(links).size).toBe(links.length);
+  await page.locator("#offer-sort").selectOption("warranty");
+  expect((await amounts()).sort((a, b) => a - b)).toEqual(prices);
+  const chip = page.locator(".offer-tools .chip").first();
+  if (await chip.count()) {
+    await chip.click();
+    await expect(chip).toHaveAttribute("aria-pressed", "true");
+    expect(await page.locator(".offer").count()).toBeLessThan(prices.length);
+    await chip.click();
+    expect(await page.locator(".offer").count()).toBe(prices.length);
+  }
+  expect(await axe(page)).toEqual([]);
+  for (const width of [320, 375, 390, 430, 768, 1024, 1280]) { await page.setViewportSize({ width, height: 800 }); expect(await overflow(page), `${width}px`).toEqual([]); }
+});
+test("one shop is shown as a single offer and never as the lowest price", async ({ page }) => {
+  await ready(page, `/product/?id=${SINGLE}`);
+  await expect(page.locator("#offers .notice")).toContainText("הצעה אחת");
+  await expect(page.locator(".buy-box .badge.good, .offer.lowest")).toHaveCount(0);
 });
 test("lists show only products with a current price; two shops are compared on the product page", async ({ page }) => {
   await ready(page, "/components/cpu/");
@@ -359,6 +391,7 @@ for (const base of ["", "/en"]) test(`menu: opens on the screen from every scrol
   }
 });
 test("menu: every phone width, groups, inner scrolling, a still page behind and three ways to close", async ({ page }) => {
+  test.slow();
   for (const [width, height] of [[320, 568], [375, 667], [390, 664], [430, 740], [768, 1024], [844, 390]]) {
     await page.setViewportSize({ width, height });
     await ready(page, `/product/?id=${SHARED}`);

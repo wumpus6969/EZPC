@@ -40,7 +40,9 @@ export function shopFiles({ files, retailers, prices, history, rules }) {
     home.picks.push(embed(order[0]));
     for (const product of flat) if (storesOf(product) > 1) home.across.push({ gap: Math.max(...byProduct.get(product.id).map(ils)) - Math.min(...byProduct.get(product.id).map(ils)), ...embed(product) });
   }
-  home.across = home.across.sort((a, b) => b.offers.length - a.offers.length || b.gap - a.gap || a.product.id.localeCompare(b.product.id)).slice(0, 8).map(({ gap, ...row }) => row);
+  home.across = home.across.sort((a, b) => b.offers.length - a.offers.length || b.gap - a.gap || a.product.id.localeCompare(b.product.id)).filter((row, index, rows) => rows.slice(0, index).filter((other) => other.category === row.category).length < 1).slice(0, 6).map(({ gap, ...row }) => row);
+  // Which shops have offers now, by name order: the page lists them all, and nobody pays for a place.
+  home.shops = [...new Set(live.map((record) => record.retailerId))].sort();
   return { shop, home };
 }
 

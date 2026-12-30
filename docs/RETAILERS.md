@@ -1,13 +1,24 @@
 # Retailers
 
-Checked 30 December 2026. **Two shops are connected.** The dashboard and `data/status.json` show how many offers each has.
+Checked 30 December 2026. **Twelve shops are connected.** The dashboard and `data/status.json` show how many offers each has.
 
-| Retailer | What we found | Code | Needed to connect |
+No shop below gave written approval. They are read because `robots.txt` allows the pages and we found no restriction in their terms. Tell each one and ask for approval; remove a shop when it asks (`"enabled": false`).
+
+| Connected shop | Source that is read | Adapter |
+| --- | --- | --- |
+| [1PC](https://1pc.co.il) | Category and product pages under `/web/`. [Terms](https://1pc.co.il/web/page/shipping#terms) | `onepc.mjs` |
+| [אבי סופר](https://www.soferavi.co.il) | Category and product pages, without `/shop/`. [Terms](https://www.soferavi.co.il/תקנון/) | `avisofer.mjs` |
+| NVD, דיגיטל האוס, KobiPC, TechTalk | WooCommerce Store API, public and [documented](https://github.com/woocommerce/woocommerce/tree/trunk/docs/apis/store-api) | `woo.mjs` |
+| אי.סי מחשבים אילת | The same. The list price has no VAT, so 18% is added, as on the shop's own pages. Delivery is ₪70 | `woo.mjs` |
+| NEXUS, Future Rigs, LabTop, Mobile Point | Sitemap, then the schema.org data of each product page | `jsonld.mjs` |
+| BAR Digital | Category pages, then the part number on the product page | `modulus.mjs` |
+
+DigitalPhone also has a public Store API, but every price in it is empty, so it is off.
+
+| Not connected | What we found | Code | Needed to connect |
 | --- | --- | --- | --- |
-| [1PC](https://1pc.co.il) | `robots.txt` allows `/web/`. The [terms](https://1pc.co.il/web/page/shipping#terms) do not restrict reading or linking. | `onepc.mjs`, on | Tell the shop and ask for written approval |
-| [אבי סופר](https://www.soferavi.co.il) | `robots.txt` allows everything except `/shop/`, which is not read. The [terms](https://www.soferavi.co.il/תקנון/) do not restrict reading or linking. | `avisofer.mjs`, on | Tell the shop and ask for written approval |
 | BUG | Sent 46 prices in the first version, now expired. Terms and `/llms.txt` allow use with a link back. The site firewall answered EZPCBot with a browser challenge. | Written. Tested on 4 received pages, not live | BUG allows the scanner by user agent or IP address, or sends a feed |
-| KSP | `robots.txt` allows the catalog. Pages return 403 to automated visits. | Feed adapter, not run live | Written access or a feed |
+| KSP | `robots.txt` allows the catalog. Pages return 403 to automated visits. An [affiliate program](https://ksp.co.il/affiliate/) exists; joining is by a form and needs approval. | Feed adapter, not run live. Affiliate links are ready (below) | Join the program, then ask for a feed or access |
 | Ivory | Terms 2.1.1 to 2.1.3, 2.1.7, 12.1 and 15.3 forbid crawlers, copying, commercial use and building a database. | Feed adapter, not run live | Written consent or a feed |
 | TMS | Terms 9 forbid copying or using content without written consent. | Feed adapter, not run live | Written consent or a feed |
 | Plonter | Every automated visit is blocked, `robots.txt` included. | Feed adapter, not run live | Written access or a feed |
@@ -18,8 +29,8 @@ Checked 30 December 2026. **Two shops are connected.** The dashboard and `data/s
 | B&H | Pages return 403 to automated visits. | Feed adapter, not run live | Affiliate program and its product feed |
 | Best Buy | Official products API. | Written from the API documentation, not run live | An API key and accepted terms. Check delivery to Israel first |
 | eBay | Official Browse API. Its licence limits showing results beside other sellers. | Not written | Developer account, commercial approval, licence review |
-| RNH PC, PCMaster, Office Depot, טרקלין חשמל, iDigital, WiseBuy | Their terms require written consent. | Feed adapter fits | Written consent or a feed |
-| שקם אלקטריק, iStore, Last Price, ALM | The site refused an automated visit. | None | Written access or a feed |
+| RNH PC, PCMaster, Office Depot, טרקלין חשמל, iDigital, WiseBuy, GamingPC, Player1, MK Electronics, Slothy, ליאור חשמל, tnage, King Games, iComp, CFix, Senetic, MDS, STO, Osher4U, Ofek PC, PC365, ShopElectrons | Their terms forbid automated tools, copying or commercial use without written consent. | Feed adapter fits | Written consent or a feed |
+| שקם אלקטריק, iStore, Last Price, ALM, CWC, PC-Online, Carmel PC, Dynamica, eLine, LCDeal | The site refused an automated visit. | None | Written access or a feed |
 
 A refusal (HTTP 401, 403 or 429, or a challenge page) stops the scan. The scanner does not solve challenges, change its name or route around a block, and nobody should make it do so.
 
@@ -39,13 +50,25 @@ A refusal (HTTP 401, 403 or 429, or a challenge page) stops the scan. The scanne
 2. Store the file's address as a repository secret with that name.
 3. Continue from step 3 above.
 
+## Affiliate links
+
+Affiliate links are off for every shop. After an agreement is approved, add this to the shop in `data/retailers.json`:
+
+`"affiliate": { "approvedOn": "2027-01-15", "link": "https://…{url}…", "hosts": ["the link's host"] }`
+
+`{url}` is replaced by the product's address. Copy the format from the agreement, do not guess it. The button is then marked "קישור שותפים", the page explains the commission, and the order of offers does not change. Update the texts in `content/legal.mjs` and `content/methodology.mjs`, which say there are no affiliate links.
+
 ## How offers are matched
 
-The same shop item, then barcode, then maker and part number. A similar name is never enough. A different storage size, two candidates or a price change above 35% holds the record for a person to check. The dashboard lists held records.
+1. The same shop item, then barcode, then maker and part number.
+2. A phone or tablet: the exact model with the same storage, and the same memory when both state it.
+3. A longer name: every word of our model must be in it, and every other word must be on a list of plain specifications (`PLAIN` in `scripts/lib/offers.mjs`). "ICE", "PLUS" or "V2" is not on the list, so it is another product.
 
-A product that is not in the catalogue is added with the facts the shop states. Those count as "stated by the store", not as verified by the maker. Colours of one model stay separate products and are shown together.
+Used, refurbished and surplus goods, bundles and changed computers are left out. The record is held for a person when the storage differs, when two products fit, when the price moved by more than 35%, or when a match by name costs over 40% less than elsewhere. The dashboard lists held records.
 
-Shop photos are not copied. Neither shop gave permission.
+1PC and אבי סופר add products to the catalogue. For the other shops a product is added when two of them state the same barcode or part number; TechTalk and Mobile Point also add phones and tablets. Facts count as "stated by the store", not as verified by the maker.
+
+Shop photos are not copied. No shop gave permission.
 
 ## Message to a shop
 

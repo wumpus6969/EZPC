@@ -524,8 +524,8 @@
     "robots": "מתיר קטלוג, אוסר ‎/item/‎ ועמודי עסקה",
     "terms": "לא נבדק, האתר חסום",
     "evidence": "https://ksp.co.il/robots.txt",
-    "needs": "אישור גישה בכתב או קובץ מוצרים",
-    "needsEn": "Written access approval or a product file"
+    "needs": "הצטרפות לתוכנית השותפים של KSP, ואישור לגישה או קובץ מוצרים",
+    "needsEn": "Joining KSP's affiliate program, and access approval or a product file"
    }
   },
   {

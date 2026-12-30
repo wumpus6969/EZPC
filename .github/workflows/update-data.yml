@@ -5,7 +5,8 @@ name: Update prices
 on:
   schedule:
     - cron: "23 4,10,16,22 * * *" # popular products
-    - cron: "47 1 * * *" # every product
+    - cron: "47 1 * * *" # every product, new and missing ones and part of the links as well
+    - cron: "47 13 * * *" # every known offer again, so that none is older than 24 hours
   workflow_dispatch:
 permissions: {}
 concurrency:
@@ -40,6 +41,7 @@ jobs:
           FEED_TMS: ${{ secrets.FEED_TMS }}
         run: |
           scope=(); [ "$SCHEDULE" = "23 4,10,16,22 * * *" ] && scope=(--scope popular)
+          [ "$SCHEDULE" = "47 13 * * *" ] && scope=(--scope known)
           { node scripts/update-rates.mjs || echo "Exchange rates were not updated"; } 2>&1 | tee run.log
           code=0; node scripts/scan.mjs "${scope[@]}" 2>&1 | tee -a run.log || code=${PIPESTATUS[0]}
           links=0; [ ${#scope[@]} -gt 0 ] || node scripts/check-offers.mjs 2>&1 | tee -a run.log || links=${PIPESTATUS[0]}

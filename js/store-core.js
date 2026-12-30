@@ -11,6 +11,8 @@ function resolveSpecs(raw, sources) {
   }));
 }
 
+const plainCode = (text) => String(text ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
 // file: the content of data/catalog/<category>.json
 export function flatten(file) {
   return file.products.flatMap((model) => model.variants.map((variant) => {
@@ -23,6 +25,8 @@ export function flatten(file) {
       modelName: model.name,
       label,
       name: label ? `${model.name} ${label}` : model.name,
+      // What a person reads. A part number that serves as the version's label is shown on its own line instead.
+      title: label && !(variant.mpn && plainCode(variant.mpn).endsWith(plainCode(label))) ? `${model.name} ${label}` : model.name,
       mpn: variant.mpn ?? null,
       gtin: variant.gtin ?? null,
       mpnSource: safeHttpsUrl(variant.mpnSource),

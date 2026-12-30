@@ -1,4 +1,5 @@
-// Collects offers from every enabled retailer:  node scripts/scan.mjs [--retailer id] [--limit n] [--scope popular]
+// Collects offers from every enabled retailer:  node scripts/scan.mjs [--retailer id] [--limit n] [--scope popular|known]
+// Shops are read at the same time, each at its own slow pace.
 // Imports pages that were already received:      node scripts/scan.mjs --retailer bug --pages <folder>
 //
 // Exit codes: 0 published · 1 failed · 2 nothing enabled · 3 published, with records to review
@@ -24,10 +25,12 @@ async function savedPages(folder) {
   return Promise.all(manifest.map(async (page) => ({ ...page, html: await readFile(join(folder, page.file), "utf8") })));
 }
 
-// The short scan rereads popular offers that are already known. New and missing products are left to the full scan.
-function popularItems(retailerId) {
+// The short scans reread offers that are already known: the popular ones, or all of them. New and missing products
+// are left to the full scan.
+const short = ["popular", "known"].includes(options.scope) ? options.scope : null;
+function wantedItems(retailerId) {
   const category = new Map(Object.values(files).flatMap((file) => file.products.flatMap((model) => model.variants.map((variant) => [variant.id, file.category]))));
-  return new Set(Object.values(prices.offers).filter((offer) => offer.retailerId === retailerId && (policy.popularProducts.includes(offer.productId) || policy.popularCategories.includes(category.get(offer.productId)))).map((offer) => offer.itemId));
+  return new Set(Object.values(prices.offers).filter((offer) => offer.retailerId === retailerId && (short === "known" || policy.popularProducts.includes(offer.productId) || policy.popularCategories.includes(category.get(offer.productId)))).map((offer) => offer.itemId));
 }
 
 // The same product rarely costs 40% less in one shop. Without a part number or barcode to prove it, a person checks.
@@ -37,14 +40,18 @@ function far(match, record) {
   return others.length > 0 && (record.price < Math.min(...others) * 0.6 || record.price > Math.max(...others) * 1.6);
 }
 
+// What a shop sells and the catalogue does not have. A product enters the catalogue when two shops state the same
+// barcode or the same maker's part number for it (see addShared).
+const waiting = [];
+
 async function run(retailer) {
   const adapter = ADAPTERS[retailer.adapter];
   const startedAt = new Date().toISOString();
-  const report = { lastAttempt: startedAt, result: "failed", mode: options.pages ? "saved-pages" : "live", scope: options.scope === "popular" ? "popular" : "full", discovered: 0, read: 0, published: 0, newProducts: 0, matched: 0, newFacts: 0, skipped: 0, held: [], rejected: [], failed: [], error: null };
-  const context = { discovered: 0, failed: report.failed, limit: options.limit ? Number(options.limit) : undefined, retailer, wanted: options.scope === "popular" ? popularItems(retailer.id) : null, known: new Set(Object.values(prices.offers).filter((offer) => offer.retailerId === retailer.id).map((offer) => offer.itemId)), brands, categories: options.scope === "popular" ? policy.popularCategories : null, details: options.details ? Number(options.details) : undefined };
+  const report = { lastAttempt: startedAt, result: "failed", mode: options.pages ? "saved-pages" : "live", scope: short ?? "full", discovered: 0, read: 0, published: 0, newProducts: 0, matched: 0, newFacts: 0, skipped: 0, held: [], rejected: [], failed: [], error: null };
+  const context = { discovered: 0, failed: report.failed, limit: options.limit ? Number(options.limit) : undefined, retailer, wanted: short ? wantedItems(retailer.id) : null, known: new Set(Object.values(prices.offers).filter((offer) => offer.retailerId === retailer.id).map((offer) => offer.itemId)), brands, paths: short ? Object.values(prices.offers).filter((offer) => offer.retailerId === retailer.id).map((offer) => [offer.itemId, new URL(offer.url).pathname]) : null, categories: short === "popular" ? policy.popularCategories : null, details: options.details ? Number(options.details) : undefined };
   const seen = new Set();
-  const accept = (record) => {
-    report.read += 1;
+  const accept = (record, shared = false) => {
+    if (!shared) report.read += 1;
     if (!record) return;
     const offerId = `${retailer.id}-${record.itemId}`;
     if (seen.has(offerId)) return;
@@ -58,8 +65,11 @@ async function run(retailer) {
       const match = matcher.find(record, retailer.id);
       if (match?.ambiguous || match?.conflict) return report.held.push({ itemId: record.itemId, name: record.name, reason: match.conflict ? `matched by ${match.by} but ${match.conflict} differs` : `matches ${match.ambiguous.length} products` });
       if (match && record.fullName && far(match, record)) return report.held.push({ itemId: record.itemId, name: record.name, reason: `matched by ${match.by} but the price is far from the other shops` });
+      if (match && record.fullName && record.availability === "out-of-stock") return void (report.skipped += 1);
       if (match) { productId = match.id; report.matched += 1; matcher.claim(match, record, retailer.id); report.newFacts += matcher.enrich(match.entry, record, retailer.id); }
-      else if (record.matchOnly) return void (report.skipped += 1);
+      // Something a shop no longer has is not a new product.
+      else if (record.fullName && record.availability === "out-of-stock" && !shared) return void (report.skipped += 1);
+      else if (record.matchOnly && !shared) { waiting.push({ retailerId: retailer.id, record, accept: () => { seen.delete(offerId); report.skipped -= 1; accept(record, true); } }); return void (report.skipped += 1); }
       else { productId = matcher.add(record, retailer.id).variant.id; report.newProducts += 1; }
     }
     const merged = mergePrice(previous, carryOver(toPrice(record, retailer.id, productId), previous));
@@ -72,7 +82,7 @@ async function run(retailer) {
     report.published += 1;
   };
   try {
-    if (options.pages) for (const record of adapter.savedRecords(await savedPages(options.pages), context)) accept(record);
+    if (options.pages) for (const record of adapter.savedRecords(await savedPages(named?.length === 1 ? options.pages : join(options.pages, retailer.id)), context)) accept(record);
     else for await (const record of adapter.records(context)) accept(record);
     // An empty answer is a broken scan, not an empty shop.
     if (!report.published) throw new Error("no valid offers were read");
@@ -92,7 +102,9 @@ async function run(retailer) {
   return report;
 }
 
-const chosen = retailers.filter((retailer) => retailer.adapter && (options.retailer ? retailer.id === options.retailer : retailer.enabled));
+// --retailer takes one id, or several with commas between them.
+const named = options.retailer?.split(",");
+const chosen = retailers.filter((retailer) => retailer.adapter && (named ? named.includes(retailer.id) : retailer.enabled));
 if (!chosen.length) {
   console.error("No enabled retailer. See docs/RETAILERS.md.");
   process.exit(2);
@@ -101,8 +113,23 @@ for (const retailer of chosen) if (!options.pages && !retailer.enabled) {
   console.error(`${retailer.id} is not enabled: ${retailer.access.summary}`);
   process.exit(2);
 }
-const reports = [];
-for (const retailer of chosen) reports.push(await run(retailer));
+function addShared() {
+  const groups = Map.groupBy(waiting.filter(({ record }) => !["phone", "tablet"].includes(record.category) && (record.gtin || record.mpn)), ({ record }) => `${record.category}|${record.gtin ?? `${record.brand}|${record.mpn}`.toLowerCase().replace(/[^a-z0-9|]/g, "")}`);
+  let added = 0;
+  for (const rows of groups.values()) {
+    const amounts = rows.map(({ record }) => record.price);
+    if (new Set(rows.map((row) => row.retailerId)).size < 2 || Math.max(...amounts) > Math.min(...amounts) * 1.6) continue;
+    // The first record names the product, so the one with the most facts goes first.
+    rows.sort((a, b) => Object.keys(b.record.specs).length - Object.keys(a.record.specs).length || a.record.name.length - b.record.name.length);
+    for (const row of rows) row.accept();
+    added += 1;
+  }
+  return added;
+}
+
+const reports = await Promise.all(chosen.map(run));
+const shared = addShared();
+if (shared) console.log(`${shared} products were added because at least two shops sell them.`);
 status.generatedAt = new Date().toISOString();
 await writeJson("status", status);
 if (reports.some((report) => report.published)) {

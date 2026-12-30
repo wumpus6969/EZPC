@@ -91,7 +91,8 @@ export function shopRecord(item, { brands, fetchedAt, adds = [] }) {
   const gtin = barcode(stated) ?? barcode(String(item.gtin ?? "")) ?? codesOfDigits(raw);
   const mpn = stated && !/^\d{9,}$/.test(stated) && !/[א-ת]/.test(stated) ? stated : null;
   const importer = item.importer ?? (/יבואן רשמי|היבואן הרשמי/.test(raw) ? "official" : /מקביל/.test(raw) ? "parallel" : null);
-  const clean = raw.replace(/[|–-]?\s*(?:יבואן|אחריות).*$/, "").replace(/\s\|\s/g, " ");
+  // Importers' names and the kind of SIM are not part of a phone's name.
+  const clean = (device ? raw.replace(/\b(?:get ?cell|c-?data|hemilton|dual sim|sim)\b/gi, " ").replace(/\s*,\s*$/, "") : raw).replace(/[|–-]?\s*(?:יבואן|אחריות).*$/, "").replace(/\s\|\s/g, " ");
   return {
     itemId: item.itemId, url: item.url, category, brand, name: canonicalName(category, clean, brand, CODE_IS_NAME.has(category) ? null : mpn), fullName: clean.replace(/[א-ת][א-ת"\u05f4'׳־-]*/g, " "), label: device ? specs.color ?? null : category === "cpu" ? pack(raw, mpn) : null,
     gtin: device ? null : gtin, mpn: device ? null : mpn, codes: device ? [] : codesIn(raw), specs: complete(category, specs, clean), matchOnly: !adds.includes(category) || !(mpn || gtin || device),

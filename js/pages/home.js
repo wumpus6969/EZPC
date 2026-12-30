@@ -13,10 +13,15 @@ export default async function home() {
   });
   const facts = document.querySelector("#facts");
   if (!facts) return;
-  const { newest, categories, retailers, rules, picks, across } = await loadHome();
+  const { newest, categories, retailers, rules, picks, across, shops = [] } = await loadHome();
   const fresh = newest && Date.now() - Date.parse(newest) < rules.freshnessHours * 3_600_000;
   const total = Object.values(categories).reduce((sum, category) => sum + category.products, 0);
-  const stores = retailers.filter((retailer) => retailer.enabled).length;
+  const selling = shops.map((id) => retailers.find((retailer) => retailer.id === id)).filter((retailer) => retailer?.enabled);
+  const stores = selling.length;
+  if (fresh && stores > 1) {
+    document.querySelector("#shops").replaceChildren(...selling.map((retailer) => h("li", {}, h("bdi", {}, storeName(retailer)))));
+    document.querySelector("#shops-block").hidden = false;
+  }
   facts.replaceChildren(...(fresh ? [plural("home.facts.products", total), plural("home.facts.stores", stores), t("home.facts.checked", { time: formatWhen(newest) })] : [t("home.facts.stale")]).map((text) => h("li", {}, text)));
 
   const shown = picks.filter((product) => bestOffer(product, rules));
@@ -25,15 +30,15 @@ export default async function home() {
     document.querySelector("#picks").replaceChildren(...shown.sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category)).map((product) => card(product, rules)));
     document.querySelector("#picks-block").hidden = false;
   }
-  const rows = across.map((product) => ({ product, offers: rankOffers(product.offers, rules).filter(({ offer }) => offer.price.state === "fresh") })).filter(({ offers }) => new Set(offers.map(({ offer }) => offer.retailerId)).size > 1).slice(0, 4);
+  const rows = across.map((product) => ({ product, offers: rankOffers(product.offers, rules).filter(({ offer }, index, rows) => offer.price.state === "fresh" && rows.findIndex((row) => row.offer.retailerId === offer.retailerId) === index) })).filter(({ offers }) => offers.length > 1).slice(0, 6);
   if (!rows.length) return;
   document.querySelector("#across").replaceChildren(...rows.map(({ product, offers }) => {
     const amounts = offers.map(({ offer }) => offer.price.price);
     const gap = Math.max(...amounts) - Math.min(...amounts);
     return h("li", {},
-      h("h3", {}, ltr(product.name, "a", { href: productUrl(product.id, product.category) })),
-      h("ul", {}, ...offers.slice(0, 3).map(({ offer }) => h("li", {}, h("span", {}, h("bdi", {}, storeName(offer.retailer)), offer.record.importer && h("small", {}, t(`importer.${offer.record.importer}`))), h("strong", {}, formatMoney(offer.price.price, offer.price.currency))))),
-      h("p", { class: "gap" }, gap ? `${t("home.across.gap")}: ${formatMoney(gap, "ILS")}` : t("home.across.same")));
+      h("h3", {}, ltr(product.title, "a", { href: productUrl(product.id, product.category) })),
+      h("ul", {}, ...offers.slice(0, 3).map(({ offer }, index) => h("li", { class: index ? null : "first" }, h("span", {}, h("bdi", {}, storeName(offer.retailer)), offer.record.importer && h("small", {}, t(`importer.${offer.record.importer}`))), h("strong", {}, formatMoney(offer.price.price, offer.price.currency))))),
+      h("p", { class: "gap" }, gap ? `${t("home.across.gap")}: ${formatMoney(gap, "ILS")}` : t("home.across.same"), " ", h("a", { href: `${productUrl(product.id, product.category)}#offers`, "aria-label": `${t("card.prices", { count: offers.length })}: ${product.name}` }, t("card.prices", { count: offers.length }))));
   }));
   document.querySelector("#across-block").hidden = false;
 }

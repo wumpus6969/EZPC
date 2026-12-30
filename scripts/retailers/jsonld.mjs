@@ -15,11 +15,13 @@ export function productData(html) {
     const found = [data].flat().flatMap((item) => item?.["@graph"] ?? [item]).find((item) => item?.["@type"] === "Product");
     if (found) return found;
   }
-  throw new PageError("no product data on the page");
+  // Some sitemaps list department pages next to the products.
+  return null;
 }
 
 // Shops without a public item number get a short fingerprint of the page address that the page itself declares.
 const idOf = (product, path, { idFrom } = {}) => {
+  if (!product) return null;
   const sku = String(product.sku ?? "");
   if (idFrom === "sku") return /^[\w-]{1,60}$/.test(sku) ? sku : null;
   return createHash("sha1").update(decodeURI(new URL([product.offers].flat()[0]?.url ?? "", `https://x${path}`).pathname)).digest("hex").slice(0, 12);
@@ -27,6 +29,7 @@ const idOf = (product, path, { idFrom } = {}) => {
 
 export function toItem(html, path, host, source = {}) {
   const product = productData(html);
+  if (!product) return undefined;
   const offer = [product.offers].flat()[0];
   const price = Number(offer?.price);
   const itemId = idOf(product, path, source);
@@ -49,20 +52,26 @@ export async function* records(context) {
   const { source, hosts } = context.retailer;
   const site = await openRetailer(hosts[0], { delayMs: 2000, ...context.fetchOptions });
   const wanted = new RegExp(source.path);
-  const paths = [...new Set([...(await site.page(source.sitemap)).matchAll(/<loc>\s*(.*?)\s*<\/loc>/g)].map(([, url]) => new URL(unescape(url))).filter((url) => url.host === hosts[0] && wanted.test(decodeURI(url.pathname))).map((url) => url.pathname))]
+  // The short scan opens only the known pages of popular items.
+  const paths = context.wanted ? context.paths.filter(([itemId]) => context.wanted.has(itemId)).map(([, path]) => path) : [...new Set([...(await site.page(source.sitemap)).matchAll(/<loc>\s*(.*?)\s*<\/loc>/g)].map(([, url]) => new URL(unescape(url))).filter((url) => url.host === hosts[0] && wanted.test(decodeURI(url.pathname))).map((url) => url.pathname))]
     // Where the address holds the product's name, pages of other kinds of goods need not be opened.
     .filter((path) => !source.namesInPath || kindOf(decodeURI(path).split("/").filter(Boolean).at(-1).replace(/\.htm$/, "").replace(/-/g, " ")));
+  if (!paths.length && context.wanted) return;
   if (!paths.length) throw new PageError("the sitemap lists no products");
+  let other = 0;
   for (const path of paths.slice(0, context.limit)) {
     context.discovered += 1;
     try {
       const item = toItem(await site.page(path), path, hosts[0], source);
+      if (item === undefined) { other += 1; continue; }
       yield item && shopRecord(item, { brands: context.brands, fetchedAt: new Date().toISOString(), adds: source.adds });
     } catch (error) {
       if (error.name === "RefusedError") throw error;
       context.failed.push({ itemId: decodeURI(path).slice(0, 80), reason: error.message });
     }
   }
+  // Most pages without product data: the shop changed its pages, and that needs a person.
+  if (other > Math.max(5, paths.length / 2)) context.failed.push({ itemId: "page all", reason: `${other} pages hold no product data` });
 }
 
 export function* savedRecords(pages, { retailer, brands, failed }) {

@@ -45,7 +45,7 @@ export async function* records(context) {
         if (seen.has(item.itemId) || excluded.has(item.itemId)) continue;
         seen.add(item.itemId);
         const record = shopRecord(item, { ...options, fetchedAt: at });
-        if (context.known?.has(item.itemId) || !record) yield record; else fresh.push(item);
+        if (context.known?.has(item.itemId) || !record) yield record; else if (!context.wanted) fresh.push(item);
       }
     } catch (error) {
       if (error.name === "RefusedError") throw error;
