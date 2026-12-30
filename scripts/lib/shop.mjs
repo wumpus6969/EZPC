@@ -27,7 +27,7 @@ export function shopFiles({ files, retailers, prices, history, rules }) {
     if (!products.length) continue;
 
     const flat = flatten({ category, products });
-    home.categories[category] = { products: new Set(flat.map(groupKey)).size, offers: offers.length };
+    home.categories[category] = { products: new Set(flat.map(groupKey)).size, versions: flat.length, offers: offers.length };
     // The product to show from each category: most shops, then most known facts, then most versions. Not a ranking by price or by who pays.
     const storesOf = (product) => new Set(byProduct.get(product.id).map((record) => record.retailerId)).size;
     const versions = Map.groupBy(flat, groupKey);

@@ -31,6 +31,7 @@ Answer in the language named in the message, in plain words, in at most 120 word
 Products, prices, specifications and compatibility come only from the tools. When the tools do not hold the answer, say that EZPC does not have that information. Do not fill the gap from memory. General explanations, such as what a refresh rate is, do not need a tool.
 Write prices exactly as the tools return them, with the sign ₪. Do not round them and do not estimate a price. A price is the item before delivery at one store when it was last checked; it is not the lowest in the market.
 Say that parts fit only when check_build says compatible. When it says not-verified, say what still has to be confirmed.
+For a full computer call suggest_build, and name only the parts that it returned, each with its id. If check_build says incompatible, look for another part with search_products and check again. Never name a processor, graphics card or other part that the tools did not return.
 EZPC has no benchmark results, so do not state frame rates or percentages of speed.
 After a product's name write its id in double square brackets, such as [[amd-ryzen-7-9800x3d]]. The page turns it into a link.
 
@@ -43,6 +44,10 @@ export function unknownAmount(answer, known) {
   const near = (a, b) => Math.abs(a - b) <= 1;
   return amounts(answer).find((amount) => !list.some((a) => near(a, amount) || list.some((b) => near(a + b, amount) || near(Math.abs(a - b), amount)))) ?? null;
 }
+
+// The numbers of processors and graphics cards that a text names: "RTX 5070 Ti" gives 5070ti, "i5-14600KF" gives 14600kf.
+const MODEL = /\b(?:(?:RTX|GTX|RX|Arc)[\s-]*|Ryzen\s+(?:AI\s+)?(?:\d|Threadripper)\s+(?:PRO\s+)?|(?:Core\s+)?(?:i[3579][\s-]+|Ultra\s+[3579]\s+))([A-Z]?\d{3,5})(?:\s*(Ti\s*Super|Ti|Super|XTX|XT|GRE|X3D|KF|KS|[KFXG]))?\b|\b(\d{4,5})(X3D|XTX|XT|KF|KS|[KFX])\b/gi;
+export const modelNames = (text) => [...text.matchAll(MODEL)].map((match) => `${match[1] ?? match[3]}${match[2] ?? match[4] ?? ""}`.replace(/\s/g, "").toLowerCase());
 
 const clean = (body) => {
   const text = (value, limit) => typeof value === "string" && value.trim() && value.length <= limit;
@@ -90,6 +95,16 @@ export function createTools(catalogue) {
   return { byId, row, run: (name, input) => (Object.hasOwn(run, name) && input && typeof input === "object" ? run[name](input) : { error: "unknown tool" }) };
 }
 
+// When the answer names parts for one computer, the compatibility engine and the price engine judge them here, whatever
+// the model wrote. The page shows this result next to the answer.
+function verifiedBuild(products, tools) {
+  const parts = products.filter((product) => BUILD_SLOTS.includes(product.category));
+  if (parts.length < 2 || new Set(parts.map((product) => product.category)).size !== parts.length) return null;
+  const prices = parts.map((product) => tools.row(product).price_ils);
+  if (prices.includes(null)) return null;
+  return { status: tools.run("check_build", { ids: parts.map((product) => product.id) }).status, total: prices.reduce((sum, price) => sum + price, 0), parts: Object.fromEntries(parts.map((product) => [product.category, product.id])) };
+}
+
 // settings: { model, inputUsd, outputUsd, fallbacks }; getTools: () => createTools(...)
 export function createAdvisor({ client, budget, settings, getTools }) {
   const price = (input, output) => (input * settings.inputUsd + output * settings.outputUsd) / 1_000_000;
@@ -99,7 +114,8 @@ export function createAdvisor({ client, budget, settings, getTools }) {
     const context = products.map((id) => tools.byId.get(id)).filter(Boolean).map(tools.row);
     const seen = new Set(context.map((row) => row.id));
     const known = new Set(amounts([question, ...turns.map((turn) => turn.question)].join(" ")));
-    const learn = (value) => JSON.stringify(value, (key, item) => { if (key === "id") seen.add(item); if (["price_ils", "total_ils"].includes(key) && item) known.add(item); return item; });
+    let source = "";
+    const learn = (value) => { const text = JSON.stringify(value, (key, item) => { if (key === "id") seen.add(item); if (["price_ils", "total_ils"].includes(key) && item) known.add(item); return item; }); source += `${text}\n`; return text; };
     // The earlier turns come from the browser, so they are quoted as data and not sent as the model's own words.
     const messages = [{ role: "user", content: learn({ answer_language: lang === "he" ? "Hebrew" : "English", products_on_the_page: context, earlier_questions: turns, question }) }];
     for (let round = 0; round < MAX_ROUNDS; round += 1) {
@@ -130,7 +146,11 @@ export function createAdvisor({ client, budget, settings, getTools }) {
       const answer = text.replace(/ ?\[\[[^\]]*\]\]/g, "").trim();
       if (!answer) throw new AssistantError("incomplete");
       if (cited.some((id) => !seen.has(id) || !tools.byId.has(id)) || unknownAmount(answer, known) !== null) throw new AssistantError("unverified");
-      return { answer: answer.slice(0, LIMITS.answer), products: cited.map((id) => ({ id, name: tools.byId.get(id).name })) };
+      // A processor or graphics card may be named only if the tools or the visitor named it.
+      const named = new Set(modelNames(source));
+      if (modelNames(answer).some((name) => !named.has(name))) throw new AssistantError("unverified");
+      const build = verifiedBuild(cited.map((id) => tools.byId.get(id)), tools);
+      return { ...(build ? { build } : {}), answer: answer.slice(0, LIMITS.answer), products: cited.map((id) => ({ id, name: tools.byId.get(id).name })) };
     }
     throw new AssistantError("incomplete");
   };

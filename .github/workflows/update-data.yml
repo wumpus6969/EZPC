@@ -89,8 +89,8 @@ jobs:
           (cd "$RUNNER_TEMP/update/data" && find . -type f -name '*.json' -print0 | xargs -0 cp --parents -t "$GITHUB_WORKSPACE/data")
           node scripts/check-data.mjs
           # Stops here when far fewer offers are left than on the site now. The site then keeps what it has.
-          node scripts/health.mjs --before "$RUNNER_TEMP/before" > health.md || { cat health.md | tee -a "$GITHUB_STEP_SUMMARY" "$RUNNER_TEMP/update/run.log"; exit 1; }
-          cat health.md | tee -a "$GITHUB_STEP_SUMMARY" "$RUNNER_TEMP/update/run.log"
+          node scripts/health.mjs --before "$RUNNER_TEMP/before" --problems "$RUNNER_TEMP/shops.tsv" > "$RUNNER_TEMP/health.md" || { cat "$RUNNER_TEMP/health.md" | tee -a "$GITHUB_STEP_SUMMARY" "$RUNNER_TEMP/update/run.log"; exit 1; }
+          cat "$RUNNER_TEMP/health.md" | tee -a "$GITHUB_STEP_SUMMARY" "$RUNNER_TEMP/update/run.log"
           node scripts/build-pages.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -107,8 +107,14 @@ jobs:
             curl -fsS -m 15 "https://ezpc.co.il/data/status.json?run=$GITHUB_RUN_ID-$try" | grep -qF "$want" && { echo "The site shows the update of $want" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
           done
           echo "The site does not show the update of $want" | tee -a "$RUNNER_TEMP/update/run.log"; exit 1
+      - name: Report shops
+        if: always() && needs.scan.result == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: if [ -f "$RUNNER_TEMP/shops.tsv" ]; then scripts/shop-issues.sh "$RUNNER_TEMP/shops.tsv"; fi
+      # A shop that failed has its own issue. Records that wait for review are in the summary of the run.
       - name: Report
-        if: failure() || needs.scan.result != 'success' || needs.scan.outputs.code != '0'
+        if: failure() || needs.scan.result != 'success' || needs.scan.outputs.code == '2'
         env:
           GH_TOKEN: ${{ github.token }}
         run: touch "$RUNNER_TEMP/update/run.log"; scripts/open-issue.sh "Price update needs attention" "$RUNNER_TEMP/update/run.log"

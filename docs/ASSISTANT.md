@@ -19,8 +19,10 @@ If the server or the model fails, the page says so and everything else keeps wor
 - Catalogue text and visitors' text are sent as data. The answer is shown as plain text and cannot run code.
 - 500 characters per question, six model calls per answer, a limit per visitor per hour, and daily and monthly spending limits in US dollars. The cost is reserved before each call.
 - Requests from other sites are refused. EZPC does not log or store questions. The dashboard shows counts, errors and cost only.
+- A processor or graphics card may be named only if the tools or the visitor named it.
+- When an answer names parts for one computer, the server runs `js/compat.js` and the prices on them again. The page shows that verdict and sum, with a link to the builder and its 3D view. The model cannot change them.
 
-The check covers ids and amounts. It does not prove that every sentence is right, so the panel tells visitors to check before buying.
+The check covers ids, amounts, and the names of processors and graphics cards. It does not prove that every sentence is right, so the panel tells visitors to check before buying.
 
 The code was tested with the official SDK against a local stand-in, not against the real service.
 
@@ -45,3 +47,11 @@ The code was tested with the official SDK against a local stand-in, not against 
 4. Test on staging with real questions in both languages: a build within a budget, a product that does not exist, a part that does not fit, a request to ignore the rules. Compare each price with the product page.
 
 The question panel appears on the recommendation page by itself once the server runs with these settings. To turn it off, remove `EZPC_AI_ENABLED` and restart.
+
+## A trial of up to 10 US dollars
+
+1. **Test without a host.** Run the server on a private machine with a key, ask about 60 questions in both languages, and record wrong, refused and unverified answers and the real cost. The public site does not change.
+2. **Closed trial.** Run the same server on a separate address, for a few invited people. The domain stays on GitHub Pages.
+3. **Decide** by the results whether to pay for a permanent host.
+
+Settings: a small, cheap model, `EZPC_AI_FALLBACKS=off` if it has none, `EZPC_AI_DAILY_USD=0.50`, `EZPC_AI_MONTHLY_USD=5`, `EZPC_AI_PER_HOUR=10`. In the provider's console: prepaid credit, automatic reload off, a spending limit on a workspace of its own, and a key for that workspace only. The prepaid credit is the limit that holds even if the server loses its own count.

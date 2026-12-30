@@ -440,7 +440,7 @@ export default {
   "nav.tools": "כלים", "nav.extras": "ציוד היקפי", "nav.categories": "קטגוריות", "nav.categories.all": "כל הקטגוריות",
   "lang.switch": "English", "lang.switch.label": "English: switch to the English site",
   "lang.offer": "This page is also available in English.", "lang.offer.yes": "Read in English", "lang.offer.no": "Stay in Hebrew",
-  "home.try": "לדוגמה", "home.facts.products": "{count} מוצרים עם מחיר שנבדק", "home.facts.stores": "{count} חנויות", "home.facts.checked": "בדיקה אחרונה: {time}", "home.facts.stale": "המחירים לא עודכנו ביממה האחרונה. ליד כל מחיר מופיע התאריך שבו נבדק.",
+  "home.try": "לדוגמה", "home.facts.products": "{count} מוצרים עם מחיר שנבדק ({models} דגמים)", "home.facts.stores": "{count} חנויות", "home.facts.checked": "בדיקה אחרונה: {time}", "home.facts.stale": "המחירים לא עודכנו ביממה האחרונה. ליד כל מחיר מופיע התאריך שבו נבדק.",
   "home.plan": "כמה רוצים להוציא על מחשב חדש?", "home.plan.text": "נרכיב הצעה מלאה ממוצרים שיש להם מחיר, ונסביר על מה התפשרנו.", "home.plan.submit": "להצעת הרכבה",
   "home.categories": "מה מחפשים?",
   "home.checked": "מחירים שנבדקו לאחרונה", "home.checked.note": "מוצר אחד מכל קטגוריה, לפי מספר החנויות והגרסאות. זה לא דירוג ולא מבצע.",
