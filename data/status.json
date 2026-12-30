@@ -16,15 +16,16 @@
    "lastSuccess": "2026-12-30T12:54:09.488Z"
   },
   "onepc": {
-   "lastAttempt": "2026-12-30T13:52:33.085Z",
+   "lastAttempt": "2026-12-30T15:05:50.759Z",
    "result": "partial",
    "mode": "saved-pages",
+   "scope": "full",
    "discovered": 4218,
    "read": 4218,
    "published": 4175,
-   "newProducts": 4057,
-   "matched": 118,
-   "newFacts": 52,
+   "newProducts": 4034,
+   "matched": 141,
+   "newFacts": 126,
    "skipped": 0,
    "held": [],
    "rejected": [
@@ -36,12 +37,13 @@
    ],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T13:52:34.731Z"
+   "lastSuccess": "2026-12-30T15:05:52.556Z"
   },
   "avisofer": {
-   "lastAttempt": "2026-12-30T13:52:35.030Z",
+   "lastAttempt": "2026-12-30T15:05:52.884Z",
    "result": "ok",
    "mode": "saved-pages",
+   "scope": "full",
    "discovered": 41,
    "read": 41,
    "published": 23,
@@ -53,8 +55,8 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-30T13:52:35.393Z"
+   "lastSuccess": "2026-12-30T15:05:53.255Z"
   }
  },
- "generatedAt": "2026-12-30T13:52:35.395Z"
+ "generatedAt": "2026-12-30T15:05:53.256Z"
 }
