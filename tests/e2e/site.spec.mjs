@@ -115,6 +115,9 @@ for (const base of ["", "/en"]) test(`comparison: cheapest first, gaps, sorting 
     await chip.click();
     expect(await page.locator(".offer").count()).toBe(prices.length);
   }
+  // Part way down, the fixed header covers whatever scrolls under it, and axe counts that as a small target.
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   expect(await axe(page)).toEqual([]);
   for (const width of [320, 375, 390, 430, 768, 1024, 1280]) { await page.setViewportSize({ width, height: 800 }); expect(await overflow(page), `${width}px`).toEqual([]); }
 });
