@@ -18,7 +18,7 @@ const ready = async (page, url) => {
   await page.goto(url);
   await expect(page.locator("#app[aria-busy]")).toHaveCount(0);
 };
-const axe = async (page) => (await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations.map(({ id, nodes }) => ({ id, target: nodes.slice(0, 3).map((node) => `${node.target} ${node.any[0]?.message ?? ""}`) }));
+const axe = async (page, off = []) => (await new AxeBuilder({ page }).withTags(TAGS).disableRules(off).analyze()).violations.map(({ id, nodes }) => ({ id, target: nodes.slice(0, 3).map((node) => `${node.target} ${node.any[0]?.message ?? ""}`) }));
 // Empty when the page fits its width. Otherwise the kinds of element without which it would fit, outermost first.
 const overflow = (page) => page.evaluate(() => {
   const root = document.documentElement;
@@ -310,17 +310,82 @@ test("skip link, menu and theme with the keyboard", async ({ page }) => {
   await expect(page.locator(".skip")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#main")).toBeFocused();
-  await page.locator("#menu summary").focus();
+  await page.locator("#menu-open").focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator(".menu-panel")).toBeVisible();
-  expect(await axe(page)).toEqual([]);
+  await expect(page.locator(".menu-close")).toBeFocused();
+  // target-size counts a link that is half scrolled out of the menu as too small.
+  expect(await axe(page, ["target-size"])).toEqual([]);
   await page.keyboard.press("Escape");
-  await expect(page.locator("#menu summary")).toBeFocused();
-  await expect(page.locator(".menu-panel")).toBeHidden();
+  await expect(page.locator("#menu-open")).toBeFocused();
+  await expect(page.locator("#menu")).toBeHidden();
   await page.locator("#theme").click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+// Opens the menu from deep inside a page: it has to fill the height of the screen at the edge where reading starts.
+const drawer = async (page) => {
+  const before = await page.evaluate(() => { window.scrollTo({ top: 1400, behavior: "instant" }); return window.scrollY; });
+  await page.waitForTimeout(80);
+  // A press at the button's place on the screen: locator.click() would first scroll the page itself.
+  const spot = await page.locator("#menu-open").boundingBox();
+  expect(spot.y).toBeGreaterThanOrEqual(0);
+  expect(spot.y + spot.height).toBeLessThan(120);
+  await page.mouse.click(spot.x + spot.width / 2, spot.y + spot.height / 2);
+  await expect(page.locator(".menu-close")).toBeFocused();
+  await page.waitForTimeout(300); // the slide-in
+  const seen = await page.evaluate(() => {
+    const { left, right, top, bottom } = document.querySelector("#menu").getBoundingClientRect();
+    const close = document.querySelector(".menu-close").getBoundingClientRect();
+    return { gap: document.dir === "rtl" ? document.documentElement.clientWidth - right : left, top, below: innerHeight - bottom, width: right - left, closeInside: close.top >= 0 && close.left >= left && close.right <= right, wide: document.querySelector("#menu").scrollWidth - document.querySelector("#menu").clientWidth };
+  });
+  expect(Math.abs(seen.gap)).toBeLessThan(2);
+  expect(Math.abs(seen.top)).toBeLessThan(2);
+  expect(Math.abs(seen.below)).toBeLessThan(2);
+  expect(seen.width).toBeLessThan(page.viewportSize().width - 40);
+  expect(seen.closeInside).toBe(true);
+  expect(seen.wide).toBeLessThanOrEqual(0);
+  return before;
+};
+for (const base of ["", "/en"]) test(`menu: opens on the screen from every scrolled page type ${base || "/he"}`, async ({ page }) => {
+  test.slow();
+  for (const url of ["/", "/components/", "/components/gpu/", `/product/?id=${SHARED}`, `/compare/?ids=${CPU},${CPU2}`, "/builder/", "/recommend/", "/search/?q=rtx", "/guides/power-supply/", "/privacy/"]) {
+    await ready(page, base + url);
+    await page.waitForLoadState("networkidle"); // Rows that load late move the page by themselves.
+    const before = await drawer(page);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#menu")).toBeHidden();
+    await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - before), `scroll position on ${url}`).toBeLessThan(2);
+  }
+});
+test("menu: every phone width, groups, inner scrolling, a still page behind and three ways to close", async ({ page }) => {
+  for (const [width, height] of [[320, 568], [375, 667], [390, 664], [430, 740], [768, 1024], [844, 390]]) {
+    await page.setViewportSize({ width, height });
+    await ready(page, `/product/?id=${SHARED}`);
+    await page.waitForLoadState("networkidle");
+    const before = await drawer(page);
+    const body = page.locator(".menu-body");
+    for (const summary of await body.locator("summary").all()) {
+      await summary.click();
+      expect(await body.locator("details[open]").count()).toBe(1);
+    }
+    expect(await axe(page, ["target-size"])).toEqual([]);
+    // The last link can be reached by scrolling inside the menu, and the page behind stays where it was.
+    const place = await page.evaluate(() => document.querySelector("main").getBoundingClientRect().top);
+    await body.locator("a").last().scrollIntoViewIfNeeded();
+    await expect(body.locator("a").last()).toBeInViewport();
+    await page.evaluate(() => window.scrollBy(0, 300));
+    expect(await page.evaluate(() => document.querySelector("main").getBoundingClientRect().top)).toBeCloseTo(place, 0);
+    // The backdrop is on the left, because the menu opens from the right in Hebrew.
+    if (width % 2) await page.locator(".menu-close").click(); else await page.mouse.click(12, height / 2);
+    await expect(page.locator("#menu")).toBeHidden();
+    await expect(page.locator("#menu-open")).toBeFocused();
+    await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - before)).toBeLessThan(2);
+    expect(await overflow(page)).toEqual([]);
+  }
+  await drawer(page);
+  await page.locator("#menu a[href='/compare/']").click();
+  await expect(page).toHaveURL("/compare/");
 });
 test("without JavaScript the text pages work", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });

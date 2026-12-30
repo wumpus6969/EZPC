@@ -39,13 +39,19 @@ const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 's
 
 const searchForm = (extra = "") => `<form class="find${extra}" action="${path("/search/")}" method="get" role="search"><label class="sr" for="q">${t("search.label")}</label><input id="q" name="q" type="search" placeholder="${esc(t("search.placeholder"))}" autocomplete="off" maxlength="80" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list"><button type="submit">${svg('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>')}<span>${t("search.submit")}</span></button><ul id="suggestions" role="listbox" aria-label="${t("search.suggestions")}" hidden></ul></form>`;
 
+// The menu is a modal dialog: the browser keeps it above the page, anchored to the screen and with the focus inside.
+const drawer = (address) => {
+  const group = (key, items) => `<details name="menu"${items.some(([href]) => href === address) ? " open" : ""}><summary>${t(`nav.${key}`)}${svg('<path d="m6 9 6 6 6-6"/>')}</summary><ul>${li(items.map(([href, text]) => a(href, text, href === address ? ' aria-current="page"' : "")))}</ul></details>`;
+  const of = (name) => inGroup(name).map((item) => [CATEGORIES[item].path, t(`cat.${item}`)]);
+  return `<dialog id="menu" aria-labelledby="menu-title"><div class="menu-head"><h2 id="menu-title">${t("nav.menu")}</h2><button type="button" class="menu-close" aria-label="${t("nav.menu.close")}">${svg('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>
+<nav class="menu-body" aria-label="${t("nav.main")}"><ul class="menu-main">${li([a("/recommend/", t("nav.recommend")), a("/builder/", t("nav.builder")), a("/upgrade/", t("nav.upgrade"))])}</ul>
+${group("devices", [["/phones/", t("cat.phone")], ["/phones/iphone/", t("view.iphone")], ["/phones/android/", t("view.android")], ...of("devices").slice(1)])}
+${group("components", [["/components/", t("nav.components.all")], ...of("parts")])}
+${group("extras", of("extras"))}
+<ul class="menu-main">${li([a("/compare/", t("nav.compare")), a("/saved/", t("nav.saved")), a("/guides/", t("nav.guides")), a("/contact/", t("nav.contact")), a("/accessibility/", t("nav.accessibility"))])}</ul></nav></dialog>`;
+};
 const header = (address, isHome) => `<header class="top"><div class="top-in">
-<details id="menu"><summary>${svg('<path d="M4 7h16M4 12h16M4 17h16"/>')}<span>${t("nav.menu")}</span></summary><nav class="menu-panel" aria-label="${t("nav.main")}"><div class="menu-in">
-<div><h2>${t("nav.components")}</h2><ul>${li(cats("parts"))}</ul></div>
-<div><h2>${t("nav.devices")}</h2><ul>${li([a("/phones/", t("cat.phone")), a("/phones/iphone/", t("view.iphone")), a("/phones/android/", t("view.android")), ...cats("devices").slice(1)])}</ul></div>
-<div><h2>${t("nav.extras")}</h2><ul>${li(cats("extras"))}</ul></div>
-<div><h2>${t("nav.tools")}</h2><ul>${li([a("/builder/", t("nav.builder")), a("/recommend/", t("nav.recommend")), a("/upgrade/", t("nav.upgrade")), a("/guides/", t("nav.guides"))])}</ul></div>
-</div></nav></details>
+<button type="button" id="menu-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">${svg('<path d="M4 7h16M4 12h16M4 17h16"/>')}<span>${t("nav.menu")}</span></button>
 <a class="brand" href="${path("/")}" aria-label="EZPC, ${t("nav.home")}"><bdi>EZ<b>PC</b></bdi></a>
 ${isHome ? '<span class="find-space"></span>' : searchForm()}
 <div class="tools">
@@ -54,8 +60,9 @@ ${isHome ? '<span class="find-space"></span>' : searchForm()}
 <a id="lang" href="${LANGS[other()].base}${address}" lang="${other()}" hreflang="${other()}" aria-label="${t("lang.switch.label")}">${t("lang.switch")}</a>
 <button type="button" id="theme" aria-pressed="false" aria-label="${t("theme.dark")}">${svg('<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>')}</button>
 </div></div>
-<nav class="quick" aria-label="${t("nav.categories")}"><ul>${li([a("/components/", t("nav.components")), ...["phone", "laptop", "desktop", "monitor"].filter((name) => names.includes(name)).map((name) => a(CATEGORIES[name].path, t(`cat.${name}`))), a("/builder/", t("nav.builder")), a("/recommend/", t("nav.recommend")), a("/guides/", t("nav.guides"))])}</ul></nav></header>`;
-const footer = () => `<footer class="foot"><div class="foot-in"><p class="brand"><bdi>EZ<b>PC</b></bdi></p><nav aria-label="${t("nav.footer")}"><ul>${li([a("/guides/", t("nav.guides")), a("/methodology/", t("nav.methodology")), a("/contact/", t("nav.contact")), a("/accessibility/", t("nav.accessibility")), a("/privacy/", t("nav.privacy")), a("/terms/", t("nav.terms"))])}</ul></nav><p>${t("footer.note")} ${t("footer.models")}</p></div></footer>`;
+<nav class="quick" aria-label="${t("nav.categories")}"><ul>${li([a("/components/", t("nav.components")), ...["phone", "laptop", "desktop", "monitor"].filter((name) => names.includes(name)).map((name) => a(CATEGORIES[name].path, t(`cat.${name}`))), a("/builder/", t("nav.builder")), a("/recommend/", t("nav.recommend")), a("/guides/", t("nav.guides"))])}</ul></nav></header>
+${drawer(address)}`;
+const footer = () => `<footer class="foot"><div class="foot-in"><p class="brand"><bdi>EZ<b>PC</b></bdi></p><nav aria-label="${t("nav.categories.all")}"><ul>${li([...cats("devices"), ...cats("parts"), ...cats("extras")])}</ul></nav><nav aria-label="${t("nav.footer")}"><ul>${li([a("/guides/", t("nav.guides")), a("/methodology/", t("nav.methodology")), a("/contact/", t("nav.contact")), a("/accessibility/", t("nav.accessibility")), a("/privacy/", t("nav.privacy")), a("/terms/", t("nav.terms"))])}</ul></nav><p>${t("footer.note")} ${t("footer.models")}</p></div></footer>`;
 
 const FONTS = { he: ["hebrew-400", "hebrew-600"], en: ["latin-400", "latin-600"] };
 function page({ path: address, title, description, lead, crumbs = [], view, data = {}, body = "", app = false, heading = true, noindex = false, canonical = true, single = false }) {
@@ -67,7 +74,7 @@ function page({ path: address, title, description, lead, crumbs = [], view, data
 <html lang="${LANG}" dir="${DIR}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0a1230">

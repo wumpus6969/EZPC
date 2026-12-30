@@ -2,7 +2,7 @@
 export default {
   "site.name": "EZPC",
   "site.tagline": "Hardware prices, comparison and PC builder",
-  "nav.skip": "Skip to content", "nav.main": "Main navigation", "nav.menu": "Menu", "nav.builder": "PC builder", "nav.recommend": "Help me choose", "nav.upgrade": "Upgrade a PC", "nav.components": "PC parts", "nav.devices": "Devices", "nav.guides": "Guides", "nav.saved": "Saved", "nav.compare": "Compare", "nav.contact": "Contact", "nav.home": "Home", "nav.iphone": "iPhone", "nav.methodology": "How we check", "nav.privacy": "Privacy", "nav.terms": "Terms of use", "nav.accessibility": "Accessibility statement", "nav.footer": "More links", "nav.breadcrumb": "Breadcrumb", "nav.tools": "Tools", "nav.extras": "Peripherals", "nav.categories": "Categories",
+  "nav.skip": "Skip to content", "nav.main": "Main navigation", "nav.menu": "Menu", "nav.menu.close": "Close menu", "nav.components.all": "All PC parts", "nav.builder": "PC builder", "nav.recommend": "Help me choose", "nav.upgrade": "Upgrade a PC", "nav.components": "PC parts", "nav.devices": "Devices", "nav.guides": "Guides", "nav.saved": "Saved", "nav.compare": "Compare", "nav.contact": "Contact", "nav.home": "Home", "nav.iphone": "iPhone", "nav.methodology": "How we check", "nav.privacy": "Privacy", "nav.terms": "Terms of use", "nav.accessibility": "Accessibility statement", "nav.footer": "More links", "nav.breadcrumb": "Breadcrumb", "nav.tools": "Tools", "nav.extras": "Peripherals", "nav.categories": "Categories", "nav.categories.all": "All categories",
   "theme.dark": "Dark mode",
   "footer.note": "EZPC compares prices and specifications. It does not sell products. Price, shipping and warranty are set by the store.",
   "footer.models": "Product names and trademarks belong to their owners.",
