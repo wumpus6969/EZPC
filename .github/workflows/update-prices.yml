@@ -1,8 +1,7 @@
 name: Update Prices
 
+# Schedule paused: output was published without validation or review.
 on:
-  schedule:
-    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:

@@ -1,4 +1,5 @@
-const verifiedAt = "June 7, 2026";
+// The curated prices below were typed in by hand and last reviewed on this date.
+const priceReviewDate = "June 7, 2026";
 
 const parts = [
   {
@@ -2284,385 +2285,385 @@ const lowestPriceOffers = {
   "AMD Ryzen 7 9800X3D 8-Core AM5 Processor": {
     seller: "eBay",
     price: 408.95,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.ebay.com/itm/226979575818?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339071127&customid=&toolid=10001&mkevt=1"
   },
   "AMD Ryzen 9 9950X 16-Core AM5 Processor": {
     seller: "eBay",
     price: 469.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.ebay.com/itm/227350463994?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339071127&customid=&toolid=10001&mkevt=1"
   },
   "Intel Core Ultra 9 285K LGA1851 Processor": {
     seller: "Amazon",
     price: 539,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B0DFKC99VL?tag=pgrid05-20"
   },
   "Intel Core i7-14700K LGA1700 Processor": {
     seller: "Newegg",
     price: 390.97,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16819118466"
   },
   "Gigabyte GeForce RTX 5080 WINDFORCE OC SFF 16G Graphics Card": {
     seller: "Amazon",
     price: 1355.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B0DS2R7N4F?tag=pgrid05-20"
   },
   "ASUS TUF Gaming GeForce RTX 5070 Ti OC 16GB Graphics Card": {
     seller: "Best Buy",
     price: 1069.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://api.bestbuy.com/click/-/6614743/pdp"
   },
   "ASUS ROG Strix X870E-E Gaming WiFi AM5 ATX Motherboard": {
     seller: "Amazon",
     price: 356,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B0DDZNZF76"
   },
   "MSI MAG X870 Tomahawk WiFi AM5 ATX Motherboard": {
     seller: "Amazon",
     price: 209.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B0DG3HK897"
   },
   "Gigabyte Z890 AORUS Elite WiFi7 LGA1851 ATX Motherboard": {
     seller: "B&H",
     price: 259.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.bhphotovideo.com/c/product/1857566-REG/gigabyte_z890_a_elite_wifi7_z890_aorus_elite_wifi7.html"
   },
   "MSI MAG Z790 Tomahawk WiFi LGA1700 DDR5 Motherboard": {
     seller: "B&H",
     price: 209.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.bhphotovideo.com/c/product/1731165-REG/msi_mag_z790_tomahawk_wifi.html"
   },
   "Silicon Power Zenith RGB 32GB DDR5-6000 CL30 Kit": {
     seller: "B&H",
     price: 489.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.bhphotovideo.com/c/product/1801359-REG/silicone_power_su032gxlwu60afdfbh_32gb_2x16gb_zenith_ddr5_6000.html"
   },
   "Samsung 990 PRO 2TB PCIe 4.0 NVMe M.2 SSD": {
     seller: "eBay",
     price: 303.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.ebay.com/itm/146214736097"
   },
   "Corsair RM1000x Shift 1000W 80+ Gold ATX 3.1 PSU": {
     seller: "Newegg",
     price: 182.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16817139350"
   },
   "Fractal Design North XL RC Charcoal Black TG Case": {
     seller: "Newegg",
     price: 200.98,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16811352237"
   },
   "NZXT H7 Flow RGB 2024 Black Mid-Tower Case": {
     seller: "Newegg",
     price: 149.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16811146363"
   },
   "AMD Ryzen 5 9600X 6-Core AM5 Processor": {
     seller: "Amazon",
     price: 179,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B0D6NN6TM7?tag=pgrid05-20"
   },
   "AMD Ryzen 7 9700X 8-Core AM5 Processor": {
     seller: "Amazon",
     price: 298.12,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B0DPXP86KX?tag=pgrid05-20"
   },
   "AMD Ryzen 9 9900X 12-Core AM5 Processor": {
     seller: "eBay",
     price: 340,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.ebay.com/itm/236835430743?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339071127&customid=&toolid=10001&mkevt=1"
   },
   "AMD Ryzen 9 9950X3D 16-Core AM5 Processor": {
     seller: "eBay",
     price: 649.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.ebay.com/itm/127812411405?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339071127&customid=&toolid=10001&mkevt=1"
   },
   "AMD Ryzen 9 9900X3D 12-Core AM5 Processor": {
     seller: "B&H",
     price: 509.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.bhphotovideo.com/c/product/1878569-REG/amd_ryzen_9_9900x3d_4_4.html"
   },
   "AMD Ryzen 7 7800X3D 8-Core AM5 Processor": {
     seller: "Amazon",
     price: 318.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B0CXQ33KVM?tag=pgrid05-20"
   },
   "AMD Ryzen 5 7600X 6-Core AM5 Processor": {
     seller: "eBay",
     price: 155,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.ebay.com/itm/257473252640?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339071127&customid=&toolid=10001&mkevt=1"
   },
   "AMD Ryzen 7 7700X 8-Core AM5 Processor": {
     seller: "Amazon",
     price: 199.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B0GYYY8PK2?tag=pgrid05-20"
   },
   "AMD Ryzen 9 7900X 12-Core AM5 Processor": {
     seller: "eBay",
     price: 284.98,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.ebay.com/itm/227324307094?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339071127&customid=&toolid=10001&mkevt=1"
   },
   "AMD Ryzen 9 7950X 16-Core AM5 Processor": {
     seller: "eBay",
     price: 465,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.ebay.com/itm/205803241492?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339071127&customid=&toolid=10001&mkevt=1"
   },
   "ASUS ROG Astral GeForce RTX 5090 OC 32GB Graphics Card": {
     seller: "Amazon",
     price: 4329.95,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B0DS2WQZ2M?tag=pgrid05-20"
   },
   "ASUS TUF Gaming GeForce RTX 5080 OC 16GB Graphics Card": {
     seller: "Amazon",
     price: 1599.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B0DQSMMCSH?tag=pgrid05-20"
   },
   "MSI GeForce RTX 5080 16G Gaming Trio OC Graphics Card": {
     seller: "B&H",
     price: 1599.95,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.bhphotovideo.com/c/product/1875457-REG/msi_g5080_16gtc_geforce_rtx_5080_gaming.html"
   },
   "Gigabyte GeForce RTX 5070 Gaming OC 12G Graphics Card": {
     seller: "Best Buy",
     price: 679.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.bestbuy.com/site/gigabyte-nvidia-geforce-rtx-5070-gaming-oc-12g-gddr7-pci-express-5-0-graphics-card-black/6621261.p"
   },
   "ASUS Dual GeForce RTX 4060 OC 8GB Graphics Card": {
     seller: "Newegg",
     price: 367.55,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/asus-dual-rtx4060-o8g-geforce-rtx-4060-8gb-video-card-double-fans/p/N82E16814126665"
   },
   "MSI GeForce RTX 4070 SUPER 12G Gaming X Slim Graphics Card": {
     seller: "eBay",
     price: 959,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.ebay.com/itm/376876837793?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339071127&customid=&toolid=10001&mkevt=1"
   },
   "Gigabyte Radeon RX 9070 XT Gaming OC 16G Graphics Card": {
     seller: "Amazon",
     price: 649.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B0DS2QG2KW?tag=pgrid05-20"
   },
   "ASUS TUF Gaming Radeon RX 7900 XTX OC 24GB Graphics Card": {
     seller: "Amazon",
     price: 1099.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B0BNLSW23M"
   },
   "Sapphire Nitro+ Radeon RX 7900 XTX Vapor-X 24GB Graphics Card": {
     seller: "Amazon",
     price: 999.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B0BR6HZZ6Z"
   },
   "PNY GeForce RTX 4070 Ti SUPER XLR8 Gaming VERTO OC 16GB Graphics Card": {
     seller: "Dell",
     price: 749.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.dell.com/en-us/shop/pny-geforce-rtx-4070-ti-super-16gb-verto-overclocked-edition/apd/ac774156/graphic-video-cards"
   },
   "MSI MEG X870E GODLIKE AM5 E-ATX Motherboard": {
     seller: "Newegg",
     price: 999.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16813144678"
   },
   "MSI MAG Z890 Tomahawk WiFi LGA1851 ATX Motherboard": {
     seller: "Newegg",
     price: 229.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/msi-mag-z890-tomahawk-wifi-atx-motherboard-intel-z890-lga-1851/p/N82E16813144669"
   },
   "MSI MPG Z890 Carbon WiFi LGA1851 ATX Motherboard": {
     seller: "Newegg",
     price: 399.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16813144670"
   },
   "ASUS ROG Maximus Z890 Hero LGA1851 ATX Motherboard": {
     seller: "Best Buy",
     price: 549.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.bestbuy.com/product/asus-rog-maximus-z890-hero-socket-lga-1851-intel-z890-atx-ddr5-wi-fi-7-motherboard-black/JJGGLQTZRC"
   },
   "Gigabyte Z890 AORUS Pro Ice LGA1851 ATX Motherboard": {
     seller: "Newegg",
     price: 299.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/gigabyte-z890-aorus-pro-ice-atx-motherboards-intel-intel-z890-lga-1851/p/N82E16813145524"
   },
   "G.Skill Trident Z5 RGB 48GB DDR5-7200 CL36 Kit": {
     seller: "Newegg",
     price: 599.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/g-skill-trident-z5-rgb-series-48gb-ddr5-7200-cas-latency-cl36-desktop-memory-black/p/N82E16820374458"
   },
   "Corsair Dominator Titanium RGB 64GB DDR5-6000 CL30 Kit": {
     seller: "Best Buy",
     price: 1199.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.bestbuy.com/product/corsair-dominator-titanium-64gb-2-x-32gb-ddr5-6000-cl30-36-36-76-1-40v-intel-xmp-amd-expo-gray/J39QHTCXCW/sku/6645750"
   },
   "TeamGroup T-Force Delta RGB 32GB DDR5-6400 CL40 Kit": {
     seller: "Newegg",
     price: 429.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/team-group-t-force-delta-eco-32gb-2-x-16gb-ddr5-6000-pc5-48000-cas-latency-cl38-desktop-memory-silver/p/N82E16820985328"
   },
   "Crucial Pro Overclocking 32GB DDR5-6000 CL36 Kit": {
     seller: "Newegg",
     price: 414.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16820156406"
   },
   "Samsung 990 EVO Plus 2TB PCIe 5.0 x2 NVMe M.2 SSD": {
     seller: "Amazon",
     price: 409,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B0DHLCRF91"
   },
   "WD Black SN850X 2TB PCIe 4.0 NVMe M.2 SSD": {
     seller: "eBay",
     price: 319,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.ebay.com/itm/298229824506"
   },
   "Crucial T705 2TB PCIe 5.0 NVMe M.2 SSD": {
     seller: "Amazon",
     price: 392.55,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B0CTS93WML"
   },
   "Crucial T500 2TB PCIe 4.0 NVMe M.2 SSD": {
     seller: "eBay",
     price: 344.9,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.ebay.com/itm/257387682615"
   },
   "Seagate FireCuda 540 2TB PCIe 5.0 NVMe M.2 SSD": {
     seller: "Amazon",
     price: 450,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.amazon.com/dp/B08Q55DGGY"
   },
   "Kingston Fury Renegade 2TB PCIe 4.0 NVMe M.2 SSD": {
     seller: "Newegg",
     price: 389.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/0D9-001B-00582"
   },
   "Solidigm P44 Pro 2TB PCIe 4.0 NVMe M.2 SSD": {
     seller: "Newegg",
     price: 299.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/solidigm-2tb-p44-pro/p/N82E16820318013?Item=9SIA12KJBU7994"
   },
   "Sabrent Rocket 5 2TB PCIe 5.0 NVMe M.2 SSD": {
     seller: "Sabrent",
     price: 319.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://sabrent.com/products/sb-rkt5-2tb"
   },
   "Corsair RM850x Shift 850W 80+ Gold ATX 3.1 PSU": {
     seller: "Newegg",
     price: 149.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16817139351"
   },
   "be quiet! Straight Power 12 1000W 80+ Platinum PSU": {
     seller: "Newegg",
     price: 159.9,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/be-quiet-straight-power-atx-3-0-compatible-1000-w-80-plus-platinum-certified-power-supplies-black/p/1HU-004H-000T2?item=1HU-004H-000T2"
   },
   "EVGA SuperNOVA 1000G FTW 1000W 80+ Gold PSU": {
     seller: "EVGA",
     price: 189.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.evga.com/products/product.aspx?pn=220-GT-1000-X1"
   },
   "Fractal Design North XL Charcoal Black Mesh Case": {
     seller: "Newegg",
     price: 207.98,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16811352215"
   },
   "Fractal Design Meshify 2 Compact Black TG Case": {
     seller: "Newegg",
     price: 147.98,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16811352140"
   },
   "Corsair 5000D Airflow Black Mid-Tower Case": {
     seller: "Newegg",
     price: 169.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16811139240"
   },
   "Phanteks NV7 Black Showcase Full-Tower Case": {
     seller: "Newegg",
     price: 219.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.bestbuy.com/product/phanteks-nv7-full-tower-chassis-high-airflow-rgb-lighting-tempered-glass-12-fan-positions-black-black/J3Z8XVHYS3/sku/11401248"
   },
   "MSI MPG X870E Carbon WiFi AM5 ATX Motherboard": {
     seller: "Newegg",
     price: 359.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16813144666"
   },
   "Gigabyte X870 AORUS Elite WiFi7 AM5 ATX Motherboard": {
     seller: "Newegg",
     price: 249.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16813145519"
   },
   "MSI MAG B650 Tomahawk WiFi AM5 ATX Motherboard": {
     seller: "Newegg",
     price: 199.99,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16813144557"
   },
   "NZXT H9 Flow Black Dual-Chamber Case": {
     seller: "Newegg",
     price: 128.98,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16811146370"
   },
   "NZXT H6 Flow RGB Black Compact Dual-Chamber Case": {
     seller: "Newegg",
     price: 115.98,
-    status: "Lowest verified retailer",
+    status: "Retailer product page",
     url: "https://www.newegg.com/p/N82E16811146359"
   }
 };
@@ -2818,9 +2819,9 @@ Object.entries(tmsCatalogOffers).forEach(([name, offers]) => {
 });
 
 const categoryDescriptions = {
-  CPU: "Verified processor product pages with socket metadata for the builder.",
+  CPU: "Processor product pages with socket metadata for the builder.",
   GPU: "Exact-model graphics cards with direct retailer product pages.",
-  Motherboard: "AM5, LGA1851, and LGA1700 boards with verified offer pricing.",
+  Motherboard: "AM5, LGA1851, and LGA1700 boards with retailer links.",
   Memory: "DDR5 kits with product-page pricing and compatibility metadata.",
   Storage: "NVMe drives with direct product-page offers.",
   PSU: "Modern ATX power supplies sized for current GPUs.",
@@ -3461,6 +3462,16 @@ for (let index = parts.length - 1; index >= 0; index -= 1) {
   if (!part.offers.length) parts.splice(index, 1);
 }
 
+// Affiliate identifiers of unconfirmed ownership are removed from every link.
+const TRACKING_PARAMS = ["campid", "mkcid", "mkrid", "siteid", "customid", "toolid", "mkevt", "tag"];
+parts.forEach((part) => {
+  part.offers.forEach((offer) => {
+    const url = new URL(offer.url);
+    TRACKING_PARAMS.forEach((name) => url.searchParams.delete(name));
+    offer.url = url.href;
+  });
+});
+
 const builderCategories = ["CPU", "GPU", "Motherboard", "Memory", "Storage", "PSU", "Case"];
 
 function storedTheme() {
@@ -3519,12 +3530,20 @@ function productUrl(part) {
 // without editing the data file.
 function productImage(part) {
   const slug = slugify(part.name);
-  return (
-    window.resolvedImageMap?.[slug] ||
-    window.productImageMap?.[slug] ||
-    part.image ||
-    ""
-  );
+  return safeUrl(window.resolvedImageMap?.[slug]) || safeUrl(window.productImageMap?.[slug]) || safeUrl(part.image);
+}
+
+// Only plain https URLs reach the HTML templates. The URL parser
+// percent-encodes quotes and angle brackets in paths and queries; anything
+// that still contains markup characters is dropped.
+function safeUrl(value) {
+  try {
+    const url = new URL(String(value));
+    if (url.protocol !== "https:" || url.username || url.password) return "";
+    return /["'<>`\s]/.test(url.href) ? "" : url.href;
+  } catch {
+    return "";
+  }
 }
 
 function imageErrorHandler() {
@@ -3872,12 +3891,9 @@ function availableOptionsFor(definition, defs) {
   ].sort(optionSort);
 }
 
-function compareAt(part) {
-  const offer = bestOffer(part);
-  if (!offer) return null;
-  if (Number.isFinite(offer.was)) return { price: landedPriceUsd(part, offer, offer.was), currency: offerCurrency(offer) };
-  const price = offer.price;
-  return offerCurrency(offer) === "USD" && Number.isFinite(price) ? { price: landedPriceUsd(part, offer, Math.round(price * 1.12)), currency: "USD" } : null;
+// No documented price history exists, so no "previous price" may be shown.
+function compareAt() {
+  return null;
 }
 
 function compareAtUsd(part) {
@@ -3928,7 +3944,7 @@ function offerLinks(part, compact = false) {
 
 function lowestOfferBadge(part) {
   const offer = bestOffer(part);
-  return `<div class="lowest-price">Lowest landed price to Israel: <strong>${formatOfferPrice(part, offer)}</strong> at ${offer.seller}</div>`;
+  return `<div class="lowest-price">Estimate incl. shipping and VAT, not a final price: <strong>${formatOfferPrice(part, offer)}</strong> at ${offer.seller}</div>`;
 }
 
 function cheapestOfferLink(part) {
@@ -4070,7 +4086,7 @@ function renderCategories() {
       return `<a class="category-card" href="#catalog" data-filter-link="${category}">
         <h3>${category}</h3>
         <p>${categoryDescriptions[category]}</p>
-        <strong>${count} verified models</strong>
+        <strong>${count} models</strong>
       </a>`;
     })
     .join("");
@@ -4099,7 +4115,6 @@ function renderHeroDeals() {
       const was = compareAt(part);
       return { part, offer, was, savings: dealSavingsUsd(part) };
     })
-    .sort((a, b) => b.savings - a.savings)
     .slice(0, 6);
 
   market.innerHTML = candidates
@@ -4118,7 +4133,6 @@ function renderHeroDeals() {
 function renderDeals() {
   const deals = [...parts]
     .filter((part) => Number.isFinite(partPrice(part)))
-    .sort((a, b) => dealSavingsUsd(b) - dealSavingsUsd(a))
     .slice(0, 6);
   const grid = document.getElementById("dealGrid");
   grid.innerHTML = deals
@@ -4129,7 +4143,7 @@ function renderDeals() {
         <div class="deal-head">
           <a class="deal-image" href="${productUrl(part)}">${productThumb(part)}</a>
           <div>
-            <span class="deal-tag">Best verified: ${offer.seller}</span>
+            <span class="deal-tag">${offer.seller}</span>
             <h3><a href="${productUrl(part)}">${part.name}</a></h3>
           </div>
         </div>
@@ -4201,7 +4215,7 @@ function renderDynamicFilters() {
 
   panel.innerHTML = `<div class="filter-grid">
     <div class="filter-field price-filter">
-      <span>Landed price to Israel</span>
+      <span>Estimated price to Israel</span>
       <div class="price-inputs">
         <input id="minPriceFilter" type="number" inputmode="numeric" min="${min}" max="${max}" placeholder="${formatMoney(min)}" value="${catalogState.filters.minPrice || ""}" aria-label="Minimum price" />
         <input id="maxPriceFilter" type="number" inputmode="numeric" min="${min}" max="${max}" placeholder="${formatMoney(max)}" value="${catalogState.filters.maxPrice || ""}" aria-label="Maximum price" />
@@ -4288,7 +4302,7 @@ function renderProducts({ append = false } = {}) {
           <div class="product-head-copy">
             <div class="product-top">
               <span class="category-pill">${part.category}</span>
-              <span class="discount">Verified ${verifiedAt}</span>
+              <span class="discount">Price noted ${priceReviewDate}</span>
             </div>
             <h3><a href="${productUrl(part)}">${part.name}</a></h3>
           </div>
@@ -4512,17 +4526,17 @@ function updateBuilder() {
   const compatibility = document.getElementById("compatibility");
   const notes = [];
 
-  if (cpu && board && cpu.socket !== board.socket) {
+  if (cpu?.socket && board?.socket && cpu.socket !== board.socket) {
     notes.push(`CPU socket ${cpu.socket} does not match motherboard socket ${board.socket}.`);
   }
 
-  if (board && memory && board.memory !== memory.memory) {
+  if (board?.memory && memory?.memory && board.memory !== memory.memory) {
     notes.push(`Motherboard memory ${board.memory} does not match selected ${memory.memory} kit.`);
   }
 
-  if (!notes.length && selected.length >= 3) {
-    compatibility.className = "compatibility ok";
-    compatibility.textContent = "Looks compatible on socket and memory generation. Check case clearance and PSU headroom before buying.";
+  if (!notes.length && cpu && board && memory && board.socket && board.memory) {
+    compatibility.className = "compatibility";
+    compatibility.textContent = "No socket or memory conflict found in the available data. This is not a full compatibility check: confirm BIOS support, case clearance and power supply before buying.";
   } else if (notes.length) {
     compatibility.className = "compatibility warn";
     compatibility.textContent = notes.join(" ");
@@ -4558,7 +4572,7 @@ function renderProductDetail() {
           ${wasMarkup(was)}
         </div>
         ${lowestOfferBadge(selected)}
-        <div class="specs">${[selected.socket, selected.memory, selected.power ? `${selected.power}W draw` : "", `Verified ${verifiedAt}`].filter(Boolean).join(" | ")}</div>
+        <div class="specs">${[selected.socket, selected.memory, selected.power ? `${selected.power}W draw` : "", `Price noted ${priceReviewDate}`].filter(Boolean).join(" | ")}</div>
         <section class="product-overview">
           <p class="eyebrow">General information</p>
           <p>${selected.overview}</p>
@@ -4647,68 +4661,5 @@ if (document.getElementById("productDetail")) {
   applyMotion(document);
 }
 
-// Merge nightly price snapshot (prices.json) and re-render anything
-// that displays a price. Silent on failure so a missing or malformed
-// file never blocks the rest of the UI.
-(async function applyNightlyPrices() {
-  try {
-    const res = await fetch("prices.json", { cache: "no-store" });
-    if (!res.ok) return;
-    const payload = await res.json();
-    const map = payload && payload.prices;
-    if (!map || typeof map !== "object") return;
-
-    let touched = 0;
-    parts.forEach((part) => {
-      if (!Array.isArray(part.offers)) return;
-      part.offers.forEach((offer) => {
-        const key = `${part.name}|${offer.seller}`;
-        const entry = map[key];
-        if (!entry || typeof entry.price !== "number") return;
-        if (offer.price !== entry.price) {
-          offer.price = entry.price;
-          touched++;
-        }
-      });
-    });
-
-    if (!touched) return;
-
-    if (document.getElementById("productDetail")) {
-      renderProductDetail();
-    } else {
-      if (typeof renderHeroDeals === "function") renderHeroDeals();
-      if (typeof renderDeals === "function") renderDeals();
-      if (typeof renderProducts === "function") renderProducts({ append: true });
-      if (typeof updateBuilder === "function") updateBuilder();
-    }
-  } catch {
-    // ignore
-  }
-})();
-
-// Merge CI-resolved product image overrides (images.json) and re-render
-// any view that shows product art. Silent on failure.
-(async function applyResolvedImages() {
-  try {
-    const res = await fetch("images.json", { cache: "no-store" });
-    if (!res.ok) return;
-    const payload = await res.json();
-    const map = payload && payload.images;
-    if (!map || typeof map !== "object") return;
-
-    window.resolvedImageMap = Object.assign(window.resolvedImageMap || {}, map);
-
-    if (document.getElementById("productDetail")) {
-      renderProductDetail();
-    } else {
-      if (typeof renderHeroDeals === "function") renderHeroDeals();
-      if (typeof renderDeals === "function") renderDeals();
-      if (typeof renderProducts === "function") renderProducts({ append: true });
-      if (typeof renderBuilder === "function") renderBuilder();
-      if (typeof updateBuilder === "function") updateBuilder();
-    }
-  } catch {
-    // ignore
-  }
-})();
+// prices.json and images.json are no longer merged at page load: the feeds
+// were not validated and matched no displayed offer.

@@ -1,8 +1,7 @@
 name: Resolve Images
 
+# Schedule paused: output was published without validation or review.
 on:
-  schedule:
-    - cron: "42 5 * * 1"
   workflow_dispatch:
 
 permissions:

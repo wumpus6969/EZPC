@@ -6,7 +6,7 @@
     <title>EZPC Parts Market</title>
     <meta
       name="description"
-      content="A modern PC parts storefront with exact-model components, sale picks, seller links, and a simple PC builder."
+      content="A modern PC parts storefront with exact-model components, seller links, and a simple PC builder."
     />
     <script>
       (() => {
@@ -26,7 +26,7 @@
       </a>
       <nav class="nav" aria-label="Main navigation">
         <a href="#categories">Categories</a>
-        <a href="#deals">Deals</a>
+        <a href="#deals">Featured</a>
         <a href="#builder">Builder</a>
         <a href="#catalog">Parts</a>
       </nav>
@@ -45,11 +45,11 @@
         <img class="hero-image" src="assets/pc-parts-hero.png" alt="PC parts arranged on a modern workbench" />
         <div class="hero-overlay">
           <div class="hero-copy-block">
-            <p class="eyebrow">Verified PC parts market</p>
-            <h1 id="hero-title">Build from real parts, real prices, real product pages.</h1>
+            <p class="eyebrow">PC parts catalog</p>
+            <h1 id="hero-title">Plan your PC build, part by part.</h1>
             <p class="hero-copy">
-              Shop exact CPUs, GPUs, boards, memory, storage, PSUs, and cases with product images, lowest verified
-              prices, and direct retailer links.
+              Shop exact CPUs, GPUs, boards, memory, storage, PSUs, and cases with direct retailer links. Prices are
+              estimates noted in June 2026; the retailer sets the actual price.
             </p>
             <div class="hero-actions">
               <a class="button primary" href="#builder">Start a Build</a>
@@ -57,8 +57,8 @@
             </div>
           </div>
           <div class="hero-market-block">
-            <h2 class="hero-market-title">Deals of the Day</h2>
-            <div class="hero-market" id="heroMarket" aria-label="Deals of the day"></div>
+            <h2 class="hero-market-title">Featured parts</h2>
+            <div class="hero-market" id="heroMarket" aria-label="Featured parts"></div>
           </div>
         </div>
       </section>
@@ -73,8 +73,8 @@
 
       <section class="section deals-section" id="deals">
         <div class="section-heading">
-          <p class="eyebrow">Sale shelf</p>
-          <h2>Strong value picks today</h2>
+          <p class="eyebrow">Selection</p>
+          <h2>Featured parts</h2>
         </div>
         <div class="deal-grid" id="dealGrid"></div>
       </section>
@@ -134,7 +134,7 @@
 
     <footer class="footer">
       <span>EZPC Parts Market</span>
-      <span>Seller and source buttons open direct product pages, with live prices shown where available.</span>
+      <span>Seller and source buttons open retailer product pages. EZPC does not sell products; confirm price and availability with the retailer.</span>
     </footer>
 
     <script src="product-images.js"></script>
