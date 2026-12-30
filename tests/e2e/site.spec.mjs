@@ -120,7 +120,7 @@ test("a build with the keyboard: choose, conflict, replace, own, refresh, share,
     await page.keyboard.type(name);
     await page.locator(".pick").first().focus();
     await page.keyboard.press("Enter");
-    await expect(page.locator("dialog")).toBeHidden();
+    await expect(page.locator(".picker")).toBeHidden();
     await expect(page.locator(`#change-${slot}`)).toBeFocused();
   };
   await pick("cpu", "9800x3d");
@@ -333,7 +333,7 @@ const drawer = async (page) => {
   expect(spot.y + spot.height).toBeLessThan(120);
   await page.mouse.click(spot.x + spot.width / 2, spot.y + spot.height / 2);
   await expect(page.locator(".menu-close")).toBeFocused();
-  await page.waitForTimeout(300); // the slide-in
+  await page.locator("#menu").evaluate((menu) => Promise.all(menu.getAnimations().map((animation) => animation.finished))); // the slide-in
   const seen = await page.evaluate(() => {
     const { left, right, top, bottom } = document.querySelector("#menu").getBoundingClientRect();
     const close = document.querySelector(".menu-close").getBoundingClientRect();
