@@ -69,6 +69,7 @@ jobs:
     permissions:
       contents: write
       issues: write
+      pages: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -80,6 +81,8 @@ jobs:
           path: ${{ runner.temp }}/update
       - name: Publish
         if: needs.scan.result == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           # Only data files are taken over. The pages are built here, from the reviewed code.
           (cd "$RUNNER_TEMP/update/data" && find . -type f -name '*.json' -print0 | xargs -0 cp --parents -t "$GITHUB_WORKSPACE/data")
@@ -88,7 +91,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- data en '*.html' sitemap.xml
-          git diff --cached --quiet || { git commit -q -m "Update prices"; git push; }
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Update prices"
+          git push
+          # GitHub Pages does not build by itself after a push made with the workflow token, so the build is asked for.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
       - name: Report
         if: failure() || needs.scan.result != 'success' || needs.scan.outputs.code != '0'
         env:
