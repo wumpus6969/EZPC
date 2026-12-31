@@ -31,10 +31,13 @@ function join(text) {
 const vocabulary = new Map([...Object.entries(HEBREW), ...Object.entries(ALIASES)].map(([word, value]) => [normalize(word), value]));
 
 // Two-word terms where a single word would mean something else.
-const PHRASES = [[/כרטיס(י)? מסכ(ימ)?|כרטיס גרפי/g, "gpu"], [/לוח(ות)? אמ/g, "motherboard"], [/ספק(י)? כוח/g, "psu"], [/מחשב(ימ)? נייד(ימ)?/g, "laptop"], [/טלפונ(ימ)? נייד(ימ)?/g, "phone"]];
+const PHRASES = [[/כרטיס(י)? מסכ(ימ)?|כרטיס גרפי/g, "gpu"], [/לוח(ות)? אמ/g, "motherboard"], [/ספק(י)? כוח/g, "psu"], [/מחשב(ימ)? נייד(ימ)?/g, "laptop"], [/טלפונ(ימ)? נייד(ימ)?/g, "phone"],
+  [/\bpower suppl(y|ies)( units?)?\b/g, "psu"], [/\b(graphics?|video) cards?\b/g, "gpu"], [/\b(cpu|processor) coolers?\b/g, "cooler"], [/\b(pc|computer) cases?\b/g, "case"], [/\bmother ?boards?\b/g, "motherboard"], [/\bmonitors\b/g, "monitor"], [/\blaptops\b/g, "laptop"]];
+// A size or a rating with its unit written out. Names say 750W and 27", and the inch sign leaves the text.
+const UNITS = [[/(\d) ?(?:watts?|ו?ואט)(?![\p{L}\p{N}])/gu, "$1w"], [/(\d) ?(?:hertz|הרצ)(?![\p{L}\p{N}])/gu, "$1hz"], [/(\d) ?(?:inch(?:es)?|אינצ(?:ימ)?)(?![\p{L}\p{N}])/gu, "$1"]];
 
 export function tokenize(query) {
-  const text = PHRASES.reduce((value, [pattern, word]) => value.replace(pattern, word), normalize(query));
+  const text = [...PHRASES, ...UNITS].reduce((value, [pattern, word]) => value.replace(pattern, word), normalize(query));
   return join(join(text)).split(" ").filter(Boolean).flatMap((word) => {
     // One Hebrew prefix letter (ה, ל, ב, ו, מ) is common in free text.
     const value = vocabulary.get(word) ?? (/^[הלבומ]/.test(word) ? vocabulary.get(word.slice(1)) : undefined);

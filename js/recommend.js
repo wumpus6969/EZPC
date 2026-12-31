@@ -42,8 +42,9 @@ const bareName = (cpu) => cpu.modelName.replace(/^(AMD|Intel) /, "");
 function makeContext(products, priceOf) {
   const bySlot = Map.groupBy(products.filter((product) => product.lifecycle !== "discontinued" && priceOf(product) !== null), (product) => product.category);
   const supply = new Map();
-  for (const gpu of products) if (gpu.category === "gpu") supply.set(specValue(gpu, "chip"), Math.max(supply.get(specValue(gpu, "chip")) ?? 0, specValue(gpu, "recommendedPsuW") ?? 0));
-  return { of: (slot) => bySlot.get(slot) ?? [], supply, priceOf };
+  const length = new Map();
+  for (const gpu of products) if (gpu.category === "gpu") for (const [map, key] of [[supply, "recommendedPsuW"], [length, "lengthMm"]]) map.set(specValue(gpu, "chip"), Math.max(map.get(specValue(gpu, "chip")) ?? 0, specValue(gpu, key) ?? 0));
+  return { of: (slot) => bySlot.get(slot) ?? [], supply, length, priceOf };
 }
 
 // The cheapest option once open questions are counted. A conflict is never accepted.
@@ -75,7 +76,10 @@ function assemble(context, target, owned, preferences) {
     if (!pick("motherboard", of("motherboard").filter(has("socket", "memoryType")).filter((board) => (small ? ["Micro-ATX", "Mini-ITX"].includes(specValue(board, "formFactor")) : true)))) return null;
     if (!pick("memory", of("memory").filter((memory) => specValue(memory, "capacityGb") === target.memory && specValue(memory, "memoryType") === specValue(parts.motherboard, "memoryType")))) return null;
     if (!pick("storage", of("storage").filter((drive) => specValue(drive, "placement") === "M.2" && specValue(drive, "interface") === "NVMe" && specValue(drive, "capacityGb") >= target.storage * 0.9))) return null;
-    if (!pick("case", of("case").filter(has("motherboardFormFactors")).filter((chassis) => !parts.gpu || specValue(chassis, "maxGpuLengthMm") !== undefined))) return null;
+    // The length of this card may be unknown. Then a case with room for the longest card of the same chip comes first. The fit stays unverified.
+    const cases = of("case").filter(has("motherboardFormFactors")).filter((chassis) => !parts.gpu || specValue(chassis, "maxGpuLengthMm") !== undefined);
+    const longest = parts.gpu && specValue(parts.gpu, "lengthMm") === undefined ? context.length.get(specValue(parts.gpu, "chip")) ?? 0 : 0;
+    if (!pick("case", cases.filter((chassis) => !longest || specValue(chassis, "maxGpuLengthMm") >= longest)) && !pick("case", cases)) return null;
     if (!pick("cooler", of("cooler").filter(has("sockets", "type")))) return null;
     const load = (specValue(cpu, "maxPowerW") ?? specValue(cpu, "basePowerW") ?? 100) + (specValue(parts.gpu, "chipPowerW") ?? 0);
     const wanted = parts.gpu ? Math.max(specValue(parts.gpu, "recommendedPsuW") ?? context.supply.get(specValue(parts.gpu, "chip")) ?? 0, target.gpu === null ? 0 : context.supply.get(specValue(parts.gpu, "chip")) ? 0 : PSU_FLOOR[target.gpu], load * 1.3) : Math.max(450, load * 1.3);
@@ -145,8 +149,11 @@ const PICKS = 6;
 // Without a stated priority: the most the budget buys, or the middle of the range when there is no budget.
 const byPrice = (budget, priceOf) => (budget ? (a, b) => priceOf(b) - priceOf(a) : (a, b) => priceOf(a) - priceOf(b));
 
-function finish(rows, keys, request) {
-  return { ok: rows.length > 0, picks: rows.map((product) => ({ product, reasons: keys.filter((key) => product.specs[key]).slice(0, 3) })), budget: request.budget ? "within" : "none" };
+// all: what suits, in order. suitable: how many that is, and the cheapest of them, because the picks are only the first few.
+function finish(all, keys, request, priceOf) {
+  const rows = distinctModels(all).slice(0, PICKS);
+  const suitable = { count: all.length, cheapest: all.reduce((low, product) => (!low || priceOf(product) < priceOf(low) ? product : low), null) };
+  return { suitable, ok: rows.length > 0, picks: rows.map((product) => ({ product, reasons: keys.filter((key) => product.specs[key]).slice(0, 3) })), budget: request.budget ? "within" : "none" };
 }
 
 // Battery figures from different makers are measured differently, so iPhone and Android are never ranked together by battery.
@@ -156,7 +163,7 @@ export function recommendPhones(request, { products, priceOf = () => null }) {
   const rank = PHONE_ORDER[request.priority];
   const known = rank ? pool.filter((phone) => REASONS[request.priority].some((key) => phone.specs[key])) : pool;
   const order = byPrice(request.budget, priceOf);
-  return finish(distinctModels([...known].sort((a, b) => (rank ? rank(b) - rank(a) : 0) || order(a, b))).slice(0, PICKS), REASONS[request.priority] ?? ["sizeIn", "ramGb", "batteryMah", "sim"], request);
+  return finish([...known].sort((a, b) => (rank ? rank(b) - rank(a) : 0) || order(a, b)), REASONS[request.priority] ?? ["sizeIn", "ramGb", "batteryMah", "sim"], request, priceOf);
 }
 
 export function recommendLaptops(request, { products, priceOf = () => null }) {
@@ -164,14 +171,14 @@ export function recommendLaptops(request, { products, priceOf = () => null }) {
   const gpuOf = (laptop) => specValue(laptop, "gpuOptions") ?? (specValue(laptop, "graphics") === "integrated" ? undefined : specValue(laptop, "graphics"));
   // At least 16 GB of memory, where the memory is known. A machine whose memory we do not know is not suggested.
   const pool = products.filter((laptop) => laptop.category === "laptop" && priceOf(laptop) !== null && (!request.os || specValue(laptop, "os") === request.os) && (specValue(laptop, "ramGb") ?? 0) >= 16 && (!wantsGpu || gpuOf(laptop) || (request.use === "content" && specValue(laptop, "os") === "macOS")) && (!request.budget || priceOf(laptop) <= request.budget));
-  return finish(distinctModels([...pool].sort(byPrice(request.budget, priceOf))).slice(0, PICKS), wantsGpu ? ["gpuOptions", "graphics", "cpu", "ramGb"] : ["cpu", "ramGb", "storageGb", "weightKg"], request);
+  return finish([...pool].sort(byPrice(request.budget, priceOf)), wantsGpu ? ["gpuOptions", "graphics", "cpu", "ramGb"] : ["cpu", "ramGb", "storageGb", "weightKg"], request, priceOf);
 }
 
 const TABLET_REASONS = { small: ["sizeIn", "weightG"], large: ["sizeIn", "resolution"] };
 export function recommendTablets(request, { products, priceOf = () => null }) {
   const pool = products.filter((tablet) => tablet.category === "tablet" && priceOf(tablet) !== null && (!request.os || specValue(tablet, "os") === request.os) && specValue(tablet, "sizeIn") !== undefined && specValue(tablet, "storageGb") !== undefined && (!request.budget || priceOf(tablet) <= request.budget));
   const side = { small: 1, large: -1 }[request.priority] ?? 0;
-  return finish(distinctModels([...pool].sort((a, b) => side * (specValue(a, "sizeIn") - specValue(b, "sizeIn")) || byPrice(request.budget, priceOf)(a, b))).slice(0, PICKS), TABLET_REASONS[request.priority] ?? ["sizeIn", "storageGb", "ramGb"], request);
+  return finish([...pool].sort((a, b) => side * (specValue(a, "sizeIn") - specValue(b, "sizeIn")) || byPrice(request.budget, priceOf)(a, b)), TABLET_REASONS[request.priority] ?? ["sizeIn", "storageGb", "ramGb"], request, priceOf);
 }
 
 const LINES = { "1080p": 1080, "1440p": 1440, "4k": 2160 };
@@ -193,7 +200,7 @@ export function recommendMonitors(request, { products, priceOf = () => null }) {
   });
   // A sharper screen first when there is a budget, then a faster one for games. Without a budget, the cheapest that fits.
   const value = (monitor) => (request.budget ? facts(monitor).lines * 1000 + (request.use === "gaming" ? facts(monitor).hz : 0) : 0);
-  return finish(distinctModels([...pool].sort((a, b) => value(b) - value(a) || priceOf(a) - priceOf(b))).slice(0, PICKS), request.use === "gaming" ? ["resolution", "refreshHz", "sizeIn"] : ["sizeIn", "resolution", "panel"], request);
+  return finish([...pool].sort((a, b) => value(b) - value(a) || priceOf(a) - priceOf(b)), request.use === "gaming" ? ["resolution", "refreshHz", "sizeIn"] : ["sizeIn", "resolution", "panel"], request, priceOf);
 }
 
 // platform: { socket, memoryType, psuW, maxGpuLengthMm, connectors } as the visitor describes the computer they have.

@@ -9,7 +9,7 @@ import { GUIDES as GUIDES_HE } from "../content/guides.mjs";
 import { GUIDES as GUIDES_EN } from "../content/guides.en.mjs";
 import { bestOffer, rankOffers } from "../js/pricing.js";
 import { recommendBuild, recommendLaptops, recommendMonitors, recommendPhones, recommendTablets, upgradeOptions } from "../js/recommend.js";
-import { indexEntries, search } from "../js/search.js";
+import { indexEntries, search, tokenize } from "../js/search.js";
 import { isVerified, specValue } from "../js/store-core.js";
 import { RESOLUTIONS, USES } from "../js/understand.js";
 import { AssistantError } from "./assistant.mjs";
@@ -25,11 +25,11 @@ const ids = { type: "array", items: { type: "string" }, maxItems: 10 };
 const FACTS = Object.entries(CATEGORIES).map(([name, { key, filters }]) => `${name}: ${[...new Set([...filters.map((filter) => filter.key), ...key])].join(", ")}`).join("; ");
 const PAGES = { builder: "/builder/", compare: "/compare/", recommend: "/recommend/", upgrade: "/upgrade/", guides: "/guides/", saved: "/saved/", components: "/components/", methodology: "/methodology/", contact: "/contact/", ...Object.fromEntries(Object.entries(CATEGORIES).filter(([, { path }]) => path).map(([name, { path }]) => [name, path])) };
 export const TOOLS = [
-  { name: "search_products", description: `Finds products that a shop offers right now, cheapest first. Use it before naming any product that is not already in the conversation. facts narrows the list by specifications, by category: ${FACTS}. Give min or max for a number (sizes in inches or mm, storage and memory in GB) and is for a word such as DDR5, AM5, 2560x1440, iOS or wireless. A product whose fact is not known is left out.`, input_schema: object({ query: { type: "string", description: "Model, brand or part number, in English. May be empty when a category is given." }, category: { type: "string", enum: Object.keys(CATEGORIES) }, min_price: { type: "number", description: "Lowest price in shekels" }, max_price: { type: "number", description: "Highest price in shekels" }, facts: { type: "array", maxItems: 5, items: object({ key: { type: "string" }, min: { type: "number" }, max: { type: "number" }, is: { type: "string" } }, ["key"]) }, order: { type: "string", enum: ["cheapest", "dearest", "most_shops"] }, include_unavailable: { type: "boolean", description: "Also models that no shop offers now, such as a part the visitor already owns" } }, ["query"]) },
+  { name: "search_products", description: `Finds products that a shop offers right now, cheapest first. count is how many match in all, and only the first ${RESULTS} are listed. Put the kind of product in category and sizes, ratings and types in facts, and keep query for a brand, model or part number. Use it before naming any product that is not already in the conversation. facts narrows the list by specifications, by category: ${FACTS}. Give min or max for a number (sizes in inches or mm, storage and memory in GB) and is for a word such as DDR5, AM5, 2560x1440, iOS or wireless. A product whose fact is not known is left out and counted in fact_not_known. Words in not_matched stand in no product and were not used. When count_without_describing_words is there, a word such as gaming in the query hid products: search again without it.`, input_schema: object({ query: { type: "string", description: "Brand, model or part number only, in English. Leave it empty for a general question such as a 750W power supply or a 27 inch monitor." }, category: { type: "string", enum: Object.keys(CATEGORIES) }, min_price: { type: "number", description: "Lowest price in shekels" }, max_price: { type: "number", description: "Highest price in shekels" }, facts: { type: "array", maxItems: 5, items: object({ key: { type: "string" }, min: { type: "number" }, max: { type: "number" }, is: { type: "string" } }, ["key"]) }, order: { type: "string", enum: ["cheapest", "dearest", "most_shops"] }, include_unavailable: { type: "boolean", description: "Also models that no shop offers now, such as a part the visitor already owns" } }, ["query"]) },
   { name: "product_details", description: "Specifications, current price, store and warranty of products by id. Facts marked maker come from the manufacturer; the others were stated by a store.", input_schema: object({ ids }, ["ids"]) },
   { name: "product_offers", description: "Every shop that offers one product now, cheapest first, with price, delivery, warranty and condition. Use it for where to buy something and whether a price is good. The page shows the same list next to your answer.", input_schema: object({ id: { type: "string" } }, ["id"]) },
   { name: "compare_products", description: "Two to four products of the same category side by side: prices and the facts that differ. The page shows the table next to your answer, so do not repeat all of it.", input_schema: object({ ids: { ...ids, maxItems: 4 } }, ["ids"]) },
-  { name: "recommend_devices", description: "Up to six laptops, phones, tablets or monitors that suit a use and a budget in shekels, chosen by the site's own rules from published specifications and current prices.", input_schema: object({ type: { type: "string", enum: ["laptop", "phone", "tablet", "monitor"] }, budget: { type: "number" }, use: { type: "string", enum: USES }, os: { type: "string", enum: ["iOS", "Android", "Windows 11", "macOS", "iPadOS"] }, priority: { type: "string", enum: ["camera", "battery", "small", "large"] }, resolution: { type: "string", enum: RESOLUTIONS } }, ["type"]) },
+  { name: "recommend_devices", description: "Up to six laptops, phones, tablets or monitors that suit a use and a budget in shekels, chosen by the site's own rules from published specifications and current prices. With a budget they are the strongest or dearest that fit it, not the cheapest: suitable_count says how many suit and cheapest_suitable is the cheapest of them.", input_schema: object({ type: { type: "string", enum: ["laptop", "phone", "tablet", "monitor"] }, budget: { type: "number" }, use: { type: "string", enum: USES }, os: { type: "string", enum: ["iOS", "Android", "Windows 11", "macOS", "iPadOS"] }, priority: { type: "string", enum: ["camera", "battery", "small", "large"] }, resolution: { type: "string", enum: RESOLUTIONS } }, ["type"]) },
   { name: "check_build", description: "Checks whether PC parts fit together, by product ids, and adds up their current prices. A result of missing or unverified means it is not known, never that it fits. Use it for every compatibility question and after every change to a build.", input_schema: object({ ids }, ["ids"]) },
   { name: "suggest_build", description: "A full PC build from current offers for a use and a budget in shekels.", input_schema: object({ use: { type: "string", enum: USES }, resolution: { type: "string", enum: RESOLUTIONS }, budget: { type: "number" } }, ["use", "budget"]) },
   { name: "upgrade_options", description: "Processors for the socket of an existing motherboard, or graphics cards that suit an existing power supply and case. To_check lists what is still unknown for a card.", input_schema: object({ part: { type: "string", enum: ["cpu", "gpu"] }, socket: { type: "string", enum: ["AM4", "AM5", "LGA1200", "LGA1700", "LGA1851"] }, psu_w: { type: "number", description: "Rating of the power supply in watts" }, max_length_mm: { type: "number", description: "Space for a card in the case" }, max_price: { type: "number" } }, ["part"]) },
@@ -41,7 +41,9 @@ export const SYSTEM = `You are the shopping assistant of EZPC, an Israeli site t
 Answer in the language named in the message, in plain words, in at most 130 words. Start with the answer and give the reason in a sentence. Explain a technical term in a few words when you must use it. No headings, tables or Markdown: the page itself shows product cards, tables, offers and the parts of a build next to your answer.
 Ask a question back only when the answer would change what you recommend and nothing sensible can be assumed; then ask one short question. Otherwise assume the usual case, say what you assumed, and answer.
 
-Products, prices, shops, specifications and compatibility come only from the tools. When the tools do not hold the answer, say that EZPC does not have that information. Do not fill the gap from memory. General explanations, such as what a refresh rate is or how DDR4 differs from DDR5, do not need a tool and should not contain numbers that you are not sure of.
+Products, prices, shops, specifications and compatibility come only from the tools. When the tools do not hold the answer, say that EZPC does not have that information. Do not fill the gap from memory. Before you say that EZPC has no product of a kind, search again with only the category and facts. When a search has not_matched words, say that nothing with that name was found and do not present the results as if they had it.
+Call a product the cheapest only when a tool says so: it is first in a search ordered by price, or it is cheapest_suitable. Take the number of matching products from count or suitable_count, never from the length of a list.
+General explanations, such as what a refresh rate is or how DDR4 differs from DDR5, do not need a tool and should not contain numbers that you are not sure of.
 Write prices exactly as the tools return them, with the sign ₪. Do not round them and do not estimate a price. A price is the item before delivery at one store when it was last checked; it is the lowest among the shops that EZPC checks, not in the market.
 For where to buy, call product_offers. For which of two products, call compare_products. Say plainly when the dearer one is not worth it for the use that was described, and when the facts are too few to decide.
 Say that parts fit only when check_build says compatible. When it says not-verified, say what still has to be confirmed.
@@ -117,6 +119,29 @@ const clean = (body) => {
 
 const DEVICES = { laptop: recommendLaptops, phone: recommendPhones, tablet: recommendTablets, monitor: recommendMonitors };
 
+// Inside a category, a word without a digit that stands in no product there ("recommended", "study") is left out and
+// reported, so that it cannot hide every product. A word with a digit is a model or a size and always has to match.
+// A word that only describes, such as "gaming", stands in some names: then the count without it is reported too.
+const DESCRIBES = new Set(["gaming", "gamer", "office", "home", "student", "cheap", "cheapest", "best", "good", "budget", "new", "kit", "quiet", "light", "fast"]);
+function lookUp(all, text, category) {
+  if (!text.trim()) return { matches: all, notes: {} };
+  let words = tokenize(text);
+  let pool = all;
+  let matches = search(pool, text);
+  const unmatched = [];
+  // "case" may be a case for a phone, so it does not decide the category.
+  const kind = category ?? words.find((word) => word !== "case" && Object.hasOwn(CATEGORIES, word));
+  if (!matches.length && kind) {
+    pool = all.filter((entry) => entry.category === kind);
+    unmatched.push(...words.filter((word) => !/\d/.test(word) && !search(pool, word).length));
+    words = words.filter((word) => !unmatched.includes(word));
+    if (unmatched.length) matches = words.length ? search(pool, words.join(" ")) : pool;
+  }
+  const rest = words.filter((word) => !DESCRIBES.has(word));
+  const wider = rest.length < words.length ? (rest.length ? search(pool, rest.join(" ")) : pool) : matches;
+  return { matches, wider, notes: unmatched.length ? { not_matched: unmatched } : {} };
+}
+
 // catalogue: the result of readStore(), read again by the caller after each data update.
 export function createTools(catalogue) {
   const { products, rules } = catalogue;
@@ -125,7 +150,9 @@ export function createTools(catalogue) {
   const priceOf = (product) => prices.get(product.id)?.price ?? null;
   const selling = products.filter((product) => priceOf(product) !== null);
   const indexed = (list) => indexEntries({ items: list.map((product) => [product.id, product.category, product.name, product.manufacturer, product.mpn ?? "", 1]) });
-  const entries = indexed(selling);
+  // The tool also finds a size, rating or type that stands in the facts and not in the name, such as 27" or 750W.
+  const withFacts = (list) => indexed(list).map((entry) => { const product = byId.get(entry.id); return { ...entry, text: `${entry.text} ${CATEGORIES[product.category].key.filter((key) => product.specs[key] && !/Mm$/.test(key)).map((key) => formatSpec(key, product.specs[key].value)).join(" ")}` }; });
+  const entries = withFacts(selling);
   let every = null; // Only an upgrade question needs the models that nobody sells.
   const shopsOf = (product) => prices.get(product.id)?.retailers ?? 0;
   const current = (product) => rankOffers(product.offers, rules).filter(({ offer, itemIls }) => offer.price.state === "fresh" && offer.price.availability !== "out-of-stock" && itemIls !== null && offer.record.shipsToIsrael !== false);
@@ -137,17 +164,24 @@ export function createTools(catalogue) {
       const words = String(query).slice(0, 80);
       if (!words.trim() && !category) return { error: "a query or a category is needed" };
       const wanted = (Array.isArray(facts) ? facts : []).slice(0, 5).filter((fact) => typeof fact?.key === "string");
+      const allowed = category ? new Set([...CATEGORIES[category].filters.map(({ key }) => key), ...CATEGORIES[category].key]) : null;
+      const unknown = wanted.find(({ key }) => (allowed ? !allowed.has(key) : !products.some((product) => Object.hasOwn(product.specs, key))));
+      if (unknown) return { error: `unknown fact ${unknown.key.slice(0, 40)}. ${allowed ? `Facts of ${category}: ${[...allowed].join(", ")}` : "Give a category and one of its facts"}` };
       const plain = (value) => String(value).toLowerCase().replace(/[×\s-]/g, (sign) => (sign === "×" ? "x" : ""));
       const meets = (product) => wanted.every(({ key, min, max, is }) => {
         const values = [specValue(product, key) ?? []].flat();
         return values.some((value) => (min === undefined || Number(value) >= min) && (max === undefined || Number(value) <= max) && (is === undefined || plain(value) === plain(is) || plain(formatSpec(key, value)) === plain(is)));
       });
-      if (all) every ??= indexed(products);
-      const matches = words.trim() ? search(all ? every : entries, words).map((entry) => byId.get(entry.id)) : selling;
+      if (all) every ??= withFacts(products);
+      const pool = (all ? every : entries).filter((entry) => !category || entry.category === category);
+      const { matches, wider = matches, notes } = lookUp(pool, words, category);
       const fits = (product) => { const price = priceOf(product); return price === null ? all && !(limit > 0) : !(limit > 0 && price > limit) && !(from > 0 && price < from); };
       const sort = { dearest: (a, b) => priceOf(b) - priceOf(a), most_shops: (a, b) => shopsOf(b) - shopsOf(a) || priceOf(a) - priceOf(b) }[order] ?? ((a, b) => (priceOf(a) ?? Infinity) - (priceOf(b) ?? Infinity) || 0);
-      const list = matches.filter((product) => (!category || product.category === category) && fits(product) && meets(product)).sort(sort);
-      return { count: list.length, products: list.slice(0, RESULTS).map((product) => ({ ...row(product), shops: shopsOf(product) })) };
+      const priced = matches.map((entry) => byId.get(entry.id)).filter(fits);
+      const list = priced.filter(meets).sort(sort);
+      const more = wider.length > matches.length ? wider.map((entry) => byId.get(entry.id)).filter((product) => fits(product) && meets(product)).length : 0;
+      const open = wanted.length ? priced.filter((product) => wanted.some(({ key }) => specValue(product, key) === undefined)).length : 0;
+      return { count: list.length, ...notes, ...(more > list.length ? { count_without_describing_words: more } : {}), ...(open ? { fact_not_known: open } : {}), products: list.slice(0, RESULTS).map((product) => ({ ...row(product), shops: shopsOf(product) })) };
     },
     product_details({ ids: list }) {
       return { products: found(list).map((product) => ({ ...row(product), warranty: prices.get(product.id)?.offer.record?.warranty ?? "not stated", facts: Object.fromEntries(Object.entries(product.specs).map(([key, spec]) => [key, { value: String(formatSpec(key, spec.value)), from: isVerified(spec) ? "maker" : "store" }])) })) };
@@ -171,7 +205,7 @@ export function createTools(catalogue) {
       if (!engine) return { error: "unknown type" };
       const answer = engine({ budget: budget > 0 ? budget : null, use: USES.includes(use) ? use : null, os: os ?? null, priority: priority ?? null, resolution: resolution ?? null }, { products: selling, priceOf });
       if (!answer.ok) return { error: answer.reason === "os" ? "battery life cannot be compared between iPhone and Android: ask which one" : "nothing on sale suits these conditions" };
-      return { products: answer.picks.map(({ product }) => ({ ...row(product), shops: shopsOf(product) })) };
+      return { suitable_count: answer.suitable.count, cheapest_suitable: row(answer.suitable.cheapest), products: answer.picks.map(({ product }) => ({ ...row(product), shops: shopsOf(product) })) };
     },
     upgrade_options({ part, socket, psu_w: psuW, max_length_mm: length, max_price: limit }) {
       const pool = selling.filter((product) => !(limit > 0) || priceOf(product) <= limit);

@@ -44,7 +44,7 @@ export function understand(input) {
 
   if (has(plain, /4k|2160/)) request.resolution = "4k";
   else if (has(plain, /1440|2k|qhd/)) request.resolution = "1440p";
-  else if (has(plain, /1080|full ?hd|fhd/)) request.resolution = "1080p";
+  else if (has(plain, /1080|full ?hd|fhd|פול ?אייצ ?די/)) request.resolution = "1080p";
 
   if (["phone", "laptop", "tablet"].includes(request.type)) {
     if (has(plain, /מצלמ|צילומ|camera|photo/)) request.priority = "camera";

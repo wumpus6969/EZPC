@@ -169,3 +169,23 @@ test("a monitor and a tablet are understood; a graphics card is not a monitor", 
   assert.equal(understand("I need a tablet under 1000").type, "tablet");
   assert.notEqual(understand("מחשב גיימינג עם כרטיס מסך חזק").type, "monitor");
 });
+
+test("a card whose length is unknown gets a case with room for the longest card of its chip, and stays unverified", () => {
+  // The longest card of each chip keeps its length and is not for sale. Every other length is hidden.
+  const cards = store.products.filter((product) => product.category === "gpu" && product.specs.chip && product.specs.lengthMm);
+  const longest = new Map();
+  for (const card of cards) { const chip = card.specs.chip.value; if (!(longest.get(chip)?.specs.lengthMm.value >= card.specs.lengthMm.value)) longest.set(chip, card); }
+  const reference = new Set(longest.values());
+  const hidden = store.products.map((product) => { if (product.category !== "gpu" || longest.get(product.specs.chip?.value) === product) return product; const { lengthMm, ...specs } = product.specs; return { ...product, specs }; });
+  let seen = 0;
+  for (const budget of [6000, 8000, 10000, 14000]) {
+    const { ok, parts, compatibility } = recommendBuild({ use: "gaming", resolution: "1440p", budget }, { products: hidden, priceOf: (product) => (reference.has(product) ? null : priceOf(byId.get(product.id))) });
+    if (!ok || parts.gpu.specs.lengthMm) continue;
+    const need = longest.get(parts.gpu.specs.chip.value)?.specs.lengthMm.value ?? 0;
+    seen += 1;
+    assert.ok(parts.case.specs.maxGpuLengthMm.value >= need, `${parts.gpu.name} in ${parts.case.name}`);
+    assert.notEqual(compatibility.status, "compatible");
+  }
+  assert.ok(seen > 0);
+});
+test("full HD in Hebrew letters is a resolution", () => assert.equal(understand("מחשב נייח למשחקים בפול אייצ' די עד 5000").resolution, "1080p"));

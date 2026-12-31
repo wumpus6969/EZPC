@@ -12,6 +12,7 @@ for (const [query, pattern, category] of [
   ["9800x3d", /9800X3D/], ["9800 X3D", /9800X3D/], ["x3d 7800 ryzen", /7800X3D/], ["רייזן 9800x3d", /9800X3D/], ["ryzn 9600x", /9600X/],
   ["אייפון 17 פרו", /iPhone 17 Pro/], ["איפון", /iPhone/], ["כרטיס מסך 5060", /5060/, "gpu"], ["rtx5070ti", /5070 Ti/i], ["לוח אם b650", /B650/, "motherboard"],
   ["ספק כוח 750", /750/, "psu"], ["מסך 27", /./, "monitor"], ["CP-9020307", /./, "psu"], ["samsng", /Samsung/i], ["מקלדת", /./, "keyboards"], ["מסך 4k", /./, "monitor"],
+  ["ספק כוח 750 וואט", /750/, "psu"], ["750W power supply", /750/, "psu"], ["27 inch monitor", /27/, "monitor"], ["מסך 27 אינץ'", /27/, "monitor"], ["graphics card 5060", /5060/, "gpu"], ["מסך 144 הרץ", /144/, "monitor"],
 ]) test(`search: ${query}`, () => {
   const [first] = search(index, query);
   assert.ok(first, "no result");
@@ -22,6 +23,10 @@ test("a different model number is not a typing mistake", () => {
   assert.equal(search(index, "9801x3d").length, 0);
   assert.equal(search(index, "zzzzqqq").length, 0);
   assert.equal(search(index, "   ").length, 0);
+});
+test("a unit that is written out finds the same products as its sign", () => {
+  const names = (query) => search(index, query).map(({ id }) => id).sort();
+  for (const [long, short] of [["27 inch monitor", "monitor 27"], ["מסך 27 אינץ'", "מסך 27"], ["ספק כוח 750 וואט", "psu 750W"], ["750 watt power supply", "psu 750W"]]) assert.deepEqual(names(long), names(short), long);
 });
 test("filters: state survives the address, counts match results, bad values are ignored", () => {
   const definition = CATEGORIES.monitor;
