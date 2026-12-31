@@ -4,10 +4,10 @@ Price comparison and PC builder, live at https://ezpc.co.il. This repository is 
 
 ## Project memory
 
-The state of the project, tasks, decisions and the log of deployments are in a **private** repository of the owners, `ezpc-memory`, never here. A session that cannot open it says so and asks an owner for access. It does not copy its content into this repository, an issue, a pull request or the site.
+The state of the project, tasks, decisions and the log of deployments are in one **private** repository, never here: https://github.com/wumpus6969/ezpc-memory, owned by the same account as this one. Do not create another, and do not make it public. GitHub shows "not found" both when it is missing and when the session has no access. A session that cannot open it says so and asks an owner for access. It does not copy its content into this repository, an issue, a pull request or the site.
 
 **Before a task**
-1. `git fetch`, then start from the newest `main`. Pull `ezpc-memory` and read `PROJECT_STATE.md`, `TASKS.md` and `KNOWN_ISSUES.md`.
+1. `git fetch`, then start from the newest `main`. Pull `wumpus6969/ezpc-memory` and read `PROJECT_STATE.md`, `TASKS.md` and `KNOWN_ISSUES.md`.
 2. Look at the newest commits and the open pull requests. Check in `TASKS.md` that no other session works on the same thing.
 3. Check what is really live: https://ezpc.co.il/data/status.json and the last runs under Actions.
 4. Write the task, the session and the branch in `TASKS.md` as in progress, and push that.
