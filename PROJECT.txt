@@ -25,6 +25,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 2. ACTIVE TASKS & ASSIGNMENTS
 -----------------------------
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
+T-22 | Session A | IN PROGRESS | ezpc-final-look | 31.12 21:49 | טופס פנייה למייל, הסרת כל "טיוטה" ו"לא סופי", הסרת הצהרת הנגישות, בדיקת אבטחה (content/legal*, scripts/build-pages.mjs, js/pages/contact.js, js/strings)
 T-21 | Session A | IN PROGRESS | ezpc-videos-titles | 31.12 21:45 | רק כותרת מתחת לסרטונים, בלי פירוט ותמלול (scripts/build-pages.mjs, content/videos.mjs, js/strings)
 T-04 | Session A | IN PROGRESS | אין ענף | 31.12 | מעקב אחרי התזמון של עדכון המחירים
 T-20 | Session B | TESTING | claude/project-thread-qo68rt | 31.12 21:31 | עמוד הבית נגרר הצידה במחשב עם פס גלילה (assets/site.css, tests/e2e)
@@ -56,6 +57,7 @@ T-18 | P2 | הבעלים | WAITING FOR OWNER | להשיג מ-TechTalk ומ-LabTo
 T-19 | P1 | Session B | DEPLOYED | תשובות שגויות של העוזר שנשארו בניסוי מ-20:21, ראו סעיף 5 | תלוי: אין | עודכן 31.12 | הבא: ניסוי שלישי (T-05)
 T-20 | P1 | Session B | TESTING | עמוד הבית נגרר הצידה במחשב נייד: האזור הכחול רחב מהחלון ברוחב פס הגלילה | תלוי: אין | עודכן 31.12 | הבא: מיזוג ובדיקה באתר החי
 T-21 | P1 | Session A | IN PROGRESS | רק כותרת מתחת לסרטונים, לבקשת הבעלים | תלוי: אין | עודכן 31.12 | הבא: מיזוג ובדיקה באתר החי
+T-22 | P1 | Session A | IN PROGRESS | האתר נראה סופי: טופס פנייה, בלי הערות טיוטה, בלי הצהרת נגישות | תלוי: אין | עודכן 31.12 | הבא: מיזוג ובדיקה באתר החי
 
 
 4. COMPLETED TASKS
