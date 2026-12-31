@@ -26,7 +26,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 -----------------------------
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
 T-04 | Session A | IN PROGRESS | אין ענף | 31.12 | מעקב אחרי התזמון של עדכון המחירים
-T-17 | Session B | IN PROGRESS | claude/project-thread-hhflgl | 31.12 20:23 | בקשות 20, 21 ו-28: TechTalk ו-LabTop מסרבות לקריאה
+T-17 | Session B | TESTING | claude/project-thread-hhflgl | 31.12 20:23 | בקשות 20, 21 ו-28: TechTalk ו-LabTop מסרבות לקריאה
 
 
 3. SHARED TO DO LIST
