@@ -27,6 +27,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 T-03 | Session B | IN PROGRESS | main (Actions) | 31.12 18:34 | הרצה ידנית של Update prices
 T-04 | Session A | IN PROGRESS | אין ענף | 31.12 | מעקב אחרי התזמון של עדכון המחירים
 T-14 | Session A | IN PROGRESS | ezpc-videos | 31.12 18:45 | שלושה סרטונים של EZPC בעמוד הבית (scripts/build-pages.mjs, assets, server/static.mjs)
+T-15 | Session B | IN PROGRESS | claude/project-thread-usp9hu | 31.12 18:44 | תיקון חיפוש המוצרים של העוזר (js/search.js, server/advisor.mjs, scripts/assistant-trial.mjs, tests/unit)
 
 
 3. SHARED TO DO LIST
@@ -49,6 +50,7 @@ T-11 | P1 | לא שובץ | BLOCKED | הפעלת העוזר כ-Beta, docs/ASSIST
 T-12 | P1 | הבעלים | WAITING FOR OWNER | פרטים משפטיים, עורך דין ואיש נגישות, docs/OWNER-ACTIONS.md | תלוי: אין | עודכן 31.12 | הבא: לבחור אנשי מקצוע
 T-13 | P2 | לא שובץ | WAITING FOR OWNER | משימה חסויה מול חנויות | תלוי: אין | עודכן 31.12 | הבא: לפנות לבעלים
 T-14 | P2 | Session A | IN PROGRESS | שלושה סרטונים של EZPC בעמוד הבית | תלוי: אין | עודכן 31.12 | הבא: לבנות, לבדוק ולפרסם
+T-15 | P1 | Session B | IN PROGRESS | העוזר מפספס מוצרים שקיימים: ספקי כוח, מסכים ולפטופים | תלוי: אין | עודכן 31.12 | הבא: לתקן, להוסיף בדיקות, ואז ניסוי חוזר של העוזר
 
 
 4. COMPLETED TASKS
