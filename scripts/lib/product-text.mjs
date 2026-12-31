@@ -63,6 +63,8 @@ const DRIVES = new Set([120, 128, 240, 250, 256, 480, 500, 512, 960, 1000, 1920,
 const driveSize = (text) => [...plain(text).matchAll(/(?<![A-Za-z\d.])\d+(?:\.\d+)?\s*(?:TB|GB|T\b|G\b)/gi)].map(([size]) => gigabytes(size)).find((size) => DRIVES.has(size));
 const RESOLUTIONS = [["3840x2160", /3840 ?x ?2160|\b4K\b|\bUHD\b/i], ["5120x1440", /5120 ?x ?1440|\bDQHD\b/i], ["3440x1440", /3440 ?x ?1440|\bUWQHD\b|\bWQHD 34/i], ["2560x1600", /2560 ?x ?1600|\bWQXGA\b/i], ["2880x1800", /2880 ?x ?1800/i], ["2560x1440", /2560 ?x ?1440|\bW?QHD\b|\b2K\b/i], ["1920x1200", /1920 ?x ?1200|\bWUXGA\b/i], ["1920x1080", /1920 ?x ?1080|\bFull ?HD\b|\bFHD\b/i]];
 const resolutionOf = (text) => { const exact = plain(text).replace(/×/g, "x").match(/\b(\d{4}) ?x ?(\d{3,4})\b/i); return exact ? `${exact[1]}x${exact[2]}` : RESOLUTIONS.find(([, pattern]) => pattern.test(plain(text)))?.[0]; };
+// "QHD" on a wide screen is short for 3440x1440, 5120x1440 or another size, so there only written numbers count.
+const monitorResolution = (text, sizeIn) => { const value = resolutionOf(text); return ["2560x1440", "1920x1080"].includes(value) && !/\d{4} ?[x×] ?\d{3,4}/i.test(plain(text)) && (/ultra-?wide|21:9|32:9/i.test(plain(text)) || [29, 34, 35, 38, 39, 40, 45, 49].includes(Math.round(sizeIn))) ? undefined : value; };
 const chipOf = (text) => {
   const found = plain(text).replace(/[®™]/g, "").match(/\b(RTX|GTX|RX|GT|Arc)\s?-?([AB]?\d{3,4})\s?(Ti|XTX|XT|GRE|Ada)?\b(?:\s?(SUPER))?/i);
   return found ? `${/arc/i.test(found[1]) ? "Arc" : found[1].toUpperCase()} ${found[2]}${found[3] ? ` ${{ ti: "Ti", xt: "XT", xtx: "XTX", gre: "GRE", ada: "Ada" }[found[3].toLowerCase()]}` : ""}${found[4] ? " SUPER" : ""}` : undefined;
@@ -103,7 +105,8 @@ export function titleSpecs(category, raw) {
     const pair = text.match(/(\d{1,2}) ?GB ?[/+] ?(\d{2,4}) ?(GB|TB)/i);
     Object.assign(s, { sizeIn: between(num(text, /(\d{1,2}(?:\.\d)?) ?(?:"|″|”|אינץ)/), 7, 15), ramGb: pair ? Number(pair[1]) : undefined, storageGb: pair ? Number(pair[2]) * (/TB/i.test(pair[3]) ? 1000 : 1) : between(gigabytes(text), 32, 4000) });
   }
-  if (category === "monitor") Object.assign(s, { sizeIn: between(num(text, /(\d{2}(?:\.\d{1,2})?) ?(?:"|″|”|''|אינץ|אינטש)/), 13, 65), refreshHz: between(num(text, /\b(\d{2,3}) ?Hz/i), 50, 1000), resolution: resolutionOf(text), panel: panelOf(text), curved: /קעור|curved/i.test(text) ? true : undefined, portable: /נייד|portable/i.test(text) ? true : undefined });
+  if (category === "monitor") Object.assign(s, { sizeIn: between(num(text, /(\d{2}(?:\.\d{1,2})?) ?(?:"|″|”|''|אינץ|אינטש)/), 13, 65), refreshHz: between(num(text, /\b(\d{2,3}) ?Hz/i), 50, 1000), panel: panelOf(text), curved: /קעור|curved/i.test(text) ? true : undefined, portable: /נייד|portable/i.test(text) ? true : undefined });
+  if (category === "monitor") s.resolution = monitorResolution(text, s.sizeIn);
   if (category === "laptop" && /macbook/i.test(text)) Object.assign(s, { ramGb: between(num(text, /(\d{1,3}) ?GB (?:unified|RAM)/i) ?? num(text, /\/(\d{1,3})GB\//i), 8, 512), storageGb: gigabytes(text.match(/(\d+ ?[GT]B) ?SSD|\/(\d+(?:SSD|TB))/i)?.[1] ?? ""), os: "macOS" });
   if (category === "laptop" || category === "desktop") Object.assign(s, { cpu: cpuName(text), gpuOptions: chipOf(text) ? [chipOf(text)] : undefined });
   if (category === "keyboards") Object.assign(s, { kind: /סט |(?<![א-ת])ערכת|combo/i.test(text) || (/מקלדת|keyboard|\bkey\b/i.test(text) && /עכבר|mouse/i.test(text)) ? "set" : /מקלדת|keyboard|\bkeys\b/i.test(text) ? "keyboard" : /עכבר|mouse/i.test(text) ? "mouse" : undefined, connection: wireless(text) });
@@ -166,7 +169,7 @@ export function rowSpecs(category, rows) {
     const screen = rows.filter(([label]) => /מסך|רזולוצי|פאנל|תצוגה/.test(label)).map(([, value]) => plain(value)).join(" ");
     const refresh = num(row(rows, /קצב רענון|רענון|תדר/) ?? "", /(\d{2,3})/) ?? num(screen, /(\d{2,3}) ?Hz/i);
     const limits = { phone: [1.7, 9], tablet: [7, 15], laptop: [10, 19], desktop: [19, 35], monitor: [13, 65] }[category];
-    Object.assign(s, { sizeIn: between(size, ...limits), resolution: category === "phone" || category === "tablet" ? undefined : resolutionOf(row(rows, /רזולוצי/) ?? ""), refreshHz: between(refresh, 48, 1000), panel: panelOf(row(rows, /פאנל/) ?? screen) });
+    Object.assign(s, { sizeIn: between(size, ...limits), resolution: category === "phone" || category === "tablet" ? undefined : (category === "monitor" ? monitorResolution : resolutionOf)(row(rows, /רזולוצי/) ?? "", size), refreshHz: between(refresh, 48, 1000), panel: panelOf(row(rows, /פאנל/) ?? screen) });
     if (category !== "monitor") {
       const system = row(rows, /מערכת הפעלה/) ?? "";
       const weight = row(rows, /משקל/) ?? "";

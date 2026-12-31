@@ -110,7 +110,9 @@ export function createMatcher(files, offers = []) {
   // 981-000475 and 981-000476: two numbers of one series are two products, even under one name.
   const shape = (code) => code.toUpperCase().replace(/[A-Z]/g, "A").replace(/\d/g, "9");
   const sibling = (a, b) => Boolean(a && b && a !== b && shape(a) === shape(b) && key(a).slice(0, 4) === key(b).slice(0, 4));
-  const differs = (entry, specs, names) => names.find((name) => specs[name] && specOf(entry, name) && String(specOf(entry, name)) !== String(specs[name]));
+  // Shops round the size of a monitor: 26.5 inch is sold as 27.
+  const rounded = (entry, name, value) => entry.category === "monitor" && name === "sizeIn" && Math.abs(specOf(entry, name) - value) <= 0.5;
+  const differs = (entry, specs, names) => names.find((name) => specs[name] && specOf(entry, name) && String(specOf(entry, name)) !== String(specs[name]) && !rounded(entry, name, specs[name]));
   function byWords(record, retailerId) {
     const { category, brand, specs } = record;
     const text = (record.fullName ?? record.name).replace(/\b(?:rev\.? ?)?1\.\d\b/gi, " ");

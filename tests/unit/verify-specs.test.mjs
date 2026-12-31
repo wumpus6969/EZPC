@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as asus from "../../scripts/makers/asus.mjs";
 import * as intel from "../../scripts/makers/intel.mjs";
+import * as lg from "../../scripts/makers/lg.mjs";
+import { titleSpecs } from "../../scripts/lib/product-text.mjs";
 import { confirm } from "../../scripts/verify-specs.mjs";
 
 const row = (title, text) => `<div class="rowTableTitle">${title}</div><div class="x__rowTableItems___a1" style=""><p>${text}</p></div>`;
@@ -46,4 +48,32 @@ test("a field that stands at the version of a product is confirmed there", () =>
   assert.deepEqual(variant.specs, { cores: [24, "intel-page"], integratedGraphics: [false, "intel-page"] });
   assert.deepEqual(report.corrected, ["CPU: integratedGraphics true -> false"]);
   assert.deepEqual(model.specs, {});
+});
+
+const lgRow = (title, text) => `<li><div class="cmp-text c-compare-selling__spec-name"><p>${title}</p></div><div class="cmp-text c-compare-selling__spec-desc"><p>${text}</p></div></li>`;
+test("LG: the table of the exact model, in English and in German", () => {
+  const html = `{"sku":"34GX90SA-W.AEK.EEUK.UK.C","mpn":"34GX90SA-W"}${lgRow("Size [Inch]", "34")}${lgRow("Resolution", "3440 x 1440")}${lgRow("Panel Type", "OLED")}${lgRow("Refresh Rate (Max.) [Hz]", "240")}${lgRow("Curvature", "800R")}`;
+  const page = lg.read(html, "monitor", "/uk/monitors/gaming/34gx90sa-w/");
+  assert.equal(page.same(), true);
+  assert.deepEqual(page.specs, { sizeIn: 34, resolution: "3440x1440", refreshHz: 240, panel: "OLED", curved: true });
+  assert.equal(lg.read(html, "monitor", "/uk/monitors/gaming/34gx90sb-w/").same(), false);
+  const german = lg.read(`{"sku":"34UB67-B"}${lgRow("Bildschirmdiagonale", "86,36 cm / 34&#34;")}${lgRow("Native Auflösung", "2560 x 1080")}${lgRow("Krümmung", "Nein")}`, "monitor", "/de/monitore/ultrawide/34ub67-b/");
+  assert.deepEqual(JSON.parse(JSON.stringify(german.specs)), { sizeIn: 34, resolution: "2560x1080", curved: false });
+  // Two rates in one row: neither is chosen.
+  assert.equal(lg.read(lgRow("Refresh Rate (Max.) [Hz]", "180 200 (O/C)"), "monitor", "/x/").specs.refreshHz, undefined);
+});
+
+test("LG: a model is matched by its whole code, never by a similar one", async () => {
+  const loc = (path) => `<loc>https://www.lg.com${path}</loc>`;
+  const pages = await lg.index({ page: async (path) => (path === "/uk/sitemap.xml" ? loc("/uk/monitors/gaming/27gp850-b/") + loc("/uk/monitors/gaming/27gp850-b-bundle/") + loc("/uk/monitors/gaming/") : path === "/de/sitemap.xml" ? loc("/de/monitore/gaming/27gp850-b/") : "") });
+  assert.deepEqual([...pages], [["27gp850b", ["/uk/monitors/gaming/27gp850-b/", "/de/monitore/gaming/27gp850-b/"]]]);
+  assert.equal(lg.find({ name: "LG UltraGear 27GP850-B" }, pages)?.length, 2);
+  assert.equal(lg.find({ name: "LG UltraGear", mpn: "27GP850-W" }, pages), null);
+  assert.equal(lg.find({ name: "LG UltraGear 27GP83B-B", mpn: "27GP850-B" }, pages), null);
+});
+
+test("\"QHD\" on a wide screen is not taken for 2560x1440", () => {
+  assert.equal(titleSpecs("monitor", 'LG 34" UltraGear OLED WQHD 240Hz').resolution, undefined);
+  assert.equal(titleSpecs("monitor", 'LG 34" 3440x1440 WQHD').resolution, "3440x1440");
+  assert.equal(titleSpecs("monitor", 'LG 27" QHD 280Hz').resolution, "2560x1440");
 });
