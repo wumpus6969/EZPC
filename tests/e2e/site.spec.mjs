@@ -510,9 +510,9 @@ test("without JavaScript the text pages work", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:4173/guides/monitor/");
   await expect(page.locator("#main article")).toContainText("IPS");
-  await context.close();
   // The coming-soon screen covers the page without JavaScript too. When the site is open, the text must also be seen.
   if (!JSON.parse(readFileSync(new URL("../../data/features.json", import.meta.url))).comingSoon) await expect(page.locator("#main article")).toBeVisible();
+  await context.close();
 });
 
 test("an answer that opens with the page does not push the page down", async ({ page, browserName }) => {
