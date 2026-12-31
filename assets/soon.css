@@ -24,3 +24,4 @@ html:not([data-open]) [data-public] :is(#menu-open, .find, .tools a:not(#lang), 
 .soon button { min-height: 2.75rem; padding-inline: 1.2rem; border: 0; border-radius: var(--radius); background: #1d56e8; color: #fff; font-weight: 600; cursor: pointer; }
 .soon form p { flex: 1 0 100%; max-width: 26rem; }
 @media (min-width: 60rem) { .soon-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 40rem) { .soon footer { flex-direction: column; } }
