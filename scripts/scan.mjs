@@ -180,12 +180,15 @@ function addNamed() {
   return added;
 }
 
+const began = new Date().toISOString();
 const reports = await Promise.all(chosen.map(run));
 const shared = addShared();
 if (shared) console.log(`${shared} products were added because at least two shops sell them.`);
 // Each line can be settled once in data/quality-decisions.json.
 if (unsure.length) console.log(`${unsure.length} products of at least two shops may already be in the catalogue:\n  ${unsure.join("\n  ")}`);
 status.generatedAt = new Date().toISOString();
+// When each kind of scan was last done for all shops, for scripts/next-scope.mjs. A test of one shop does not count.
+if (!options.retailer && !options.limit && !options.pages && reports.some((report) => report.published)) status.scans = { ...status.scans, [short ?? "full"]: began };
 await writeJson("status", status);
 if (reports.some((report) => report.published)) {
   for (const [category, file] of Object.entries(files)) await writeJson(`catalog/${category}`, file);

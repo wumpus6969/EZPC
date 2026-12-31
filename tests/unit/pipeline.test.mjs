@@ -247,3 +247,32 @@ test("a board size that contradicts the model name is not stored", async () => {
   assert.equal(size("Maker B760M-ITX/D4", "Mini-ITX"), "Mini-ITX");
   assert.equal(size("Maker B760 Gaming", "ATX"), "ATX");
 });
+test("a late or missing run does not change what is read next", async () => {
+  const { nextScope } = await import("../../scripts/next-scope.mjs");
+  const now = Date.parse("2026-12-31T12:00:00Z");
+  const policy = { fullHours: 24, popularHours: 6 };
+  const scope = (hours) => nextScope({ scans: Object.fromEntries(Object.entries(hours).map(([name, age]) => [name, new Date(now - age * 3_600_000).toISOString()])) }, policy, now);
+  assert.equal(nextScope({}, policy, now), "full");
+  assert.equal(scope({ popular: 1 }), "full");
+  assert.equal(scope({ full: 23, known: 1 }), "full");
+  assert.equal(scope({ full: 11, popular: 1 }), "known");
+  assert.equal(scope({ full: 18, known: 6 }), "popular");
+  assert.equal(scope({ full: 6 }), "popular");
+  assert.equal(scope({ full: 9, popular: 2 }), "skip");
+  assert.equal(scope({ full: 2 }), "skip");
+});
+test("runs that come up to six hours late keep every price under 24 hours old", async () => {
+  const { nextScope } = await import("../../scripts/next-scope.mjs");
+  const hour = 3_600_000;
+  const status = { scans: { full: new Date(0).toISOString() } };
+  let last = 0, oldest = 0;
+  for (let slot = 0, seed = 7; slot < 400; slot += 1) {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    const now = (slot * 6 + 1 + (seed % 60) / 10) * hour; // One start in every six hours, anywhere in it.
+    const scope = nextScope(status, { fullHours: 24, popularHours: 6 }, now);
+    if (scope === "skip") continue;
+    if (scope !== "popular") { oldest = Math.max(oldest, now - last); last = now; }
+    status.scans[scope] = new Date(now).toISOString();
+  }
+  assert.ok(oldest < 24 * hour, `${oldest / hour} hours`);
+});

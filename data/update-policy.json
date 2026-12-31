@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "note": "The popular scan runs every popularHours, the full scan every fullHours, and all known offers are reread half way between two full scans. The schedule itself is in .github/workflows/update-data.yml.",
+ "note": "The popular scan runs every popularHours, the full scan every fullHours, and all known offers are reread half way between two full scans. GitHub may start a run late, so scripts/next-scope.mjs decides from the last scans what is due.",
  "popularHours": 6,
  "fullHours": 24,
  "popularCategories": ["phone", "gpu", "cpu", "laptop"],
