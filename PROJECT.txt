@@ -26,6 +26,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
 T-03 | Session B | IN PROGRESS | main (Actions) | 31.12 18:34 | הרצה ידנית של Update prices
 T-04 | Session A | IN PROGRESS | אין ענף | 31.12 | מעקב אחרי התזמון של עדכון המחירים
+T-09 | Session B | IN PROGRESS | claude/project-thread-sre2n9 | 31.12 19:18 | אימות מפרטים של מסכי LG מול lg.com
 
 
 3. SHARED TO DO LIST
@@ -42,7 +43,7 @@ T-05 | P1 | wumpus6969 | WAITING FOR OWNER | ניסוי חוזר של העוזר
 T-06 | P1 | הבעלים | WAITING FOR OWNER | שרת לעוזר, docs/HOSTING.md | תלוי: אין | עודכן 31.12 | הבא: לבחור ולאשר עלות
 T-07 | P1 | הבעלים | WAITING FOR OWNER | נוסח הפרטיות של העוזר, content/legal.mjs | תלוי: אין | עודכן 31.12 | הבא: לאשר נוסח
 T-08 | P1 | wumpus6969 | WAITING FOR OWNER | עוזר ה-AI שהותקן בנפרד. לא נמצא באתר או במאגר | תלוי: אין | עודכן 31.12 | הבא: לענות איפה הוא רץ
-T-09 | P2 | פנוי | TODO | אימות מפרטים מיצרנים נוספים | תלוי: אין | עודכן 31.12 | הבא: מסכי LG, לפי scripts/makers
+T-09 | P2 | Session B | IN PROGRESS | אימות מפרטים מיצרנים נוספים | תלוי: אין | עודכן 31.12 | הבא: מסכי LG, לפי scripts/makers
 T-10 | P3 | פנוי | TODO | עדכוני חבילות, PR 5 עד 9 | תלוי: אין | עודכן 31.12 | הבא: לבדוק ולמזג יחד
 T-11 | P1 | לא שובץ | BLOCKED | הפעלת העוזר כ-Beta, docs/ASSISTANT.md | תלוי: T-05, T-06, T-07, T-08 | עודכן 31.12 | הבא: אחרי שהתלויות ייסגרו
 T-12 | P1 | הבעלים | WAITING FOR OWNER | פרטים משפטיים, עורך דין ואיש נגישות, docs/OWNER-ACTIONS.md | תלוי: אין | עודכן 31.12 | הבא: לבחור אנשי מקצוע
