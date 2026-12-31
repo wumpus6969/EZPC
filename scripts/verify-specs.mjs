@@ -1,5 +1,5 @@
 // Compares specifications with the official page of the exact model and records where and when each was confirmed.
-// node scripts/verify-specs.mjs [--maker asus,intel] [--all] [--max 200]
+// node scripts/verify-specs.mjs [--maker asus,intel,lg] [--all] [--max 200]
 // Without --all only products that still have an unconfirmed field are read. Nothing is ever guessed: a field that the page
 // does not state stays as it was, and a page that belongs to another model is not used.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -9,8 +9,9 @@ import { readCatalog, writeJson } from "./lib/catalog.mjs";
 import { openRetailer } from "./lib/polite-fetch.mjs";
 import * as asus from "./makers/asus.mjs";
 import * as intel from "./makers/intel.mjs";
+import * as lg from "./makers/lg.mjs";
 
-const MAKERS = { asus, intel };
+const MAKERS = { asus, intel, lg };
 
 // Puts what the maker says into one version of a model, where the field already stands. Returns what changed.
 // A value that a maker already confirmed is never replaced.
@@ -52,11 +53,15 @@ async function main() {
     if (!pages.size) throw new Error(`${name}: the list of models is empty`);
     for (const category of maker.categories) for (const model of files[category].products) for (const product of model.manufacturer === maker.maker ? flatten({ category, products: [model] }) : []) {
       if (settled(product) && !process.argv.includes("--all")) continue;
-      const path = maker.find(product, pages);
-      if (!path || left-- <= 0) continue;
-      let page;
+      // A maker may have several pages of one model. The first that states anything is used.
+      const paths = [maker.find(product, pages) ?? []].flat();
+      if (!paths.length || left-- <= 0) continue;
+      let page, path;
       try {
-        page = maker.read(await site.page(path), category, path);
+        for (path of paths) {
+          page = maker.read(await site.page(path), category, path);
+          if (page.same(product) && Object.values(page.specs).some((value) => value !== undefined)) break;
+        }
       } catch (error) {
         if (error.name === "RefusedError") throw error; // The site asked us to stop.
         totals.failed.push(`${model.name}: ${error.message}`);
