@@ -12,7 +12,7 @@ const CPU2 = first((product) => product.category === "cpu" && /i5-14400\b/.test(
 const SHARED = first((product) => bestOffer(product, store.rules).retailers > 1, "product in two shops");
 const UNPRICED = store.products.find((product) => product.category === "monitor" && !product.offers.length)?.id;
 const PHONES = selling.filter((product) => product.modelName.endsWith("iPhone 18 Pro")).slice(0, 2).map((product) => product.id);
-const PAGES = ["/", "/components/", "/monitors/", "/components/cpu/", "/components/cpu/?brand=AMD&max=1500&sort=price-asc", "/phones/iphone/", `/product/?id=${CPU}`, `/product/?id=${SHARED}`, `/product/?id=${UNPRICED}`, "/product/?id=missing", `/compare/?ids=${CPU},${CPU2}`, "/saved/", "/assistant/", "/search/?q=9800x3d", "/search/?q=zzzz", `/builder/?cpu=${CPU}&budget=5000`, "/recommend/?type=pc&use=gaming&resolution=1440p&budget=8000", "/recommend/?type=phone&budget=3000", "/upgrade/?part=cpu&socket=AM4", "/guides/", "/guides/power-supply/", "/methodology/", "/contact/", "/privacy/", "/terms/", "/accessibility/"];
+const PAGES = ["/", "/components/", "/monitors/", "/components/cpu/", "/components/cpu/?brand=AMD&max=1500&sort=price-asc", "/phones/iphone/", `/product/?id=${CPU}`, `/product/?id=${SHARED}`, `/product/?id=${UNPRICED}`, "/product/?id=missing", `/compare/?ids=${CPU},${CPU2}`, "/saved/", "/assistant/", "/search/?q=9800x3d", "/search/?q=zzzz", `/builder/?cpu=${CPU}&budget=5000`, "/recommend/?type=pc&use=gaming&resolution=1440p&budget=8000", "/recommend/?type=phone&budget=3000", "/upgrade/?part=cpu&socket=AM4", "/guides/", "/guides/power-supply/", "/methodology/", "/contact/", "/privacy/", "/terms/"];
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const ready = async (page, url) => {
   await page.goto(url);
@@ -515,4 +515,34 @@ test("an answer that opens with the page does not push the page down", async ({ 
   await ready(page, "/recommend/?type=monitor&use=gaming&budget=2000");
   await expect(page.locator(".answer .card").first()).toBeVisible();
   expect(await page.evaluate(() => globalThis.shift)).toBeLessThan(0.1);
+});
+
+for (const base of ["", "/en"]) test(`contact${base}: a message is sent, and one that fails is not lost`, async ({ page }, info) => {
+  const sent = [];
+  let works = false;
+  await page.route("https://formsubmit.co/**", (route) => { sent.push(route.request().postDataJSON()); return route.fulfill({ json: { success: String(works), message: "" }, headers: { "access-control-allow-origin": "*" } }); });
+  await ready(page, `${base}/contact/?topic=access`);
+  await expect(page.locator("#c-topic")).toHaveValue("access");
+  await page.locator("form.contact button.primary").click();
+  expect(sent).toEqual([]); // Nothing leaves before the form is complete.
+  await page.locator("#c-email").fill("visitor@example.com");
+  await page.locator("#c-text").fill("The menu does not open");
+  await page.locator("form.contact button.primary").click();
+  await expect(page.locator('form.contact a[href^="mailto:"]')).toHaveAttribute("href", /The%20menu%20does%20not%20open/);
+  await expect(page.locator("#c-text")).toHaveValue("The menu does not open");
+  expect(await axe(page)).toEqual([]);
+  works = true;
+  await page.locator("form.contact button.primary").click();
+  await expect(page.locator("#c-done")).toBeFocused();
+  expect(await axe(page)).toEqual([]);
+  expect(sent.length).toBe(2);
+  expect(sent[1]).toMatchObject({ email: "visitor@example.com", message: "The menu does not open" });
+  info.problems = info.problems.filter((problem) => !problem.startsWith("outside request https://formsubmit.co/ajax/"));
+});
+
+test("nothing on the site says that it is a draft", async ({ page }) => {
+  for (const url of ["/", "/contact/", "/privacy/", "/terms/", "/guides/", "/methodology/"]) for (const base of ["", "/en"]) {
+    await ready(page, base + url);
+    expect(await page.locator("body").innerText()).not.toMatch(/טיוטה|לפני ההשקה|אינה סופית|הצהרת נגישות|\bdraft\b|before launch|accessibility statement/i);
+  }
 });

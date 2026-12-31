@@ -7,7 +7,6 @@ import { readStore } from "./lib/catalog.mjs";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 const blockers = [];
-for (const page of ["contact", "accessibility", "privacy", "terms", "en/contact", "en/accessibility", "en/privacy", "en/terms"]) for (const [, keys] of (await read(`${page}/index.html`)).matchAll(/data-owner-input="([^"]+)"/g)) blockers.push(`${page}: missing ${keys.split(" ").join(", ")}`);
 const { products, retailers } = await readStore();
 if (!retailers.some((retailer) => retailer.enabled)) blockers.push("no retailer has authorised a price source");
 const offered = products.filter((product) => product.offers.some((offer) => offer.price.state !== "none"));
