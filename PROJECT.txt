@@ -26,6 +26,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 -----------------------------
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
 T-04 | Session A | IN PROGRESS | אין ענף | 31.12 | מעקב אחרי התזמון של עדכון המחירים
+T-10 | Session B | IN PROGRESS | claude/project-thread-16fs8y | 1.1 01:05 | בדיקה ומיזוג של PR 5 עד 9. נוגע ב-.github/workflows וב-package.json
 
 
 3. SHARED TO DO LIST
@@ -42,7 +43,7 @@ T-05 | P1 | wumpus6969 | WAITING FOR OWNER | ניסוי של העוזר, 71 שא
 T-06 | P1 | הבעלים | WAITING FOR OWNER | שרת לעוזר, docs/HOSTING.md | תלוי: אין | עודכן 31.12 | הבא: לבחור ולאשר עלות
 T-07 | P1 | הבעלים | WAITING FOR OWNER | נוסח הפרטיות של העוזר, content/legal.mjs | תלוי: אין | עודכן 31.12 | הבא: לאשר נוסח
 T-09 | P2 | Session B | DEPLOYED | אימות מפרטים של מסכי LG | תלוי: אין | עודכן 31.12 | הבא: אין. יצרנים אחרים ב-T-16
-T-10 | P3 | פנוי | TODO | עדכוני חבילות, PR 5 עד 9 | תלוי: אין | עודכן 31.12 | הבא: לבדוק ולמזג יחד
+T-10 | P3 | Session B | IN PROGRESS | עדכוני חבילות, PR 5 עד 9 | תלוי: אין | עודכן 1.1 | הבא: לבדוק את כולם יחד מול main ולמזג
 T-11 | P1 | לא שובץ | BLOCKED | הפעלת העוזר כ-Beta, docs/ASSISTANT.md | תלוי: T-05, T-06, T-07, T-19 | עודכן 31.12 | הבא: אחרי שהתלויות ייסגרו
 T-12 | P1 | הבעלים | WAITING FOR OWNER | פרטים משפטיים, עורך דין ואיש נגישות, docs/OWNER-ACTIONS.md | תלוי: אין | עודכן 31.12 | הבא: לבחור אנשי מקצוע
 T-13 | P2 | לא שובץ | WAITING FOR OWNER | משימה חסויה מול חנויות | תלוי: אין | עודכן 31.12 | הבא: לפנות לבעלים
