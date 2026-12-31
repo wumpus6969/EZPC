@@ -114,6 +114,7 @@ C-05 | DONE | הניטור היומי רץ לבד, 31.12 ב-15:25 | בקשה 28 
 
 8. TECHNICAL LESSONS
 --------------------
+- בבדיקת webkit, לעבור לעמוד אחר בזמן שקובץ נתונים עוד נטען נרשם כשגיאה "Load failed". לחכות לסיום הטעינה עם settled ב-tests/e2e/site.spec.mjs.
 - לא להשתמש ב-100vw או 50vw לרוחב של אזור בעמוד: הם כוללים את פס הגלילה, והעמוד נגרר הצידה ב-Windows. Playwright מסתיר פסי גלילה, ולכן רק tests/e2e/scrollbar.spec.mjs תופס את זה.
 - להחזיר חנות שהושהתה (TechTalk, LabTop), רק אחרי שהתירה גישה: ב-data/retailers.json לשנות access.status ל-open או approved, לעדכן access.summary ו-checkedOn ו-enabled ל-true, לנסות npm run scan -- --retailer techtalk --limit 3, ואז לבנות ולבדוק.
 - בבדיקת דפדפן בטלפון, אחרי גלילה לראש העמוד לחכות ששורת החיפוש תסיים להחליק, אחרת בדיקת הנגישות נכשלת לפעמים ב-webkit.

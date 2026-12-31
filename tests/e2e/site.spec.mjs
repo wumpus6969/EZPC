@@ -18,6 +18,8 @@ const ready = async (page, url) => {
   await page.goto(url);
   await expect(page.locator("#app[aria-busy]")).toHaveCount(0);
 };
+// Safari reports a data file that is still loading when the page is left as an error.
+const settled = (page) => page.waitForLoadState("networkidle");
 const axe = async (page, off = []) => (await new AxeBuilder({ page }).withTags(TAGS).disableRules(off).analyze()).violations.map(({ id, nodes }) => ({ id, target: nodes.slice(0, 3).map((node) => `${node.target} ${node.any[0]?.message ?? ""}`) }));
 // Empty when the page fits its width. Otherwise the kinds of element without which it would fit, outermost first.
 const overflow = (page) => page.evaluate(() => {
@@ -283,6 +285,7 @@ test("stock: only products that the store says are in stock", async ({ page, isM
 });
 test("search: suggestions with the keyboard, results, nothing found", async ({ page }) => {
   await ready(page, "/");
+  await settled(page);
   await page.locator("#q").fill("9800x3d");
   await expect(page.locator("#suggestions li").first()).toBeVisible();
   expect(await axe(page)).toEqual([]);
@@ -290,6 +293,7 @@ test("search: suggestions with the keyboard, results, nothing found", async ({ p
   await expect(page.locator("#q")).toHaveAttribute("aria-activedescendant", "s-0");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(new RegExp(CPU));
+  await settled(page);
   await page.locator("#q").fill("אייפון 17");
   await page.locator(".find button").click();
   await expect(page.locator(".card-title").first()).toContainText("iPhone 17");
@@ -558,5 +562,6 @@ test("nothing on the site says that it is a draft", async ({ page }) => {
   for (const url of ["/", "/contact/", "/privacy/", "/terms/", "/guides/", "/methodology/"]) for (const base of ["", "/en"]) {
     await ready(page, base + url);
     expect(await page.locator("body").innerText()).not.toMatch(/טיוטה|לפני ההשקה|אינה סופית|הצהרת נגישות|\bdraft\b|before launch|accessibility statement/i);
+    await settled(page);
   }
 });
