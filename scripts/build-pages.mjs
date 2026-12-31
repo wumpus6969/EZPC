@@ -122,10 +122,10 @@ const options = (keys, prefix) => keys.map((key) => `<option value="${key}">${t(
 const TRY = ["RTX 5070", "Ryzen 7 9800X3D", "iPhone 18", "DDR5 32GB"];
 
 // The files are on this site, so no video service learns who visits. Nothing is loaded before a visitor presses play.
-const video = ({ id, seconds, ai, beforeLaunch, partner, ...words }) => {
-  const { title, text } = words[LANG];
-  const notes = [t("videos.length", { seconds }), partner && t("videos.partner", { name: partner[LANG] }), t("videos.prices"), beforeLaunch && t("videos.before"), ai && !assistant && t("videos.ai")].filter(Boolean);
-  return `<article class="video"><video controls playsinline preload="none" width="720" height="1280" poster="/assets/videos/${id}.webp" aria-label="${esc(title)}" src="/assets/videos/${id}.mp4"></video><h3>${esc(title)}</h3><p class="muted">${notes.map(esc).join(" ")}</p>${partner?.url ? `<p><a href="${partner.url}" rel="noopener external">${t("videos.partner.link", { name: partner[LANG] })}</a></p>` : ""}<details><summary aria-label="${t("videos.text")}: ${esc(title)}">${t("videos.text")}</summary>${text.map((line) => `<p>${esc(line)}</p>`).join("")}</details></article>`;
+// Under a video only its title, as the owner decided. The words are on the picture itself.
+const video = ({ id, partner, ...words }) => {
+  const title = esc(words[LANG]);
+  return `<article class="video"><video controls playsinline preload="none" width="720" height="1280" poster="/assets/videos/${id}.webp" aria-label="${title}" src="/assets/videos/${id}.mp4"></video><h3>${title}</h3>${partner?.url ? `<p><a href="${partner.url}" rel="noopener external">${t("videos.partner.link", { name: partner[LANG] })}</a></p>` : ""}</article>`;
 };
 
 const homeBody = (guides) => `<div class="hero"><div class="hero-in"><div class="hero-text"><h1>${t("home.title")}</h1><p>${t("home.lead")}</p>${searchForm(" find-big")}
