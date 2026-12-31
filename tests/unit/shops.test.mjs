@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createMatcher } from "../../scripts/lib/offers.mjs";
 import { readCatalog } from "../../scripts/lib/catalog.mjs";
-import { titleSpecs } from "../../scripts/lib/product-text.mjs";
+import { importerOf, titleSpecs } from "../../scripts/lib/product-text.mjs";
 import { otherThing, shopRecord } from "../../scripts/lib/shop-item.mjs";
 import { LISTINGS, toRecord } from "../../scripts/retailers/onepc.mjs";
 import * as jsonld from "../../scripts/retailers/jsonld.mjs";
@@ -125,4 +125,21 @@ test("a name without the word is not guessed to be a mouse", () => {
 
 test("no accessory, part or bundle is published as a device", async () => {
   for (const [category, file] of Object.entries(await readCatalog())) if (category !== "accessories") for (const model of file.products) assert.equal(otherThing(category, model.name), null, model.name);
+});
+
+test("the importer is written only when the shop states it", () => {
+  for (const text of ["12 חודשים יבואן רישמי", "שנה, יבואן רשמי", "אחריות היבואן הרשמי", "עם אחריות יבואן רשמית בישראל"]) assert.equal(importerOf(text), "official", text);
+  for (const text of ["יבואן מקביל", "אחריות שנה, יבוא מקביל", "ייבוא מקביל"]) assert.equal(importerOf(text), "parallel", text);
+  for (const text of ["", null, "36 חודשי אחריות יצרן רשמי", "CD-LOG", "במעבדות היבואן", "הספק/יבואן CMS", "לא יבואן רשמי", "יבואן רשמי או יבוא מקביל", "כבל מקביל למדפסת"]) assert.equal(importerOf(text), null, String(text));
+});
+
+test("a promise for all products counts only where the shop's entry quotes it and the page shows it", () => {
+  const promise = "כל רכיב ומחשב מסופקים חדשים באריזה מקורית עם אחריות יבואן רשמית";
+  const page = (body) => `<script type="application/ld+json">${JSON.stringify({ "@type": "Product", name: "GPU", sku: "A-1", offers: { price: 100, priceCurrency: "ILS" } })}</script><p>${body}</p>`;
+  const read = (body, source) => jsonld.toItem(page(body), "/p/1", "shop.test", { idFrom: "sku", ...source }).importer;
+  assert.equal(read(promise, { importerPromise: promise }), "official");
+  assert.equal(read(promise), null);
+  assert.equal(read("אין כאן דבר", { importerPromise: promise }), null);
+  assert.equal(read("למה לקוחות קונים אצלנו: אחריות היבואן הרשמי"), null);
+  assert.equal(read("אחריות: 12 חודשי אחריות יבואן רשמי המילטון"), "official");
 });

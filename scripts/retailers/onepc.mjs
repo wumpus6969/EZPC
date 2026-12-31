@@ -3,7 +3,7 @@
 // pass over them refreshes everything. A product page is read once, for the specification and warranty.
 import { openRetailer, PageError } from "../lib/polite-fetch.mjs";
 import { otherThing } from "../lib/shop-item.mjs";
-import { brandName, canonicalName, complete, plain, rowSpecs, titleSpecs } from "../lib/product-text.mjs";
+import { brandName, canonicalName, complete, importerOf, plain, rowSpecs, titleSpecs } from "../lib/product-text.mjs";
 
 const HOST = "1pc.co.il";
 const FREE_SHIPPING_FROM = 2000; // https://1pc.co.il/web/page/shipping
@@ -83,7 +83,7 @@ export function toRecord(card, listing, page, fetchedAt) {
   return {
     itemId: card.itemId, url: `https://${HOST}/web/item/${card.itemId}`, category, brand, name, label: device ? specs.color ?? null : category === "cpu" ? pack : null, gtin, mpn, specs: complete(category, specs, name), 
     price: card.price, currency: "ILS", vatIncluded: true, availability: card.stock, condition,
-    warranty: term ? { months: warrantyMonths(term), text: [term.replace(/^(?:\d+ ?(?:חודש\S*|שנ\S+)|שנה|שנתיים|\S+ שנים)$/, ""), /יבואן רשמי/.test(provider ?? "") ? "" : provider].filter(Boolean).join(", ").slice(0, 120) } : null, importer: /יבואן רשמי|יצרן רשמי/.test(`${provider} ${term}`) ? "official" : /מקביל/.test(`${provider} ${term}`) ? "parallel" : null,
+    warranty: term ? { months: warrantyMonths(term), text: [term.replace(/^(?:\d+ ?(?:חודש\S*|שנ\S+)|שנה|שנתיים|\S+ שנים)$/, ""), /יבואן רשמי/.test(provider ?? "") ? "" : provider].filter(Boolean).join(", ").slice(0, 120) } : null, importer: importerOf(`${provider ?? ""}, ${term ?? ""}`),
     shipping: card.price >= FREE_SHIPPING_FROM ? { amount: 0, currency: "ILS" } : Number.isFinite(shipping) && shipping !== null ? { amount: shipping, currency: "ILS" } : null, fetchedAt, method: page ? "product-page" : "category-page",
   };
 }

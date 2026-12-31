@@ -16,16 +16,16 @@
    "lastSuccess": "2026-12-30T12:54:09.488Z"
   },
   "onepc": {
-   "lastAttempt": "2026-12-31T10:54:42.065Z",
+   "lastAttempt": "2026-12-31T16:00:51.298Z",
    "result": "partial",
    "mode": "live",
-   "scope": "full",
-   "discovered": 5135,
-   "read": 4713,
-   "published": 4605,
-   "newProducts": 34,
-   "matched": 4,
-   "newFacts": 7,
+   "scope": "known",
+   "discovered": 5134,
+   "read": 4606,
+   "published": 4604,
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
    "skipped": 0,
    "held": [
     {
@@ -42,159 +42,96 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T11:03:57.971Z"
+   "lastSuccess": "2026-12-31T16:07:51.597Z"
   },
   "avisofer": {
-   "lastAttempt": "2026-12-31T10:54:42.078Z",
+   "lastAttempt": "2026-12-31T16:00:58.812Z",
    "result": "ok",
    "mode": "live",
-   "scope": "full",
+   "scope": "known",
    "discovered": 42,
    "read": 42,
    "published": 23,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
-   "skipped": 18,
+   "skipped": 19,
    "held": [],
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T10:55:48.288Z"
+   "lastSuccess": "2026-12-31T16:03:52.545Z"
   },
   "futurerigs": {
-   "lastAttempt": "2026-12-31T10:54:42.095Z",
-   "result": "partial",
+   "lastAttempt": "2026-12-31T16:01:47.008Z",
+   "result": "ok",
    "mode": "live",
-   "scope": "full",
-   "discovered": 630,
-   "read": 620,
-   "published": 448,
+   "scope": "known",
+   "discovered": 462,
+   "read": 462,
+   "published": 462,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
-   "skipped": 159,
-   "held": [
-    {
-     "itemId": "d0c2c5fa0396",
-     "name": "Razer VIPER V3 PRO",
-     "reason": "matches 3 products"
-    },
-    {
-     "itemId": "aa5e585bec51",
-     "name": "Razer VIPER V3 PRO",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "05fed4888f00",
-     "name": "Razer BLACKSHARK V2 HYPERSPEED",
-     "reason": "matched by model words but the price is far from the other shops"
-    }
-   ],
+   "skipped": 0,
+   "held": [],
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T11:15:44.472Z"
+   "lastSuccess": "2026-12-31T16:17:32.401Z"
   },
   "nexus": {
-   "lastAttempt": "2026-12-31T10:54:42.092Z",
+   "lastAttempt": "2026-12-31T16:01:38.950Z",
    "result": "partial",
    "mode": "live",
-   "scope": "full",
-   "discovered": 588,
-   "read": 588,
+   "scope": "known",
+   "discovered": 339,
+   "read": 335,
    "published": 335,
    "newProducts": 0,
-   "matched": 1,
-   "newFacts": 1,
-   "skipped": 132,
-   "held": [
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 0,
+   "held": [],
+   "rejected": [],
+   "failed": [
     {
-     "itemId": "MOR-20086",
-     "name": "Corsair CX650 Non modular 650W 80 Plus Bronze PSU",
-     "reason": "matches 2 products"
+     "itemId": "/product/MOR-22853",
+     "reason": "/product/MOR-22853: HTTP 410"
     },
     {
-     "itemId": "MOR-23530",
-     "name": "Antec GSK850 V2 80 Plus Gold Modular ATX 3.1 PCIE 5.1",
-     "reason": "matched by part number in the name but version differs"
+     "itemId": "/product/MOR-21705",
+     "reason": "/product/MOR-21705: HTTP 410"
     },
     {
-     "itemId": "MOR-24151",
-     "name": "Gigabyte B860M E Gen5 DDR5 PCIE5.0",
-     "reason": "matches 2 products"
+     "itemId": "/product/MOR-23204",
+     "reason": "/product/MOR-23204: HTTP 410"
     },
     {
-     "itemId": "MOR-22463",
-     "name": "Gigabyte B760 DS3H DDR5 Gen5 ATX DP HDMI",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "MOR-25159",
-     "name": "Gigabyte X299 UD4 Pro",
-     "reason": "matched by model but the price is far from the other shops"
+     "itemId": "/product/MOR-24924",
+     "reason": "/product/MOR-24924: HTTP 410"
     }
    ],
-   "rejected": [
-    {
-     "itemId": "MOR-5263",
-     "name": "ASUS Vivibook Vivobook S warranty update to 3 Years",
-     "reason": "price outside the plausible range for laptop"
-    }
-   ],
-   "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T11:14:20.429Z"
+   "lastSuccess": "2026-12-31T16:13:26.168Z"
   },
   "mobilepoint": {
-   "lastAttempt": "2026-12-31T10:54:42.097Z",
-   "result": "partial",
+   "lastAttempt": "2026-12-31T16:01:54.369Z",
+   "result": "ok",
    "mode": "live",
-   "scope": "full",
-   "discovered": 104,
-   "read": 99,
+   "scope": "known",
+   "discovered": 27,
+   "read": 27,
    "published": 27,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
-   "skipped": 24,
-   "held": [
-    {
-     "itemId": "b89af6d08d42",
-     "name": "JBL In Ear Tune T215 BT",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "2e7a001860cc",
-     "name": "JBL In Ear Tune T310C",
-     "reason": "matched by model words but the price is far from the other shops"
-    },
-    {
-     "itemId": "3abab1995ea6",
-     "name": "JBL Endurance Peak 3",
-     "reason": "matched by model but the price is far from the other shops"
-    },
-    {
-     "itemId": "42a9e3fd72e6",
-     "name": "JBL In Ear Tune T125 BT",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "ceb899f34756",
-     "name": "Anker soundcore R60i True Wireless",
-     "reason": "matched by model but the price is far from the other shops"
-    }
-   ],
-   "rejected": [
-    {
-     "itemId": "ea5c3699de88",
-     "name": "SanDisk Cruzer Blade 16GB",
-     "reason": "price outside the plausible range for storage"
-    }
-   ],
+   "skipped": 0,
+   "held": [],
+   "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T10:58:12.319Z"
+   "lastSuccess": "2026-12-31T16:03:02.239Z"
   },
   "labtop": {
    "lastAttempt": "2026-12-31T02:51:08.986Z",
@@ -215,10 +152,10 @@
    "lastSuccess": "2026-12-30T18:58:12.830Z"
   },
   "nvd": {
-   "lastAttempt": "2026-12-31T10:54:42.082Z",
+   "lastAttempt": "2026-12-31T16:01:08.139Z",
    "result": "partial",
    "mode": "live",
-   "scope": "full",
+   "scope": "known",
    "discovered": 1444,
    "read": 1444,
    "published": 540,
@@ -246,64 +183,22 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T10:55:28.500Z"
+   "lastSuccess": "2026-12-31T16:02:57.251Z"
   },
   "bardigital": {
-   "lastAttempt": "2026-12-31T10:54:42.100Z",
+   "lastAttempt": "2026-12-31T16:02:01.707Z",
    "result": "partial",
    "mode": "live",
-   "scope": "full",
+   "scope": "known",
    "discovered": 894,
-   "read": 884,
+   "read": 743,
    "published": 418,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
-   "skipped": 133,
-   "held": [
-    {
-     "itemId": "19051",
-     "name": "Gigabyte B860M E Gen5 DDR5 PCIE5.0",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "15639",
-     "name": "Gigabyte B760 DS3H DDR5 Gen5 ATX DP HDMI",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "18818",
-     "name": "Antec GSK850 V2 80 Plus Gold Modular ATX 3.1 PCIE 5.1",
-     "reason": "matched by part number in the name but version differs"
-    },
-    {
-     "itemId": "13749",
-     "name": "Corsair CX650 Non modular 650W 80 Plus Bronze PSU",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "15695",
-     "name": "Razer DeathAdder V3 30K Optical Sensor Wired Gaming Mouse",
-     "reason": "matched by model words but the price is far from the other shops"
-    },
-    {
-     "itemId": "12360",
-     "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
-     "reason": "matches 2 products"
-    },
-    {
-     "itemId": "15381",
-     "name": "Cudy AX3000 2.5G Mesh Wi-Fi 6 System 2 Pack",
-     "reason": "matched by model but version differs"
-    }
-   ],
-   "rejected": [
-    {
-     "itemId": "20400",
-     "name": "Lexar 32GB DDR4 3200 CL22 1.2V",
-     "reason": "price"
-    }
-   ],
+   "skipped": 0,
+   "held": [],
+   "rejected": [],
    "failed": [
     {
      "itemId": "card /category/943/x",
@@ -347,13 +242,13 @@
     }
    ],
    "error": null,
-   "lastSuccess": "2026-12-31T11:02:18.668Z"
+   "lastSuccess": "2026-12-31T16:05:03.294Z"
   },
   "kobipc": {
-   "lastAttempt": "2026-12-31T10:54:42.090Z",
+   "lastAttempt": "2026-12-31T16:01:31.410Z",
    "result": "partial",
    "mode": "live",
-   "scope": "full",
+   "scope": "known",
    "discovered": 216,
    "read": 216,
    "published": 55,
@@ -406,13 +301,13 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T10:54:49.060Z"
+   "lastSuccess": "2026-12-31T16:02:19.117Z"
   },
   "digitalhouse": {
-   "lastAttempt": "2026-12-31T10:54:42.085Z",
+   "lastAttempt": "2026-12-31T16:01:16.425Z",
    "result": "partial",
    "mode": "live",
-   "scope": "full",
+   "scope": "known",
    "discovered": 4957,
    "read": 4957,
    "published": 404,
@@ -491,13 +386,13 @@
    ],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T10:57:12.629Z"
+   "lastSuccess": "2026-12-31T16:04:26.282Z"
   },
   "aceilat": {
-   "lastAttempt": "2026-12-31T10:54:42.087Z",
+   "lastAttempt": "2026-12-31T16:01:24.335Z",
    "result": "partial",
    "mode": "live",
-   "scope": "full",
+   "scope": "known",
    "discovered": 1392,
    "read": 1392,
    "published": 46,
@@ -540,7 +435,7 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T10:55:46.123Z"
+   "lastSuccess": "2026-12-31T16:03:15.375Z"
   },
   "techtalk": {
    "lastAttempt": "2026-12-31T02:51:08.966Z",
@@ -561,5 +456,5 @@
    "lastSuccess": "2026-12-30T18:57:23.278Z"
   }
  },
- "generatedAt": "2026-12-31T11:15:44.495Z"
+ "generatedAt": "2026-12-31T16:17:32.406Z"
 }

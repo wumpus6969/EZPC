@@ -2,7 +2,7 @@
 // https://github.com/woocommerce/woocommerce/tree/trunk/docs/apis/store-api — read only, no key, no login.
 // The settings of each shop are in data/retailers.json under "source".
 import { openRetailer, PageError } from "../lib/polite-fetch.mjs";
-import { plain } from "../lib/product-text.mjs";
+import { importerOf, plain } from "../lib/product-text.mjs";
 import { shopRecord, USED } from "../lib/shop-item.mjs";
 import { warrantyMonths } from "./onepc.mjs";
 
@@ -27,6 +27,7 @@ export function toItem(product, { priceWithoutVat = false, vat = 0.18, skuIsMake
     // "On backorder" can be ordered, but it is not in the shop.
     available: Boolean(product.is_in_stock) && !product.is_on_backorder,
     warranty: months ? { months, text: "" } : null,
+    importer: importerOf(term) ?? importerOf(text(String(product.short_description ?? "").replace(/<[^>]+>/g, " ")).match(/אחריות: ?(.{0,60})/)?.[1]),
     shipping: shipping === undefined ? null : { amount: freeFrom && amount >= freeFrom ? 0 : shipping, currency: "ILS" }, method: "store-api",
   };
 }
