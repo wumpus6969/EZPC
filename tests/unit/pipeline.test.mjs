@@ -239,6 +239,15 @@ test("the home page counts the same products as the report", async () => {
   const [{ categories }, { totals }] = [JSON.parse(await readFile(new URL("../../data/home.json", import.meta.url), "utf8")), await (await import("../../server/admin.mjs")).adminData(Date.parse(JSON.parse(await readFile(new URL("../../data/home.json", import.meta.url), "utf8")).newest))];
   assert.equal(Object.values(categories).reduce((sum, { versions }) => sum + versions, 0), totals.selling);
 });
+test("a product whose only price has expired is not counted on the home page", async () => {
+  const { shopFiles } = await import("../../scripts/lib/shop.mjs");
+  const model = (id) => ({ id, manufacturer: "Maker", name: id, lifecycle: { status: "on-sale" }, sources: {}, specs: {}, variants: [{ id, offers: [] }] });
+  const offer = (id, retailerId, fetchedAt) => ({ offerId: `${retailerId}-${id}`, productId: id, retailerId, itemId: id, url: `https://${retailerId}.test/${id}`, price: 100, currency: "ILS", vatIncluded: true, availability: "in-stock", condition: "new", shipping: null, warranty: null, importer: null, variant: null, fetchedAt, source: { retailerId, method: "store-api" } });
+  const offers = [offer("a", "one", "2026-12-31T16:00:00Z"), offer("b", "two", "2026-12-30T12:00:00Z")];
+  const { home } = shopFiles({ files: { cpu: { category: "cpu", products: [model("a"), model("b")] } }, retailers: ["one", "two"].map((id) => ({ id, name: id, hosts: [`${id}.test`] })), prices: { offers: Object.fromEntries(offers.map((item) => [item.offerId, item])) }, history: { offers: {} }, rules: { freshnessHours: 24, exchangeRates: {} } });
+  assert.deepEqual(home.categories.cpu, { products: 1, versions: 1, offers: 1 });
+  assert.deepEqual(home.shops, ["one"]);
+});
 test("a board size that contradicts the model name is not stored", async () => {
   const { complete } = await import("../../scripts/lib/product-text.mjs");
   const size = (name, formFactor) => complete("motherboard", { chipset: "B760", formFactor }, name).formFactor;

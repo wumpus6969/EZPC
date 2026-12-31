@@ -1,7 +1,7 @@
 // Turns one product of any shop (a raw name, a price and what the shop says about it) into a record.
 // Shared by the adapters that read a documented product feed or structured data. An item is used only when its
 // kind and maker are clear; bundles, changed computers, spare parts and used items are left out.
-import { canonicalName, complete, plain, titleSpecs, brandName } from "./product-text.mjs";
+import { importerOf, canonicalName, complete, plain, titleSpecs, brandName } from "./product-text.mjs";
 
 // The first line that fits decides. The name of the product comes first in Israeli shops: "כרטיס מסך …".
 const KIND = [
@@ -113,7 +113,7 @@ export function shopRecord(item, { brands, fetchedAt, adds = [] }) {
   const stated = plain(item.mpn ?? "").replace(/^\d+(?:-\d+){2,}$/, (code) => code.replace(/-/g, ""));
   const gtin = barcode(stated) ?? barcode(String(item.gtin ?? "")) ?? codesOfDigits(raw);
   const mpn = stated && !/^\d{9,}$/.test(stated) && !/[א-ת]/.test(stated) ? stated : null;
-  const importer = item.importer ?? (/יבואן רשמי|היבואן הרשמי/.test(raw) ? "official" : /מקביל/.test(raw) ? "parallel" : null);
+  const importer = item.importer ?? importerOf(raw) ?? (device && /מקביל/.test(raw) && !/יבואן ה?רי?שמי/.test(raw) ? "parallel" : null);
   // Importers' names and the kind of SIM are not part of a phone's name.
   const clean = (device ? raw.replace(/\b(?:get ?cell|c-?data|hemilton|dual sim|sim)\b/gi, " ").replace(/\s*,\s*$/, "") : raw).replace(/[|–-]?\s*(?:יבואן|אחריות).*$/, "").replace(/\s\|\s/g, " ");
   return {

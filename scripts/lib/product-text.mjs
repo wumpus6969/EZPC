@@ -233,3 +233,13 @@ export function canonicalName(category, raw, brand, mpn) {
   if (category === "psu") raw = plain(raw).replace(/זהב/g, "Gold").replace(/ברונזה/g, "Bronze").replace(/(80 ?(?:\+|plus)[ ,-]*)(gold|silver|white)\b/gi, "$1$2~");
   return productName(raw, brand, mpn, { keepColor: category === "storage", keepCode: ["monitor", "networking", "psu"].includes(category) && String(mpn ?? "").length < 16 && !/^\d+$|^90|^\w{2}\.|#|^CP-|^0-/.test(mpn ?? "") }).replace(/~/g, "");
 }
+
+// Who imported the goods, only when the shop says so. A maker's own warranty ("אחריות יצרן רשמי") says nothing about it,
+// and a text that names both kinds, or denies one, decides nothing.
+export function importerOf(text) {
+  const words = plain(text ?? "");
+  if (/(?:לא|אינו|ללא|אין)\s+(?:אחריות\s+)?(?:מ?ה)?יבו?א/.test(words)) return null;
+  const official = /יבואן ה?רי?שמי/.test(words) || /יבואן רי?שמית/.test(words);
+  const parallel = /יי?בוא[ןנ]?י? ה?מקביל/.test(words);
+  return official === parallel ? null : official ? "official" : "parallel";
+}

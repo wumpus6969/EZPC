@@ -452,7 +452,7 @@ export default {
   "stale.title": "המחירים בקטגוריה הזאת לא עודכנו ביממה האחרונה", "stale.text": "הבדיקה האחרונה הייתה ב־{time}. כדי לא להציג מחיר ישן כאילו הוא עדכני, המוצרים מוסתרים עד לבדיקה הבאה.", "stale.show": "להציג עם המחיר האחרון שנצפה", "stale.shown": "אלה המחירים האחרונים שנצפו, ולא מחירים עדכניים. התאריך מופיע ליד כל אחד.",
   "card.versions": "ועוד {count} גרסאות", "card.versions.one": "ועוד גרסה אחת", "card.buy": "לקנייה ב־{store}", "card.buy.label": "לקנייה ב־{store}: {name} (נפתח באתר החנות)", "card.view": "לפרטי המוצר",
   "price.stores": "ב־{count} חנויות", "price.plus": "ועוד {amount} משלוח",
-  "importer.official": "יבואן רשמי", "importer.parallel": "יבוא מקביל",
+  "importer.official": "יבואן רשמי", "importer.parallel": "יבוא מקביל", "importer.unknown": "היבואן לא צוין",
  "offer.price": "מחיר", "offer.shipping": "משלוח", "offer.total": "סך הכול", "offer.stock": "מלאי", "offer.checked": "נבדק", "offer.version": "גרסה: {name}", "offer.months": "{count} חודשים", "offer.free": "חינם",
  "offer.lowest": "הנמוך שנבדק",
   "product.art": "איור סכמטי, לא תמונה של המוצר", "product.share": "שיתוף", "product.source.database": "מאגר OpenDB, {date}", "product.alternatives": "חלופות באותו אזור מחיר", "product.alternatives.note": "לפי מפרט ומחיר קרובים. לא דירוג.", "product.check": "התאמה להרכבה שלך", "product.check.none": "אפשר להוסיף את הרכיב להרכבה, ונבדוק אם הוא מתאים לשאר הרכיבים.", "product.check.ok": "לא נמצאה התנגשות עם {count} הרכיבים שכבר בחרת.", "product.check.bad": "מתנגש עם ההרכבה שלך: {reason}", "product.guide": "מדריך", "product.specs.none": "החנות לא פרסמה מפרט מפורט לדגם הזה.", "product.specs.store": "נתון בלי קישור למקור נלקח מעמוד של חנות ולא הושווה לאתר היצרן.",

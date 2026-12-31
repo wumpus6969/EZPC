@@ -57,7 +57,8 @@ export function priceBlock(product, rules, { long = false } = {}) {
       h("strong", {}, formatMoney(best.price, "ILS")),
       h("span", {}, best.landed ? shippingText(best) : t("price.abroad")),
       cost.converted && h("span", {}, t("price.original", { amount: formatMoney(offer.price.price, offer.price.currency) })),
-      h("span", { class: "when" }, h("bdi", {}, storeName(offer.retailer)), `, ${t("price.asOf", { time: formatWhen(offer.price.fetchedAt) })}`));
+      h("span", { class: "when" }, h("bdi", {}, storeName(offer.retailer)), `, ${t("price.asOf", { time: formatWhen(offer.price.fetchedAt) })}`),
+      offer.record.importer && h("span", { class: `tag tag-${offer.record.importer}` }, t(`importer.${offer.record.importer}`)));
   }
   const seen = seenOffer(product);
   if (seen) return h("div", { class: "price seen" }, h("strong", {}, formatMoney(seen.price.price, seen.price.currency)), h("span", { class: "when" }, h("bdi", {}, storeName(seen.retailer)), `, ${t("price.seen", { date: formatDate(seen.price.fetchedAt) })}`), long && h("span", {}, t("price.seen.note", { hours: rules.freshnessHours ?? 24 })));

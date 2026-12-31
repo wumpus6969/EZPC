@@ -2,7 +2,7 @@
 // Every product is one page, so pages that hold nothing we compare are remembered by the caller and read less often.
 import { createHash } from "node:crypto";
 import { openRetailer, PageError } from "../lib/polite-fetch.mjs";
-import { plain } from "../lib/product-text.mjs";
+import { importerOf, plain } from "../lib/product-text.mjs";
 import { kindOf, shopRecord } from "../lib/shop-item.mjs";
 
 const unescape = (text) => String(text ?? "").replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code))).replace(/&quot;/g, '"').replace(/&amp;/g, "&");
@@ -43,6 +43,9 @@ export function toItem(html, path, host, source = {}) {
     price, available: last(offer.availability) === "InStock", condition: { NewCondition: "new", RefurbishedCondition: "refurbished", UsedCondition: "used" }[last(offer.itemCondition)],
     warranty: Number(months) ? { months: Number(months), text: "" } : null,
     shipping: Number.isFinite(rate) ? { amount: rate, currency: "ILS" } : /מחיר משלוח: חינם/.test(shown) ? { amount: 0, currency: "ILS" } : null, method: "product-page",
+    // The product's own warranty line. A general promise elsewhere on the page counts only where the shop's entry
+    // in data/retailers.json quotes it, because it covers every product, and only while the page still shows it.
+    importer: importerOf(shown.match(/אחריות: ?(.{0,60})/)?.[1]) ?? (source.importerPromise && shown.includes(source.importerPromise) ? importerOf(source.importerPromise) : null),
   };
 }
 

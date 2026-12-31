@@ -251,7 +251,8 @@
     "sitemap": "/sitemap.xml",
     "path": "^/product/",
     "idFrom": "sku",
-    "adds": []
+    "adds": [],
+    "importerPromise": "כל רכיב ומחשב מסופקים חדשים באריזה מקורית עם אחריות יבואן רשמית"
    },
    "access": {
     "status": "open",

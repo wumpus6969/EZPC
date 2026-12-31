@@ -8,6 +8,7 @@
 // there: it does not solve challenges or change identity. BUG has to allow it first (docs/RETAILERS.md).
 // Kept: facts only. Not kept: photos and marketing text. The warranty line is kept word for word.
 import { decode, stripTags, table } from "../lib/html.mjs";
+import { importerOf } from "../lib/product-text.mjs";
 import { openRetailer } from "../lib/polite-fetch.mjs";
 import { cleanName, sizeFromName } from "../lib/names.mjs";
 
@@ -75,7 +76,7 @@ export function parse(html, path) {
     availability: { InStock: "in-stock", OutOfStock: "out-of-stock", SoldOut: "out-of-stock", Discontinued: "out-of-stock" }[schema(offer.availability)] ?? "unknown",
     condition: { NewCondition: "new", RefurbishedCondition: "refurbished", UsedCondition: "used" }[schema(offer.itemCondition)] ?? "unknown",
     warranty: warranty || null,
-    importer: /יבואן רשמי/.test(warranty) ? "official" : /יבוא(ן)? מקביל/.test(warranty) ? "parallel" : null,
+    importer: importerOf(warranty),
     freeShipping: /משלוח חינם/.test(stripTags(benefits)),
     delivery: delivery || null,
     vatIncluded: true, // Stated in the terms of sale, clause 20.3.

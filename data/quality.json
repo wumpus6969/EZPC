@@ -2,11 +2,11 @@
  "schemaVersion": 1,
  "total": 5135,
  "shown": 4934,
- "onSale": 4632,
- "severalShops": 767,
+ "onSale": 4633,
+ "severalShops": 777,
  "groups": {
-  "A": 2204,
-  "B": 2428,
+  "A": 2214,
+  "B": 2419,
   "C": 201
  },
  "reasons": {
