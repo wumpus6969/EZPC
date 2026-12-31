@@ -1,18 +1,18 @@
 {
  "schemaVersion": 1,
- "total": 5101,
- "shown": 4901,
- "onSale": 4633,
- "severalShops": 773,
+ "total": 5135,
+ "shown": 4934,
+ "onSale": 4632,
+ "severalShops": 767,
  "groups": {
-  "A": 2216,
-  "B": 2417,
-  "C": 200
+  "A": 2204,
+  "B": 2428,
+  "C": 201
  },
  "reasons": {
   "accessory": 43,
   "better-for-less": 17,
-  "business": 57,
+  "business": 58,
   "by-hand": 52,
   "old": 33,
   "used-only": 8
@@ -1191,6 +1191,15 @@
    "id": "teltonika-rutm56-5g-4g-black",
    "category": "networking",
    "name": "Teltonika RUTM56 5G 4G Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "teltonika-rutm56-5g-4g-223999",
+   "category": "networking",
+   "name": "Teltonika RUTM56 5G 4G",
    "state": "hide",
    "reasons": [
     "business"
