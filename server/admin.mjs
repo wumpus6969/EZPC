@@ -53,18 +53,24 @@ export function alerts({ retailers, totals, links, freshnessHours }, updates, no
   ].filter(Boolean);
 }
 
-const AI_CODE = { ok: "הצליחו", budget: "נעצרו בתקציב", "provider-busy": "הספק עמוס", provider: "תקלה אצל הספק", refused: "סירוב", incomplete: "תשובה לא שלמה", unverified: "תשובה שלא עברה אימות", "bad-request": "בקשה לא תקינה" };
+const AI_CODE = { ok: "הצליחו", busy: "עומס", budget: "נעצרו בתקציב", "provider-busy": "הספק עמוס", provider: "תקלה אצל הספק", refused: "סירוב", incomplete: "תשובה לא שלמה", unverified: "תשובה שלא עברה אימות", "bad-request": "בקשה לא תקינה" };
 const AI_KIND = { understand: "מילוי הטופס", advise: "שאלות" };
 
-export async function adminPage({ usage = null, updates = null, now } = {}) {
+const aiPart = (usage) => `<h2>עוזר הבינה המלאכותית</h2>${usage ? `<p><strong>${usage.stopped ? "כבוי" : "פועל"}.</strong> היום: ${usage.today.calls} קריאות, ${usage.today.usd.toFixed(3)}$ מתוך ${usage.dailyUsd}$. החודש: ${usage.month.usd.toFixed(2)}$ מתוך ${usage.monthlyUsd}$.${usage.seconds ? ` זמן תשובה: ${usage.seconds.median.toFixed(1)} שניות בחציון, ${usage.seconds.slow.toFixed(1)} באחוזון 90.` : ""}</p>
+<form method="post" action="/admin/?assistant=${usage.stopped ? "on" : "off"}"><button type="submit" class="button primary">${usage.stopped ? "הפעלת העוזר" : "כיבוי העוזר עכשיו"}</button></form>${table("איך הסתיימו פניות החודש", ["סוג", "תוצאה", "מספר"], (usage.outcomes ?? []).map((row) => [AI_KIND[row.kind] ?? row.kind, AI_CODE[row.code] ?? row.code, row.n]))}` : "<p>כבוי.</p>"}`;
+const page = (body) => `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>ניהול נתונים | EZPC</title><link rel="stylesheet" href="/assets/site.css"><script src="/js/theme.js"></script></head><body><main id="main" class="admin"><div class="page-head"><h1>ניהול נתונים</h1></div>
+${body}</main></body></html>`;
+
+// only: a server that runs the assistant alone knows nothing current about shops and scans, so it shows nothing about them.
+export async function adminPage({ usage = null, updates = null, now, only = false } = {}) {
+  if (only) return page(aiPart(usage));
   const data = await adminData(now);
   const { retailers, totals, categories, oldest, links, twins } = data;
   const warnings = alerts(data, updates, now);
   const issues = retailers.flatMap(({ retailer, scan }) => ["held", "rejected", "failed"].flatMap((kind) => (scan?.[kind] ?? []).map((item) => [retailer.name, { held: "מוחזקת לבדיקה", rejected: "נדחתה", failed: "לא נקראה" }[kind], item.name ?? item.itemId, item.reason])));
   const figure = (value, label) => `<div><dt>${esc(label)}</dt><dd>${esc(typeof value === "number" ? formatNumber(value) : value)}</dd></div>`;
   const rate = (scan) => (scan?.read ? `${Math.round((scan.published / scan.read) * 100)}%` : "");
-  return `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>ניהול נתונים | EZPC</title><link rel="stylesheet" href="/assets/site.css"><script src="/js/theme.js"></script></head><body><main id="main" class="admin"><div class="page-head"><h1>ניהול נתונים</h1></div>
-${warnings.length ? `<div class="notice" role="alert"><strong>דורש טיפול</strong><ul>${warnings.map((text) => `<li>${esc(text)}</li>`).join("")}</ul></div>` : "<p>אין התראות.</p>"}
+  return page(`${warnings.length ? `<div class="notice" role="alert"><strong>דורש טיפול</strong><ul>${warnings.map((text) => `<li>${esc(text)}</li>`).join("")}</ul></div>` : "<p>אין התראות.</p>"}
 <dl class="figures">${figure(totals.products, "מוצרים בקטלוג")}${figure(totals.selling, "מוצרים עם הצעה עדכנית")}${figure(totals.fresh, "הצעות עדכניות")}${figure(totals.stale, "הצעות שפג תוקפן")}${figure(totals.missing, "הצעות שירדו מהחנות")}${figure(totals.shared, "מוצרים בשתי חנויות ויותר")}${figure(`${totals.active} מתוך ${totals.retailers}`, "חנויות פעילות")}${figure(links.open, "קישורים שנבדקו ותקינים")}${figure(links.unchecked, "קישורים שעוד לא נבדקו")}</dl>
 <p>${updates ? `עדכון אחרון: ${updates.last ? formatDateTime(updates.last.endedAt) : "עוד לא רץ מאז ההפעלה"}. ${updates.running ? "רץ עכשיו." : `הבא: מלא ב־${esc(formatDateTime(Math.max(updates.next.full, Date.now())))}, פופולריים ב־${esc(formatDateTime(Math.max(updates.next.popular, Date.now())))}.`}` : ""}</p>
 ${table("חנויות", ["חנות", "פעילה", "גישה", "ניסיון אחרון", "הצלחה אחרונה", "תוצאה", "פורסמו", "שיעור הצלחה", "נכשלו", "מוחזקות", "עדכניות", "פג תוקף", "מה חסר"], retailers.map(({ retailer, scan, fresh, stale }) => [retailer.name, retailer.enabled ? "כן" : "לא", t(`access.${retailer.access.status}`), scan ? formatDateTime(scan.lastAttempt) : "לא נסרקה", scan?.lastSuccess ? formatDateTime(scan.lastSuccess) : "", scan ? `${RESULT[scan.result]}, ${MODE[scan.mode]}${scan.error ? `: ${scan.error}` : ""}` : "", scan?.published ?? "", rate(scan), scan?.failed.length ?? "", scan ? scan.held.length + scan.rejected.length : "", fresh, stale, retailer.access.needs]))}
@@ -73,7 +79,6 @@ ${table("רשומות לבדיקה ידנית", ["חנות", "מצב", "מוצר
 ${table("כיסוי לפי קטגוריה", ["קטגוריה", "מוצרים", "עם מחיר עדכני", "חסר נתון מרכזי", "נתוני מפרט מאומתים מול יצרן"], categories.map((row) => [t(`cat.${row.name}`), row.products, row.priced, row.lacking, `${row.verified} מתוך ${row.specs}`]))}
 ${table("שמות שחוזרים על עצמם (אולי כפילות)", ["שם", "מוצרים", "מזהים"], twins)}
 ${table("המחירים הישנים ביותר", ["מוצר", "חנות", "מחיר", "נבדק"], oldest.map(({ product, offer }) => [product.name, offer.retailer.name, formatMoney(offer.price.price, offer.price.currency), formatDateTime(offer.price.fetchedAt)]))}
-<h2>בינה מלאכותית</h2><p>${usage ? `היום: ${usage.today.calls} קריאות, ${usage.today.usd.toFixed(3)}$ מתוך ${usage.dailyUsd}$. החודש: ${usage.month.usd.toFixed(2)}$ מתוך ${usage.monthlyUsd}$.` : "כבויה."}</p>
-${usage ? table("איך הסתיימו פניות החודש", ["סוג", "תוצאה", "מספר"], (usage.outcomes ?? []).map((row) => [AI_KIND[row.kind] ?? row.kind, AI_CODE[row.code] ?? row.code, row.n])) : ""}
-<p class="muted">${esc(totals.quarantined)} רשומות בהסגר.</p></main></body></html>`;
+${aiPart(usage)}
+<p class="muted">${esc(totals.quarantined)} רשומות בהסגר.</p>`);
 }

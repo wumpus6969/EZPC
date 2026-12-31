@@ -207,6 +207,7 @@ test("the health report: totals, the next run and a stop when too many offers di
   const crons = ["23 4,10,16,22 * * *", "47 1 * * *"];
   assert.equal(nextRun(crons, Date.parse("2026-12-30T22:30:00Z")), "2026-12-31T01:47:00.000Z");
   assert.equal(nextRun(crons, Date.parse("2026-12-30T05:00:00Z")), "2026-12-30T10:23:00.000Z");
+  assert.equal(nextRun(["9,29,49 * * * *"], Date.parse("2026-12-30T05:30:00Z")), "2026-12-30T05:49:00.000Z");
   const text = report({ retailers: [{ retailer: { id: "a", enabled: true }, scan: { result: "refused", error: "HTTP 403 | x\n", failed: [] }, fresh: 0, stale: 2 }], totals: { selling: 4, shared: 1, fresh: 5, stale: 2, missing: 0 }, links: { broken: [] } }, { problems: [{ id: "a", reason: "refused: HTTP 403 | x" }] });
   assert.match(text, /Shops that need attention \| 1 /);
   assert.match(text, /25\.0%/);

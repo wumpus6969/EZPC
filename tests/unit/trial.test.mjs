@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { auditBuild, FORMS, unnamed, loadCatalogue, MAX_USD, questions, report, trial } from "../../scripts/assistant-trial.mjs";
 
-test("the assistant trial: about 60 questions, real products only, stops at its budget", async () => {
+test("the assistant trial: about 70 questions, real products only, stops at its budget", async () => {
   const catalogue = await loadCatalogue();
   const list = questions(catalogue.store, catalogue.priceOf);
   assert.equal(FORMS.length, 30);
-  assert.ok(list.length > 25 && list.length <= 30, "the questions found their products in the catalogue");
+  assert.ok(list.length > 35 && list.length <= 42, "the questions found their products in the catalogue");
   let calls = 0;
   const usage = { input_tokens: 1000, output_tokens: 100 };
   const client = { beta: { messages: { create: async (request) => {

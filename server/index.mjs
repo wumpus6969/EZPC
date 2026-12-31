@@ -10,6 +10,7 @@ import { createAdvisor, createTools } from "./advisor.mjs";
 import { AssistantError, createAssistant } from "./assistant.mjs";
 import { createBudget, createRateLimit } from "./limits.mjs";
 import { createScheduler, prepareData } from "./scheduler.mjs";
+import { createSiteData } from "./site-data.mjs";
 import { clearCache, SECURITY_HEADERS, serveFile } from "./static.mjs";
 
 const number = (value, name) => {
@@ -20,7 +21,9 @@ const number = (value, name) => {
 
 // Fails at start instead of running half-configured.
 export function readConfig(env) {
-  const config = { port: Number(env.PORT ?? 8080), trustProxy: env.EZPC_TRUST_PROXY === "1", origin: env.EZPC_ORIGIN ?? null, adminPassword: null, ai: null, updates: env.EZPC_UPDATES === "1" };
+  const config = { port: Number(env.PORT ?? 8080), trustProxy: env.EZPC_TRUST_PROXY === "1", origin: env.EZPC_ORIGIN ?? null, adminPassword: null, ai: null, updates: env.EZPC_UPDATES === "1", site: env.EZPC_SITE_DATA ?? null, addressHeader: env.EZPC_ADDRESS_HEADER?.toLowerCase() ?? null };
+  if (config.site && !/^https:\/\/[a-z0-9.-]+$/.test(config.site)) throw new Error("EZPC_SITE_DATA must be an https address without a path");
+  if (config.site && config.updates) throw new Error("A server that reads the site's data does not scan shops: set EZPC_SITE_DATA or EZPC_UPDATES");
   if (config.updates && !env.EZPC_DATA_DIR) throw new Error("EZPC_DATA_DIR is required when updates are on");
   if (env.EZPC_ADMIN_PASSWORD) {
     if (env.EZPC_ADMIN_PASSWORD.length < 16) throw new Error("EZPC_ADMIN_PASSWORD needs at least 16 characters");
@@ -54,19 +57,33 @@ async function readBody(request, limit = 4096) {
   }
   try { return JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { throw new AssistantError("bad-request"); }
 }
-const STATUS = { unverified: 502, "bad-request": 400, budget: 503, "provider-busy": 503, provider: 502, refused: 422, incomplete: 502 };
+const STATUS = { off: 503, busy: 503, unverified: 502, "bad-request": 400, budget: 503, "provider-busy": 503, provider: 502, refused: 422, incomplete: 502 };
+
+const MAX_ACTIVE = 12;
 
 export function createApp(config, { assistant = null, advisor = null, budget = null, scheduler = null, log = console.log } = {}) {
   const adminDigest = config.adminPassword && digest(config.adminPassword);
   const askLimit = createRateLimit({ limit: config.ai?.perHour ?? 1, windowMs: 3_600_000 });
+  const pageLimit = createRateLimit({ limit: 600, windowMs: 3_600_000 });
+  let active = 0;
+  let failures = 0;
+  let pausedUntil = 0;
+  const running = () => Boolean(assistant) && !budget?.stopped;
   const loginLimit = createRateLimit({ limit: 10, windowMs: 900_000 });
   // The last address in the header is the one our own proxy added. Earlier ones can be made up.
-  const addressOf = (request) => (config.trustProxy && request.headers["x-forwarded-for"]?.split(",").at(-1).trim()) || request.socket.remoteAddress;
+  // Some hosts put the visitor's address in a header of their own instead, which they overwrite.
+  const addressOf = (request) => (config.addressHeader && request.headers[config.addressHeader]) || (config.trustProxy && request.headers["x-forwarded-for"]?.split(",").at(-1).trim()) || request.socket.remoteAddress;
 
   async function route(request, response) {
     const { pathname } = new URL(request.url, "http://localhost");
-    if (pathname === "/healthz") return json(response, 200, { ok: true, assistant: Boolean(assistant) });
-    if (pathname === "/data/features.json") return json(response, 200, { assistant: Boolean(assistant) });
+    // Only the site itself may read the answers from a browser.
+    const cors = config.site && request.headers.origin === config.origin ? { "access-control-allow-origin": config.origin, vary: "origin", "cross-origin-resource-policy": "cross-origin" } : {};
+    if (request.method === "OPTIONS" && pathname.startsWith("/api/")) {
+      response.writeHead(204, { ...SECURITY_HEADERS, ...cors, ...(cors.vary ? { "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" } : {}) });
+      return response.end();
+    }
+    if (pathname === "/healthz") return json(response, 200, { ok: true, assistant: running(), ...(running() && budget?.spent ? { spent: true } : {}) }, cors);
+    if (pathname === "/data/features.json") return json(response, 200, { assistant: running() });
     if (pathname === "/admin" || pathname === "/admin/") {
       if (!config.adminPassword) return serveFile({ method: "GET", url: "/admin-off", headers: request.headers }, response);
       if (loginLimit.reached(addressOf(request))) return json(response, 429, { error: "too-many" });
@@ -76,27 +93,47 @@ export function createApp(config, { assistant = null, advisor = null, budget = n
         if (given) loginLimit(addressOf(request));
         return json(response, 401, { error: "sign-in" }, { "www-authenticate": 'Basic realm="EZPC", charset="UTF-8"' });
       }
+      if (request.method === "POST") {
+        // The browser sends the password by itself, so another site must not be able to press this button.
+        if (request.headers["sec-fetch-site"] !== "same-origin" || !budget) return json(response, 403, { error: "origin" });
+        const action = new URL(request.url, "http://localhost").searchParams.get("assistant");
+        if (!["on", "off"].includes(action)) return json(response, 400, { error: "bad-request" });
+        budget.stopped = action === "off";
+        log(`assistant: turned ${action} by the owner`);
+        response.writeHead(303, { ...SECURITY_HEADERS, location: "/admin/" });
+        return response.end();
+      }
       response.writeHead(200, { ...SECURITY_HEADERS, "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" });
-      return response.end(await adminPage({ usage: budget?.usage(), updates: scheduler && { ...scheduler.state, next: await scheduler.next() } }));
+      return response.end(await adminPage({ usage: budget && { ...budget.usage(), stopped: budget.stopped }, only: Boolean(config.site), updates: scheduler && { ...scheduler.state, next: await scheduler.next() } }));
     }
     const ask = { "/api/understand": assistant && (async (body) => ({ request: await assistant(body.text) })), "/api/advise": advisor }[pathname];
     if (ask !== undefined) {
       if (!ask) return json(response, 404, { error: "off" });
-      if (request.method !== "POST" || !/^application\/json\b/.test(request.headers["content-type"] ?? "")) return json(response, 405, { error: "method" });
+      if (!running()) return json(response, STATUS.off, { error: "off" }, cors);
+      if (request.method !== "POST" || !/^application\/json\b/.test(request.headers["content-type"] ?? "")) return json(response, 405, { error: "method" }, cors);
       if (request.headers.origin !== config.origin) return json(response, 403, { error: "origin" });
-      if (!askLimit(addressOf(request))) return json(response, 429, { error: "too-many" }, { "retry-after": "3600" });
+      if (!askLimit(addressOf(request))) return json(response, 429, { error: "too-many" }, { "retry-after": "3600", ...cors });
+      // Many questions at once wait at the provider and hold memory. After repeated failures it gets a rest.
+      if (active >= MAX_ACTIVE || Date.now() < pausedUntil) { budget?.note(pathname.slice(5), "busy"); return json(response, STATUS.busy, { error: "busy" }, { "retry-after": "60", ...cors }); }
+      active += 1;
+      const startedAt = Date.now();
       try {
         const answer = await ask(await readBody(request, pathname === "/api/advise" ? 40_000 : 4096));
-        budget?.note(pathname.slice(5), "ok");
-        return json(response, 200, answer);
+        failures = 0;
+        budget?.note(pathname.slice(5), "ok", Date.now() - startedAt);
+        return json(response, 200, answer, cors);
       } catch (error) {
         const code = error instanceof AssistantError ? error.code : "provider";
         budget?.note(pathname.slice(5), code);
+        if (["provider", "provider-busy"].includes(code)) { failures += 1; if (failures >= 5) { pausedUntil = Date.now() + 60_000; failures = 0; } }
         log(`assistant: ${code}`); // Never the visitor's text.
-        return json(response, STATUS[code], { error: code });
-      }
+        return json(response, STATUS[code], { error: code }, cors);
+      } finally { active -= 1; }
     }
     if (pathname.startsWith("/api/")) return json(response, 404, { error: "unknown" });
+    // Next to the site this server shows no pages of its own: only the look of the dashboard.
+    if (config.site && !/^\/(assets|js)\//.test(pathname)) return json(response, 404, { error: "unknown" });
+    if (config.site && !pageLimit(addressOf(request))) return json(response, 429, { error: "too-many" });
     return serveFile(request, response, { "strict-transport-security": "max-age=31536000" });
   }
   const server = createServer((request, response) => route(request, response).catch((error) => {
@@ -123,10 +160,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const { default: Anthropic } = await import("@anthropic-ai/sdk");
     budget = createBudget({ path: config.ai.db, dailyUsd: config.ai.dailyUsd, monthlyUsd: config.ai.monthlyUsd });
     // No automatic retry: each try can cost money and is reserved separately.
-    const client = new Anthropic({ maxRetries: 0, timeout: 45_000 });
+    const client = new Anthropic({ maxRetries: 0, timeout: 30_000 });
     assistant = createAssistant({ client, budget, settings: config.ai });
-    // Read again after each update, and every hour because prices expire.
-    const getTools = () => { if (!tools || Date.now() - tools.at > 3_600_000) tools = { at: Date.now(), ready: readStore().then(createTools) }; return tools.ready; };
+    // Read again after each update, and every ten minutes because prices change and expire.
+    const load = config.site ? createSiteData({ site: config.site }) : readStore;
+    const getTools = () => {
+      if (!tools || Date.now() - tools.at > 600_000) {
+        const old = tools;
+        tools = { at: Date.now(), ready: load().then(createTools).catch((error) => { tools = null; if (old) return old.ready; throw error; }) };
+      }
+      return tools.ready;
+    };
+    getTools().catch((error) => console.log(`catalogue: ${error.name}`)); // So that the first visitor does not wait for it.
     advisor = createAdvisor({ client, budget, settings: config.ai, getTools });
   }
   const server = createApp(config, { assistant, advisor, budget, scheduler });

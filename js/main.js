@@ -49,7 +49,7 @@ onListChange(paintCounts);
 paintCounts();
 initSuggest();
 
-const PAGES = { home: "home", category: "category", product: "product", compare: "compare", saved: "saved", builder: "builder", recommend: "recommend", upgrade: "upgrade", search: "search", moved: "moved" };
+const PAGES = { home: "home", category: "category", product: "product", compare: "compare", saved: "saved", builder: "builder", recommend: "recommend", upgrade: "upgrade", search: "search", assistant: "assistant", moved: "moved" };
 const page = PAGES[document.body.dataset.page];
 if (page) {
   const root = $("#app");

@@ -1,18 +1,19 @@
 {
  "schemaVersion": 1,
  "total": 5101,
- "shown": 4953,
- "onSale": 4685,
+ "shown": 4901,
+ "onSale": 4633,
  "severalShops": 773,
  "groups": {
   "A": 2216,
-  "B": 2469,
-  "C": 148
+  "B": 2417,
+  "C": 200
  },
  "reasons": {
   "accessory": 43,
   "better-for-less": 17,
   "business": 57,
+  "by-hand": 52,
   "old": 33,
   "used-only": 8
  },
@@ -599,6 +600,474 @@
    "state": "hide",
    "reasons": [
     "business"
+   ]
+  },
+  {
+   "id": "dell-ms116-black-570-aais",
+   "category": "keyboards",
+   "name": "Dell MS116 Black 570-AAIS",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "logitech-signature-m650-black-182913",
+   "category": "keyboards",
+   "name": "Logitech Signature M650 Black #182913",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "lenovo-legion-m600-black-gy50x79385",
+   "category": "keyboards",
+   "name": "Lenovo Legion M600 Black GY50X79385",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "hp-dual-mode-silver",
+   "category": "keyboards",
+   "name": "HP Dual Mode Silver",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "lenovo-540-usb-c-gray-gy51d20876",
+   "category": "keyboards",
+   "name": "Lenovo 540 USB-C Gray GY51D20876",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "lenovo-540-usb-c-gray-gy51d20869",
+   "category": "keyboards",
+   "name": "Lenovo 540 USB-C Gray GY51D20869",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "lenovo-540-usb-c-gray-gy51d20867",
+   "category": "keyboards",
+   "name": "Lenovo 540 USB-C Gray GY51D20867",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "cooler-master-cm110-mouse-black",
+   "category": "keyboards",
+   "name": "Cooler Master CM110 Mouse Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "hp-x200-black",
+   "category": "keyboards",
+   "name": "HP X200 Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "hp-1000-4qm14aa-black",
+   "category": "keyboards",
+   "name": "HP 1000 4QM14AA Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "cooler-master-mm110-devastator-3-mouse-only-black",
+   "category": "keyboards",
+   "name": "Cooler Master MM110 Devastator 3 mouse only Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "cooler-master-cm310-black",
+   "category": "keyboards",
+   "name": "Cooler Master CM310 Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "logitech-m185-gray",
+   "category": "keyboards",
+   "name": "Logitech M185 Gray",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "dell-wm118-black",
+   "category": "keyboards",
+   "name": "Dell WM118 Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "genius-nx-8000s-black-177158",
+   "category": "keyboards",
+   "name": "Genius NX-8000S Black #177158",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "lenovo-legion-m220-rgb-black-gy51u28359",
+   "category": "keyboards",
+   "name": "Lenovo Legion M220 RGB Black GY51U28359",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "lenovo-350-bluetooth-silent-fan-edition-gy51u71764",
+   "category": "keyboards",
+   "name": "Lenovo 350 Bluetooth Silent Fan Edition GY51U71764",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "lenovo-350-bluetooth-silent-mouse-fan-edition-argentina-gy51u71763",
+   "category": "keyboards",
+   "name": "Lenovo 350 Bluetooth Silent Mouse (Fan Edition Argentina) GY51U71763",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "lenovo-350-bluetooth-silent-fan-edition-germany-gy51u71762",
+   "category": "keyboards",
+   "name": "Lenovo 350 Bluetooth Silent (Fan Edition Germany) GY51U71762",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "lenovo-350-bluetooth-silent-fan-edition-us-black",
+   "category": "keyboards",
+   "name": "Lenovo 350 Bluetooth Silent (Fan Edition US) Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "lenovo-350-bluetooth-silent-fan-edition-brazil-gy51u71760",
+   "category": "keyboards",
+   "name": "Lenovo 350 Bluetooth Silent Fan Edition Brazil GY51U71760",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "lenovo-350-bluetooth-silent-gray",
+   "category": "keyboards",
+   "name": "Lenovo 350 Bluetooth Silent Gray",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "hp-400-quiet-black-az7b2aa",
+   "category": "keyboards",
+   "name": "HP 400 Quiet Black AZ7B2AA",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "protec-2-4ghz-black",
+   "category": "keyboards",
+   "name": "PROTEC 2.4GHz Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "dell-km3322w-black",
+   "category": "keyboards",
+   "name": "Dell KM3322W Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "asus-cw100-black-90xb0700-bkm120",
+   "category": "keyboards",
+   "name": "ASUS CW100 Black 90XB0700-BKM120",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "lenovo-510-gx30w22197-black",
+   "category": "keyboards",
+   "name": "Lenovo 510 GX30W22197 Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "lenovo-510-gx30t02646-black",
+   "category": "keyboards",
+   "name": "Lenovo 510 GX30T02646 Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "dell-kb216-black",
+   "category": "keyboards",
+   "name": "Dell KB216 Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "dell-kb216-us-international-qwerty-english-only-black",
+   "category": "keyboards",
+   "name": "Dell KB216 US International (QWERTY) ENGLISH ONLY Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "ergocom-usb-er10dm-b-enc-tsg-264023",
+   "category": "headphones",
+   "name": "Ergocom USB ER10DM-B ENC tsg-264023",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "ergocom-usb-er10u-m-tsg-264010",
+   "category": "headphones",
+   "name": "Ergocom USB ER10U-M tsg-264010",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "lenovo-thinkplus-black",
+   "category": "headphones",
+   "name": "Lenovo ThinkPlus Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "jbl-tune-730bt-black",
+   "category": "headphones",
+   "name": "JBL TUNE 730BT Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "vbet-vt-9200bt-m-bt50u-black",
+   "category": "headphones",
+   "name": "Vbet VT 9200BT M BT50U Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "vbet-vt6909-m-black",
+   "category": "headphones",
+   "name": "Vbet VT6909 M Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "vbet-vtx200-m-black",
+   "category": "headphones",
+   "name": "Vbet VTX200 M Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "lenovo-voip-5000-black",
+   "category": "headphones",
+   "name": "Lenovo VoIP 5000 Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "jbl-tune-720bt-white-147580",
+   "category": "headphones",
+   "name": "JBL Tune 720BT White #147580",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "oem-kakusiga-ksc-727-pro-usb-c-white",
+   "category": "headphones",
+   "name": "OEM Kakusiga KSC-727 Pro USB-C White",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "kakusiga-ksc-846-lightning-white",
+   "category": "headphones",
+   "name": "KAKUSIGA KSC-846 Lightning White",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "jbl-endurance-run-2-bt-147505",
+   "category": "headphones",
+   "name": "JBL Endurance Run 2 BT",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "jbl-harman-tune-570bt-black",
+   "category": "headphones",
+   "name": "JBL Harman Tune 570BT Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "jbl-harman-tune-570bt-blue",
+   "category": "headphones",
+   "name": "JBL Harman Tune 570BT Blue",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "jbl-harman-tune-570bt-white",
+   "category": "headphones",
+   "name": "JBL Harman Tune 570BT White",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "jbl-in-ear-tune-t125-bt-117398",
+   "category": "headphones",
+   "name": "JBL In Ear Tune T125 BT",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "jbl-in-ear-tune-t125-bt-117397",
+   "category": "headphones",
+   "name": "JBL In Ear Tune T125 BT #117397",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "jbl-headphones-harman-tune510-bt-black",
+   "category": "headphones",
+   "name": "JBL Headphones Harman TUNE510 BT Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "jbl-tune-500-white",
+   "category": "headphones",
+   "name": "JBL Tune 500 White",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "jbl-tune-500-pink",
+   "category": "headphones",
+   "name": "JBL Tune 500 Pink",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "jbl-tune-500-blue",
+   "category": "headphones",
+   "name": "JBL Tune 500 Blue",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
+   ]
+  },
+  {
+   "id": "jbl-tune-500-black",
+   "category": "headphones",
+   "name": "JBL Tune 500 Black",
+   "state": "hide",
+   "reasons": [
+    "by-hand"
    ]
   },
   {

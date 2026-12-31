@@ -4,9 +4,9 @@ name: Update prices
 # The job that reads shops can write nothing and the job that writes reads no shop and gets no shop key.
 on:
   schedule:
-    # GitHub starts these hours late and leaves some out, so there are more than needed. Each run reads what is due
-    # (scripts/next-scope.mjs): popular products, every known offer, everything, or nothing.
-    - cron: "37 1,3,5,7,9,11,13,15,17,19,21,23 * * *"
+    # GitHub starts these hours late and leaves most of them out, so there are many more than needed. Each run reads what
+    # is due (scripts/next-scope.mjs): popular products, every known offer, everything, or nothing, which takes seconds.
+    - cron: "9,29,49 * * * *"
   workflow_dispatch:
 permissions: {}
 concurrency:
@@ -59,6 +59,12 @@ jobs:
           links=0; [ ${#scope[@]} -gt 0 ] || node scripts/check-offers.mjs 2>&1 | tee -a run.log || links=${PIPESTATUS[0]}
           [ "$code" != 0 ] || code=$links
           echo "code=$code" >> "$GITHUB_OUTPUT"
+      # New products get their facts confirmed by the maker, a few each week. A maker that does not answer stops nothing.
+      - name: Specifications
+        if: steps.due.outputs.scope == 'full'
+        run: |
+          [ "$(date -u +%u)" = 7 ] || exit 0
+          timeout 1500 node scripts/verify-specs.mjs --max 60 2>&1 | tee -a run.log "$GITHUB_STEP_SUMMARY" || echo "Specifications were not checked"
       - name: Check
         if: steps.due.outputs.scope != 'skip'
         run: node scripts/check-data.mjs 2>&1 | tee -a run.log; exit ${PIPESTATUS[0]}

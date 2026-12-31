@@ -14,6 +14,12 @@ GitHub says Pages is "not intended for or allowed to be used as a free web-hosti
 
 Recommended: the server, on any host that runs a container with HTTPS and a persistent disk. Prices then update without commits, and the dashboard and assistant are available. A static host is enough for a first launch without them. No host was bought or checked for price; the owner chooses and approves its terms.
 
+**In between:** the site stays on Pages and only the assistant runs on a small server ([ASSISTANT.md](ASSISTANT.md), "Next to GitHub Pages"). This is the smallest step that turns the assistant on. It does not solve the limit of Pages above.
+
+## When GitHub does not start the price job
+
+GitHub may delay scheduled jobs or leave them out when it is busy ([docs](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows)). The job is therefore scheduled every 20 minutes and each run reads only what is due. If that is still not enough, in this order: the server's own schedule (`EZPC_UPDATES=1`, no extra cost once there is a server), or an outside timer that starts the GitHub job with a token that an owner creates for this repository only.
+
 ## Static host
 
 Publish the HTML pages and folders, `assets/`, `js/`, `data/`, `robots.txt`, `sitemap.xml`, and `_headers` at the root. The `exclude` list in `_config.yml` names what must stay out.
