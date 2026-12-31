@@ -25,6 +25,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 -----------------------------
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
 T-04 | Session A | IN PROGRESS | אין ענף | 31.12 | מעקב אחרי התזמון של עדכון המחירים
+T-14 | Session A | IN PROGRESS | ezpc-videos | 31.12 18:45 | שלושה סרטונים של EZPC בעמוד הבית (scripts/build-pages.mjs, assets, server/static.mjs)
 
 
 3. SHARED TO DO LIST
@@ -46,6 +47,7 @@ T-10 | P3 | פנוי | TODO | עדכוני חבילות, PR 5 עד 9 | תלוי:
 T-11 | P1 | לא שובץ | BLOCKED | הפעלת העוזר כ-Beta, docs/ASSISTANT.md | תלוי: T-05, T-06, T-07, T-08 | עודכן 31.12 | הבא: אחרי שהתלויות ייסגרו
 T-12 | P1 | הבעלים | WAITING FOR OWNER | פרטים משפטיים, עורך דין ואיש נגישות, docs/OWNER-ACTIONS.md | תלוי: אין | עודכן 31.12 | הבא: לבחור אנשי מקצוע
 T-13 | P2 | לא שובץ | WAITING FOR OWNER | משימה חסויה מול חנויות | תלוי: אין | עודכן 31.12 | הבא: לפנות לבעלים
+T-14 | P2 | Session A | IN PROGRESS | שלושה סרטונים של EZPC בעמוד הבית | תלוי: אין | עודכן 31.12 | הבא: לבנות, לבדוק ולפרסם
 
 
 4. COMPLETED TASKS
