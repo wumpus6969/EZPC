@@ -9,6 +9,17 @@
 
 Development runs on a local copy. Staging needs the host described in [HOSTING.md](HOSTING.md); until then, reviewers run the branch locally.
 
+## Coming-soon screen
+
+`comingSoon` in `data/features.json` holds the SHA-256 of a long random code. While it is set, every page except contact, privacy, terms and methodology shows the coming-soon screen (`content/soon.mjs`, `js/soon.js`, `assets/soon.css`), and only those four and the home page are open to search engines.
+
+- **Enter**: `https://ezpc.co.il/#code=<code>` once in each browser, or the code under "Team entrance". The owners hold the code. Never write it in this repository, an issue or a pull request.
+- **Launch**: set `"comingSoon": false`, run `npm run build`, and merge. The sitemap and the search engine tags return by themselves.
+- **New code**: write another SHA-256 and build. The old code stops working everywhere.
+- **What it does not do**: the pages, the data and the code are public files, so a technical person can get around it. It is a curtain, not a lock.
+- Price updates, the monitor and the assistant's server read `data/`, which stays reachable.
+- `http://127.0.0.1:4173` is always open, for the tests. `http://localhost:4173` shows the screen.
+
 ## Price updates
 
 Popular categories are read every 6 hours and everything once a day. The full run also opens 150 product pages, the ones checked longest ago, to confirm that each link still leads to the same product. `data/update-policy.json` lists what counts as popular.

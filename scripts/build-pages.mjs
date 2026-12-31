@@ -9,6 +9,7 @@ import { HERO } from "../content/hero.mjs";
 import { ASSISTANT as ASSISTANT_HE, LEGAL as LEGAL_HE } from "../content/legal.mjs";
 import { ASSISTANT as ASSISTANT_EN, LEGAL as LEGAL_EN } from "../content/legal.en.mjs";
 import { methodology } from "../content/methodology.mjs";
+import { PUBLIC, soonScreen } from "../content/soon.mjs";
 import { SEND_ORIGINS, SEND_TO } from "../js/contact.js";
 import { VIDEOS } from "../content/videos.mjs";
 import { drawing, toMarkup } from "../js/art.js";
@@ -29,7 +30,11 @@ const names = Object.keys(CATEGORIES).filter((name) => products.some((product) =
 const onSale = new Set(Object.values(shop).flatMap((file) => file.offers.map((offer) => offer.p)));
 const files = new Map();
 // false, true (the server that sends the pages also answers questions), or the https address of the assistant's server.
-const { assistant = false } = await readJson("features", {});
+const { assistant = false, comingSoon = false } = await readJson("features", {});
+// comingSoon is false, or the SHA-256 of the code that opens the site. Search engines then get only the home page and the public pages.
+if (comingSoon && !/^[0-9a-f]{64}$/.test(comingSoon)) throw new Error("comingSoon in data/features.json must be false or a SHA-256");
+const closed = (address) => comingSoon && !PUBLIC.includes(address);
+const unlisted = (address) => closed(address) && address !== "/";
 if (typeof assistant === "string" ? !/^https:\/\/[a-z0-9.-]+$/.test(assistant) : typeof assistant !== "boolean") throw new Error("data/features.json: assistant is true, false or an https address without a path");
 
 // The guide that helps most in each category.
@@ -75,6 +80,7 @@ const footer = () => `<footer class="foot"><div class="foot-in"><p class="brand"
 
 const FONTS = { he: ["hebrew-400", "hebrew-600"], en: ["latin-400", "latin-600"] };
 function page({ path: address, title, description, lead, crumbs = [], view, data = {}, body = "", app = false, heading = true, noindex = false, canonical = true, single = false }) {
+  noindex ||= unlisted(address);
   const attributes = Object.entries(data).map(([key, value]) => ` data-${key}="${esc(value)}"`).join("");
   const isHome = address === "/";
   const trail = isHome ? "" : `<nav class="crumbs" aria-label="${t("nav.breadcrumb")}"><ol id="crumbs"><li>${a("/", t("nav.home"))}</li>${crumbs.map(([href, text]) => `<li>${a(href, text)}</li>`).join("")}</ol></nav>`;
@@ -90,14 +96,13 @@ function page({ path: address, title, description, lead, crumbs = [], view, data
 <title>${esc(title)}${isHome ? "" : " | EZPC"}</title>
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex">' : canonical ? `<link rel="canonical" href="${SITE}${path(address)}">` : ""}
-${languages}<script src="/js/theme.js"></script>
+${languages}${comingSoon ? `<script src="/js/soon.js" data-key="${comingSoon}"></script>\n` : ""}<script src="/js/theme.js"></script>
 ${FONTS[LANG].map((name) => `<link rel="preload" href="/assets/fonts/ibm-plex-sans-hebrew-${name}-normal.woff2" as="font" type="font/woff2" crossorigin>`).join("\n")}
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="icon" href="/assets/icons/cpu.svg" type="image/svg+xml">
-<script type="module" src="/js/main.js"></script>
+<link rel="stylesheet" href="/assets/site.css">${comingSoon ? '\n<link rel="stylesheet" href="/assets/soon.css">' : ""}
+<link rel="icon" href="/assets/icons/cpu.svg" type="image/svg+xml">${comingSoon ? "" : '\n<script type="module" src="/js/main.js"></script>'}
 </head>
-<body${view ? ` data-page="${view}"` : ""}${attributes}>
-<a class="skip" href="#main">${t("nav.skip")}</a>
+<body${view ? ` data-page="${view}"` : ""}${attributes}${comingSoon && !closed(address) ? " data-public" : ""}>
+${closed(address) ? soonScreen(LANG, path) : ""}<a class="skip" href="#main">${t("nav.skip")}</a>
 ${header(single ? "/" : address, isHome)}
 <main id="main" tabindex="-1">
 ${trail}${heading ? `<div class="page-head"><h1>${esc(title)}</h1>${lead ? `<p>${esc(lead)}</p>` : ""}</div>` : ""}
@@ -169,13 +174,13 @@ for (const lang of Object.keys(LANGS)) {
   for (const item of pages()) {
     const html = page(item);
     files.set(`${path(item.path).slice(1)}index.html`, item.after ? html.replace("\n</main>", `\n${item.after}</main>`) : html);
-    if (!item.noindex && item.canonical !== false) addresses.push(path(item.path));
+    if (!item.noindex && item.canonical !== false && !unlisted(item.path)) addresses.push(path(item.path));
   }
   // The accessibility statement was taken down. Its address leads to the form, where people can report a difficulty.
   files.set(`${path("/accessibility/").slice(1)}index.html`, page(moved("/accessibility/", path("/contact/"), t("nav.contact"))));
   // A category that has nothing to show keeps its address and leads on, until products return.
   for (const name of Object.keys(CATEGORIES)) if (!names.includes(name)) files.set(`${path(CATEGORIES[name].path).slice(1)}index.html`, page(moved(CATEGORIES[name].path, path("/components/"), t("nav.components"))));
-  addresses.push(...[...onSale].sort().map((id) => path(`/product/?id=${id}`)));
+  if (!comingSoon) addresses.push(...[...onSale].sort().map((id) => path(`/product/?id=${id}`)));
 }
 // Hebrew only: the error page, which a static host serves for every address, and the addresses of the old site.
 await setLang("he");
