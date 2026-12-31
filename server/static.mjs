@@ -8,7 +8,7 @@ import { brotliCompressSync, constants } from "node:zlib";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".glb": "model/gltf-binary", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8" };
-const PRIVATE = /^\/(server|scripts|tests|content|docs|node_modules|test-results|playwright-report|\.)|^\/(package(-lock)?\.json|playwright\.config\.mjs|Dockerfile|README\.md|SECURITY\.md|CLAUDE\.md|_config\.yml|railway\.json|CNAME)$/;
+const PRIVATE = /^\/(server|scripts|tests|content|docs|node_modules|test-results|playwright-report|\.)|^\/(package(-lock)?\.json|playwright\.config\.mjs|Dockerfile|README\.md|SECURITY\.md|CLAUDE\.md|PROJECT\.txt|_config\.yml|railway\.json|CNAME)$/;
 export const SECURITY_HEADERS = {
   "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   "x-content-type-options": "nosniff", "x-frame-options": "DENY", "referrer-policy": "strict-origin-when-cross-origin",
