@@ -11,6 +11,9 @@ export default async function home() {
     event.preventDefault();
     location.href = path(`/recommend/?${new URLSearchParams([...new FormData(form)].filter(([, value]) => value))}`);
   });
+  // One video at a time.
+  const videos = [...document.querySelectorAll(".video video")];
+  for (const video of videos) video.addEventListener("play", () => { for (const other of videos) if (other !== video) other.pause(); });
   const facts = document.querySelector("#facts");
   if (!facts) return;
   const { newest, categories, retailers, rules, picks, across, shops = [] } = await loadHome();

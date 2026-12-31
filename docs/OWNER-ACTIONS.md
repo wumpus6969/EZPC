@@ -23,7 +23,7 @@ Ordered by urgency. Record completed launch items in `docs/launch-gates.json`.
 10. Provide the operator's legal name, registration number, address, email and phone.
 11. Name a person for accessibility and privacy requests.
 12. For the assistant: put the API key in the secrets of the host, set a spending limit in the provider account too, and approve the privacy text ([ASSISTANT.md](ASSISTANT.md)).
-13. Send original video files with captions, and the addresses of the TikTok and Instagram accounts, if you want them on the site.
+13. Send the addresses of the TikTok and Instagram accounts, and of the partner Klut, if you want links to them on the site. The three videos are on the home page (`content/videos.mjs`).
 14. Ask makers or shops for permission to use product photos.
 15. Review the "to check" list on the dashboard and the specifications that only a shop stated.
 
