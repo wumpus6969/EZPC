@@ -9,7 +9,7 @@ import { HERO } from "../content/hero.mjs";
 import { ASSISTANT as ASSISTANT_HE, LEGAL as LEGAL_HE } from "../content/legal.mjs";
 import { ASSISTANT as ASSISTANT_EN, LEGAL as LEGAL_EN } from "../content/legal.en.mjs";
 import { methodology } from "../content/methodology.mjs";
-import { SEND_ORIGIN } from "../js/contact.js";
+import { SEND_ORIGINS, SEND_TO } from "../js/contact.js";
 import { VIDEOS } from "../content/videos.mjs";
 import { drawing, toMarkup } from "../js/art.js";
 import { CATEGORIES, VIEWS } from "../js/categories.js";
@@ -84,7 +84,7 @@ function page({ path: address, title, description, lead, crumbs = [], view, data
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="${view === "contact" ? CSP.replace("connect-src 'self'", `connect-src 'self' ${SEND_ORIGIN}`) : CSP}">
+<meta http-equiv="Content-Security-Policy" content="${view === "contact" && SEND_TO ? CSP.replace("connect-src 'self'", `connect-src 'self' ${SEND_ORIGINS.join(" ")}`) : CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0a1230">
 <title>${esc(title)}${isHome ? "" : " | EZPC"}</title>

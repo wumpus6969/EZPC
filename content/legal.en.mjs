@@ -15,13 +15,13 @@ export const LEGAL = {
 <tr><th scope="row">Parts, prices and budget entered in the builder</th><td>In the browser, as <bdi>ezpc-build</bdi></td><td>Continuing the build after a refresh</td></tr>
 <tr><th scope="row">Saved products</th><td>In the browser, as <bdi>ezpc-saved</bdi></td><td>Showing the list</td></tr>
 <tr><th scope="row">Products to compare</th><td>In the browser, as <bdi>ezpc-compare</bdi></td><td>Showing the comparison</td></tr>
-<tr><th scope="row">A message in the form: topic, name, email address and text</th><td>The delivery service <bdi>FormSubmit</bdi> passes it to the EZPC mailbox at <bdi>Gmail</bdi></td><td>Handling the message and answering</td></tr>
+<tr><th scope="row">A message in the form: topic, name, email address and text</th><td>The EZPC mailbox at <bdi>Gmail</bdi>, a Google service</td><td>Handling the message and answering</td></tr>
 <tr><th scope="row">Search text, filters and parts in a link</th><td>In the page address, which is sent to the hosting provider like any address</td><td>Returning to the page and sharing it</td></tr>
 </tbody></table></div>
 <p>You do not have to give any information to use the site. You can delete what is kept in the browser with the clear buttons on the site or in the browser's settings.</p>
 <h2>Help me choose</h2><p>The text you write on the "Help me choose" page is read inside your browser by fixed rules and is not sent to any server.</p>
 <h2>Writing to us</h2><p>Sending a message is your choice. The name is optional, and the email address is needed so that we can answer. We use the details only to handle your message, and do not pass them to stores or advertisers. You can ask us to delete a message.</p>
-<h2>Transfer abroad</h2><p>The hosting provider, the delivery service and Gmail work outside Israel, so the information may be processed there. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer external">GitHub's privacy statement</a>.</p>
+<h2>Transfer abroad</h2><p>GitHub and Google also work outside Israel, so the information may be processed there. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer external">GitHub's privacy statement</a>.</p>
 <h2>Links to stores</h2><p>A link to a store leads to another site with its own privacy policy. The links carry no affiliate id.</p>
 <h2>Your rights</h2><p>Israel's Protection of Privacy Law grants, under its conditions, a right to see personal information held in a database and to ask for it to be corrected. For such a request, or to delete a message you sent, <a href="/en/contact/">write to us</a>.</p>${UPDATED}` },
   terms: { title: "Terms of use", description: "What EZPC offers, who sells the products and what to check before you buy.", body: `

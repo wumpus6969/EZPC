@@ -40,7 +40,7 @@ export default {
   "home.lead": "מחירים עם שעת בדיקה וקישור ישיר לחנות, מפרט ברור ובדיקת התאמה לכל הרכבה.",
   "home.build": "הרכבת מחשב",
   "contact.topic": "נושא", "contact.topic.mistake": "טעות במפרט", "contact.topic.price": "טעות במחיר", "contact.topic.access": "קושי בשימוש באתר או נגישות", "contact.topic.store": "חנות שרוצה להופיע באתר", "contact.topic.privacy": "פרטיות", "contact.topic.other": "משהו אחר",
-  "contact.name": "שם (לא חובה)", "contact.email": "המייל שלך", "contact.text": "ההודעה", "contact.privacy": "נשתמש בפרטים רק כדי להשיב לך.", "contact.send": "שליחה", "contact.sending": "שולח…", "contact.done": "ההודעה נשלחה", "contact.done.text": "תודה. נשיב לכתובת המייל שכתבת.", "contact.failed": "ההודעה לא נשלחה. הטקסט נשמר, ואפשר לשלוח אותו מהמייל שלך.", "contact.mail": "שליחה מהמייל שלי",
+  "contact.name": "שם (לא חובה)", "contact.email": "המייל שלך", "contact.text": "ההודעה", "contact.privacy": "נשתמש בפרטים רק כדי להשיב לך.", "contact.send": "שליחה", "contact.sending": "שולח…", "contact.done": "ההודעה נשלחה", "contact.done.text": "תודה. נשיב לכתובת המייל שכתבת.", "contact.failed": "ההודעה לא נשלחה. הטקסט נשמר, ואפשר לשלוח אותו מהמייל שלך.", "contact.mail": "פתיחת המייל שלי", "contact.opened": "ההודעה מוכנה בתוכנת המייל שלך, ונשאר ללחוץ שם על שליחה. אם היא לא נפתחה, אפשר ללחוץ כאן או לכתוב לכתובת שלמטה.",
   "videos.title": "EZPC בסרטונים", "videos.partner.link": "{name} בטיקטוק",
   "home.guides": "לפני שקונים",
   "home.count": "{count} דגמים",

@@ -457,3 +457,24 @@ test("a graphics card comes with the power supply that its maker recommends", ()
   const { products } = tools.run("search_products", { query: "RTX 5070", category: "gpu" });
   assert.ok(products.some(({ key_facts: facts }) => /\d+W/.test(facts.recommendedPsuW ?? "")));
 });
+
+test("the script of the contact form writes to its own mailbox only, checks what it gets and has a daily limit", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { runInNewContext } = await import("node:vm");
+  const mails = [];
+  const kept = {};
+  const context = {
+    ContentService: { MimeType: { JSON: 1 }, createTextOutput: (text) => ({ setMimeType: () => JSON.parse(text) }) },
+    LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: (key) => kept[key] ?? null, setProperty: (key, value) => { kept[key] = value; } }) },
+    MailApp: { sendEmail: (mail) => mails.push(mail) }, Session: { getEffectiveUser: () => ({ getEmail: () => "own@example.com" }) },
+  };
+  runInNewContext(await readFile(new URL("../../docs/contact-form.gs", import.meta.url), "utf8"), context);
+  const post = (data) => context.doPost({ postData: { contents: typeof data === "string" ? data : JSON.stringify(data) } }).ok;
+  const good = { topic: "Price\r\nBcc: x@example.com", name: "", email: "a@example.com", message: "A wrong price", to: "x@example.com" };
+  assert.equal(post(good), true);
+  assert.deepEqual([mails[0].to, mails[0].replyTo, /[\r\n]/.test(mails[0].subject)], ["own@example.com", "a@example.com", false]);
+  for (const bad of ["{", { ...good, email: "a@example.com,b@example.com" }, { ...good, message: "" }]) assert.equal(post(bad), false);
+  for (let count = 0; count < 100; count++) post(good);
+  assert.equal(mails.length, 60);
+});

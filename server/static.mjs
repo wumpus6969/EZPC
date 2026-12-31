@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".glb": "model/gltf-binary", ".mp4": "video/mp4", ".webp": "image/webp", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8" };
 const PRIVATE = /^\/(server|scripts|tests|content|docs|node_modules|test-results|playwright-report|\.)|^\/(package(-lock)?\.json|playwright\.config\.mjs|Dockerfile|README\.md|SECURITY\.md|CLAUDE\.md|PROJECT\.txt|_config\.yml|railway\.json|CNAME)$/;
 export const SECURITY_HEADERS = {
-  "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self' https://formsubmit.co; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   "x-content-type-options": "nosniff", "x-frame-options": "DENY", "referrer-policy": "strict-origin-when-cross-origin",
   "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()", "cross-origin-opener-policy": "same-origin",
 };
