@@ -9,6 +9,7 @@ import { HERO } from "../content/hero.mjs";
 import { ASSISTANT as ASSISTANT_HE, LEGAL as LEGAL_HE } from "../content/legal.mjs";
 import { ASSISTANT as ASSISTANT_EN, LEGAL as LEGAL_EN } from "../content/legal.en.mjs";
 import { methodology } from "../content/methodology.mjs";
+import { VIDEOS } from "../content/videos.mjs";
 import { drawing, toMarkup } from "../js/art.js";
 import { CATEGORIES, VIEWS } from "../js/categories.js";
 import { DIR, formatDate, LANG, LANGS, path, plural, setLang, t } from "../js/i18n.js";
@@ -39,7 +40,7 @@ const li = (items) => items.map((item) => `<li>${item}</li>`).join("");
 const cats = (group) => inGroup(group).map((name) => a(CATEGORIES[name].path, t(`cat.${name}`)));
 const svg = (shape) => `<svg class="sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${shape}</svg>`;
 const other = () => (LANG === "he" ? "en" : "he");
-const CSP = `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'${typeof assistant === "string" ? ` ${assistant}` : ""}; base-uri 'none'; form-action 'self'`;
+const CSP = `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'${typeof assistant === "string" ? ` ${assistant}` : ""}; base-uri 'none'; form-action 'self'`;
 // Privacy and terms describe the assistant only while it is part of the site. A passage that is not found stops the build.
 const legalFor = (legal, passages) => Object.fromEntries(Object.entries(legal).map(([name, item]) => [name, { ...item, body: assistant ? passages.reduce((body, [before, after]) => body.replace(before, () => after), item.body) : item.body }]));
 for (const [legal, passages] of [[LEGAL_HE, ASSISTANT_HE], [LEGAL_EN, ASSISTANT_EN]]) for (const [before] of passages) if (!Object.values(legal).some(({ body }) => body.includes(before))) throw new Error(`The legal text about the assistant changed: ${before.slice(0, 60)}`);
@@ -120,6 +121,13 @@ const articleList = (items) => `<ul class="list">${items.map(guideItem).join("")
 const options = (keys, prefix) => keys.map((key) => `<option value="${key}">${t(`${prefix}.${key}`)}</option>`).join("");
 const TRY = ["RTX 5070", "Ryzen 7 9800X3D", "iPhone 18", "DDR5 32GB"];
 
+// The files are on this site, so no video service learns who visits. Nothing is loaded before a visitor presses play.
+const video = ({ id, seconds, ai, beforeLaunch, partner, ...words }) => {
+  const { title, text } = words[LANG];
+  const notes = [t("videos.length", { seconds }), partner && t("videos.partner", { name: partner[LANG] }), t("videos.prices"), beforeLaunch && t("videos.before"), ai && !assistant && t("videos.ai")].filter(Boolean);
+  return `<article class="video"><video controls playsinline preload="none" width="720" height="1280" poster="/assets/videos/${id}.webp" aria-label="${esc(title)}" src="/assets/videos/${id}.mp4"></video><h3>${esc(title)}</h3><p class="muted">${notes.map(esc).join(" ")}</p>${partner?.url ? `<p><a href="${partner.url}" rel="noopener external">${t("videos.partner.link", { name: partner[LANG] })}</a></p>` : ""}<details><summary aria-label="${t("videos.text")}: ${esc(title)}">${t("videos.text")}</summary>${text.map((line) => `<p>${esc(line)}</p>`).join("")}</details></article>`;
+};
+
 const homeBody = (guides) => `<div class="hero"><div class="hero-in"><div class="hero-text"><h1>${t("home.title")}</h1><p>${t("home.lead")}</p>${searchForm(" find-big")}
 <p class="try"><span>${t("home.try")}:</span> ${TRY.map((words) => `<a href="${path(`/search/?q=${encodeURIComponent(words)}`)}"><bdi>${words}</bdi></a>`).join(" ")}</p>
 <ul class="facts-line" id="facts"><li>${t("nav.methodology")}</li></ul></div>${HERO}</div></div>
@@ -130,6 +138,7 @@ const homeBody = (guides) => `<div class="hero"><div class="hero-in"><div class=
 <section class="home-block" id="picks-block" aria-labelledby="h-picks" hidden><h2 id="h-picks">${t("home.checked")}</h2><p class="muted">${t("home.checked.note")}</p><div class="rail" id="picks" tabindex="0" role="group" aria-labelledby="h-picks"></div></section>
 <section class="home-block" id="shops-block" aria-labelledby="h-shops" hidden><h2 id="h-shops">${t("home.shops")}</h2><p class="muted">${t("home.shops.note")}</p><ul class="shops" id="shops"></ul></section>
 <section class="duo">${["build", "upgrade"].map((key) => `<a class="duo-${key}" href="${path(key === "build" ? "/builder/" : "/upgrade/")}"><strong>${t(`home.${key}`)}</strong><span>${t(`home.${key}.text`)}</span>${sketch(key === "build" ? "motherboard" : "gpu")}</a>`).join("")}</section>
+<section class="home-block" aria-labelledby="h-videos"><h2 id="h-videos">${t("videos.title")}</h2><div class="rail videos" tabindex="0" role="group" aria-labelledby="h-videos">${VIDEOS.map(video).join("")}</div></section>
 <section class="home-block" aria-labelledby="h-guides"><h2 id="h-guides">${t("home.guides")}</h2><ul class="editorial">${["importer", "common-mistakes", "monitor", "power-supply"].map((slug) => guideItem(guides.find((guide) => guide.slug === slug))).join("")}</ul><p>${a("/guides/", t("home.guides.all"))}</p></section><div id="app" data-short hidden></div>`;
 
 function pages() {

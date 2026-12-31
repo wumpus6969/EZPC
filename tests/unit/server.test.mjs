@@ -350,3 +350,27 @@ test("a comparison, the offers and a page come from the tools, and a changed bui
   assert.equal(Object.keys(moved.build.parts).length, parts.length);
   assert.match(moved.show.links[0].path, /^\/builder\/\?cpu=/);
 });
+
+test("a video is sent in the part that a phone asks for", async () => {
+  const { serveFile } = await import("../../server/static.mjs");
+  const url = `${await listen(createServer((request, response) => serveFile(request, response)))}/assets/videos/klut.mp4`;
+  const ask = (range) => fetch(url, { headers: range ? { range } : {} });
+  const whole = await ask();
+  const size = (await whole.arrayBuffer()).byteLength;
+  assert.equal(whole.headers.get("content-type"), "video/mp4");
+  const first = await ask("bytes=0-1");
+  assert.deepEqual([first.status, first.headers.get("content-range"), (await first.arrayBuffer()).byteLength], [206, `bytes 0-1/${size}`, 2]);
+  const rest = await ask(`bytes=${size - 10}-`);
+  assert.deepEqual([rest.status, (await rest.arrayBuffer()).byteLength], [206, 10]);
+  assert.equal((await ask(`bytes=${size}-`)).status, 416);
+});
+
+test("every video has its file, its cover and its text in both languages", async () => {
+  const { VIDEOS } = await import("../../content/videos.mjs");
+  const { access } = await import("node:fs/promises");
+  for (const { id, he, en, partner } of VIDEOS) {
+    for (const type of ["mp4", "webp"]) await access(new URL(`../../assets/videos/${id}.${type}`, import.meta.url));
+    assert.ok(he.title && en.title && he.text.length === en.text.length && he.text.length > 1, id);
+    if (partner?.url) assert.match(partner.url, /^https:\/\/www\.tiktok\.com\/@[\w.]+$/);
+  }
+});

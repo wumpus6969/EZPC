@@ -40,6 +40,7 @@ export default {
   "home.title": "לקנות חומרה בלי לנחש",
   "home.lead": "מחירים עם שעת בדיקה וקישור ישיר לחנות, מפרט ברור ובדיקת התאמה לכל הרכבה.",
   "home.build": "הרכבת מחשב",
+  "videos.title": "EZPC בסרטונים", "videos.length": "{seconds} שניות, עם קול וכתוביות.", "videos.partner": "בשיתוף {name}", "videos.partner.link": "{name} בטיקטוק", "videos.prices": "המחירים בסרטון להמחשה בלבד.", "videos.before": "הסרטון הוכן לפני שהאתר עלה.", "videos.ai": "עוזר ה־AI שמוזכר בו עוד לא זמין באתר.", "videos.text": "תמלול",
   "home.guides": "לפני שקונים",
   "home.count": "{count} דגמים",
   "home.count.one": "דגם אחד",
