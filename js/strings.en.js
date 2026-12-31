@@ -16,7 +16,7 @@ export default {
   "home.title": "Buy hardware without the guesswork",
   "home.lead": "Prices with the time we checked them and a direct link to the store, clear specifications and a compatibility check for every build.",
   "home.build": "PC builder",
- "videos.title": "EZPC in videos", "videos.length": "{seconds} seconds, in Hebrew.", "videos.partner": "Together with {name}", "videos.partner.link": "{name} on TikTok", "videos.prices": "Prices in the video are only examples.", "videos.before": "Made before the site went live.", "videos.ai": "The AI assistant it mentions is not available on the site yet.", "videos.text": "Transcript in English",
+ "videos.title": "EZPC in videos", "videos.partner.link": "{name} on TikTok",
   "home.guides": "Before you buy", "home.guides.all": "All guides", "home.count": "{count} models", "home.count.one": "1 model",
   "home.try": "Try", "home.facts.products": "{count} products with a checked price ({models} models)", "home.facts.stores": "{count} stores", "home.facts.checked": "Last check: {time}", "home.facts.stale": "Prices were not updated in the last 24 hours. Each price shows the date it was checked.",
   "home.plan": "How much do you want to spend on a new PC?", "home.plan.text": "We put together a full build from products with a known price, and explain the trade-offs.", "home.plan.submit": "Suggest a build",
