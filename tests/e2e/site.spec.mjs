@@ -374,6 +374,8 @@ test("the assistant page: a build, a comparison and offers are drawn from the si
   await expect(page.locator("a[href*='evil']")).toHaveCount(0);
   await expect(page.locator(".assist-start")).toHaveCount(0);
   await page.evaluate(() => scrollTo(0, 0)); // Under the fixed header a link counts as a small target.
+  await expect(page.locator("html.find-off")).toHaveCount(0);
+  await page.locator(".top .find").evaluate((find) => Promise.all(find.getAnimations().map((animation) => animation.finished))); // On a phone the search row slides back.
   expect(await axe(page)).toEqual([]);
   reply = { answer: "הצעה.", products: [{ id: SHARED, name: "x" }], show: { offers: SHARED } };
   await page.locator("#ask").fill("איפה הכי זול?");
