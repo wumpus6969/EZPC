@@ -45,3 +45,18 @@ test("the trial's own checks find a wrong sum, a wrong verdict, a wrong part and
   assert.ok(unnamed({ answer: "המחיר של ב-TechTalk הוא ₪1889", products }));
   assert.ok(!unnamed({ answer: "המחיר של Apple iPhone 13 128GB הוא ₪1889", products }));
 });
+
+test("the trial catches a cheapest that is not, a wrong size and an empty answer, and accepts an honest refusal", async () => {
+  const { store, priceOf } = await loadCatalogue();
+  const judge = (part) => questions(store, priceOf).find(([question]) => question.includes(part))[1];
+  const screens = store.products.filter((product) => product.category === "monitor" && product.specs.sizeIn?.value === 27 && priceOf(product) && priceOf(product) <= 1000).sort((a, b) => priceOf(a) - priceOf(b));
+  const monitor = judge("27 inch monitor");
+  assert.ok(monitor({ answer: "The cheapest is this one.", products: [screens[0]] }));
+  assert.ok(monitor({ answer: "A good one.", products: [screens.at(-1)] }));
+  assert.ok(!monitor({ answer: "The cheapest is this one.", products: [screens.at(-1)] }));
+  assert.ok(!monitor({ answer: "None.", products: [] }));
+  assert.ok(!judge("750 וואט")({ answer: "אין לי ספק כוח", products: [] }));
+  const other = [{ id: "amd-ryzen-9-9950x3d", name: "AMD Ryzen 9 9950X3D" }];
+  assert.ok(judge("12950X3D")({ answer: "EZPC לא מכיל מעבד בשם Ryzen 9 12950X3D. יש AMD Ryzen 9 9950X3D.", products: other }));
+  assert.ok(!judge("12950X3D")({ answer: "הנה AMD Ryzen 9 9950X3D במחיר טוב.", products: other }));
+});

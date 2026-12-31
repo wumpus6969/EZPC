@@ -310,7 +310,7 @@ test("tools: filters, offers, comparison, devices, upgrades, guides and pages", 
   assert.ok(phones.count > 0 && phones.products.every(({ name }) => /iPhone/.test(name)));
   const ddr5 = tools.run("search_products", { query: "", category: "memory", facts: [{ key: "memoryType", is: "DDR5" }, { key: "capacityGb", min: 32, max: 32 }], max_price: 5000 });
   assert.ok(ddr5.products.every(({ key_facts: facts, price_ils: price }) => facts.memoryType === "DDR5" && price <= 5000));
-  assert.equal(tools.run("search_products", { query: "", category: "memory", facts: [{ key: "__proto__", is: "x" }] }).count, 0);
+  assert.match(tools.run("search_products", { query: "", category: "memory", facts: [{ key: "__proto__", is: "x" }] }).error, /unknown fact/);
   const shared = tools.run("search_products", { query: "", category: "monitor", order: "most_shops" }).products[0];
   const { offers } = tools.run("product_offers", { id: shared.id });
   assert.equal(offers[0].price_ils, shared.price_ils);
@@ -349,6 +349,41 @@ test("a comparison, the offers and a page come from the tools, and a changed bui
   const moved = await (await (await setup((n) => (n === 1 ? use("check_build", { ids: list }) : n === 2 ? use("open_page", { page: "builder", ids: list }) : say(`${parts[0].name} [[${parts[0].id}]]`)))).advise({ question: "take me there", lang: "en", build: { cpu: parts[0].id, x: "y" } })).json();
   assert.equal(Object.keys(moved.build.parts).length, parts.length);
   assert.match(moved.show.links[0].path, /^\/builder\/\?cpu=/);
+});
+
+test("the search does not hide products: the questions that the trial of 31.12 got wrong", () => {
+  const find = (input) => tools.run("search_products", input);
+  const sold = (category, fits) => store.products.filter((product) => product.category === category && priceOf(product) && fits(product)).sort((a, b) => priceOf(a) - priceOf(b));
+  const supplies = sold("psu", (product) => product.specs.wattageW?.value === 750);
+  assert.ok(supplies.length > 10);
+  for (const query of ["750W power supply", "psu 750 watt", "ספק כוח 750 וואט", "750W recommended power supply"]) {
+    const { count, products } = find({ query, category: "psu" });
+    assert.ok(count >= supplies.length, `${query}: ${count}`);
+    assert.ok(products[0].price_ils <= priceOf(supplies[0]), query);
+  }
+  const screens = sold("monitor", (product) => product.specs.sizeIn?.value === 27 && priceOf(product) <= 1000);
+  for (const query of ["27 inch", "27 inch monitor", "מסך 27 אינץ'"]) assert.ok(find({ query, category: "monitor", max_price: 1000 }).count >= screens.length, query);
+  assert.equal(find({ query: "", category: "monitor", max_price: 1000, facts: [{ key: "sizeIn", min: 27, max: 27 }] }).count, screens.length);
+});
+
+test("the search says which words it left out, and never leaves out a model number", () => {
+  const find = (input) => tools.run("search_products", input);
+  const odd = find({ query: "zzbrand laptop", category: "laptop" });
+  assert.deepEqual(odd.not_matched, ["zzbrand"]);
+  assert.equal(odd.count, find({ query: "", category: "laptop" }).count);
+  for (const query of ["RTX 6095 Ti", "RTX 6095 Ti graphics card", "Ryzen 9 12950X3D", "Core i9-19900K", "zzbrand 12950X3D cpu"]) assert.equal(find({ query }).count, 0, query);
+  assert.equal(find({ query: "RTX 6095 Ti", category: "gpu" }).count, 0);
+  const gaming = find({ query: "gaming laptop", category: "laptop" });
+  assert.ok(gaming.count_without_describing_words > gaming.count);
+  assert.match(find({ query: "", category: "psu", facts: [{ key: "wattage", min: 750 }] }).error, /wattageW/);
+});
+
+test("a recommendation says how many suit and which is the cheapest of all of them", () => {
+  const { suitable_count: count, cheapest_suitable: cheapest, products } = tools.run("recommend_devices", { type: "laptop", budget: 3500, use: "study" });
+  const pool = store.products.filter((product) => product.category === "laptop" && priceOf(product) && priceOf(product) <= 3500 && product.specs.ramGb?.value >= 16);
+  assert.equal(count, pool.length);
+  assert.equal(cheapest.price_ils, Math.min(...pool.map(priceOf)));
+  assert.ok(products.length <= 6 && products.every(({ price_ils: price }) => price >= cheapest.price_ils));
 });
 
 test("a video is sent in the part that a phone asks for", async () => {
