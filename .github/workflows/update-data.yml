@@ -59,6 +59,12 @@ jobs:
           links=0; [ ${#scope[@]} -gt 0 ] || node scripts/check-offers.mjs 2>&1 | tee -a run.log || links=${PIPESTATUS[0]}
           [ "$code" != 0 ] || code=$links
           echo "code=$code" >> "$GITHUB_OUTPUT"
+      # New products get their facts confirmed by the maker, a few each week. A maker that does not answer stops nothing.
+      - name: Specifications
+        if: steps.due.outputs.scope == 'full'
+        run: |
+          [ "$(date -u +%u)" = 7 ] || exit 0
+          timeout 1500 node scripts/verify-specs.mjs --max 60 2>&1 | tee -a run.log "$GITHUB_STEP_SUMMARY" || echo "Specifications were not checked"
       - name: Check
         if: steps.due.outputs.scope != 'skip'
         run: node scripts/check-data.mjs 2>&1 | tee -a run.log; exit ${PIPESTATUS[0]}
