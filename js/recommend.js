@@ -152,7 +152,7 @@ const byPrice = (budget, priceOf) => (budget ? (a, b) => priceOf(b) - priceOf(a)
 // all: what suits, in order. suitable: how many that is, and the cheapest of them, because the picks are only the first few.
 function finish(all, keys, request, priceOf) {
   const rows = distinctModels(all).slice(0, PICKS);
-  const suitable = { count: all.length, cheapest: all.reduce((low, product) => (!low || priceOf(product) < priceOf(low) ? product : low), null) };
+  const suitable = { all, count: all.length, cheapest: all.reduce((low, product) => (!low || priceOf(product) < priceOf(low) ? product : low), null) };
   return { suitable, ok: rows.length > 0, picks: rows.map((product) => ({ product, reasons: keys.filter((key) => product.specs[key]).slice(0, 3) })), budget: request.budget ? "within" : "none" };
 }
 
