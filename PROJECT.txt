@@ -26,6 +26,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 -----------------------------
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
 T-04 | Session A | IN PROGRESS | אין ענף | 31.12 | מעקב אחרי התזמון של עדכון המחירים
+T-17 | Session B | IN PROGRESS | claude/project-thread-hhflgl | 31.12 20:23 | בקשות 20, 21 ו-28: TechTalk ו-LabTop מסרבות לקריאה
 
 
 3. SHARED TO DO LIST
@@ -49,6 +50,7 @@ T-13 | P2 | לא שובץ | WAITING FOR OWNER | משימה חסויה מול ח�
 T-14 | P2 | Session A | DEPLOYED | שלושה סרטונים של EZPC בעמוד הבית | תלוי: אין | עודכן 31.12 | הבא: קישור לטיקטוק של קלוט, כשבעלים ימסור כתובת
 T-15 | P1 | Session B | DEPLOYED | העוזר מפספס מוצרים שקיימים: ספקי כוח, מסכים ולפטופים | תלוי: אין | עודכן 31.12 | הבא: הבעלים מפעיל שוב Assistant trial על main (T-05)
 T-16 | P1 | Session B | DEPLOYED | רזולוציה שגויה ב-18 מסכים רחבים של Samsung, AOC, iiyama, Gigabyte ו-Dell: "QHD" של החנות נקרא 2560x1440 | תלוי: אין | עודכן 31.12 | הבא: אין. ל-3 דגמים הרזולוציה נשארה לא ידועה, ראו סעיף 11
+T-17 | P1 | Session B | IN PROGRESS | בקשות 20, 21 ו-28: TechTalk ו-LabTop מסרבות לקריאה (403), והתראת הניטור לא נסגרת לבד | תלוי: אין | עודכן 31.12 | הבא: סגירה אוטומטית של ההתראה, והחלטת בעלים על שתי החנויות
 
 
 4. COMPLETED TASKS
