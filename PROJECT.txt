@@ -27,6 +27,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
 T-04 | Session A | IN PROGRESS | אין ענף | 31.12 | מעקב אחרי התזמון של עדכון המחירים
 T-10 | Session B | IN PROGRESS | claude/project-thread-16fs8y | 1.1 01:05 | בדיקה ומיזוג של PR 5 עד 9. נוגע ב-.github/workflows וב-package.json
+T-23 | Session B | IN PROGRESS | claude/project-thread-p8tqlj | 1.1 01:20 | גרסת בדיקה סגורה של העוזר בשרת נפרד. נוגע ב-server ו-docs. האתר הציבורי לא משתנה
 
 
 3. SHARED TO DO LIST
@@ -56,6 +57,7 @@ T-19 | P1 | Session B | DEPLOYED | תשובות שגויות של העוזר ש�
 T-20 | P1 | Session B | DEPLOYED | עמוד הבית נגרר הצידה במחשב נייד: האזור הכחול רחב מהחלון ברוחב פס הגלילה | תלוי: אין | עודכן 31.12 | הבא: אין
 T-21 | P1 | Session A | DEPLOYED | רק כותרת מתחת לסרטונים, לבקשת הבעלים | תלוי: אין | עודכן 31.12 | הבא: אין
 T-22 | P1 | Session A | DEPLOYED | האתר נראה סופי: טופס פנייה, בלי הערות טיוטה, בלי הצהרת נגישות | תלוי: אין | עודכן 31.12 | הבא: בעלים מפעיל את docs/contact-form.gs, ואז כותבים את הכתובת ב-SEND_TO (js/contact.js)
+T-23 | P1 | Session B | IN PROGRESS | ניסוי סגור של העוזר לבעלים ולמוזמנים, בכתובת נפרדת עם סיסמה (בקשת wumpus6969) | תלוי: אין | עודכן 1.1 | הבא: להכין את השרת, ואז הבעלים פותח חשבון ומזין מפתח
 
 
 4. COMPLETED TASKS
