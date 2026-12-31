@@ -4,7 +4,7 @@ import * as asus from "../../scripts/makers/asus.mjs";
 import * as intel from "../../scripts/makers/intel.mjs";
 import * as lg from "../../scripts/makers/lg.mjs";
 import { titleSpecs } from "../../scripts/lib/product-text.mjs";
-import { confirm } from "../../scripts/verify-specs.mjs";
+import { confirm, settled } from "../../scripts/verify-specs.mjs";
 
 const row = (title, text) => `<div class="rowTableTitle">${title}</div><div class="x__rowTableItems___a1" style=""><p>${text}</p></div>`;
 const board = `<div class="pdName" style="">PRIME B650M-A II</div>${row("CPU", "AMD Socket AM5 for AMD Ryzen™ 9000 Series")}${row("Chipset", "AMD B650 Chipset")}${row("Memory", "4 x DIMM, Max. 192GB, DDR5 7600+(OC)")}${row("Storage", "Total supports 2 x M.2 slots and 4 x SATA 6Gb/s ports")}${row("Form Factor", "mATX Form Factor<br />9.6 inch")}`;
@@ -76,4 +76,10 @@ test("\"QHD\" on a wide screen is not taken for 2560x1440", () => {
   assert.equal(titleSpecs("monitor", 'LG 34" UltraGear OLED WQHD 240Hz').resolution, undefined);
   assert.equal(titleSpecs("monitor", 'LG 34" 3440x1440 WQHD').resolution, "3440x1440");
   assert.equal(titleSpecs("monitor", 'LG 27" QHD 280Hz').resolution, "2560x1440");
+});
+
+test("a product without any fact is still read", () => {
+  assert.equal(settled({ specs: {} }), false);
+  assert.equal(settled({ specs: { sizeIn: { by: "maker" } } }), true);
+  assert.equal(settled({ specs: { sizeIn: { by: "maker" }, panel: { by: "store" } } }), false);
 });
