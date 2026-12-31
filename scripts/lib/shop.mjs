@@ -4,7 +4,8 @@ import { packOffer } from "../../js/shop-format.js";
 import { convert, SEEN_DAYS } from "../../js/pricing.js";
 import { flatten, groupKey } from "../../js/store-core.js";
 
-const DAY = 86_400_000;
+const HOUR = 3_600_000;
+const DAY = 24 * HOUR;
 const HISTORY_POINTS = 12;
 
 export function shopFiles({ files, retailers, prices, history, rules }) {
@@ -13,6 +14,9 @@ export function shopFiles({ files, retailers, prices, history, rules }) {
   const newest = Math.max(0, ...records.map((record) => Date.parse(record.fetchedAt)));
   const live = records.filter((record) => !record.missingSince && record.availability !== "out-of-stock" && newest - Date.parse(record.fetchedAt) < SEEN_DAYS * DAY);
   const byProduct = Map.groupBy(live, (record) => record.productId);
+  // The home page promises current prices, so its counts leave out what had already expired at the newest reading.
+  const current = live.filter((record) => newest - Date.parse(record.fetchedAt) <= (rules.freshnessHours ?? 24) * HOUR);
+  const priced = new Set(current.map((record) => record.productId));
   const shop = {};
   const home = { newest: newest ? new Date(newest).toISOString() : null, categories: {}, picks: [], across: [] };
   const ils = (record) => convert(record.price, record.currency, "ILS", rules.exchangeRates) ?? Infinity;
@@ -27,7 +31,8 @@ export function shopFiles({ files, retailers, prices, history, rules }) {
     if (!products.length) continue;
 
     const flat = flatten({ category, products });
-    home.categories[category] = { products: new Set(flat.map(groupKey)).size, versions: flat.length, offers: offers.length };
+    const counted = flat.filter((product) => priced.has(product.id));
+    home.categories[category] = { products: new Set(counted.map(groupKey)).size, versions: counted.length, offers: current.filter((record) => counted.some((product) => product.id === record.productId)).length };
     // The product to show from each category: most shops, then most known facts, then most versions. Not a ranking by price or by who pays.
     const storesOf = (product) => new Set(byProduct.get(product.id).map((record) => record.retailerId)).size;
     const versions = Map.groupBy(flat, groupKey);
@@ -42,7 +47,7 @@ export function shopFiles({ files, retailers, prices, history, rules }) {
   }
   home.across = home.across.sort((a, b) => b.offers.length - a.offers.length || b.gap - a.gap || a.product.id.localeCompare(b.product.id)).filter((row, index, rows) => rows.slice(0, index).filter((other) => other.category === row.category).length < 1).slice(0, 6).map(({ gap, ...row }) => row);
   // Which shops have offers now, by name order: the page lists them all, and nobody pays for a place.
-  home.shops = [...new Set(live.map((record) => record.retailerId))].sort();
+  home.shops = [...new Set(current.map((record) => record.retailerId))].sort();
   return { shop, home };
 }
 
