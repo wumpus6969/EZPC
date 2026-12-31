@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # shop-issues.sh <file>   One GitHub issue for each shop with a problem ("<shop><tab><reason>" per line).
-# An issue that is already open is not repeated, and it is closed when the shop works again or is no longer read.
+# An issue that is already open is not repeated, and it is closed when the shop works again.
+# A shop that is turned off was not read, so its issue stays open: nobody knows that the problem is gone.
 set -euo pipefail
 run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 open="$(gh issue list --state open --limit 200 --json number,title --jq '.[] | select(.title | test("^Shop [a-z0-9-]+ needs attention$")) | "\(.number)\t\(.title | split(" ")[1])"')"
@@ -10,5 +11,7 @@ while IFS=$'\t' read -r shop reason; do
 done < "$1"
 while IFS=$'\t' read -r number shop; do
   [ -n "$number" ] || continue
-  cut -f1 "$1" | grep -qxF "$shop" || gh issue close "$number" --comment "The shop works again, or it was turned off in data/retailers.json: $run"
+  cut -f1 "$1" | grep -qxF "$shop" && continue
+  jq -e --arg id "$shop" 'any(.retailers[]; .id == $id and .enabled)' data/retailers.json > /dev/null || continue
+  gh issue close "$number" --comment "The shop was read without a problem: $run"
 done <<< "$open"
