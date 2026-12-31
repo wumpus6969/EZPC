@@ -9,12 +9,12 @@ const WORDS = {
 // These stay open: ways to reach us, the legal pages, and the page that our price reader names to the shops.
 export const PUBLIC = ["/contact/", "/privacy/", "/terms/", "/methodology/"];
 
-export const soonScreen = (lang, path) => {
+export const soonScreen = (lang, path, videos) => {
   const words = WORDS[lang];
   const other = lang === "he" ? "en" : "he";
   return `<div class="soon">
 <header><p class="brand"><bdi>EZ<b>PC</b></bdi></p><a href="${other === "en" ? "/en/" : "/"}" lang="${other}" hreflang="${other}">${words.other}</a></header>
-<main><div><h1 lang="en" dir="ltr">Coming soon</h1><p>${words.text}</p></div>${ART}</main>
+<main><div class="soon-top"><div class="soon-text"><h1 lang="en" dir="ltr">Coming soon</h1><p>${words.text}</p></div>${ART}</div><section aria-labelledby="soon-videos">${videos}</section></main>
 <footer><nav aria-label="${words.links}"><ul>${["contact", "privacy", "terms"].map((name) => `<li><a href="${path(`/${name}/`)}">${words[name]}</a></li>`).join("")}</ul></nav>
 <details><summary>${words.team}</summary><form data-wrong="${words.wrong}" data-blocked="${words.blocked}"><label for="soon-code">${words.code}</label><input id="soon-code" type="password" autocomplete="current-password" dir="ltr" required><button type="submit">${words.enter}</button><p role="status"></p></form></details></footer>
 </div>

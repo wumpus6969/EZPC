@@ -102,7 +102,7 @@ ${FONTS[LANG].map((name) => `<link rel="preload" href="/assets/fonts/ibm-plex-sa
 <link rel="icon" href="/assets/icons/cpu.svg" type="image/svg+xml">${comingSoon ? "" : '\n<script type="module" src="/js/main.js"></script>'}
 </head>
 <body${view ? ` data-page="${view}"` : ""}${attributes}${comingSoon && !closed(address) ? " data-public" : ""}>
-${closed(address) ? soonScreen(LANG, path) : ""}<a class="skip" href="#main">${t("nav.skip")}</a>
+${closed(address) ? soonScreen(LANG, path, `<h2 id="soon-videos">${t("videos.title")}</h2><div class="rail videos" tabindex="0" role="group" aria-labelledby="soon-videos">${VIDEOS.map(video).join("")}</div>`) : ""}<a class="skip" href="#main">${t("nav.skip")}</a>
 ${header(single ? "/" : address, isHome)}
 <main id="main" tabindex="-1">
 ${trail}${heading ? `<div class="page-head"><h1>${esc(title)}</h1>${lead ? `<p>${esc(lead)}</p>` : ""}</div>` : ""}

@@ -47,6 +47,8 @@
       status.textContent = "";
       attempt(form.querySelector("input").value);
     });
+    const videos = [...screen.querySelectorAll("video")];
+    for (const video of videos) video.addEventListener("play", () => { for (const item of videos) if (item !== video) item.pause(); });
     const other = screen.querySelector("[hreflang]");
     other.addEventListener("click", () => stored("ezpc-lang", other.lang));
     if (code !== null) attempt(code);

@@ -21,8 +21,8 @@ test("visitors see only the coming-soon screen", async ({ page }) => {
   for (const [path, words] of [["/", "נפתח בקרוב"], ["/components/gpu/", "נפתח בקרוב"], ["/en/builder/", "open soon"]]) {
     await page.goto(SITE + path);
     await expect(page.getByRole("heading", { name: "Coming soon" })).toBeVisible();
-    await expect(page.getByRole("heading")).toHaveCount(1);
-    await expect(page.locator(".soon main p")).toContainText(words);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(page.locator(".soon-text p")).toContainText(words);
     await expect(page.locator("header.top")).toBeHidden();
     await expect(page).toHaveTitle("EZPC | Coming soon");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
@@ -30,6 +30,18 @@ test("visitors see only the coming-soon screen", async ({ page }) => {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   }
   expect(loaded).not.toContain("/js/main.js");
+});
+
+test("the videos play on the screen, one at a time", async ({ page }) => {
+  const loaded = [];
+  page.on("request", (request) => loaded.push(new URL(request.url()).pathname));
+  await page.goto(`${SITE}/`);
+  const videos = page.locator(".soon video");
+  await expect(videos).toHaveCount(3);
+  await expect(videos.first()).toBeVisible();
+  expect(loaded.filter((path) => path.endsWith(".mp4"))).toEqual([]);
+  const paused = await videos.evaluateAll((nodes) => { nodes[0].dispatchEvent(new Event("play")); const calls = []; for (const node of nodes) node.pause = () => calls.push(node.getAttribute("src")); nodes[1].dispatchEvent(new Event("play")); return calls; });
+  expect(paused).toEqual(["/assets/videos/launch.mp4", "/assets/videos/klut.mp4"]);
 });
 
 test("the screen also covers the site without JavaScript", async ({ browser }) => {
