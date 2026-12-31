@@ -45,3 +45,9 @@ test("an exact model comes before its stronger relatives, and more shops break a
   assert.deepEqual(search(entries, "rtx 5070").map((entry) => entry.shops), [4, 1, 6]);
   assert.equal(search(entries, "rtx 5070 ti")[0].shops, 6);
 });
+
+test("a word that is spelled right is not taken for a mistake", () => {
+  const items = indexEntries({ items: [["a", "phone", "Apple iPhone 17 256GB", "Apple", "", 1], ["b", "phone", "Samsung Galaxy S26", "Samsung", "", 1]] });
+  assert.deepEqual(search(items, "iphone").map(({ id }) => id), ["a"]);
+  assert.deepEqual(search(items, "iphnoe").map(({ id }) => id), ["a"], "a mistake is still forgiven");
+});

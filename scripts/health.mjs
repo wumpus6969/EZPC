@@ -24,14 +24,14 @@ export const shopProblems = ({ retailers, freshnessHours }, { before, after, now
   return reason ? [{ id: retailer.id, reason: reason.replace(/\s+/g, " ").slice(0, 300) }] : [];
 });
 
-// The next time that one of the daily "minute hour[,hour] * * *" lines comes up, in UTC.
+// The next time that one of the daily "minute[,minute] hour[,hour] * * *" lines comes up, in UTC. An hour may be *.
 export function nextRun(crons, now = Date.now()) {
   const times = crons.flatMap((cron) => {
-    const [minute, hours] = cron.split(" ");
-    return hours.split(",").map((hour) => {
+    const [minutes, hours] = cron.split(" ");
+    return (hours === "*" ? [...Array(24).keys()] : hours.split(",")).flatMap((hour) => minutes.split(",").map((minute) => {
       const at = new Date(now).setUTCHours(Number(hour), Number(minute), 0, 0);
       return at > now ? at : at + 24 * HOUR;
-    });
+    }));
   });
   return times.length ? new Date(Math.min(...times)).toISOString() : null;
 }

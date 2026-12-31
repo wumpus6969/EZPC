@@ -62,13 +62,13 @@ export function within(a, b, limit) {
 }
 
 // A typing mistake is forgiven in words only. A different digit is a different product.
-function wordScore(word, tokens, compact) {
+function wordScore(word, tokens, compact, spelled) {
   let best = 0;
   for (const token of tokens) {
     if (token === word) return 10;
     if (token.startsWith(word) && (word.length > 1 || /\d/.test(word))) best = Math.max(best, 7 - Math.min(3, token.length - word.length) * 0.5);
     else if ((word.length >= 4 || (word.length === 3 && /[a-z]/.test(word) && /\d/.test(word))) && token.includes(word)) best = Math.max(best, 4);
-    else if (word.length >= 4 && !/\d/.test(word) && within(word, token, word.length >= 8 ? 2 : 1)) best = Math.max(best, 3);
+    else if (!spelled && word.length >= 4 && !/\d/.test(word) && within(word, token, word.length >= 8 ? 2 : 1)) best = Math.max(best, 3);
   }
   if (!best && word.length >= 5 && compact.includes(word)) best = 3;
   return best;
@@ -87,11 +87,13 @@ export function search(entries, query, limit = Infinity) {
   const words = tokenize(query);
   if (!words.length) return [];
   const results = [];
+  for (const entry of entries) entry.prepared ??= prepare(`${entry.text} ${entry.category}`);
+  // A word that stands in the catalogue as it was typed is not a mistake: "iphone" does not mean every "phone".
+  const spelled = new Set(words.filter((word) => entries.some((entry) => entry.prepared.tokens.includes(word))));
   for (const entry of entries) {
-    entry.prepared ??= prepare(`${entry.text} ${entry.category}`);
     let score = 0;
     for (const word of words) {
-      const points = wordScore(word, entry.prepared.tokens, entry.prepared.compact);
+      const points = wordScore(word, entry.prepared.tokens, entry.prepared.compact, spelled.has(word));
       if (!points) { score = 0; break; }
       score += points;
     }

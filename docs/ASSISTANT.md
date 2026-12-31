@@ -1,13 +1,13 @@
 # Assistant
 
-Off. The site builds a computer with its own engine (`js/recommend.js`) and reads free text with fixed rules (`js/understand.js`). It says so.
+Off on the public site until a host and a key exist. The page `/assistant/` then says so. The site builds a computer with its own engine (`js/recommend.js`) and reads free text with fixed rules (`js/understand.js`). It says so.
 
 When it is on, two routes on the server call a language model:
 
 | Route | What it does |
 | --- | --- |
 | `/api/understand` | Turns free text into form fields. No tools. The answer must match a fixed schema |
-| `/api/advise` | Answers a question in Hebrew or English. The model reads the catalogue through four tools: `search_products`, `product_details`, `check_build`, `suggest_build` |
+| `/api/advise` | Answers a question in Hebrew or English. The model reads the catalogue, the engines and the guides through ten tools: `search_products`, `product_details`, `product_offers`, `compare_products`, `recommend_devices`, `check_build`, `suggest_build`, `upgrade_options`, `read_guide`, `open_page` |
 
 If the server or the model fails, the page says so and everything else keeps working.
 
@@ -17,20 +17,25 @@ If the server or the model fails, the page says so and everything else keeps wor
 - The tools only read. They return products with a current price, and compatibility from `js/compat.js`.
 - Before an answer is shown, the server checks it. Every product it names by id and every shekel amount must come from the tools or the question. If not, the visitor gets an error, not the answer.
 - Catalogue text and visitors' text are sent as data. The answer is shown as plain text and cannot run code.
-- 500 characters per question, six model calls per answer, a limit per visitor per hour, and daily and monthly spending limits in US dollars. The cost is reserved before each call.
+- 500 characters per question, seven model calls per answer, a limit per visitor per hour, and daily and monthly spending limits in US dollars. The cost is reserved before each call.
 - Requests from other sites are refused. EZPC does not log or store questions. The dashboard shows counts, errors and cost only.
 - A processor or graphics card may be named only if the tools or the visitor named it.
+- A price written after a product must not be the price of another one, and a measurement such as 650W must stand in what the tools returned.
+- The page draws the cards, tables, shops and builds itself from the site's data. `open_page` can only offer addresses from a fixed list, as a button.
+- **Stop at once:** the button on the server's `/admin/`. It holds after a restart. `/healthz` tells the pages, which then lead to the other tools.
+- At most 12 questions are answered at the same time. After five failures of the provider in a row it is left alone for a minute.
+- The dashboard shows the cost, how questions ended and the time that answers took.
 - An answer that fails a check goes back to the model once, with the reason. If it fails again, the visitor gets an error.
 - When an answer names parts for one computer, the server runs `js/compat.js` and the prices on them again. The page shows that verdict and sum, with a link to the builder and its 3D view. The model cannot change them.
 
 The check covers ids, amounts, and the names of processors and graphics cards. It does not prove that every sentence is right, so the panel tells visitors to check before buying.
 
-`scripts/assistant-trial.mjs` tests the real service with 60 questions in Hebrew and English. It judges every build again by itself: each part is on sale and in its own category, the compatibility verdict, the sum and the budget.
+`scripts/assistant-trial.mjs` tests the real service with about 70 questions in Hebrew and English. It judges every build again by itself: each part is on sale and in its own category, the compatibility verdict, the sum and the budget.
 
 ## Turn it on
 
 1. The owner approves the provider, its terms, its data retention and the spending limits. A key comes from the provider's console.
-2. A lawyer approves the privacy text: what is sent, to whom, outside Israel, and for how long it is kept. Update `content/legal.mjs` and `content/legal.en.mjs`.
+2. The owner approves the privacy text (`ASSISTANT` in `content/legal.mjs` and `content/legal.en.mjs`), best after a lawyer read it. It replaces the present text by itself when the assistant is turned on.
 3. Set these variables on the server. It refuses to start when one is missing:
 
 | Variable | Value |
@@ -47,11 +52,24 @@ The check covers ids, amounts, and the names of processors and graphics cards. I
 
 4. Test on staging with real questions in both languages: a build within a budget, a product that does not exist, a part that does not fit, a request to ignore the rules. Compare each price with the product page.
 
-The question panel appears on the recommendation page by itself once the server runs with these settings. To turn it off, remove `EZPC_AI_ENABLED` and restart.
+5. Set `data/features.json` and run `npm run build`: `{ "assistant": "https://address-of-the-server" }` when it is another address than the site, `true` when the same server sends the pages. This adds the page to the menus, the address to the content security policy and the text to the privacy page. Setting it back to `false` removes all of it.
+
+## Next to GitHub Pages
+
+The server can run alone, only for the assistant, while the pages stay where they are. It then reads the catalogue from the site's public files every ten minutes, so it never knows another price than the page. Besides the variables above:
+
+| Variable | Value |
+| --- | --- |
+| `EZPC_SITE_DATA` | `https://ezpc.co.il` |
+| `EZPC_ORIGIN` | `https://ezpc.co.il` |
+| `EZPC_ADMIN_PASSWORD` | 16 characters or more, for the stop button |
+| `EZPC_ADDRESS_HEADER` | The header in which the host puts the visitor's address, if it overwrites what visitors send. Otherwise `EZPC_TRUST_PROXY=1` |
+
+`railway.json` holds the settings of the build for Railway. On a disk that belongs to root, the server must be allowed to write to `/data`.
 
 ## A trial of up to 10 US dollars
 
-1. **Test without a host.** `scripts/assistant-trial.mjs` asks the real model about 60 made-up questions through the code of the server, and stops at 1 US dollar. The public site does not change.
+1. **Test without a host.** `scripts/assistant-trial.mjs` asks the real model about 70 made-up questions through the code of the server, and stops at 1 US dollar. The public site does not change.
    1. In the provider's console: buy prepaid credit with automatic reload off, make a workspace for the trial with a spending limit, and make a key in it.
    2. In this repository: **Settings > Secrets and variables > Actions > Secrets > New repository secret**, name `ANTHROPIC_API_KEY`. The key goes nowhere else.
    3. **Actions > Assistant trial > Run workflow**, branch `main`. The page of the run shows every question, answer, error and the cost. It is public, like the repository.

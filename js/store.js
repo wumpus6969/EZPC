@@ -37,7 +37,20 @@ export async function loadHome() {
 
 export const loadIndex = () => load("search-index");
 export const loadModels = () => optional("models-3d", { models: {} });
-export const loadFeatures = () => optional("features", {});
+// data/features.json says whether the assistant is part of the site, and where its server is when that is another address.
+// The server then says whether it answers right now: the owner can stop it, and its money for the day can run out.
+let features = null;
+export const loadFeatures = () => (features ??= (async () => {
+  const { assistant = false } = await optional("features", {});
+  const api = typeof assistant === "string" && /^https:\/\/[a-z0-9.-]+$/.test(assistant) ? assistant : "";
+  if (!assistant || !api) return { assistant: assistant === true, api };
+  try {
+    const state = await (await fetch(`${api}/healthz`, { signal: AbortSignal.timeout(4000) })).json();
+    return { assistant: state.assistant === true && !state.spent, spent: state.spent === true, api };
+  } catch {
+    return { assistant: false, api };
+  }
+})());
 
 // Finds which categories a list of ids belongs to and loads those only. The full catalogue is read only when it is needed.
 export async function loadByIds(ids, category) {

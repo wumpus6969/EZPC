@@ -241,7 +241,11 @@ summary { cursor: pointer; }
 .answer { display: grid; gap: 1.2rem; align-content: start; } .answer:focus { outline: none; }
 .answer > .button { justify-self: start; }
 .trade { display: grid; gap: .5rem; padding-inline-start: 1.2rem; } .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .8rem; } .option { display: grid; gap: .2rem; padding: 1rem 1.1rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--lift); } .option strong { font-size: 1.4rem; }
-.assist-log { display: grid; gap: .9rem; } .assist-log p { white-space: pre-line; }
+.assist { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; } .assist-log { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; } .assist-log:empty { display: none; }
+.assist-question { justify-self: end; max-width: min(100%, 38rem); padding: .7rem 1.1rem; border-radius: var(--radius-lg); background: var(--blue-soft); overflow-wrap: anywhere; }
+.assist-reply { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; } .assist-reply:focus { outline: none; } .assist-reply > p { max-width: 44rem; white-space: pre-line; overflow-wrap: anywhere; }
+.assist-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; } .assist-start { display: grid; gap: .6rem; } .assist-start ul { list-style: none; padding: 0; } .assist-start .chip { text-align: start; min-height: 2.75rem; }
+.slot.assist-slot { grid-template-columns: minmax(0, 1fr) auto; } .assist-slot h4 { margin: 0; font-size: .94rem; font-weight: 400; color: var(--muted); } .assist-slot .slot-price { display: grid; gap: .3rem; justify-items: end; }
 
 /* Home */
 .hero { --blue: #9cc4ff; margin-block: -1.4rem 2.75rem; margin-inline: calc(50% - 50vw); color: var(--on-navy); background: radial-gradient(60rem 34rem at 20% 110%, rgb(47 107 255 / .5), transparent 70%), radial-gradient(40rem 26rem at 88% -10%, rgb(88 184 255 / .24), transparent 70%), linear-gradient(180deg, var(--navy), #0e1a45); }

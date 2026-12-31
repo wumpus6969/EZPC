@@ -18,13 +18,13 @@ const named = (prefix, keys) => keys.map((key) => [key, t(`${prefix}.${key}`)]);
 
 // The optional server only fills in the form. Its answer is checked like any other input.
 async function askServer(text) {
-  const response = await fetch("/api/understand", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }), signal: AbortSignal.timeout(20_000) });
+  const response = await fetch(`${(await loadFeatures()).api}/api/understand`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }), signal: AbortSignal.timeout(20_000) });
   if (!response.ok) throw new Error(`understand: ${response.status}`);
   return cleanRequest((await response.json()).request);
 }
 
 export default async function recommend(root) {
-  const features = await loadFeatures();
+  let features = {}; // The page does not wait for the assistant's server.
   const params = new URLSearchParams(location.search);
   let request = cleanRequest({ ...Object.fromEntries(params), current: {} });
   let assist = [];
@@ -127,7 +127,9 @@ export default async function recommend(root) {
     (next ?? form.querySelector("button")).focus();
   };
   const note = h("p", { role: "status", class: "status" });
-  root.replaceChildren(h("div", { class: "recommend" }, h("div", {}, h("div", { class: "panel" }, h("div", { class: "field" }, h("label", { for: "need" }, t("recommend.text")), text, h("small", { id: "need-help" }, t("recommend.example"), h("br"), t(features.assistant ? "recommend.ai" : "recommend.rules"))), button(t("recommend.parse"), parse), note), form), output));
+  const source = h("span", {}, t("recommend.rules"));
+  loadFeatures().then((state) => { features = state; if (state.assistant) { source.textContent = t("recommend.ai"); if (assist.length && output.childElementCount && !output.querySelector(".assist")) output.append(assistPanel(assist)); } });
+  root.replaceChildren(h("div", { class: "recommend" }, h("div", {}, h("div", { class: "panel" }, h("div", { class: "field" }, h("label", { for: "need" }, t("recommend.text")), text, h("small", { id: "need-help" }, t("recommend.example"), h("br"), source)), button(t("recommend.parse"), parse), note), form), output));
   paintForm();
   if (request.type && request.type !== "upgrade" && !missingInfo(request).some((key) => ["use", "resolution"].includes(key))) {
     output.classList.add("waiting"); // Keeps the place of the answer, so nothing below it jumps.

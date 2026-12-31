@@ -1,2 +1,2 @@
 # GitHub Pages publishes the repository root. Keep tooling out of the public site.
-exclude: [data/archive.json, data/quarantine.json, data/quality.json, data/quality-decisions.json, docs, content, server, scripts, tests, test-results, playwright-report, node_modules, package.json, package-lock.json, playwright.config.mjs, Dockerfile, README.md, SECURITY.md]
+exclude: [data/archive.json, data/quarantine.json, data/quality.json, data/quality-decisions.json, docs, content, server, scripts, tests, test-results, playwright-report, node_modules, package.json, package-lock.json, playwright.config.mjs, Dockerfile, railway.json, README.md, SECURITY.md]
