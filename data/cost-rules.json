@@ -16,11 +16,11 @@
  "exchangeRates": {
   "base": "ILS",
   "perUnit": {
-   "USD": 3.319,
-   "GBP": 4.2196,
-   "EUR": 3.5204
+   "USD": 3.364,
+   "GBP": 4.2774,
+   "EUR": 3.5621
   },
   "source": "https://www.boi.org.il/PublicApi/GetExchangeRates?asXml=false",
-  "asOf": "2026-12-30T13:20:04.5332455Z"
+  "asOf": "2026-12-31T13:22:03.6259814Z"
  }
 }
