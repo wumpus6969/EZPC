@@ -12,9 +12,28 @@ GitHub says Pages is "not intended for or allowed to be used as a free web-hosti
 | Assistant | No | Yes, when turned on |
 | Price updates | A GitHub job that commits to `main` | On the server, without write access to the repository |
 
-Recommended: the server, on any host that runs a container with HTTPS and a persistent disk. Prices then update without commits, and the dashboard and assistant are available. A static host is enough for a first launch without them. No host was bought or checked for price; the owner chooses and approves its terms.
+Recommended: the server, on any host that runs a container with HTTPS and a persistent disk. Prices then update without commits, and the dashboard and assistant are available. A static host is enough for a first launch without them. No host was bought; the owner chooses and approves its terms.
 
 **In between:** the site stays on Pages and only the assistant runs on a small server ([ASSISTANT.md](ASSISTANT.md), "Next to GitHub Pages"). This is the smallest step that turns the assistant on. It does not solve the limit of Pages above.
+
+### Hosts for the assistant's server
+
+Read on the providers' own pages on 31 December 2026, before tax. The server used about 165 MB of memory in a test without load. The language model is paid separately.
+
+| Host | Price | Disk that survives restarts | Sleeps | Card |
+| --- | --- | --- | --- | --- |
+| [Railway](https://docs.railway.com/pricing/plans), first 30 days | $0, with $5 of use | 0.5 GB | No | No |
+| Railway Free, after that | $0, with $5 of use a month | 0.5 GB | After 5 to 10 minutes | No |
+| Railway Hobby | $5 a month, with $5 of use | 5 GB | No | Yes |
+| [Render Free](https://render.com/docs/free) | $0 | None: the spending count is lost | After 15 minutes | No |
+| [Render](https://render.com/pricing), smallest paid | $7.25 a month with a 1 GB disk | Yes | No | Not checked |
+| [Fly.io](https://docs.fly.io/about/pricing), 512 MB | From $3.84 a month with a 1 GB disk, more in Europe | Yes | No | Yes, after a short trial |
+| [Oracle Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) | $0 | Up to 200 GB | No, but idle machines may be taken back | Not checked |
+| [Hetzner CX23](https://www.hetzner.com/cloud/cost-optimized/) | €5.99 a month, listed as unavailable | 40 GB | No | Not checked |
+
+**Recommended: Railway.** It builds the `Dockerfile` from this repository, gives HTTPS and a disk, and starts free. Oracle and Hetzner are bare machines that someone must secure and update. On Railway set `RAILWAY_RUN_UID=0`, because its disk belongs to root.
+
+A host that sleeps is fine for tests only. The page waits four seconds for `/healthz`, so the first visitor after a sleep may read that the assistant is off. Move to Hobby before the public Beta.
 
 ## When GitHub does not start the price job
 

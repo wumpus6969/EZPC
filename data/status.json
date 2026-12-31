@@ -16,14 +16,14 @@
    "lastSuccess": "2026-12-30T12:54:09.488Z"
   },
   "onepc": {
-   "lastAttempt": "2026-12-31T16:34:24.469Z",
+   "lastAttempt": "2026-12-31T23:23:52.450Z",
    "result": "partial",
    "mode": "live",
    "scope": "full",
-   "discovered": 5134,
-   "read": 4712,
-   "published": 4604,
-   "newProducts": 1,
+   "discovered": 5117,
+   "read": 4695,
+   "published": 4585,
+   "newProducts": 6,
    "matched": 0,
    "newFacts": 0,
    "skipped": 0,
@@ -37,15 +37,25 @@
      "itemId": "164622",
      "name": "Antec C5 ARGB",
      "reason": "price moved from 368 to 578"
+    },
+    {
+     "itemId": "205495",
+     "name": "Acer Nitro XV240F6bmiiprx",
+     "reason": "price moved from 3801 to 2408"
+    },
+    {
+     "itemId": "204357",
+     "name": "Acer SA242Y H1bi",
+     "reason": "price moved from 523 to 315"
     }
    ],
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T16:42:44.638Z"
+   "lastSuccess": "2026-12-31T23:32:18.654Z"
   },
   "avisofer": {
-   "lastAttempt": "2026-12-31T16:34:24.495Z",
+   "lastAttempt": "2026-12-31T23:23:52.485Z",
    "result": "ok",
    "mode": "live",
    "scope": "full",
@@ -60,10 +70,10 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T16:35:30.705Z"
+   "lastSuccess": "2026-12-31T23:24:58.746Z"
   },
   "futurerigs": {
-   "lastAttempt": "2026-12-31T16:34:24.514Z",
+   "lastAttempt": "2026-12-31T23:23:52.506Z",
    "result": "partial",
    "mode": "live",
    "scope": "full",
@@ -94,10 +104,10 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T16:55:26.726Z"
+   "lastSuccess": "2026-12-31T23:44:54.746Z"
   },
   "nexus": {
-   "lastAttempt": "2026-12-31T16:34:24.512Z",
+   "lastAttempt": "2026-12-31T23:23:52.500Z",
    "result": "partial",
    "mode": "live",
    "scope": "full",
@@ -144,10 +154,10 @@
    ],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T16:54:02.713Z"
+   "lastSuccess": "2026-12-31T23:43:30.743Z"
   },
   "mobilepoint": {
-   "lastAttempt": "2026-12-31T16:34:24.520Z",
+   "lastAttempt": "2026-12-31T23:23:52.509Z",
    "result": "partial",
    "mode": "live",
    "scope": "full",
@@ -194,7 +204,7 @@
    ],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T16:37:54.691Z"
+   "lastSuccess": "2026-12-31T23:27:22.686Z"
   },
   "labtop": {
    "lastAttempt": "2026-12-31T16:34:24.518Z",
@@ -215,7 +225,7 @@
    "lastSuccess": "2026-12-30T18:58:12.830Z"
   },
   "nvd": {
-   "lastAttempt": "2026-12-31T16:34:24.498Z",
+   "lastAttempt": "2026-12-31T23:23:52.489Z",
    "result": "partial",
    "mode": "live",
    "scope": "full",
@@ -246,15 +256,15 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T16:35:08.992Z"
+   "lastSuccess": "2026-12-31T23:24:35.512Z"
   },
   "bardigital": {
-   "lastAttempt": "2026-12-31T16:34:24.522Z",
+   "lastAttempt": "2026-12-31T23:23:52.513Z",
    "result": "partial",
    "mode": "live",
    "scope": "full",
-   "discovered": 894,
-   "read": 884,
+   "discovered": 893,
+   "read": 883,
    "published": 418,
    "newProducts": 0,
    "matched": 0,
@@ -347,20 +357,20 @@
     }
    ],
    "error": null,
-   "lastSuccess": "2026-12-31T16:42:00.901Z"
+   "lastSuccess": "2026-12-31T23:31:29.255Z"
   },
   "kobipc": {
-   "lastAttempt": "2026-12-31T16:34:24.507Z",
+   "lastAttempt": "2026-12-31T23:23:52.498Z",
    "result": "partial",
    "mode": "live",
    "scope": "full",
    "discovered": 216,
    "read": 216,
-   "published": 55,
+   "published": 56,
    "newProducts": 0,
-   "matched": 0,
-   "newFacts": 0,
-   "skipped": 34,
+   "matched": 1,
+   "newFacts": 1,
+   "skipped": 33,
    "held": [
     {
      "itemId": "1687",
@@ -406,10 +416,10 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T16:34:30.662Z"
+   "lastSuccess": "2026-12-31T23:23:58.665Z"
   },
   "digitalhouse": {
-   "lastAttempt": "2026-12-31T16:34:24.500Z",
+   "lastAttempt": "2026-12-31T23:23:52.492Z",
    "result": "partial",
    "mode": "live",
    "scope": "full",
@@ -491,10 +501,10 @@
    ],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T16:36:49.085Z"
+   "lastSuccess": "2026-12-31T23:26:23.119Z"
   },
   "aceilat": {
-   "lastAttempt": "2026-12-31T16:34:24.505Z",
+   "lastAttempt": "2026-12-31T23:23:52.495Z",
    "result": "partial",
    "mode": "live",
    "scope": "full",
@@ -540,7 +550,7 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2026-12-31T16:35:33.676Z"
+   "lastSuccess": "2026-12-31T23:24:56.584Z"
   },
   "techtalk": {
    "lastAttempt": "2026-12-31T16:34:24.510Z",
@@ -561,8 +571,8 @@
    "lastSuccess": "2026-12-30T18:57:23.278Z"
   }
  },
- "generatedAt": "2026-12-31T16:55:26.741Z",
+ "generatedAt": "2026-12-31T23:44:54.764Z",
  "scans": {
-  "full": "2026-12-31T16:34:24.469Z"
+  "full": "2026-12-31T23:23:52.450Z"
  }
 }

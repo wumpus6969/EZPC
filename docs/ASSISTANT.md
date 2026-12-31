@@ -66,7 +66,32 @@ The server can run alone, only for the assistant, while the pages stay where the
 | `EZPC_ADMIN_PASSWORD` | 16 characters or more, for the stop button |
 | `EZPC_ADDRESS_HEADER` | The header in which the host puts the visitor's address, if it overwrites what visitors send. Otherwise `EZPC_TRUST_PROXY=1` |
 
-`railway.json` holds the settings of the build for Railway. On a disk that belongs to root, the server must be allowed to write to `/data`.
+### On Railway
+
+An owner chose Railway on 1 January 2027, starting with its free 30 days ([HOSTING.md](HOSTING.md)). `railway.json` holds the settings of the build. It deploys again only when the code of the server changes, not after each price update.
+
+1. **New Project > GitHub repo > EZPC > Add Variables**, then the raw editor. The values above, and:
+
+   ```
+   EZPC_SITE_DATA=https://ezpc.co.il
+   EZPC_ORIGIN=https://ezpc.co.il
+   EZPC_ADDRESS_HEADER=x-real-ip
+   RAILWAY_RUN_UID=0
+   EZPC_AI_MODEL=claude-haiku-5-5
+   EZPC_AI_INPUT_USD=0.10
+   EZPC_AI_OUTPUT_USD=0.50
+   EZPC_AI_DAILY_USD=0.50
+   EZPC_AI_MONTHLY_USD=5
+   EZPC_AI_PER_HOUR=10
+   EZPC_AI_FALLBACKS=off
+   EZPC_AI_DB=/data/assistant.sqlite
+   ```
+
+   An owner types `EZPC_ADMIN_PASSWORD` and `ANTHROPIC_API_KEY` there, and nowhere else.
+2. **Deploy.** Then add a volume with the mount path `/data`, and **Settings > Generate Domain**.
+3. Until both owners agree and the privacy text is approved, leave out `EZPC_AI_ENABLED` and `EZPC_AI_PRIVACY_APPROVED`. The server then runs with the assistant off, and `/healthz` says `"assistant": false`.
+
+`RAILWAY_RUN_UID=0` lets the server write to the disk, which belongs to root.
 
 ## A trial of up to 10 US dollars
 
