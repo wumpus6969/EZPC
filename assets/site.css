@@ -248,7 +248,10 @@ summary { cursor: pointer; }
 .slot.assist-slot { grid-template-columns: minmax(0, 1fr) auto; } .assist-slot h4 { margin: 0; font-size: .94rem; font-weight: 400; color: var(--muted); } .assist-slot .slot-price { display: grid; gap: .3rem; justify-items: end; }
 
 /* Home */
-.hero { --blue: #9cc4ff; margin-block: -1.4rem 2.75rem; margin-inline: calc(50% - 50vw); color: var(--on-navy); background: radial-gradient(60rem 34rem at 20% 110%, rgb(47 107 255 / .5), transparent 70%), radial-gradient(40rem 26rem at 88% -10%, rgb(88 184 255 / .24), transparent 70%), linear-gradient(180deg, var(--navy), #0e1a45); }
+/* The hero is as wide as the page and the rest keeps the usual column. Not 100vw: that counts the scrollbar too, and the page then drags sideways. */
+[dir] main:has(> .hero) { --gutter: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right)); max-width: none; padding-inline: 0; }
+main:has(> .hero) > :not(.hero, noscript), main > noscript > * { width: min(100% - 2 * var(--gutter, 0px), var(--wide) - 2.5rem); margin-inline: auto; }
+.hero { --blue: #9cc4ff; margin-block: -1.4rem 2.75rem; color: var(--on-navy); background: radial-gradient(60rem 34rem at 20% 110%, rgb(47 107 255 / .5), transparent 70%), radial-gradient(40rem 26rem at 88% -10%, rgb(88 184 255 / .24), transparent 70%), linear-gradient(180deg, var(--navy), #0e1a45); }
 [dir="ltr"] .hero { background: radial-gradient(60rem 34rem at 80% 110%, rgb(47 107 255 / .5), transparent 70%), radial-gradient(40rem 26rem at 12% -10%, rgb(88 184 255 / .24), transparent 70%), linear-gradient(180deg, var(--navy), #0e1a45); }
 .hero-in { max-width: var(--wide); margin-inline: auto; padding: 2.5rem 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: center; }
 .hero-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; min-width: 0; }
@@ -304,7 +307,7 @@ kbd { padding: .05rem .4rem; border-radius: 5px; background: var(--sunken); font
   .tools .word, #menu-open span, .find:not(.find-big) button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #menu-open { padding-inline: .5rem; margin-inline-start: -.3rem; } .brand { font-size: 1.45rem; }
   .top:has(.find) + dialog + main { margin-block-start: 3.35rem; } html { scroll-padding-top: 4.5rem; }
-  main { padding-inline: 1rem; } .hero-in { padding: 1.75rem 1rem 1.25rem; gap: .75rem; } .hero { margin-block-end: 2rem; } .hero-art { max-width: 21rem; }
+  main { padding-inline: 1rem; } [dir] main:has(> .hero) { --gutter: 1rem; } .hero-in { padding: 1.75rem 1rem 1.25rem; gap: .75rem; } .hero { margin-block-end: 2rem; } .hero-art { max-width: 21rem; }
   .home-block, .plan, .duo { margin-block-end: 2.25rem; } .facts-line { display: grid; } .facts-line li + li { border: 0; padding: 0; }
   .tiles { grid-template-columns: 1fr 1fr; gap: .6rem; } .big { grid-row: auto; } .big .tile { flex-direction: row; flex-wrap: wrap; align-items: end; gap: 0 .6rem; } .big .art { max-width: 11rem; } .big strong { font-size: 1.3rem; }
   .grid { gap: .8rem; } .grid .card { display: grid; grid-template-columns: min(6.8rem, 30vw) minmax(0, 1fr); gap: .5rem .9rem; padding: .7rem; } .grid .card > *:not(.card-art) { margin-inline: 0; } .grid .card-art { grid-row: 1 / span 2; padding: .5rem; } .grid .card-actions { grid-column: 1 / -1; } .grid .card-art .art { margin: 0; } .grid .card-marks { position: static; display: flex; flex-wrap: wrap; grid-column: 1; grid-row: 3; align-self: end; justify-content: center; } .grid .card-marks .icon-button { background: var(--sunken); width: 2.75rem; height: 2.75rem; } .grid .price { grid-column: 2; grid-row: 2 / span 2; } .grid .card-body { grid-column: 2; grid-row: 1; }
