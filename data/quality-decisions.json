@@ -1,7 +1,268 @@
 {
  "schemaVersion": 1,
  "note": "What a person decided after looking. products: id → { state: show | hide | review, reason, on }. names: the words of a shop's name → the product it is, or new for a product of its own. merged: a duplicate's old id → the product that replaced it. See docs/CATALOG-QUALITY.md.",
- "products": {},
+ "products": {
+  "dell-ms116-black-570-aais": {
+   "state": "hide",
+   "reason": "duplicate of dell-ms116-black",
+   "on": "2026-12-31"
+  },
+  "logitech-signature-m650-black-182913": {
+   "state": "hide",
+   "reason": "duplicate of logitech-signature-m650-black",
+   "on": "2026-12-31"
+  },
+  "lenovo-legion-m600-black-gy50x79385": {
+   "state": "hide",
+   "reason": "duplicate of lenovo-legion-m600-black",
+   "on": "2026-12-31"
+  },
+  "lenovo-540-usb-c-gray-gy51d20876": {
+   "state": "hide",
+   "reason": "duplicate of lenovo-540-usb-c-gray",
+   "on": "2026-12-31"
+  },
+  "lenovo-540-usb-c-gray-gy51d20869": {
+   "state": "hide",
+   "reason": "duplicate of lenovo-540-usb-c-gray",
+   "on": "2026-12-31"
+  },
+  "lenovo-540-usb-c-gray-gy51d20867": {
+   "state": "hide",
+   "reason": "duplicate of lenovo-540-usb-c-gray",
+   "on": "2026-12-31"
+  },
+  "logitech-m185-gray": {
+   "state": "hide",
+   "reason": "duplicate of logitech-m185-gray-910-002258",
+   "on": "2026-12-31"
+  },
+  "genius-nx-8000s-black-177158": {
+   "state": "hide",
+   "reason": "duplicate of genius-nx-8000s-black",
+   "on": "2026-12-31"
+  },
+  "lenovo-legion-m220-rgb-black-gy51u28359": {
+   "state": "hide",
+   "reason": "duplicate of lenovo-legion-m220-rgb-black",
+   "on": "2026-12-31"
+  },
+  "lenovo-350-bluetooth-silent-gray": {
+   "state": "hide",
+   "reason": "duplicate of lenovo-350-bluetooth-silent-gray-gy51s61907",
+   "on": "2026-12-31"
+  },
+  "hp-400-quiet-black-az7b2aa": {
+   "state": "hide",
+   "reason": "duplicate of hp-400-quiet-black",
+   "on": "2026-12-31"
+  },
+  "dell-km3322w-black": {
+   "state": "hide",
+   "reason": "duplicate of dell-km3322w-black-218809",
+   "on": "2026-12-31"
+  },
+  "asus-cw100-black-90xb0700-bkm120": {
+   "state": "hide",
+   "reason": "duplicate of asus-cw100-black",
+   "on": "2026-12-31"
+  },
+  "lenovo-510-gx30w22197-black": {
+   "state": "hide",
+   "reason": "duplicate of lenovo-510-gx31d64837-black",
+   "on": "2026-12-31"
+  },
+  "lenovo-510-gx30t02646-black": {
+   "state": "hide",
+   "reason": "duplicate of lenovo-510-gx31d64837-black",
+   "on": "2026-12-31"
+  },
+  "dell-kb216-black": {
+   "state": "hide",
+   "reason": "duplicate of dell-kb216-580-adhz-black",
+   "on": "2026-12-31"
+  },
+  "jbl-tune-730bt-black": {
+   "state": "hide",
+   "reason": "duplicate of jbl-tune-730bt-black-209546",
+   "on": "2026-12-31"
+  },
+  "jbl-tune-720bt-white-147580": {
+   "state": "hide",
+   "reason": "duplicate of jbl-tune-720bt-white",
+   "on": "2026-12-31"
+  },
+  "jbl-in-ear-tune-t125-bt-117397": {
+   "state": "hide",
+   "reason": "duplicate of jbl-in-ear-tune-t125-bt-117398",
+   "on": "2026-12-31"
+  },
+  "lenovo-350-bluetooth-silent-fan-edition-gy51u71764": {
+   "state": "hide",
+   "reason": "only the picture on it differs from the ordinary model",
+   "on": "2026-12-31"
+  },
+  "lenovo-350-bluetooth-silent-mouse-fan-edition-argentina-gy51u71763": {
+   "state": "hide",
+   "reason": "only the picture on it differs from the ordinary model",
+   "on": "2026-12-31"
+  },
+  "lenovo-350-bluetooth-silent-fan-edition-germany-gy51u71762": {
+   "state": "hide",
+   "reason": "only the picture on it differs from the ordinary model",
+   "on": "2026-12-31"
+  },
+  "lenovo-350-bluetooth-silent-fan-edition-us-black": {
+   "state": "hide",
+   "reason": "only the picture on it differs from the ordinary model",
+   "on": "2026-12-31"
+  },
+  "lenovo-350-bluetooth-silent-fan-edition-brazil-gy51u71760": {
+   "state": "hide",
+   "reason": "only the picture on it differs from the ordinary model",
+   "on": "2026-12-31"
+  },
+  "ergocom-usb-er10dm-b-enc-tsg-264023": {
+   "state": "hide",
+   "reason": "headset for call centres and office telephones",
+   "on": "2026-12-31"
+  },
+  "ergocom-usb-er10u-m-tsg-264010": {
+   "state": "hide",
+   "reason": "headset for call centres and office telephones",
+   "on": "2026-12-31"
+  },
+  "vbet-vt-9200bt-m-bt50u-black": {
+   "state": "hide",
+   "reason": "headset for call centres and office telephones",
+   "on": "2026-12-31"
+  },
+  "vbet-vt6909-m-black": {
+   "state": "hide",
+   "reason": "headset for call centres and office telephones",
+   "on": "2026-12-31"
+  },
+  "vbet-vtx200-m-black": {
+   "state": "hide",
+   "reason": "headset for call centres and office telephones",
+   "on": "2026-12-31"
+  },
+  "lenovo-voip-5000-black": {
+   "state": "hide",
+   "reason": "headset for call centres and office telephones",
+   "on": "2026-12-31"
+  },
+  "hp-dual-mode-silver": {
+   "state": "hide",
+   "reason": "no recognisable maker or model",
+   "on": "2026-12-31"
+  },
+  "protec-2-4ghz-black": {
+   "state": "hide",
+   "reason": "no recognisable maker or model",
+   "on": "2026-12-31"
+  },
+  "lenovo-thinkplus-black": {
+   "state": "hide",
+   "reason": "no recognisable maker or model",
+   "on": "2026-12-31"
+  },
+  "oem-kakusiga-ksc-727-pro-usb-c-white": {
+   "state": "hide",
+   "reason": "no recognisable maker or model",
+   "on": "2026-12-31"
+  },
+  "kakusiga-ksc-846-lightning-white": {
+   "state": "hide",
+   "reason": "no recognisable maker or model",
+   "on": "2026-12-31"
+  },
+  "cooler-master-cm110-mouse-black": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "hp-x200-black": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "hp-1000-4qm14aa-black": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "cooler-master-mm110-devastator-3-mouse-only-black": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "cooler-master-cm310-black": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "dell-wm118-black": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "dell-kb216-us-international-qwerty-english-only-black": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "jbl-endurance-run-2-bt-147505": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "jbl-harman-tune-570bt-black": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "jbl-harman-tune-570bt-blue": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "jbl-harman-tune-570bt-white": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "jbl-in-ear-tune-t125-bt-117398": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "jbl-headphones-harman-tune510-bt-black": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "jbl-tune-500-white": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "jbl-tune-500-pink": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "jbl-tune-500-blue": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  },
+  "jbl-tune-500-black": {
+   "state": "hide",
+   "reason": "replaced by a newer model that costs the same or less",
+   "on": "2026-12-31"
+  }
+ },
  "merged": {
   "antec-c2m-argb-e6a8abec857a": "antec-c2m-argb-microatx-c2margb",
   "antec-flux-m-3268236db0e5": "antec-flux-m-black",

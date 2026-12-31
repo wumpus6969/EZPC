@@ -45,6 +45,12 @@ Each product that is on sale also has a group: **A** several shops, a computer p
 - `names`: what a shop calls a product → its id, or `new`. The run prints the pairs that wait.
 - `merged`: the old id of a duplicate → the product that replaced it. Old links go on working.
 
+A low price or a single shop is never a reason to leave a product out. On 31 December 2026 the 361 keyboards, mice and headphones below ₪200 with one shop were read one by one: 309 stay and 52 are left out (the same model and colour listed twice, football editions of the same mouse, call-centre headsets, no recognisable model, or an older model that costs as much as its successor).
+
+## Facts confirmed by the maker
+
+`node scripts/verify-specs.mjs` compares products with the official page of the exact model (ASUS, Intel), and runs every Sunday for products that still have unconfirmed facts. It records the page and the date, corrects a shop's value, never replaces another maker's value, and leaves out whatever the page does not say. A maker joins through a file in `scripts/makers/`. These makers refuse automated reading, so they are not read: Gigabyte, MSI, Corsair, Kingston, Noctua, G.Skill (31 December 2026).
+
 ## Files
 
 - `data/quality.json`: the counts and every product that is left out, with the reason. Written by the build. The counts are also in the summary of each run.
