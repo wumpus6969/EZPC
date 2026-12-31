@@ -38,7 +38,8 @@ export function confirm(model, variant, found, { url, checkedOn, key }) {
   return report;
 }
 
-const settled = (product) => Object.values(product.specs).every((spec) => spec.by === "maker");
+// A product without any fact is not settled: the maker may state all of them.
+export const settled = (product) => Object.keys(product.specs).length > 0 && Object.values(product.specs).every((spec) => spec.by === "maker");
 
 async function main() {
   const option = (name, fallback) => process.argv.includes(`--${name}`) ? process.argv[process.argv.indexOf(`--${name}`) + 1] : fallback;
