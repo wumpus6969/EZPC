@@ -127,7 +127,6 @@
 <url><loc>https://ezpc.co.il/product/?id=acer-nitro-xf270-x1biiph-27-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=acer-nitro-xf273u-f3-27-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=acer-nitro-xv240f6bmiiprx-black</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=acer-nitro-xv270-f5-27-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=acer-nitro-xv270uf3-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=acer-nitro-xz270u-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=acer-pd163qtbmiuux-15-6-black</loc></url>
@@ -212,7 +211,6 @@
 <url><loc>https://ezpc.co.il/product/?id=amd-ryzen-5-9500f-221475</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=amd-ryzen-5-9600x-6-core-am5-processor</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=amd-ryzen-7-5700x-8-core-am4-processor</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=amd-ryzen-7-5800x-151068</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=amd-ryzen-7-5800x3d-164657</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=amd-ryzen-7-7700-155626</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=amd-ryzen-7-7800x3d-8-core-am5-processor</loc></url>
@@ -969,7 +967,6 @@
 <url><loc>https://ezpc.co.il/product/?id=corsair-3500x-lx-r-rgb-icue-link-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=corsair-3500x-mid-tower-221784</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=corsair-3500x-mid-tower-white</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=corsair-3500x-rs-r-argb-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=corsair-3500x-rs-r-argb-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=corsair-3500x-white-cc-9011277-ww</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=corsair-4-in-1-ch-9226f65-na-black</loc></url>
@@ -1423,7 +1420,6 @@
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-24-all-in-one-qc24251-23-8-fhd-qc24251-5443</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-24-e2426h-op-rd09-17260-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-27-e2726h-op-rd09-17258-black</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=dell-pro-27-plus-4k-p2725qe-ips-100hz-27-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-27-plus-4k-p2725qe-ips-100hz-27-black-dlmop2725qe</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-27-plus-qhd-p2725de-ips-100hz-27-dlmop2725de</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-3-14-p314260-graphite-lt-rd33-17371</loc></url>
@@ -1433,9 +1429,7 @@
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-5-14-p514260-magnetite-lt-rd33-17374</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-5-16-p516260-7443</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-7-13-2-in-1-p703260-lt-rd33-17249</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=dell-pro-7-ms746-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-conferencing-curved-monitor-p3424web-112699</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=dell-pro-e2726hs-68-6-27-1920-x-1080-full-hd-lcd-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-km5221w-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-max-16-mc16250-pm-rd33-16943</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-max-16-mc16250-pm-rd33-16944</loc></url>
@@ -1456,6 +1450,7 @@
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-max-tower-t2-fct2250-pm-rd33-17283</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-micro-qcm1250-6002</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-micro-qcm1250-6552</loc></url>
+<url><loc>https://ezpc.co.il/product/?id=dell-pro-micro-qcm1250-op-rd33-17121</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-micro-qcm1250-op-rd33-17124</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-micro-qcm1250-ultra-7-265t-qcm1250-7034</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-p-43-4k-huddle-p4326qeb-op-rd09-17255-black</loc></url>
@@ -1501,8 +1496,6 @@
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-tower-essential-qvt1260-qvt1260-7219</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-tower-plus-qbt1250-8556</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-tower-plus-qbt1250-9445</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=dell-pro-tower-plus-qbt1250-op-rd33-17221</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=dell-pro-tower-plus-qbt1250-op-rd33-17222</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-tower-qct1250-5643</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-tower-qct1250-op-rd33-17115</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=dell-pro-tower-qct1250-op-rd33-17116</loc></url>
@@ -1860,6 +1853,7 @@
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-b550-x-gaming-gb550xgaming</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-b550-x-gaming-wifi7-gb550xgamingwf7</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-b550m-aorus-elite-ax-gb550maoruseliteax</loc></url>
+<url><loc>https://ezpc.co.il/product/?id=gigabyte-b550m-aorus-elite-gb550maoruse</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-b550m-k-wifi6e-gb550mkwifi6e</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-b550m-x-aorus-elite-gb550mxaorusel</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-b550m-x-aorus-elite-wifi7-gb550mxaoruselwf7</loc></url>
@@ -1897,6 +1891,7 @@
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-b760m-ds3h-gen5-gb760mds3hgen5</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-b760m-ds3h-wifi6e-gen5-gb760mds3hwifi6egen5</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-b760m-e-gb760me</loc></url>
+<url><loc>https://ezpc.co.il/product/?id=gigabyte-b760m-gaming-plus-wifi-ddr4-gb760mgpwifiddr4</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-b760m-gaming-x-ddr4-gen5-gb760mgamingxddr4gen5</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-b760m-gaming-x-wifi6e-gen5-gb760mgamingxwf6egen5</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-b760m-h-ddr4-gb760mhddr4</loc></url>
@@ -2067,14 +2062,12 @@
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-p650g-pg5-650w-80-plus-gold-atx-3-1-pcie-5-1-gp-p650g-pg5</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-p650ss-ice-650w-80-plus-white-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-pg5-v2-850w-atx3-1-80-plus-gp-ud850gm-pg5v2</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=gigabyte-psu-650w-80-plus-p650g-gp-p650g-157397</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-radeon-rx-9060-xt-gaming-oc-16g-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-radeon-rx-9060-xt-gaming-oc-ice-16g-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-radeon-rx-9070-gre-gaming-oc-12g-r907gregamingoc12gd</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-radeon-rx-9070-xt-gaming-oc-16g-r9070xtgamingoc16gd</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-radeon-rx-9070-xt-gaming-oc-ice-16g-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-rtx-3050-n3050wf2ocv28gd</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=gigabyte-rtx-3060-n3060gamingoc8gd2-0</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-rtx-3060-windforce-oc-12g-rev-2-0-gv-n3060wf2oc-12gd-rev2-0</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-rtx-5060-eagle-max-oc-8gb-gv-n5060eaglemax-oc-8gd</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=gigabyte-rtx-5060-ti-eagle-oc-ice-16gb-white</loc></url>
@@ -2193,7 +2186,6 @@
 <url><loc>https://ezpc.co.il/product/?id=hp-225-aw5s6aa-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=hp-225-ax2y7aa-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=hp-230-3l1f0aa-black</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=hp-235-1y4d0aa-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=hp-235-1y4d0ut-172927</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=hp-235-slim-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=hp-245-81s67aa-black</loc></url>
@@ -2233,7 +2225,6 @@
 <url><loc>https://ezpc.co.il/product/?id=hp-elitebook-8-g2i-14-ai-u7-355-e6wk3et</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=hp-elitebook-8-g2i-14-u5-335-dp1a9et</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=hp-elitebook-8-g2i-14-u5-335-dp1b0et</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=hp-elitebook-8-g2i-14-ux7-358h-dp1a5et</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=hp-elitebook-8-g2i-14-x7-358h-dp1a0et</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=hp-elitebook-8-g2i-16-ai-u70356h-e6wj4et</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=hp-elitebook-8-g2i-16-u5-325-du1j3et</loc></url>
@@ -2431,7 +2422,6 @@
 <url><loc>https://ezpc.co.il/product/?id=intel-core-i3-12100-111680</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=intel-core-i3-14100</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=intel-core-i5-10400-76814</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=intel-core-i5-10400f-77482</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=intel-core-i5-10600k-124491</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=intel-core-i5-11400f-99114</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=intel-core-i5-12400f-131314</loc></url>
@@ -2506,7 +2496,6 @@
 <url><loc>https://ezpc.co.il/product/?id=japannext-jn-md-ips238u-c6-112782</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=japannext-jn-md-oled156uhdr-112780</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-endurance-pace-tws-white</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=jbl-endurance-peak-3-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-endurance-peak-3-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-endurance-peak-4-anc-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-endurance-peak-4-black</loc></url>
@@ -2520,7 +2509,6 @@
 <url><loc>https://ezpc.co.il/product/?id=jbl-endurance-zone-tws-purple</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-endurance-zone-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-endurance-zone-wireless-open-ear-sports-blue</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=jbl-headphones-harman-tune510-bt-pink</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-in-ear-tune-t215-bt-147521</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-in-ear-tune-t215-bt-147522</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-jr-460nc-143988</loc></url>
@@ -2589,6 +2577,7 @@
 <url><loc>https://ezpc.co.il/product/?id=jbl-quantum-800-117278</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-quantum-950-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-quantum-one-117279</loc></url>
+<url><loc>https://ezpc.co.il/product/?id=jbl-quantum-tws-147561</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-quantum-tws-air-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-reflect-aero-tws-147548</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-sense-lite-tws-beige</loc></url>
@@ -2607,6 +2596,7 @@
 <url><loc>https://ezpc.co.il/product/?id=jbl-tour-one-m2-147517</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-tour-one-m3-smart-tx-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-tour-one-m3-smart-tx-silver</loc></url>
+<url><loc>https://ezpc.co.il/product/?id=jbl-tour-pro-3-tws-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-tour-pro-tws-110848</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-tune-135bt-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=jbl-tune-135bt-white</loc></url>
@@ -3193,7 +3183,6 @@
 <url><loc>https://ezpc.co.il/product/?id=lenovo-thinkpad-x1-2-in-1-gen-11-aura-edition-21v9003niv</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=lenovo-thinkpad-x1-2-in-1-gen-11-aura-edition-21v90062iv</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=lenovo-thinkpad-x1-2-in-1-gen-11-aura-edition-21v90065iv</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=lenovo-thinkpad-x1-carbon-14-aura-edition-21v70078iv</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=lenovo-thinkpad-x1-carbon-14-aura-edition-21v7009miv</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=lenovo-thinkpad-x1-carbon-aura-edition-21v70069iv</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=lenovo-thinkpad-x1-carbon-aura-edition-21v7006uiv</loc></url>
@@ -3208,7 +3197,6 @@
 <url><loc>https://ezpc.co.il/product/?id=lenovo-thinkpad-x13-detachable-21u6000jiv</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=lenovo-thinkpad-x13-detachable-21u6000siv</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=lenovo-thinkpad-x13-gen-7-21yh002uiv</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=lenovo-thinkpad-x13-gen-7-21yh003eiv</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=lenovo-thinkpad-x9-15-gen-1-21q60020iv</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=lenovo-thinkpad-x9-15p-g1-aura-edition-21vv0030iv</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=lenovo-thinkpad-x9-15p-g1-aura-edition-21vv004aiv</loc></url>
@@ -3560,7 +3548,6 @@
 <url><loc>https://ezpc.co.il/product/?id=logitech-g435-wireless-blue</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=logitech-g502-hero-high-performance-221597</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=logitech-g502-x-black</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=logitech-g502-x-plus-lightspeed-rgb-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=logitech-g502-x-plus-lightspeed-rgb-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=logitech-g502-x-plus-rgb-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=logitech-g502-x-white</loc></url>
@@ -3698,6 +3685,7 @@
 <url><loc>https://ezpc.co.il/product/?id=mag-d27f100sv-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=mag-d27f200s-27-red</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=maxsun-b550m-gaming-wifi-ice-white</loc></url>
+<url><loc>https://ezpc.co.il/product/?id=maxsun-b550m-gaming-wifi-ms-b550mgamingwifi</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=maxsun-b650m-i-cafe-ms-b650mi-cafe</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=maxsun-b660m-gaming-wifi-ice-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=maxsun-b760m-gaming-wifi-ace-ii-ms-b760mgamingwfaceii</loc></url>
@@ -3826,7 +3814,6 @@
 <url><loc>https://ezpc.co.il/product/?id=msi-mag-274qrfw-x32-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=msi-mag-275cqf-e18-rapid-va-27-wqhd-180hz-hmm275cq</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=msi-mag-276cf-e20-black</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=msi-mag-321cqf-e18-32-214427</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=msi-mag-32c6x-va-31-5-fhd-250hz-hmm326x</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=msi-mag-a1000gl-pcie5-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=msi-mag-a750bn-pcie5-750w-80-plus-bronze-161258</loc></url>
@@ -3850,7 +3837,6 @@
 <url><loc>https://ezpc.co.il/product/?id=msi-mag-pano-m110r-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=msi-mag-x870e-gaming-plus-max-wifi-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=msi-mag-x870e-tomahawk-max-wifi-black</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=msi-modern-md342cqpw-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=msi-mpg-a1000g-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=msi-mpg-b550-gaming-plus-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=msi-mpg-velox-300r-airflow-pz-black</loc></url>
@@ -4136,7 +4122,6 @@
 <url><loc>https://ezpc.co.il/product/?id=samsung-27-qhd-144hz-1ms-va-gaming-curved-monitor-c27g54tqbu-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=samsung-27-qhd-180hz-0-03ms-oled-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=samsung-27-qhd-200hz-1ms-ips-s27fg530eu-black</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=samsung-27-qhd-240hz-1ms-va-wifi-plus-bt-gaming-curved-monitor-s27bg650eu-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=samsung-27-viewfinity-s6-s27d604uau-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=samsung-31-5-wqhd-240hz-s32bg650em-146823</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=samsung-32-ai-m9-oled-4k-uhd-165hz-silver</loc></url>
@@ -4171,7 +4156,6 @@
 <url><loc>https://ezpc.co.il/product/?id=samsung-c27f391fhr-fhd-va-hdmi-vga-4ms-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=samsung-ddr4-16-gb-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=samsung-ddr4-32gb-d432g3200sa3rd-black</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=samsung-ddr5-16gb-5600mhz-cl46-3rd-d516g5600sa3rd</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=samsung-ddr5-32gb-6400-cl52-cudimm-m333r4ga3eb1-ccp</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=samsung-essential-s3-s30gd-s24d300gam-23-8-ips-full-hd-100hz-194018</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=samsung-essential-s3-s30gd-s27d300gam-27-ips-full-hd-100hz-194017</loc></url>
@@ -4611,7 +4595,6 @@
 <url><loc>https://ezpc.co.il/product/?id=xiaomi-redmi-buds-8-black</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=xiaomi-redmi-buds-8-pro-white</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=xiaomi-redmi-headphones-neo-m2546e1-white</loc></url>
-<url><loc>https://ezpc.co.il/product/?id=xiaomi-redmi-note-14-pro-12gb-512gb</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=xiaomi-redmi-note-15-pro-12gb-512gb</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=xiaomi-redmi-note-15-pro-8gb-512gb</loc></url>
 <url><loc>https://ezpc.co.il/product/?id=xiaomi-redmi-note-17-6gb-256gb</loc></url>
@@ -4799,7 +4782,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=acer-nitro-xf270-x1biiph-27-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=acer-nitro-xf273u-f3-27-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=acer-nitro-xv240f6bmiiprx-black</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=acer-nitro-xv270-f5-27-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=acer-nitro-xv270uf3-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=acer-nitro-xz270u-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=acer-pd163qtbmiuux-15-6-black</loc></url>
@@ -4884,7 +4866,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=amd-ryzen-5-9500f-221475</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=amd-ryzen-5-9600x-6-core-am5-processor</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=amd-ryzen-7-5700x-8-core-am4-processor</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=amd-ryzen-7-5800x-151068</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=amd-ryzen-7-5800x3d-164657</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=amd-ryzen-7-7700-155626</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=amd-ryzen-7-7800x3d-8-core-am5-processor</loc></url>
@@ -5641,7 +5622,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=corsair-3500x-lx-r-rgb-icue-link-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=corsair-3500x-mid-tower-221784</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=corsair-3500x-mid-tower-white</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=corsair-3500x-rs-r-argb-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=corsair-3500x-rs-r-argb-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=corsair-3500x-white-cc-9011277-ww</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=corsair-4-in-1-ch-9226f65-na-black</loc></url>
@@ -6095,7 +6075,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-24-all-in-one-qc24251-23-8-fhd-qc24251-5443</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-24-e2426h-op-rd09-17260-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-27-e2726h-op-rd09-17258-black</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=dell-pro-27-plus-4k-p2725qe-ips-100hz-27-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-27-plus-4k-p2725qe-ips-100hz-27-black-dlmop2725qe</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-27-plus-qhd-p2725de-ips-100hz-27-dlmop2725de</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-3-14-p314260-graphite-lt-rd33-17371</loc></url>
@@ -6105,9 +6084,7 @@
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-5-14-p514260-magnetite-lt-rd33-17374</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-5-16-p516260-7443</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-7-13-2-in-1-p703260-lt-rd33-17249</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=dell-pro-7-ms746-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-conferencing-curved-monitor-p3424web-112699</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=dell-pro-e2726hs-68-6-27-1920-x-1080-full-hd-lcd-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-km5221w-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-max-16-mc16250-pm-rd33-16943</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-max-16-mc16250-pm-rd33-16944</loc></url>
@@ -6128,6 +6105,7 @@
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-max-tower-t2-fct2250-pm-rd33-17283</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-micro-qcm1250-6002</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-micro-qcm1250-6552</loc></url>
+<url><loc>https://ezpc.co.il/en/product/?id=dell-pro-micro-qcm1250-op-rd33-17121</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-micro-qcm1250-op-rd33-17124</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-micro-qcm1250-ultra-7-265t-qcm1250-7034</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-p-43-4k-huddle-p4326qeb-op-rd09-17255-black</loc></url>
@@ -6173,8 +6151,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-tower-essential-qvt1260-qvt1260-7219</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-tower-plus-qbt1250-8556</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-tower-plus-qbt1250-9445</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=dell-pro-tower-plus-qbt1250-op-rd33-17221</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=dell-pro-tower-plus-qbt1250-op-rd33-17222</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-tower-qct1250-5643</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-tower-qct1250-op-rd33-17115</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=dell-pro-tower-qct1250-op-rd33-17116</loc></url>
@@ -6532,6 +6508,7 @@
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-b550-x-gaming-gb550xgaming</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-b550-x-gaming-wifi7-gb550xgamingwf7</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-b550m-aorus-elite-ax-gb550maoruseliteax</loc></url>
+<url><loc>https://ezpc.co.il/en/product/?id=gigabyte-b550m-aorus-elite-gb550maoruse</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-b550m-k-wifi6e-gb550mkwifi6e</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-b550m-x-aorus-elite-gb550mxaorusel</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-b550m-x-aorus-elite-wifi7-gb550mxaoruselwf7</loc></url>
@@ -6569,6 +6546,7 @@
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-b760m-ds3h-gen5-gb760mds3hgen5</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-b760m-ds3h-wifi6e-gen5-gb760mds3hwifi6egen5</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-b760m-e-gb760me</loc></url>
+<url><loc>https://ezpc.co.il/en/product/?id=gigabyte-b760m-gaming-plus-wifi-ddr4-gb760mgpwifiddr4</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-b760m-gaming-x-ddr4-gen5-gb760mgamingxddr4gen5</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-b760m-gaming-x-wifi6e-gen5-gb760mgamingxwf6egen5</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-b760m-h-ddr4-gb760mhddr4</loc></url>
@@ -6739,14 +6717,12 @@
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-p650g-pg5-650w-80-plus-gold-atx-3-1-pcie-5-1-gp-p650g-pg5</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-p650ss-ice-650w-80-plus-white-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-pg5-v2-850w-atx3-1-80-plus-gp-ud850gm-pg5v2</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=gigabyte-psu-650w-80-plus-p650g-gp-p650g-157397</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-radeon-rx-9060-xt-gaming-oc-16g-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-radeon-rx-9060-xt-gaming-oc-ice-16g-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-radeon-rx-9070-gre-gaming-oc-12g-r907gregamingoc12gd</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-radeon-rx-9070-xt-gaming-oc-16g-r9070xtgamingoc16gd</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-radeon-rx-9070-xt-gaming-oc-ice-16g-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-rtx-3050-n3050wf2ocv28gd</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=gigabyte-rtx-3060-n3060gamingoc8gd2-0</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-rtx-3060-windforce-oc-12g-rev-2-0-gv-n3060wf2oc-12gd-rev2-0</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-rtx-5060-eagle-max-oc-8gb-gv-n5060eaglemax-oc-8gd</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=gigabyte-rtx-5060-ti-eagle-oc-ice-16gb-white</loc></url>
@@ -6865,7 +6841,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=hp-225-aw5s6aa-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=hp-225-ax2y7aa-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=hp-230-3l1f0aa-black</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=hp-235-1y4d0aa-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=hp-235-1y4d0ut-172927</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=hp-235-slim-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=hp-245-81s67aa-black</loc></url>
@@ -6905,7 +6880,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=hp-elitebook-8-g2i-14-ai-u7-355-e6wk3et</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=hp-elitebook-8-g2i-14-u5-335-dp1a9et</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=hp-elitebook-8-g2i-14-u5-335-dp1b0et</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=hp-elitebook-8-g2i-14-ux7-358h-dp1a5et</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=hp-elitebook-8-g2i-14-x7-358h-dp1a0et</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=hp-elitebook-8-g2i-16-ai-u70356h-e6wj4et</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=hp-elitebook-8-g2i-16-u5-325-du1j3et</loc></url>
@@ -7103,7 +7077,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=intel-core-i3-12100-111680</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=intel-core-i3-14100</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=intel-core-i5-10400-76814</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=intel-core-i5-10400f-77482</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=intel-core-i5-10600k-124491</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=intel-core-i5-11400f-99114</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=intel-core-i5-12400f-131314</loc></url>
@@ -7178,7 +7151,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=japannext-jn-md-ips238u-c6-112782</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=japannext-jn-md-oled156uhdr-112780</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-endurance-pace-tws-white</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=jbl-endurance-peak-3-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-endurance-peak-3-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-endurance-peak-4-anc-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-endurance-peak-4-black</loc></url>
@@ -7192,7 +7164,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-endurance-zone-tws-purple</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-endurance-zone-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-endurance-zone-wireless-open-ear-sports-blue</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=jbl-headphones-harman-tune510-bt-pink</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-in-ear-tune-t215-bt-147521</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-in-ear-tune-t215-bt-147522</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-jr-460nc-143988</loc></url>
@@ -7261,6 +7232,7 @@
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-quantum-800-117278</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-quantum-950-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-quantum-one-117279</loc></url>
+<url><loc>https://ezpc.co.il/en/product/?id=jbl-quantum-tws-147561</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-quantum-tws-air-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-reflect-aero-tws-147548</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-sense-lite-tws-beige</loc></url>
@@ -7279,6 +7251,7 @@
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-tour-one-m2-147517</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-tour-one-m3-smart-tx-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-tour-one-m3-smart-tx-silver</loc></url>
+<url><loc>https://ezpc.co.il/en/product/?id=jbl-tour-pro-3-tws-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-tour-pro-tws-110848</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-tune-135bt-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=jbl-tune-135bt-white</loc></url>
@@ -7865,7 +7838,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=lenovo-thinkpad-x1-2-in-1-gen-11-aura-edition-21v9003niv</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=lenovo-thinkpad-x1-2-in-1-gen-11-aura-edition-21v90062iv</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=lenovo-thinkpad-x1-2-in-1-gen-11-aura-edition-21v90065iv</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=lenovo-thinkpad-x1-carbon-14-aura-edition-21v70078iv</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=lenovo-thinkpad-x1-carbon-14-aura-edition-21v7009miv</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=lenovo-thinkpad-x1-carbon-aura-edition-21v70069iv</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=lenovo-thinkpad-x1-carbon-aura-edition-21v7006uiv</loc></url>
@@ -7880,7 +7852,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=lenovo-thinkpad-x13-detachable-21u6000jiv</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=lenovo-thinkpad-x13-detachable-21u6000siv</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=lenovo-thinkpad-x13-gen-7-21yh002uiv</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=lenovo-thinkpad-x13-gen-7-21yh003eiv</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=lenovo-thinkpad-x9-15-gen-1-21q60020iv</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=lenovo-thinkpad-x9-15p-g1-aura-edition-21vv0030iv</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=lenovo-thinkpad-x9-15p-g1-aura-edition-21vv004aiv</loc></url>
@@ -8232,7 +8203,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=logitech-g435-wireless-blue</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=logitech-g502-hero-high-performance-221597</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=logitech-g502-x-black</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=logitech-g502-x-plus-lightspeed-rgb-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=logitech-g502-x-plus-lightspeed-rgb-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=logitech-g502-x-plus-rgb-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=logitech-g502-x-white</loc></url>
@@ -8370,6 +8340,7 @@
 <url><loc>https://ezpc.co.il/en/product/?id=mag-d27f100sv-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=mag-d27f200s-27-red</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=maxsun-b550m-gaming-wifi-ice-white</loc></url>
+<url><loc>https://ezpc.co.il/en/product/?id=maxsun-b550m-gaming-wifi-ms-b550mgamingwifi</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=maxsun-b650m-i-cafe-ms-b650mi-cafe</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=maxsun-b660m-gaming-wifi-ice-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=maxsun-b760m-gaming-wifi-ace-ii-ms-b760mgamingwfaceii</loc></url>
@@ -8498,7 +8469,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=msi-mag-274qrfw-x32-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=msi-mag-275cqf-e18-rapid-va-27-wqhd-180hz-hmm275cq</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=msi-mag-276cf-e20-black</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=msi-mag-321cqf-e18-32-214427</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=msi-mag-32c6x-va-31-5-fhd-250hz-hmm326x</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=msi-mag-a1000gl-pcie5-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=msi-mag-a750bn-pcie5-750w-80-plus-bronze-161258</loc></url>
@@ -8522,7 +8492,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=msi-mag-pano-m110r-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=msi-mag-x870e-gaming-plus-max-wifi-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=msi-mag-x870e-tomahawk-max-wifi-black</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=msi-modern-md342cqpw-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=msi-mpg-a1000g-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=msi-mpg-b550-gaming-plus-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=msi-mpg-velox-300r-airflow-pz-black</loc></url>
@@ -8808,7 +8777,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=samsung-27-qhd-144hz-1ms-va-gaming-curved-monitor-c27g54tqbu-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=samsung-27-qhd-180hz-0-03ms-oled-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=samsung-27-qhd-200hz-1ms-ips-s27fg530eu-black</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=samsung-27-qhd-240hz-1ms-va-wifi-plus-bt-gaming-curved-monitor-s27bg650eu-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=samsung-27-viewfinity-s6-s27d604uau-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=samsung-31-5-wqhd-240hz-s32bg650em-146823</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=samsung-32-ai-m9-oled-4k-uhd-165hz-silver</loc></url>
@@ -8843,7 +8811,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=samsung-c27f391fhr-fhd-va-hdmi-vga-4ms-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=samsung-ddr4-16-gb-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=samsung-ddr4-32gb-d432g3200sa3rd-black</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=samsung-ddr5-16gb-5600mhz-cl46-3rd-d516g5600sa3rd</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=samsung-ddr5-32gb-6400-cl52-cudimm-m333r4ga3eb1-ccp</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=samsung-essential-s3-s30gd-s24d300gam-23-8-ips-full-hd-100hz-194018</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=samsung-essential-s3-s30gd-s27d300gam-27-ips-full-hd-100hz-194017</loc></url>
@@ -9283,7 +9250,6 @@
 <url><loc>https://ezpc.co.il/en/product/?id=xiaomi-redmi-buds-8-black</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=xiaomi-redmi-buds-8-pro-white</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=xiaomi-redmi-headphones-neo-m2546e1-white</loc></url>
-<url><loc>https://ezpc.co.il/en/product/?id=xiaomi-redmi-note-14-pro-12gb-512gb</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=xiaomi-redmi-note-15-pro-12gb-512gb</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=xiaomi-redmi-note-15-pro-8gb-512gb</loc></url>
 <url><loc>https://ezpc.co.il/en/product/?id=xiaomi-redmi-note-17-6gb-256gb</loc></url>
