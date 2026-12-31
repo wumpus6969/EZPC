@@ -18,7 +18,7 @@ Ordered by urgency. Record completed launch items in `docs/launch-gates.json`.
 ## Before launch
 
 7. Send the logo as SVG, or a PNG at least 1000 pixels wide, in light and dark versions. Until then the site shows the name as text.
-8. Write to the twelve connected shops that their prices are shown, and ask for approval in writing. Join [KSP's affiliate program](https://ksp.co.il/affiliate/) and ask for a product file. Then contact the other shops in [RETAILERS.md](RETAILERS.md).
+8. Write to the ten connected shops, and to TechTalk and LabTop, which refuse the reader, that their prices are shown, and ask for approval in writing. Join [KSP's affiliate program](https://ksp.co.il/affiliate/) and ask for a product file. Then contact the other shops in [RETAILERS.md](RETAILERS.md).
 9. Choose a host for the server, approve its terms and monthly cost, and connect it to this repository ([HOSTING.md](HOSTING.md), [ASSISTANT.md](ASSISTANT.md)). The assistant cannot run without it, and it also ends the dependence on the GitHub schedule.
 10. Provide the operator's legal name, registration number, address, email and phone.
 11. Name a person for accessibility and privacy requests.

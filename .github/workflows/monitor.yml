@@ -26,7 +26,11 @@ jobs:
           node-version: 22
       - name: Site
         if: github.event.schedule != '15 6 * * 0'
-        run: node scripts/check-site.mjs > site.log 2>&1 || { cat site.log; scripts/open-issue.sh "The site needs attention" site.log; exit 1; }
+        run: |
+          node scripts/check-site.mjs > site.log 2>&1 || { cat site.log; scripts/open-issue.sh "The site needs attention" site.log; exit 1; }
+          scripts/open-issue.sh --close "The site needs attention"
       - name: Manufacturer links
         if: always() && github.event.schedule != '35 5 * * *'
-        run: node scripts/check-links.mjs > links.log 2>&1 || { cat links.log; scripts/open-issue.sh "Manufacturer links need attention" links.log; exit 1; }
+        run: |
+          node scripts/check-links.mjs > links.log 2>&1 || { cat links.log; scripts/open-issue.sh "Manufacturer links need attention" links.log; exit 1; }
+          scripts/open-issue.sh --close "Manufacturer links need attention"
