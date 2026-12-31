@@ -39,7 +39,8 @@ test.beforeEach(async ({ page }, info) => {
   page.on("pageerror", (error) => problems.push(error.message));
   page.on("dialog", async (dialog) => { problems.push("dialog"); await dialog.dismiss(); });
   page.on("console", (message) => message.type() === "error" && !/404/.test(message.text()) && problems.push(message.text()));
-  page.on("request", (request) => new URL(request.url()).hostname !== "127.0.0.1" && problems.push(`outside request ${request.url()}`));
+  // Safari keeps the icons of its video player in blob: addresses of the page itself.
+  page.on("request", (request) => !/^(?:blob:)?http:\/\/127\.0\.0\.1:/.test(request.url()) && problems.push(`outside request ${request.url()}`));
 });
 test.afterEach(({}, info) => expect(info.problems).toEqual([]));
 
