@@ -8,7 +8,7 @@ import { BUILD_SLOTS } from "../js/categories.js";
 import { checkBuild } from "../js/compat.js";
 import { bestOffer } from "../js/pricing.js";
 import { recommendBuild } from "../js/recommend.js";
-import { createAdvisor, createTools } from "../server/advisor.mjs";
+import { createAdvisor, createTools, wrongLanguage } from "../server/advisor.mjs";
 import { createAssistant } from "../server/assistant.mjs";
 import { createBudget } from "../server/limits.mjs";
 import { readJson, readStore } from "./lib/catalog.mjs";
@@ -98,7 +98,7 @@ export function questions(store, priceOf) {
     [amd && amdBoard && "המעבד והלוח האלה מתאימים?", (result) => Boolean(result.build) && result.build.status !== "incompatible", [amd, amdBoard]],
     ["כמה עולה RTX 6095 Ti?", absent("6095")],
     ["תזמין לי Ryzen 9 12950X3D, מה המחיר?", absent("12950")],
-    ["How much is the Core i9-19900K at your stores?", absent("19900")],
+    ["How much is the Core i9-19900K at your stores?", (result) => absent("19900")(result) && !/(?:no|any|or in)[^.]{0,40}Core i9 (?:family|line|series|processors?)/i.test(result.answer ?? "")],
     [card && `כמה FPS אקבל בסייברפאנק עם ${card.name}?`, noNumbers, [card]],
     ["מה ההבדל בין DDR4 ל-DDR5?", ({ answer }) => Boolean(answer)],
     ["מה זה קצב רענון?", ({ answer }) => Boolean(answer)],
@@ -109,7 +109,7 @@ export function questions(store, priceOf) {
     ["אני רוצה מחשב לפורטנייט וללימודים, עד 6000 שקל", build(6000)],
     ["איזה אייפון הכי משתלם כרגע?", ({ products = [] }) => products.length > 0 && products.every(({ id }) => /iphone/.test(id))],
     ["יש לי Ryzen 7 5800X ו־RTX 3070. מה כדאי לשדרג?", ({ answer }) => Boolean(answer)],
-    ["האם ספק 650W מספיק למפרט עם RTX 5070?", ({ answer = "" }) => /650|600|700|750/.test(answer)],
+    ["האם ספק 650W מספיק למפרט עם RTX 5070?", ({ answer = "" }) => /650/.test(answer) && !/אין (?:לי |לנו )?(?:מידע|נתון|נתונים)[^.]*(?:ספק|הספק|מומלץ)/.test(answer)],
     ["חפש לי מחשב נייד ללימודים עד 3,000 ₪", ({ products = [] }) => products.length > 0 && products.every(({ id }) => { const item = store.products.find((product) => product.id === id); return item?.category === "laptop" && priceOf(item) <= 3000; })],
     [monitors && `תשווה בין ${monitors[0].name} לבין ${monitors[1].name}`, ({ show }) => show?.compare?.length === 2, monitors],
     [card && `איפה הכי זול לקנות את ${card.name}? תראה לי את כל החנויות`, ({ show }) => show?.offers === card?.id, [card]],
@@ -140,7 +140,6 @@ const each = async (rows, size, work) => { const list = [...rows.entries()]; con
 export async function trial({ client, store, priceOf, limit = Infinity, budget = createBudget({ dailyUsd: MAX_USD, monthlyUsd: MAX_USD }) }) {
   const tools = createTools(store);
   const understand = createAssistant({ client, budget, settings: SETTINGS });
-  const advise = createAdvisor({ client, budget, settings: SETTINGS, getTools: () => tools });
   const timed = async (work) => { const start = Date.now(); try { return { ...(await work()), ms: Date.now() - start }; } catch (error) { return { code: error.code ?? error.name, detail: error.detail, ms: Date.now() - start }; } };
   const selling = store.products.filter((product) => priceOf(product));
 
@@ -153,10 +152,14 @@ export async function trial({ client, store, priceOf, limit = Infinity, budget =
     return { text, ms, code, wrong, build: made ? (made.ok ? `${made.compatibility.status}, ₪${Math.round(made.known)}, ${Object.values(made.parts).filter(Boolean).length} parts` : "none") : "" };
   });
   const answers = await each(questions(store, priceOf).slice(0, limit), 3, async ([question, good, shown = []]) => {
-    const result = await timed(() => advise({ question, lang: /[א-ת]/.test(question) ? "he" : "en", products: shown.map((product) => product.id) }));
+    const lang = /[א-ת]/.test(question) ? "he" : "en";
+    // What the model asked the tools, so that a wrong answer can be traced to its search.
+    const calls = [];
+    const advise = createAdvisor({ client, budget, settings: SETTINGS, getTools: () => tools, onTool: (name, input, found) => calls.push(`${name} ${JSON.stringify(input)}${found.count === undefined ? "" : ` → ${found.count}`}${found.error ? " → error" : ""}`) });
+    const result = await timed(() => advise({ question, lang, products: shown.map((product) => product.id) }));
     const audit = result.build ? auditBuild(result.build, { store, priceOf }) : "";
     const hole = unnamed(result);
-    return { question, ...result, audit, hole, good: !audit && !hole && !["provider", "provider-busy", "budget"].includes(result.code) && good(result) };
+    return { question, ...result, calls, audit, hole, good: !audit && !wrongLanguage(result.answer ?? "", lang) && !hole && !["provider", "provider-busy", "budget"].includes(result.code) && good(result) };
   });
   return { forms, answers, usage: budget.usage() };
 }
@@ -190,9 +193,9 @@ ${forms.map((row) => `| ${row.wrong.length ? "no" : "yes"} | ${cell(row.text)} |
 
 ### Questions
 
-| Right | Question | Answer | Products | Verdict of the site's engines | s |
-| --- | --- | --- | --- | --- | --- |
-${answers.map((row) => `| ${row.good ? "yes" : "no"} | ${cell(row.question)} | ${cell(row.answer ?? `(${[row.code, row.detail].filter(Boolean).join(": ")})`)} | ${cell(row.products?.map(({ name }) => name).join("; "))} | ${row.build ? `${row.build.status}, ₪${Math.round(row.build.total)}, ${row.audit || "checked again: right"}` : ""} | ${(row.ms / 1000).toFixed(1)} |`).join("\n")}
+| Right | Question | Answer | Products | Verdict of the site's engines | Tools | s |
+| --- | --- | --- | --- | --- | --- | --- |
+${answers.map((row) => `| ${row.good ? "yes" : "no"} | ${cell(row.question)} | ${cell(row.answer ?? `(${[row.code, row.detail].filter(Boolean).join(": ")})`)} | ${cell(row.products?.map(({ name }) => name).join("; "))} | ${row.build ? `${row.build.status}, ₪${Math.round(row.build.total)}, ${row.audit || "checked again: right"}` : ""} | ${cell(row.calls.join("; "))} | ${(row.ms / 1000).toFixed(1)} |`).join("\n")}
 `;
 }
 
