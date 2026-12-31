@@ -9,6 +9,7 @@ import { HERO } from "../content/hero.mjs";
 import { ASSISTANT as ASSISTANT_HE, LEGAL as LEGAL_HE } from "../content/legal.mjs";
 import { ASSISTANT as ASSISTANT_EN, LEGAL as LEGAL_EN } from "../content/legal.en.mjs";
 import { methodology } from "../content/methodology.mjs";
+import { SEND_ORIGINS, SEND_TO } from "../js/contact.js";
 import { VIDEOS } from "../content/videos.mjs";
 import { drawing, toMarkup } from "../js/art.js";
 import { CATEGORIES, VIEWS } from "../js/categories.js";
@@ -56,7 +57,7 @@ const drawer = (address) => {
 ${group("devices", [["/phones/", t("cat.phone")], ["/phones/iphone/", t("view.iphone")], ["/phones/android/", t("view.android")], ...of("devices").slice(1)])}
 ${group("components", [["/components/", t("nav.components.all")], ...of("parts")])}
 ${group("extras", of("extras"))}
-<ul class="menu-main">${li([a("/compare/", t("nav.compare")), a("/saved/", t("nav.saved")), a("/guides/", t("nav.guides")), a("/contact/", t("nav.contact")), a("/accessibility/", t("nav.accessibility"))])}</ul></nav></dialog>`;
+<ul class="menu-main">${li([a("/compare/", t("nav.compare")), a("/saved/", t("nav.saved")), a("/guides/", t("nav.guides")), a("/contact/", t("nav.contact"))])}</ul></nav></dialog>`;
 };
 const header = (address, isHome) => `<header class="top"><div class="top-in">
 <button type="button" id="menu-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">${svg('<path d="M4 7h16M4 12h16M4 17h16"/>')}<span>${t("nav.menu")}</span></button>
@@ -70,7 +71,7 @@ ${isHome ? '<span class="find-space"></span>' : searchForm()}
 </div></div>
 <nav class="quick" aria-label="${t("nav.categories")}"><ul>${li([a("/components/", t("nav.components")), ...["phone", "laptop", "desktop", "monitor"].filter((name) => names.includes(name)).map((name) => a(CATEGORIES[name].path, t(`cat.${name}`))), a("/builder/", t("nav.builder")), ...(assistant ? [a("/assistant/", t("nav.assistant"))] : []), a("/recommend/", t("nav.recommend")), a("/guides/", t("nav.guides"))])}</ul></nav></header>
 ${drawer(address)}`;
-const footer = () => `<footer class="foot"><div class="foot-in"><p class="brand"><bdi>EZ<b>PC</b></bdi></p><nav aria-label="${t("nav.categories.all")}"><ul>${li([...cats("devices"), ...cats("parts"), ...cats("extras")])}</ul></nav><nav aria-label="${t("nav.footer")}"><ul>${li([a("/guides/", t("nav.guides")), a("/methodology/", t("nav.methodology")), a("/contact/", t("nav.contact")), a("/accessibility/", t("nav.accessibility")), a("/privacy/", t("nav.privacy")), a("/terms/", t("nav.terms"))])}</ul></nav><p>${t("footer.note")} ${t("footer.models")}</p></div></footer>`;
+const footer = () => `<footer class="foot"><div class="foot-in"><p class="brand"><bdi>EZ<b>PC</b></bdi></p><nav aria-label="${t("nav.categories.all")}"><ul>${li([...cats("devices"), ...cats("parts"), ...cats("extras")])}</ul></nav><nav aria-label="${t("nav.footer")}"><ul>${li([a("/guides/", t("nav.guides")), a("/methodology/", t("nav.methodology")), a("/contact/", t("nav.contact")), a("/privacy/", t("nav.privacy")), a("/terms/", t("nav.terms"))])}</ul></nav><p>${t("footer.note")} ${t("footer.models")}</p></div></footer>`;
 
 const FONTS = { he: ["hebrew-400", "hebrew-600"], en: ["latin-400", "latin-600"] };
 function page({ path: address, title, description, lead, crumbs = [], view, data = {}, body = "", app = false, heading = true, noindex = false, canonical = true, single = false }) {
@@ -83,7 +84,7 @@ function page({ path: address, title, description, lead, crumbs = [], view, data
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta http-equiv="Content-Security-Policy" content="${view === "contact" && SEND_TO ? CSP.replace("connect-src 'self'", `connect-src 'self' ${SEND_ORIGINS.join(" ")}`) : CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0a1230">
 <title>${esc(title)}${isHome ? "" : " | EZPC"}</title>
@@ -154,9 +155,9 @@ function pages() {
     ...Object.entries(VIEWS).map(([view, { category, path: address }]) => ({ path: address, title: t(`view.${view}`), description: t(`lead.${view}`), lead: t(`lead.${view}`), crumbs: [["/phones/", t("cat.phone")]], view: "category", data: { category, view }, app: true, after: guideLink(category) })),
     { path: "/product/", title: t("product.specs"), description: t("home.lead"), view: "product", data: { guides: JSON.stringify(guideMap), ...(assistant ? { assistant: "on" } : {}) }, heading: false, app: true, canonical: false },
     simple("compare"), simple("saved"), { path: "/search/", title: t("search.title"), description: t("search.start"), view: "search", app: true, noindex: true }, simple("builder"), simple("recommend"), simple("upgrade"), simple("assistant", { noindex: !assistant }),
-    { path: "/guides/", title: t("guides.title"), description: t("guides.lead"), lead: t("guides.lead"), body: `${[...new Set(guides.map((guide) => guide.topic))].map((topic) => `<section class="home-block"><h2>${esc(topic)}</h2>${articleList(guides.filter((guide) => guide.topic === topic))}</section>`).join("")}<section class="home-block"><h2>${t("guides.videos")}</h2><p>${t("guides.novideos")}</p></section>` },
+    { path: "/guides/", title: t("guides.title"), description: t("guides.lead"), lead: t("guides.lead"), body: `${[...new Set(guides.map((guide) => guide.topic))].map((topic) => `<section class="home-block"><h2>${esc(topic)}</h2>${articleList(guides.filter((guide) => guide.topic === topic))}</section>`).join("")}` },
     ...guides.map((guide) => ({ path: `/guides/${guide.slug}/`, title: guide.title, description: guide.lead, lead: guide.lead, crumbs: [["/guides/", t("guides.title")]], body: `<article class="article">${guide.body.join("\n")}<p><a class="button primary" href="${path(guide.tool[0])}">${esc(guide.tool[1])}</a></p><p class="muted">${t("guides.updated", { date: formatDate(guide.updated) })}</p></article>` })),
-    ...Object.entries(legal).map(([name, { title, description, body }]) => ({ path: `/${name}/`, title, description, body: `<div class="article">${body}</div>` })),
+    ...Object.entries(legal).map(([name, { title, description, body }]) => ({ path: `/${name}/`, title, description, ...(name === "contact" ? { lead: description, view: "contact" } : {}), body: `<div class="article">${body}</div>` })),
     { path: "/methodology/", title: t("nav.methodology"), description: t("method.description"), body: `<div class="article">${methodology(retailers, esc)}</div>` },
   ];
 }
@@ -170,6 +171,8 @@ for (const lang of Object.keys(LANGS)) {
     files.set(`${path(item.path).slice(1)}index.html`, item.after ? html.replace("\n</main>", `\n${item.after}</main>`) : html);
     if (!item.noindex && item.canonical !== false) addresses.push(path(item.path));
   }
+  // The accessibility statement was taken down. Its address leads to the form, where people can report a difficulty.
+  files.set(`${path("/accessibility/").slice(1)}index.html`, page(moved("/accessibility/", path("/contact/"), t("nav.contact"))));
   // A category that has nothing to show keeps its address and leads on, until products return.
   for (const name of Object.keys(CATEGORIES)) if (!names.includes(name)) files.set(`${path(CATEGORIES[name].path).slice(1)}index.html`, page(moved(CATEGORIES[name].path, path("/components/"), t("nav.components"))));
   addresses.push(...[...onSale].sort().map((id) => path(`/product/?id=${id}`)));
@@ -178,7 +181,8 @@ for (const lang of Object.keys(LANGS)) {
 await setLang("he");
 files.set("404.html", page({ path: "/404.html", title: t("notfound.title"), description: t("notfound.text"), lead: t("notfound.text"), noindex: true, single: true, body: `<p class="row"><a class="button primary" href="/">${t("nav.home")}</a><a class="button" href="/components/">${t("nav.components")}</a></p><p lang="en" dir="ltr"><a class="button" href="/en/">Page not found. Go to the English home page.</a></p>` }));
 files.set("product.html", page({ ...moved("/product.html", "/components/", t("nav.components")), view: "moved", body: `<div id="app" data-short><p>${t("moved.text")}</p><p><a class="button primary" href="/components/">${t("nav.components")}</a></p></div>` }));
-for (const name of ["privacy", "terms", "accessibility"]) files.set(`${name}.html`, page(moved(`/${name}.html`, `/${name}/`, LEGAL_HE[name].title)));
+for (const name of ["privacy", "terms"]) files.set(`${name}.html`, page(moved(`/${name}.html`, `/${name}/`, LEGAL_HE[name].title)));
+files.set("accessibility.html", page(moved("/accessibility.html", "/contact/", t("nav.contact"))));
 
 // [id, category, name, manufacturer, words that people type but the name does not hold, 1 when a shop offers it]
 const extra = (product) => {
