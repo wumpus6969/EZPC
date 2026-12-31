@@ -27,7 +27,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
 T-04 | Session A | IN PROGRESS | אין ענף | 31.12 | מעקב אחרי התזמון של עדכון המחירים
 T-10 | Session B | IN PROGRESS | claude/project-thread-16fs8y | 1.1 01:05 | בדיקה ומיזוג של PR 5 עד 9. נוגע ב-.github/workflows וב-package.json
-T-23 | Session B | IN PROGRESS | claude/project-thread-p8tqlj | 1.1 01:20 | גרסת בדיקה סגורה של העוזר בשרת נפרד. נוגע ב-server ו-docs. האתר הציבורי לא משתנה
+T-23 | Session B | IN PROGRESS | claude/project-thread-p8tqlj | 1.1 01:13 | גרסת בדיקה סגורה של העוזר בשרת נפרד. נוגע ב-server ו-docs. האתר הציבורי לא משתנה
 
 
 3. SHARED TO DO LIST
