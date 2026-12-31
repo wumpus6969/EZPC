@@ -12,7 +12,7 @@ const CPU2 = first((product) => product.category === "cpu" && /i5-14400\b/.test(
 const SHARED = first((product) => bestOffer(product, store.rules).retailers > 1, "product in two shops");
 const UNPRICED = store.products.find((product) => product.category === "monitor" && !product.offers.length)?.id;
 const PHONES = selling.filter((product) => product.modelName.endsWith("iPhone 18 Pro")).slice(0, 2).map((product) => product.id);
-const PAGES = ["/", "/components/", "/monitors/", "/components/cpu/", "/components/cpu/?brand=AMD&max=1500&sort=price-asc", "/phones/iphone/", `/product/?id=${CPU}`, `/product/?id=${SHARED}`, `/product/?id=${UNPRICED}`, "/product/?id=missing", `/compare/?ids=${CPU},${CPU2}`, "/saved/", "/search/?q=9800x3d", "/search/?q=zzzz", `/builder/?cpu=${CPU}&budget=5000`, "/recommend/?type=pc&use=gaming&resolution=1440p&budget=8000", "/recommend/?type=phone&budget=3000", "/upgrade/?part=cpu&socket=AM4", "/guides/", "/guides/power-supply/", "/methodology/", "/contact/", "/privacy/", "/terms/", "/accessibility/"];
+const PAGES = ["/", "/components/", "/monitors/", "/components/cpu/", "/components/cpu/?brand=AMD&max=1500&sort=price-asc", "/phones/iphone/", `/product/?id=${CPU}`, `/product/?id=${SHARED}`, `/product/?id=${UNPRICED}`, "/product/?id=missing", `/compare/?ids=${CPU},${CPU2}`, "/saved/", "/assistant/", "/search/?q=9800x3d", "/search/?q=zzzz", `/builder/?cpu=${CPU}&budget=5000`, "/recommend/?type=pc&use=gaming&resolution=1440p&budget=8000", "/recommend/?type=phone&budget=3000", "/upgrade/?part=cpu&socket=AM4", "/guides/", "/guides/power-supply/", "/methodology/", "/contact/", "/privacy/", "/terms/", "/accessibility/"];
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const ready = async (page, url) => {
   await page.goto(url);
@@ -349,16 +349,45 @@ test("the assistant panel: an answer with a product link, a limit and a failure"
   let status = 200;
   await page.route("**/api/advise", (route) => route.fulfill(status === 200 ? { json: { answer: "<b>טקסט</b> פשוט", products: [{ id: CPU, name: "AMD Ryzen 7 9800X3D" }, { id: "../x", name: "x" }] } } : { status, json: { error: "x" } }));
   await ready(page, "/recommend/?type=pc&use=gaming&resolution=1440p&budget=8000");
-  const ask = async () => { await page.locator("#ask").fill("מה ההבדל?"); await page.locator(".assist button").click(); };
+  const ask = async () => { await page.locator("#ask").fill("מה ההבדל?"); await page.locator(".assist button[type=submit]").click(); };
   await ask();
   await expect(page.locator(".assist-log")).toContainText("<b>טקסט</b> פשוט");
-  await expect(page.locator(".assist-log a")).toHaveCount(1);
+  await expect(page.locator(".assist-reply .card")).toHaveCount(1);
   expect(await axe(page)).toEqual([]);
   status = 429; await ask();
   await expect(page.locator(".assist-log")).toContainText("מגבלת השאלות");
   status = 502; await ask();
   await expect(page.locator(".assist-log")).toContainText("לא זמין כרגע");
   info.problems.length = 0; // The refused requests are the point of this step.
+});
+test("the assistant page: a build, a comparison and offers are drawn from the site's own data", async ({ page }, info) => {
+  await page.route("**/data/features.json", (route) => route.fulfill({ json: { assistant: true } }));
+  const name = "AMD Ryzen 7 9800X3D";
+  let reply = { answer: "שני מעבדים.", products: [{ id: CPU, name }, { id: CPU2, name: "x" }], show: { compare: [CPU, CPU2], links: [{ kind: "guide", path: "/guides/bios-version/" }, { kind: "x", path: "//evil.test" }] } };
+  const sent = [];
+  await page.route("**/api/advise", (route) => { sent.push(route.request().postDataJSON()); return reply ? route.fulfill({ json: reply }) : route.fulfill({ status: 503, json: { error: "budget" } }); });
+  await ready(page, "/assistant/");
+  await page.locator(".assist-start button").first().click();
+  await expect(page.locator(".assist-reply .compare thead th")).toHaveCount(3);
+  await expect(page.locator(".assist-reply a[href='/guides/bios-version/']")).toHaveCount(1);
+  await expect(page.locator("a[href*='evil']")).toHaveCount(0);
+  await expect(page.locator(".assist-start")).toHaveCount(0);
+  await page.evaluate(() => scrollTo(0, 0)); // Under the fixed header a link counts as a small target.
+  expect(await axe(page)).toEqual([]);
+  reply = { answer: "הצעה.", products: [{ id: SHARED, name: "x" }], show: { offers: SHARED } };
+  await page.locator("#ask").fill("איפה הכי זול?");
+  await page.locator("#ask").press("Enter");
+  await expect(page.locator(".assist-reply").nth(1).locator(".assist-slot").nth(1)).toContainText("₪");
+  expect(sent[1].turns).toHaveLength(1);
+  reply = null;
+  await page.locator("#ask").fill("ועוד שאלה");
+  await page.locator("#ask").press("Enter");
+  await expect(page.locator(".assist-reply").nth(2)).toContainText("סיים את המכסה");
+  for (const width of [320, 768]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `width ${width}`).toBeLessThanOrEqual(0);
+  }
+  info.problems.length = 0; // The refused request is the point of the last step.
 });
 test("a price has a shop and a time; an old one is marked and does not count", async ({ page }) => {
   await ready(page, `/product/?id=${CPU}`);

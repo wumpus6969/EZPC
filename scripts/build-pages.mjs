@@ -6,8 +6,8 @@ import { fileURLToPath } from "node:url";
 import { GUIDES as GUIDES_HE } from "../content/guides.mjs";
 import { GUIDES as GUIDES_EN } from "../content/guides.en.mjs";
 import { HERO } from "../content/hero.mjs";
-import { LEGAL as LEGAL_HE } from "../content/legal.mjs";
-import { LEGAL as LEGAL_EN } from "../content/legal.en.mjs";
+import { ASSISTANT as ASSISTANT_HE, LEGAL as LEGAL_HE } from "../content/legal.mjs";
+import { ASSISTANT as ASSISTANT_EN, LEGAL as LEGAL_EN } from "../content/legal.en.mjs";
 import { methodology } from "../content/methodology.mjs";
 import { drawing, toMarkup } from "../js/art.js";
 import { CATEGORIES, VIEWS } from "../js/categories.js";
@@ -26,6 +26,9 @@ const { shop, home } = shopFiles({ ...store, history: await readJson("price-hist
 const names = Object.keys(CATEGORIES).filter((name) => products.some((product) => product.category === name));
 const onSale = new Set(Object.values(shop).flatMap((file) => file.offers.map((offer) => offer.p)));
 const files = new Map();
+// false, true (the server that sends the pages also answers questions), or the https address of the assistant's server.
+const { assistant = false } = await readJson("features", {});
+if (typeof assistant === "string" ? !/^https:\/\/[a-z0-9.-]+$/.test(assistant) : typeof assistant !== "boolean") throw new Error("data/features.json: assistant is true, false or an https address without a path");
 
 // The guide that helps most in each category.
 const GUIDE_FOR = { cpu: "bios-version", motherboard: "bios-version", gpu: "power-supply", psu: "power-supply", memory: "common-mistakes", case: "common-mistakes", cooler: "common-mistakes", accessories: "first-build", storage: "storage-choice", monitor: "monitor", laptop: "laptop-care", phone: "importer", tablet: "importer", desktop: "windows-checks", headphones: "importer" };
@@ -36,7 +39,10 @@ const li = (items) => items.map((item) => `<li>${item}</li>`).join("");
 const cats = (group) => inGroup(group).map((name) => a(CATEGORIES[name].path, t(`cat.${name}`)));
 const svg = (shape) => `<svg class="sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${shape}</svg>`;
 const other = () => (LANG === "he" ? "en" : "he");
-const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'";
+const CSP = `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'${typeof assistant === "string" ? ` ${assistant}` : ""}; base-uri 'none'; form-action 'self'`;
+// Privacy and terms describe the assistant only while it is part of the site. A passage that is not found stops the build.
+const legalFor = (legal, passages) => Object.fromEntries(Object.entries(legal).map(([name, item]) => [name, { ...item, body: assistant ? passages.reduce((body, [before, after]) => body.replace(before, () => after), item.body) : item.body }]));
+for (const [legal, passages] of [[LEGAL_HE, ASSISTANT_HE], [LEGAL_EN, ASSISTANT_EN]]) for (const [before] of passages) if (!Object.values(legal).some(({ body }) => body.includes(before))) throw new Error(`The legal text about the assistant changed: ${before.slice(0, 60)}`);
 
 const searchForm = (extra = "") => `<form class="find${extra}" action="${path("/search/")}" method="get" role="search"><label class="sr" for="q">${t("search.label")}</label><input id="q" name="q" type="search" placeholder="${esc(t("search.placeholder"))}" autocomplete="off" maxlength="80" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list"><button type="submit">${svg('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>')}<span>${t("search.submit")}</span></button><ul id="suggestions" role="listbox" aria-label="${t("search.suggestions")}" hidden></ul></form>`;
 
@@ -45,7 +51,7 @@ const drawer = (address) => {
   const group = (key, items) => `<details name="menu"${items.some(([href]) => href === address) ? " open" : ""}><summary>${t(`nav.${key}`)}${svg('<path d="m6 9 6 6 6-6"/>')}</summary><ul>${li(items.map(([href, text]) => a(href, text, href === address ? ' aria-current="page"' : "")))}</ul></details>`;
   const of = (name) => inGroup(name).map((item) => [CATEGORIES[item].path, t(`cat.${item}`)]);
   return `<dialog id="menu" aria-labelledby="menu-title"><div class="menu-head"><h2 id="menu-title">${t("nav.menu")}</h2><button type="button" class="menu-close" aria-label="${t("nav.menu.close")}">${svg('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>
-<nav class="menu-body" aria-label="${t("nav.main")}"><ul class="menu-main">${li([a("/recommend/", t("nav.recommend")), a("/builder/", t("nav.builder")), a("/upgrade/", t("nav.upgrade"))])}</ul>
+<nav class="menu-body" aria-label="${t("nav.main")}"><ul class="menu-main">${li([...(assistant ? [a("/assistant/", t("nav.assistant"))] : []), a("/recommend/", t("nav.recommend")), a("/builder/", t("nav.builder")), a("/upgrade/", t("nav.upgrade"))])}</ul>
 ${group("devices", [["/phones/", t("cat.phone")], ["/phones/iphone/", t("view.iphone")], ["/phones/android/", t("view.android")], ...of("devices").slice(1)])}
 ${group("components", [["/components/", t("nav.components.all")], ...of("parts")])}
 ${group("extras", of("extras"))}
@@ -61,7 +67,7 @@ ${isHome ? '<span class="find-space"></span>' : searchForm()}
 <a id="lang" href="${LANGS[other()].base}${address}" lang="${other()}" hreflang="${other()}" aria-label="${t("lang.switch.label")}">${t("lang.switch")}</a>
 <button type="button" id="theme" aria-pressed="false" aria-label="${t("theme.dark")}">${svg('<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>')}</button>
 </div></div>
-<nav class="quick" aria-label="${t("nav.categories")}"><ul>${li([a("/components/", t("nav.components")), ...["phone", "laptop", "desktop", "monitor"].filter((name) => names.includes(name)).map((name) => a(CATEGORIES[name].path, t(`cat.${name}`))), a("/builder/", t("nav.builder")), a("/recommend/", t("nav.recommend")), a("/guides/", t("nav.guides"))])}</ul></nav></header>
+<nav class="quick" aria-label="${t("nav.categories")}"><ul>${li([a("/components/", t("nav.components")), ...["phone", "laptop", "desktop", "monitor"].filter((name) => names.includes(name)).map((name) => a(CATEGORIES[name].path, t(`cat.${name}`))), a("/builder/", t("nav.builder")), ...(assistant ? [a("/assistant/", t("nav.assistant"))] : []), a("/recommend/", t("nav.recommend")), a("/guides/", t("nav.guides"))])}</ul></nav></header>
 ${drawer(address)}`;
 const footer = () => `<footer class="foot"><div class="foot-in"><p class="brand"><bdi>EZ<b>PC</b></bdi></p><nav aria-label="${t("nav.categories.all")}"><ul>${li([...cats("devices"), ...cats("parts"), ...cats("extras")])}</ul></nav><nav aria-label="${t("nav.footer")}"><ul>${li([a("/guides/", t("nav.guides")), a("/methodology/", t("nav.methodology")), a("/contact/", t("nav.contact")), a("/accessibility/", t("nav.accessibility")), a("/privacy/", t("nav.privacy")), a("/terms/", t("nav.terms"))])}</ul></nav><p>${t("footer.note")} ${t("footer.models")}</p></div></footer>`;
 
@@ -127,7 +133,7 @@ const homeBody = (guides) => `<div class="hero"><div class="hero-in"><div class=
 <section class="home-block" aria-labelledby="h-guides"><h2 id="h-guides">${t("home.guides")}</h2><ul class="editorial">${["importer", "common-mistakes", "monitor", "power-supply"].map((slug) => guideItem(guides.find((guide) => guide.slug === slug))).join("")}</ul><p>${a("/guides/", t("home.guides.all"))}</p></section><div id="app" data-short hidden></div>`;
 
 function pages() {
-  const [guides, legal] = LANG === "he" ? [GUIDES_HE, LEGAL_HE] : [GUIDES_EN, LEGAL_EN];
+  const [guides, legal] = LANG === "he" ? [GUIDES_HE, legalFor(LEGAL_HE, ASSISTANT_HE)] : [GUIDES_EN, legalFor(LEGAL_EN, ASSISTANT_EN)];
   const guideLink = (name) => { const guide = guides.find((item) => item.slug === GUIDE_FOR[name]); return guide ? `<section class="cross"><h2>${t("home.guides")}</h2><ul class="list">${guideItem(guide)}</ul></section>` : ""; };
   const guideMap = Object.fromEntries(Object.entries(GUIDE_FOR).map(([name, slug]) => { const guide = guides.find((item) => item.slug === slug); return [name, [slug, guide.title, guide.lead]]; }));
   const partsCrumb = [["/components/", t("nav.components")]];
@@ -137,8 +143,8 @@ function pages() {
     { path: "/components/", title: t("nav.components"), description: t("components.lead"), lead: t("components.lead"), body: `${tiles(inGroup("parts"))}<section class="cross"><h2>${t("nav.tools")}</h2><p class="row"><a class="button primary" href="${path("/builder/")}">${t("nav.builder")}</a><a class="button" href="${path("/recommend/")}">${t("nav.recommend")}</a></p></section>` },
     ...names.map((name) => ({ path: CATEGORIES[name].path, title: t(`cat.${name}`), description: t(`lead.${name}`), lead: t(`lead.${name}`), crumbs: CATEGORIES[name].group === "parts" ? partsCrumb : [], view: "category", data: { category: name }, app: true, after: guideLink(name) })),
     ...Object.entries(VIEWS).map(([view, { category, path: address }]) => ({ path: address, title: t(`view.${view}`), description: t(`lead.${view}`), lead: t(`lead.${view}`), crumbs: [["/phones/", t("cat.phone")]], view: "category", data: { category, view }, app: true, after: guideLink(category) })),
-    { path: "/product/", title: t("product.specs"), description: t("home.lead"), view: "product", data: { guides: JSON.stringify(guideMap) }, heading: false, app: true, canonical: false },
-    simple("compare"), simple("saved"), { path: "/search/", title: t("search.title"), description: t("search.start"), view: "search", app: true, noindex: true }, simple("builder"), simple("recommend"), simple("upgrade"),
+    { path: "/product/", title: t("product.specs"), description: t("home.lead"), view: "product", data: { guides: JSON.stringify(guideMap), ...(assistant ? { assistant: "on" } : {}) }, heading: false, app: true, canonical: false },
+    simple("compare"), simple("saved"), { path: "/search/", title: t("search.title"), description: t("search.start"), view: "search", app: true, noindex: true }, simple("builder"), simple("recommend"), simple("upgrade"), simple("assistant", { noindex: !assistant }),
     { path: "/guides/", title: t("guides.title"), description: t("guides.lead"), lead: t("guides.lead"), body: `${[...new Set(guides.map((guide) => guide.topic))].map((topic) => `<section class="home-block"><h2>${esc(topic)}</h2>${articleList(guides.filter((guide) => guide.topic === topic))}</section>`).join("")}<section class="home-block"><h2>${t("guides.videos")}</h2><p>${t("guides.novideos")}</p></section>` },
     ...guides.map((guide) => ({ path: `/guides/${guide.slug}/`, title: guide.title, description: guide.lead, lead: guide.lead, crumbs: [["/guides/", t("guides.title")]], body: `<article class="article">${guide.body.join("\n")}<p><a class="button primary" href="${path(guide.tool[0])}">${esc(guide.tool[1])}</a></p><p class="muted">${t("guides.updated", { date: formatDate(guide.updated) })}</p></article>` })),
     ...Object.entries(legal).map(([name, { title, description, body }]) => ({ path: `/${name}/`, title, description, body: `<div class="article">${body}</div>` })),

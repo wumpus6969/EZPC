@@ -143,7 +143,7 @@ export default async function product(root, data) {
         note && h("p", { class: "muted" }, note),
         h("div", { class: "buy-box" }, priceBlock(item, rules, { long: true }), best && h("div", { class: "buy-side" }, buyLink(best.offer, item.name), stores > 1 && h("a", { href: "#offers", class: "all-offers" }, t("product.offers.all", { count: stores })))),
         stores > 1 && best?.highest > best?.price && h("p", { class: "spread" }, t("product.spread", { low: formatMoney(best.price, "ILS"), high: formatMoney(best.highest, "ILS") })),
-        h("div", { class: "row" }, buildable && button(t("product.add"), () => addToBuild(item)), saveButton(item, { text: true }), compareButton(item, { text: true }), button(t("product.share"), () => copyLink(location.href))),
+        h("div", { class: "row" }, buildable && button(t("product.add"), () => addToBuild(item)), saveButton(item, { text: true }), compareButton(item, { text: true }), data.assistant && link(t("assistant.link"), `/assistant/?ids=${item.id}`), button(t("product.share"), () => copyLink(location.href))),
         current && current.id !== item.id && h("p", { class: "muted" }, t("product.replace", { name: current.name })),
         versions.length > 1 && h("nav", { class: "versions", "aria-labelledby": "versions-title" }, h("h2", { id: "versions-title" }, t("product.variants")), h("ul", {}, ...versions.slice(0, VERSIONS).map((other) => h("li", {}, h("a", { href: productUrl(other.id, other.category), "aria-current": other.id === item.id ? "page" : null }, h("bdi", {}, other.label ?? other.name), h("span", {}, priceOf(other) === null ? t("price.none") : formatMoney(priceOf(other), "ILS"))))))))),
     h("section", { class: "band", id: "offers", "aria-labelledby": "offers-title" },
