@@ -4,19 +4,19 @@ Price comparison and PC builder, live at https://ezpc.co.il. This repository is 
 
 ## Project memory
 
-The state of the project, tasks, decisions and the log of deployments are in one **private** repository, never here: https://github.com/wumpus6969/ezpc-memory, owned by the same account as this one. Do not create another, and do not make it public. GitHub shows "not found" both when it is missing and when the session has no access. A session that cannot open it says so and asks an owner for access. It does not copy its content into this repository, an issue, a pull request or the site.
+The shared memory is one file in this repository: [`PROJECT.txt`](PROJECT.txt). There is no other repository for it.
 
 **Before a task**
-1. `git fetch`, then start from the newest `main`. Pull `wumpus6969/ezpc-memory` and read `PROJECT_STATE.md`, `TASKS.md` and `KNOWN_ISSUES.md`.
-2. Look at the newest commits and the open pull requests. Check in `TASKS.md` that no other session works on the same thing.
+1. `git fetch`, start from the newest `main`, and read `PROJECT.txt`.
+2. Look at the newest commits and the open pull requests, and check in the file that no other session works on the same thing.
 3. Check what is really live: https://ezpc.co.il/data/status.json and the last runs under Actions.
-4. Write the task, the session and the branch in `TASKS.md` as in progress, and push that.
+4. Mark the task as in progress, with the session and the branch.
 
-**After every meaningful change, also an unfinished one**, add an entry to `CHANGELOG.md`: date and time, session, task, what changed, files and systems, tests and results, faults, what is open, commit and pull request, published or not, and advice for the next session. Update `TASKS.md` and `PROJECT_STATE.md`. A publication also goes to `DEPLOYMENT_LOG.md`, a decision of an owner to `DECISIONS.md`.
+**After every meaningful change, also an unfinished one**, add an entry at the top of the log in `PROJECT.txt` and update the state and the tasks. Do it in the same pull request as the change. When two sessions changed the file, keep the entries of both.
 
 **Two sessions at once**: one branch for each task. Never overwrite or revert someone else's work, never force-push a shared branch, look for conflicts before merging. When two decisions of the owners contradict each other, stop and ask them.
 
-**Never write down**, in either repository: keys, passwords, sign-in tokens, personal details of visitors, or whole business letters.
+**Never write down**, because everyone can read this repository: keys, passwords, sign-in tokens, personal details, letters to or from shops, trust grades of shops, or other internal business information. Tell the owners those directly.
 
 ## Working here
 
