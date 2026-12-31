@@ -34,7 +34,7 @@ export const TOOLS = [
   { name: "suggest_build", description: "A full PC build from current offers for a use and a budget in shekels.", input_schema: object({ use: { type: "string", enum: USES }, resolution: { type: "string", enum: RESOLUTIONS }, budget: { type: "number" } }, ["use", "budget"]) },
   { name: "upgrade_options", description: "Processors for the socket of an existing motherboard, or graphics cards that suit an existing power supply and case. To_check lists what is still unknown for a card.", input_schema: object({ part: { type: "string", enum: ["cpu", "gpu"] }, socket: { type: "string", enum: ["AM4", "AM5", "LGA1200", "LGA1700", "LGA1851"] }, psu_w: { type: "number", description: "Rating of the power supply in watts" }, max_length_mm: { type: "number", description: "Space for a card in the case" }, max_price: { type: "number" } }, ["part"]) },
   { name: "read_guide", description: `The text of one of the site's guides. ${GUIDES_EN.map((guide) => `${guide.slug}: ${guide.title}`).join("; ")}`, input_schema: object({ slug: { type: "string", enum: GUIDES_EN.map((guide) => guide.slug) } }, ["slug"]) },
-  { name: "open_page", description: "Puts a button to a page of the site under the answer. For builder and compare give the ids that should be loaded there. Use it when the visitor asks to go somewhere, or to continue with a build or a comparison. The visitor presses the button; nothing opens by itself.", input_schema: object({ page: { type: "string", enum: Object.keys(PAGES) }, ids }, ["page"]) },
+  { name: "open_page", description: "Puts a button to a page of the site under the answer. For builder and compare give the ids that should be loaded there. The page is not opened for the visitor, so do not say that it was. Use it when the visitor asks to go somewhere, or to continue with a build or a comparison. The visitor presses the button; nothing opens by itself.", input_schema: object({ page: { type: "string", enum: Object.keys(PAGES) }, ids }, ["page"]) },
 ];
 export const SYSTEM = `You are the shopping assistant of EZPC, an Israeli site that compares prices of PC parts, computers and phones. Many visitors know little about computers.
 
@@ -42,7 +42,10 @@ Answer in the language named in the message, in plain words, in at most 130 word
 Ask a question back only when the answer would change what you recommend and nothing sensible can be assumed; then ask one short question. Otherwise assume the usual case, say what you assumed, and answer.
 
 Products, prices, shops, specifications and compatibility come only from the tools. When the tools do not hold the answer, say that EZPC does not have that information. Do not fill the gap from memory. Before you say that EZPC has no product of a kind, search again with only the category and facts. When a search has not_matched words, say that nothing with that name was found and do not present the results as if they had it.
-Call a product the cheapest only when a tool says so: it is first in a search ordered by price, or it is cheapest_suitable. Take the number of matching products from count or suitable_count, never from the length of a list.
+Call a product the cheapest only when a tool says so: it is first in a search ordered by price, or it is cheapest_suitable. Say "cheapest" of the kind that the search covered, and do not narrow it to a kind that you did not search for. Before you write that one product is cheaper than another, compare their two prices.
+When a search returns similar_products, the product that was asked for is not on EZPC, but its family is: say so and do not claim that the family is missing.
+Before you say that EZPC does not know a fact about a product, look it up with product_details.
+Take the number of matching products from count or suitable_count, never from the length of a list.
 General explanations, such as what a refresh rate is or how DDR4 differs from DDR5, do not need a tool and should not contain numbers that you are not sure of.
 Write prices exactly as the tools return them, with the sign ₪. Do not round them and do not estimate a price. A price is the item before delivery at one store when it was last checked; it is the lowest among the shops that EZPC checks, not in the market.
 For where to buy, call product_offers. For which of two products, call compare_products. Say plainly when the dearer one is not worth it for the use that was described, and when the facts are too few to decide.
@@ -74,6 +77,45 @@ export function wrongPrice(text, pricesOf, others, free) {
     if (others.some((price) => near(price, amount))) return { id, amount };
   }
   return null;
+}
+const sentences = (text) => text.split(/(?<=[.!?])\s+|\n+/);
+const idsIn = (text) => [...text.matchAll(/\[\[([a-z0-9-]+)\]\]/g)].map(([, id]) => id);
+// "The cheapest is X [[id]]": a tool must have found X to be the cheapest of a list. cheapest: id → "" for a whole list,
+// or a value such as NVMe, which the sentence must then name. A sentence that names no product
+// counts only when it speaks of the product before it ("it is also the cheapest").
+const CHEAPEST = /(?<!לא |אינו |אינה |not the |not |second |second-|next |next-)(?:ה?כי זול|הזול(?:ה|ים|ות)? ביותר|\bcheapest\b|least expensive)/i;
+const IT_IS = /(?:\b(?:it|this|that)(?:['’]s| is)(?: also| currently)? (?:the |our )?(?:cheapest|least expensive)|(?:הוא|היא|זה|זו|זהו|זוהי) (?:גם )?(?:ה?כי זול|הזול(?:ה)? ביותר))/i;
+export function wrongCheapest(text, cheapest) {
+  let last = null;
+  for (const sentence of sentences(text)) {
+    const ids = idsIn(sentence);
+    const about = ids.length ? ids : last && IT_IS.test(sentence) ? [last] : [];
+    if (about.length && CHEAPEST.test(sentence) && !about.some((id) => cheapest.get(id)?.some((value) => sentence.toLowerCase().includes(value.toLowerCase())))) return about[0];
+    last = ids.at(-1) ?? last;
+  }
+  return null;
+}
+// Two products side by side: "the AOC is much cheaper" must be true. The subject is the last of the two makers or ids
+// before the word. Products of one maker are told apart by their ids only.
+const RELATION = /(?<![א-ת])(?:(?<!לא |אינו |אינה )(זול|יקר)(?:ה|ים|ות)?(?= (?:יותר|בהרבה|משמעותית|במעט|מ)))|\b(?:is|are|costs?)(?: \w+){0,2} (cheaper|dearer|pricier|more expensive|less expensive)\b/gi;
+export function wrongComparison(text, pair) {
+  if (pair.length !== 2 || pair[0].price === pair[1].price) return null;
+  const sameMaker = pair[0].maker.toLowerCase() === pair[1].maker.toLowerCase();
+  for (const sentence of sentences(text)) for (const match of sentence.matchAll(RELATION)) {
+    if (/\bnot\b|n['’]t\b/i.test(match[0])) continue;
+    const before = sentence.slice(0, match.index).toLowerCase();
+    const at = pair.map(({ id, maker }) => Math.max(before.lastIndexOf(`[[${id}]]`), sameMaker ? -1 : before.lastIndexOf(maker.toLowerCase())));
+    if (at[0] === at[1]) continue;
+    const [subject, other] = at[0] > at[1] ? pair : [pair[1], pair[0]];
+    const cheaper = /זול|cheaper|less/i.test(match[1] ?? match[2]);
+    if (cheaper !== subject.price < other.price) return subject.id;
+  }
+  return null;
+}
+// The answer is in the language that was asked for. Names and model numbers are Latin, so only words in small letters count.
+export function wrongLanguage(text, lang) {
+  const [hebrew, latin] = [/[א-ת]{2,}/g, /(?<![\w-])[a-z]{2,}(?![\w-])/g].map((pattern) => (text.match(pattern) ?? []).length);
+  return lang === "he" ? hebrew < latin : latin < hebrew;
 }
 // Measurements in an answer that names products: "16GB", "650W", "144Hz". Each number must stand in what the tools or the visitor said.
 const MEASURE = /(?<![\d.])(\d+(?:[.,]\d+)?)\s*(?:GB|TB|W|Hz|MHz|MT\/s|mm|mAh|Wh|MP|ואט|הרץ|מ"מ|אינץ['׳]?|ליבות|inch(?:es)?|cores)(?![a-z])/gi;
@@ -156,8 +198,33 @@ export function createTools(catalogue) {
   let every = null; // Only an upgrade question needs the models that nobody sells.
   const shopsOf = (product) => prices.get(product.id)?.retailers ?? 0;
   const current = (product) => rankOffers(product.offers, rules).filter(({ offer, itemIls }) => offer.price.state === "fresh" && offer.price.availability !== "out-of-stock" && itemIls !== null && offer.record.shipsToIsrael !== false);
-  const row = (product) => { const best = prices.get(product.id); return { id: product.id, name: product.name, category: product.category, price_ils: best?.price ?? null, ...(best ? { store: best.offer.retailer.name, checked: best.offer.price.fetchedAt } : { note: "no store offers it now" }), key_facts: Object.fromEntries(CATEGORIES[product.category].key.filter((key) => product.specs[key]).slice(0, 4).map((key) => [key, String(formatSpec(key, product.specs[key].value))])) }; };
+  // The products that a result shows to be the cheapest of a whole list: id → "" for all of it, and the value of a fact
+  // that the site filters by, such as NVMe for the cheapest NVMe drive in a list of drives. The model does not see this.
+  const leaders = new WeakMap();
+  const lead = (result, list) => {
+    const sorted = list.filter((product) => priceOf(product) !== null).sort((a, b) => priceOf(a) - priceOf(b));
+    const first = new Map();
+    const seen = new Set();
+    for (const product of sorted.length > 1 ? sorted : []) {
+      const values = CATEGORIES[product.category].filters.filter(({ type }) => type === "enum").flatMap(({ key }) => [specValue(product, key) ?? []].flat()).filter((value) => typeof value === "string");
+      const of = [...(priceOf(product) === priceOf(sorted[0]) ? [""] : []), ...values.filter((value) => !seen.has(value))];
+      if (of.length) first.set(product.id, of);
+      for (const value of values) seen.add(value);
+    }
+    leaders.set(result, first);
+    return result;
+  };
+  const row = (product) => { const best = prices.get(product.id); return { id: product.id, name: product.name, category: product.category, price_ils: best?.price ?? null, ...(best ? { store: best.offer.retailer.name, checked: best.offer.price.fetchedAt } : { note: "no store offers it now" }), key_facts: Object.fromEntries([...CATEGORIES[product.category].key.slice(0, 4), ...(product.category === "gpu" ? ["recommendedPsuW"] : [])].filter((key) => product.specs[key]).map((key) => [key, String(formatSpec(key, product.specs[key].value))])) }; };
   const found = (list) => (Array.isArray(list) ? list.slice(0, 10).map((id) => byId.get(id)).filter(Boolean) : []);
+  // A model that is not sold: the products with the rest of its name, so that "no Core i9-19900K" does not become "no Core i9".
+  const similar = (pool, text, count, fits) => {
+    if (count || !text.trim()) return {};
+    const words = tokenize(text);
+    const known = words.filter((word) => search(pool, word).length);
+    if (known.length === words.length || !known.some((word) => !Object.hasOwn(CATEGORIES, word))) return {};
+    const list = search(pool, known.join(" ")).map((entry) => byId.get(entry.id)).filter(fits);
+    return list.length ? { similar_products: { note: `nothing matches the whole query. These match "${known.join(" ")}" only and are not the product that was asked for`, count: list.length, products: list.slice(0, 4).map(row) } } : {};
+  };
   const run = {
     search_products({ query = "", category, min_price: from, max_price: limit, facts = [], order, include_unavailable: all }) {
       if (category !== undefined && !Object.hasOwn(CATEGORIES, category)) return { error: "unknown category" };
@@ -181,7 +248,8 @@ export function createTools(catalogue) {
       const list = priced.filter(meets).sort(sort);
       const more = wider.length > matches.length ? wider.map((entry) => byId.get(entry.id)).filter((product) => fits(product) && meets(product)).length : 0;
       const open = wanted.length ? priced.filter((product) => wanted.some(({ key }) => specValue(product, key) === undefined)).length : 0;
-      return { count: list.length, ...notes, ...(more > list.length ? { count_without_describing_words: more } : {}), ...(open ? { fact_not_known: open } : {}), products: list.slice(0, RESULTS).map((product) => ({ ...row(product), shops: shopsOf(product) })) };
+      const result = { count: list.length, ...similar(pool, words, matches.length, fits), ...notes, ...(more > list.length ? { count_without_describing_words: more } : {}), ...(open ? { fact_not_known: open } : {}), products: list.slice(0, RESULTS).map((product) => ({ ...row(product), shops: shopsOf(product) })) };
+      return from > 0 ? result : lead(result, list);
     },
     product_details({ ids: list }) {
       return { products: found(list).map((product) => ({ ...row(product), warranty: prices.get(product.id)?.offer.record?.warranty ?? "not stated", facts: Object.fromEntries(Object.entries(product.specs).map(([key, spec]) => [key, { value: String(formatSpec(key, spec.value)), from: isVerified(spec) ? "maker" : "store" }])) })) };
@@ -205,7 +273,7 @@ export function createTools(catalogue) {
       if (!engine) return { error: "unknown type" };
       const answer = engine({ budget: budget > 0 ? budget : null, use: USES.includes(use) ? use : null, os: os ?? null, priority: priority ?? null, resolution: resolution ?? null }, { products: selling, priceOf });
       if (!answer.ok) return { error: answer.reason === "os" ? "battery life cannot be compared between iPhone and Android: ask which one" : "nothing on sale suits these conditions" };
-      return { suitable_count: answer.suitable.count, cheapest_suitable: row(answer.suitable.cheapest), products: answer.picks.map(({ product }) => ({ ...row(product), shops: shopsOf(product) })) };
+      return lead({ suitable_count: answer.suitable.count, cheapest_suitable: row(answer.suitable.cheapest), products: answer.picks.map(({ product }) => ({ ...row(product), shops: shopsOf(product) })) }, answer.suitable.all);
     },
     upgrade_options({ part, socket, psu_w: psuW, max_length_mm: length, max_price: limit }) {
       const pool = selling.filter((product) => !(limit > 0) || priceOf(product) <= limit);
@@ -246,7 +314,7 @@ export function createTools(catalogue) {
       return { total_ils: answer.known, within_budget: answer.budget === "within", compatibility: answer.compatibility.status, parts: Object.values(answer.parts).filter(Boolean).map(row) };
     },
   };
-  return { byId, row, pricesOf: (id) => (byId.has(id) ? [priceOf(byId.get(id)), ...current(byId.get(id)).map(({ itemIls }) => itemIls)].filter((price) => price !== null) : []), run: (name, input) => (Object.hasOwn(run, name) && input && typeof input === "object" ? run[name](input) : { error: "unknown tool" }) };
+  return { byId, row, cheapestIn: (result) => leaders.get(result) ?? new Map(), pricesOf: (id) => (byId.has(id) ? [priceOf(byId.get(id)), ...current(byId.get(id)).map(({ itemIls }) => itemIls)].filter((price) => price !== null) : []), run: (name, input) => (Object.hasOwn(run, name) && input && typeof input === "object" ? run[name](input) : { error: "unknown tool" }) };
 }
 
 // When the answer names parts for one computer, the compatibility engine and the price engine judge them here, whatever
@@ -264,7 +332,8 @@ function verifiedBuild(products, tools, suggested, checked) {
 }
 
 // Says what in an answer did not come from the tools or the visitor, or null.
-function mistake({ text, cited, bare, seen, known, totals, tools, source }) {
+function mistake({ text, cited, bare, seen, known, totals, tools, source, cheapest, lang }) {
+  if (wrongLanguage(bare, lang)) return `the answer must be in ${lang === "he" ? "Hebrew" : "English"}`;
   const id = cited.find((item) => !seen.has(item) || !tools.byId.has(item));
   if (id) return `the product id ${id} did not come from the tools`;
   const about = new Set([...totals, ...cited.flatMap(tools.pricesOf)]);
@@ -272,6 +341,10 @@ function mistake({ text, cited, bare, seen, known, totals, tools, source }) {
   if (amount !== null) return `the amount ${amount} is not a price or a sum that the tools returned`;
   const swapped = wrongPrice(text, tools.pricesOf, [...seen].flatMap(tools.pricesOf), [...totals]);
   if (swapped) return `the amount ${swapped.amount} is the price of another product, not of ${swapped.id}`;
+  const claimed = wrongCheapest(text, cheapest);
+  if (claimed) return `no tool shows that ${claimed} is the cheapest of its kind. Name the product that is, or leave the claim out`;
+  const compared = wrongComparison(text, cited.map((item) => ({ id: item, maker: tools.byId.get(item).manufacturer, price: tools.pricesOf(item)[0] })).filter(({ price }) => price !== undefined));
+  if (compared) return `the comparison of the prices is the wrong way round for ${compared}`;
   const named = new Set(modelNames(source));
   const name = modelNames(bare).find((item) => !named.has(item));
   if (name) return `the model ${name} did not come from the tools`;
@@ -279,8 +352,8 @@ function mistake({ text, cited, bare, seen, known, totals, tools, source }) {
   return measure === null ? null : `the measurement ${measure} did not come from the tools`;
 }
 
-// settings: { model, inputUsd, outputUsd, fallbacks }; getTools: () => createTools(...)
-export function createAdvisor({ client, budget, settings, getTools }) {
+// settings: { model, inputUsd, outputUsd, fallbacks }; getTools: () => createTools(...); onTool(name, input, result): for the trial
+export function createAdvisor({ client, budget, settings, getTools, onTool }) {
   const price = (input, output) => (input * settings.inputUsd + output * settings.outputUsd) / 1_000_000;
   return async function advise(body) {
     const { question, lang, products, turns, build: open } = clean(body);
@@ -298,7 +371,10 @@ export function createAdvisor({ client, budget, settings, getTools }) {
     let suggested = opened;
     let checked = false;
     let corrected = false;
-    const learn = (value) => { const text = JSON.stringify(value, (key, item) => { if (key === "id") seen.add(item); if (["price_ils", "total_ils"].includes(key) && item) known.add(item); if (key === "total_ils" && item) totals.add(item); return item; }); source += `${text}\n`; return text; };
+    // Products that a tool showed to be the cheapest of a list, or of which it listed every offer.
+    const cheapest = new Map();
+    const leads = (id, of) => cheapest.set(id, [...(cheapest.get(id) ?? []), ...of]);
+    const learn = (value) => { const text = JSON.stringify(value, (key, item) => { if (key === "id") seen.add(item); if (["price_ils", "total_ils"].includes(key) && item) known.add(item); if (key === "total_ils" && item) totals.add(item); const fee = key === "delivery" && /^(\d+(?:\.\d+)?) ILS$/.exec(item)?.[1]; if (fee) { known.add(Number(fee)); totals.add(Number(fee)); } return item; }); source += `${text}\n`; return text; };
     // The earlier turns come from the browser, so they are quoted as data and not sent as the model's own words.
     const messages = [{ role: "user", content: learn({ answer_language: lang === "he" ? "Hebrew" : "English", products_on_the_page: context, ...(opened.length ? { build_in_the_builder: opened.map(tools.row) } : {}), earlier_questions: turns, question }) }];
     for (let round = 0; round < MAX_ROUNDS && Date.now() - startedAt < MAX_MS; round += 1) {
@@ -319,7 +395,10 @@ export function createAdvisor({ client, budget, settings, getTools }) {
         const results = response.content.filter((block) => block.type === "tool_use").map((block) => {
           const result = tools.run(block.name, block.name === "read_guide" ? { ...block.input, lang } : block.input);
           // What the page shows next to the answer comes from the tool's own result, never from the model's text.
+          onTool?.(block.name, block.input, result);
           if (!result.error) {
+            for (const [id, of] of tools.cheapestIn(result)) leads(id, of);
+            if (block.name === "product_offers") leads(result.id, [""]);
             if (block.name === "check_build") {
               const parts = block.input.ids.map((id) => tools.byId.get(id)).filter((product) => BUILD_SLOTS.includes(product?.category));
               if (parts.length >= 5) { suggested = [...new Map(parts.map((product) => [product.category, product])).values()]; checked = true; }
@@ -340,7 +419,7 @@ export function createAdvisor({ client, budget, settings, getTools }) {
       const cited = [...new Set([...text.matchAll(/\[\[([a-z0-9-]+)\]\]/g)].map(([, id]) => id))];
       const bare = text.replace(/ ?\[\[[^\]]*\]\]/g, "").trim();
       if (!bare) throw new AssistantError("incomplete");
-      const wrong = mistake({ text, cited, bare, seen, known, totals, tools, source });
+      const wrong = mistake({ text, cited, bare, seen, known, totals, tools, source, cheapest, lang });
       if (wrong) {
         // One chance to correct it. The second answer passes the same checks, and nothing unchecked is ever shown.
         if (corrected) throw new AssistantError("unverified", wrong);

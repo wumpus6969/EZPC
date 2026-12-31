@@ -21,6 +21,7 @@ If the server or the model fails, the page says so and everything else keeps wor
 - Requests from other sites are refused. EZPC does not log or store questions. The dashboard shows counts, errors and cost only.
 - A processor or graphics card may be named only if the tools or the visitor named it.
 - A price written after a product must not be the price of another one, and a measurement such as 650W must stand in what the tools returned.
+- A product may be called the cheapest only when a tool showed it to be the cheapest of a list. When two products are compared, the one that is called cheaper must cost less. The answer must be in the language that was asked for.
 - The page draws the cards, tables, shops and builds itself from the site's data. `open_page` can only offer addresses from a fixed list, as a button.
 - **Stop at once:** the button on the server's `/admin/`. It holds after a restart. `/healthz` tells the pages, which then lead to the other tools.
 - At most 12 questions are answered at the same time. After five failures of the provider in a row it is left alone for a minute.
@@ -30,7 +31,7 @@ If the server or the model fails, the page says so and everything else keeps wor
 
 The check covers ids, amounts, and the names of processors and graphics cards. It does not prove that every sentence is right, so the panel tells visitors to check before buying.
 
-`scripts/assistant-trial.mjs` tests the real service with about 70 questions in Hebrew and English. It judges every build again by itself: each part is on sale and in its own category, the compatibility verdict, the sum and the budget.
+`scripts/assistant-trial.mjs` tests the real service with about 70 questions in Hebrew and English. It judges every build again by itself: each part is on sale and in its own category, the compatibility verdict, the sum and the budget. The report shows what the model asked the tools. A yes in the report is not proof: read the answers too.
 
 ## Turn it on
 

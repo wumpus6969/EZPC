@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { after, test } from "node:test";
 import { createAssistant, SCHEMA } from "../../server/assistant.mjs";
 import { createApp, readConfig } from "../../server/index.mjs";
-import { createAdvisor, createTools, modelNames, showNames, unknownAmount, unknownMeasure, wrongPrice } from "../../server/advisor.mjs";
+import { createAdvisor, createTools, modelNames, showNames, unknownAmount, unknownMeasure, wrongPrice, wrongCheapest, wrongComparison, wrongLanguage } from "../../server/advisor.mjs";
 import { createScheduler, scanEnvironment } from "../../server/scheduler.mjs";
 import { alerts, adminData } from "../../server/admin.mjs";
 import { store, priceOf } from "./helpers.mjs";
@@ -408,4 +408,52 @@ test("every video has its file, its cover and its text in both languages", async
     assert.ok(he.title && en.title && he.text.length === en.text.length && he.text.length > 1, id);
     if (partner?.url) assert.match(partner.url, /^https:\/\/www\.tiktok\.com\/@[\w.]+$/);
   }
+});
+
+test("a claim of the cheapest needs a tool that showed it", () => {
+  const known = new Map([["a", [""]], ["b", ["NVMe"]]]);
+  for (const text of ["The cheapest is A [[a]].", "The cheapest NVMe drive is B [[b]].", "C [[c]] is good. A [[a]] is the cheapest.", "C [[c]] is not the cheapest.", "C [[c]] is good. I can look for the cheapest one if you want.", "C [[c]] אינו הזול ביותר.", "The second cheapest is C [[c]]."]) assert.equal(wrongCheapest(text, known), null, text);
+  for (const text of ["The cheapest is C [[c]].", "I'd pick C [[c]] at ₪3,274. It is also the cheapest of the Core i5 models I found.", "הזול ביותר הוא C [[c]] במחיר ₪5."]) assert.equal(wrongCheapest(text, known), "c", text);
+  assert.equal(wrongCheapest("The cheapest drive is B [[b]].", known), "b", "it is the cheapest of the NVMe drives only");
+});
+
+test("a comparison of two prices is the right way round", () => {
+  const pair = [{ id: "x", maker: "AOC", price: 757 }, { id: "y", maker: "Mag", price: 269 }];
+  for (const text of ["ה-AOC זולה בהרבה משתי הסיבות.", "The AOC is much cheaper than the Mag.", "המסך [[y]] יקר יותר.", "Compared with the AOC, the Mag is more expensive."]) assert.ok(wrongComparison(text, pair), text);
+  for (const text of ["ה-Mag זול בהרבה.", "The Mag is cheaper than the AOC.", "ה-AOC יקר יותר מה-Mag.", "The AOC is not cheaper.", "ה-AOC לא זול יותר.", "The AOC is sharp."]) assert.equal(wrongComparison(text, pair), null, text);
+  assert.equal(wrongComparison("The AOC is cheaper.", pair.map((item) => ({ ...item, maker: "AOC" }))), null, "one maker: only the ids tell them apart");
+});
+
+test("the answer is in the language that was asked for", () => {
+  assert.ok(wrongLanguage("The cheapest AM5 processor we list is the AMD Ryzen 5 8500G", "he"));
+  assert.ok(!wrongLanguage("המעבד הוא AMD Ryzen 7 9800X3D Granite Ridge", "he"));
+  assert.ok(!wrongLanguage("AMD Ryzen 7 9800X3D costs ₪100", "en"));
+  assert.ok(wrongLanguage("המחיר הוא 100", "en"));
+});
+
+test("an unknown model: nothing is found, and the rest of its family is shown as something else", () => {
+  const search = (query) => tools.run("search_products", { query, category: "cpu" });
+  const missing = search("Core i9-19900K");
+  assert.equal(missing.count, 0);
+  assert.ok(missing.similar_products.count > 0 && missing.similar_products.products.every(({ name }) => /i9/.test(name)));
+  assert.equal(search("zzzz 99999").similar_products, undefined);
+});
+
+test("a delivery fee is a known amount, and a claim that no tool supports is written again", async () => {
+  const paid = store.products.find((product) => tools.run("product_offers", { id: product.id }).offers?.some(({ delivery }) => /^[1-9]\d* ILS$/.test(delivery)));
+  const fee = tools.run("product_offers", { id: paid.id }).offers.map(({ delivery }) => /^([1-9]\d*) ILS$/.exec(delivery)?.[1]).find(Boolean);
+  const offers = await setup((n) => (n === 1 ? use("product_offers", { id: paid.id }) : say(`המוצר ${paid.name} [[${paid.id}]] נמכר, והמשלוח עולה ₪${fee}.`)));
+  assert.equal((await offers.advise({ question: "כמה עולה המשלוח?" })).status, 200);
+  assert.equal(offers.seen.length, 2, "it was not refused");
+  const { products, cheapest_suitable: low } = tools.run("recommend_devices", { type: "laptop", budget: 3500, use: "study" });
+  const other = products.find(({ price_ils: price }) => price > low.price_ils);
+  const laptop = await setup((n) => (n === 1 ? use("recommend_devices", { type: "laptop", budget: 3500, use: "study" }) : say(`The cheapest is ${n === 2 ? other.name : low.name} [[${n === 2 ? other.id : low.id}]].`)));
+  const answer = await (await laptop.advise({ question: "a laptop?", lang: "en" })).json();
+  assert.equal(laptop.seen.length, 3);
+  assert.equal(answer.products[0].id, low.id);
+});
+
+test("a graphics card comes with the power supply that its maker recommends", () => {
+  const { products } = tools.run("search_products", { query: "RTX 5070", category: "gpu" });
+  assert.ok(products.some(({ key_facts: facts }) => /\d+W/.test(facts.recommendedPsuW ?? "")));
 });
