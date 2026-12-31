@@ -1,6 +1,6 @@
 # Retailers
 
-Checked 30 December 2026. **Twelve shops are connected.** The dashboard and `data/status.json` show how many offers each has.
+Checked 30 December 2026. **Ten shops are connected.** The dashboard and `data/status.json` show how many offers each has.
 
 No shop below gave written approval. They are read because `robots.txt` allows the pages and we found no restriction in their terms. Tell each one and ask for approval; remove a shop when it asks (`"enabled": false`).
 
@@ -8,9 +8,9 @@ No shop below gave written approval. They are read because `robots.txt` allows t
 | --- | --- | --- |
 | [1PC](https://1pc.co.il) | Category and product pages under `/web/`. [Terms](https://1pc.co.il/web/page/shipping#terms) | `onepc.mjs` |
 | [אבי סופר](https://www.soferavi.co.il) | Category and product pages, without `/shop/`. [Terms](https://www.soferavi.co.il/תקנון/) | `avisofer.mjs` |
-| NVD, דיגיטל האוס, KobiPC, TechTalk | WooCommerce Store API, public and [documented](https://github.com/woocommerce/woocommerce/tree/trunk/docs/apis/store-api) | `woo.mjs` |
+| NVD, דיגיטל האוס, KobiPC | WooCommerce Store API, public and [documented](https://github.com/woocommerce/woocommerce/tree/trunk/docs/apis/store-api) | `woo.mjs` |
 | אי.סי מחשבים אילת | The same. The list price has no VAT, so 18% is added, as on the shop's own pages. Delivery is ₪70 | `woo.mjs` |
-| NEXUS, Future Rigs, LabTop, Mobile Point | Sitemap, then the schema.org data of each product page | `jsonld.mjs` |
+| NEXUS, Future Rigs, Mobile Point | Sitemap, then the schema.org data of each product page | `jsonld.mjs` |
 | BAR Digital | Category pages, then the part number on the product page | `modulus.mjs` |
 
 DigitalPhone also has a public Store API, but every price in it is empty, so it is off.
@@ -18,6 +18,7 @@ DigitalPhone also has a public Store API, but every price in it is empty, so it 
 | Not connected | What we found | Code | Needed to connect |
 | --- | --- | --- | --- |
 | BUG | Sent 46 prices in the first version, now expired. Terms and `/llms.txt` allow use with a link back. The site firewall answered EZPCBot with a browser challenge. | Written. Tested on 4 received pages, not live | BUG allows the scanner by user agent or IP address, or sends a feed |
+| TechTalk, LabTop | `robots.txt` and the terms allow reading. Since 30 December 2026 both answer the price job with 403, so they are turned off. | Written and used live before the refusal (`woo.mjs`, `jsonld.mjs`) | The shop allows EZPCBot, or sends a feed. Then `access.status` and `enabled` go back |
 | KSP | `robots.txt` allows the catalog. Pages return 403 to automated visits. An [affiliate program](https://ksp.co.il/affiliate/) exists; joining is by a form and needs approval. | Feed adapter, not run live. Affiliate links are ready (below) | Join the program, then ask for a feed or access |
 | Ivory | Terms 2.1.1 to 2.1.3, 2.1.7, 12.1 and 15.3 forbid crawlers, copying, commercial use and building a database. | Feed adapter, not run live | Written consent or a feed |
 | TMS (wellcom.co.il leads to this shop) | Terms 9 forbid copying or using content without written consent. | Feed adapter, not run live | Written consent or a feed |
@@ -82,7 +83,7 @@ Affiliate links are off for every shop. After an agreement is approved, add this
 
 Used, refurbished and surplus goods, bundles and changed computers are left out. The record is held for a person when the storage differs, when two products fit, when the price moved by more than 35%, or when a match by name costs over 40% less than elsewhere. The dashboard lists held records.
 
-1PC and אבי סופר add products to the catalogue. For the other shops a product is added when two of them state the same barcode or part number, or use the same words at a similar price; TechTalk and Mobile Point also add phones and tablets. Facts count as "stated by the store", not as verified by the maker.
+1PC and אבי סופר add products to the catalogue. For the other shops a product is added when two of them state the same barcode or part number, or use the same words at a similar price; Mobile Point also adds phones and tablets. Facts count as "stated by the store", not as verified by the maker.
 
 Which products are then shown is decided in [CATALOG-QUALITY.md](CATALOG-QUALITY.md).
 

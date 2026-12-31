@@ -180,7 +180,7 @@
     "ILS"
    ],
    "marketplace": false,
-   "enabled": true,
+   "enabled": false,
    "adapter": "woo",
    "source": {
     "adds": [
@@ -189,14 +189,14 @@
     ]
    },
    "access": {
-    "status": "open",
-    "checkedOn": "2026-12-30",
-    "summary": "קטלוג ציבורי ומתועד של החנות (WooCommerce Store API)",
+    "status": "blocked",
+    "checkedOn": "2026-12-31",
+    "summary": "האתר מחזיר שגיאה 403 לגישה אוטומטית מאז 30.12.2026. הקריאה הופסקה",
     "robots": "מתיר את דפי המוצר ואת הקטלוג",
     "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
     "evidence": "https://www.tech-talk.co.il/תקנון/",
-    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
-    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+    "needs": "אישור לגישה של EZPCBot או קובץ מוצרים",
+    "needsEn": "Access for EZPCBot or a product file"
    }
   },
   {
@@ -308,7 +308,7 @@
     "ILS"
    ],
    "marketplace": false,
-   "enabled": true,
+   "enabled": false,
    "adapter": "jsonld",
    "source": {
     "sitemap": "/sitemap-products.xml",
@@ -318,14 +318,14 @@
     "adds": []
    },
    "access": {
-    "status": "open",
-    "checkedOn": "2026-12-30",
-    "summary": "נתונים מובנים בדפי המוצר, לפי מפת האתר",
+    "status": "blocked",
+    "checkedOn": "2026-12-31",
+    "summary": "האתר מחזיר שגיאה 403 לגישה אוטומטית מאז 30.12.2026. הקריאה הופסקה",
     "robots": "מתיר את דפי המוצר",
     "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
     "evidence": "https://labtop.co.il/terms-and-conditions",
-    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
-    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+    "needs": "אישור לגישה של EZPCBot או קובץ מוצרים",
+    "needsEn": "Access for EZPCBot or a product file"
    }
   },
   {
