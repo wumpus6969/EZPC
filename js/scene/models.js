@@ -107,6 +107,15 @@ export function library({ glow = 0x2f7bff } = {}) {
       b.box(body, edge + ((index + 1) * w) / 11 - 1.1, y, edge, 2.2, 2, d);
       b.box(body, edge, y, edge + ((index + 1) * d) / 11 - 1.1, w, 2, 2.2);
     }
+    // Links of three short bars that turn into each other, with a gap where two links meet.
+    if (kind === "weave") for (const row of range(Math.ceil(d / 17))) for (const index of range(Math.ceil(w / 19.6))) {
+      const [x, z] = [edge + (index + (row % 2 ? 0.95 : 0.45)) * 19.6, edge + (row + 0.5) * (d / Math.ceil(d / 17))];
+      for (const turn of range(3)) {
+        const way = (turn * PI * 2) / 3 + 0.25;
+        const [px, pz] = [x + Math.cos(way) * 4.6, z + Math.sin(way) * 4.6];
+        if (px > edge + 4 && px < length - edge - 4 && pz > edge + 4 && pz < depth - edge - 4) b.tilted(body, px, y + 1, pz, 11, 2, 3.4, "Y", -way);
+      }
+    }
     if (kind === "cross") for (const index of range(8)) for (const side of range(2)) {
       // Four fields of bars, each turned a quarter against its neighbours.
       const step = (index + 0.5) / 8;
@@ -829,7 +838,7 @@ export function library({ glow = 0x2f7bff } = {}) {
       const [height, depth] = [tall, wide];
       const own = detail("psu", part);
       const style = { ...look("psu", part), ...own };
-      const color = stated(part) ?? BLACK;
+      const color = stated(part) ?? (/-WH\b|\bWHITE\b/i.test(part?.name ?? "") ? WHITE : BLACK);
       const b = bench();
       const body = paint(pale(color) ? color : 0x1d1f23);
       if (own.shelf) {

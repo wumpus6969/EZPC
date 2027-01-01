@@ -277,7 +277,13 @@ const ATX140 = [140, 86, 150];
 const ATX150 = [150, 86, 150];
 const ATX160 = [160, 86, 150];
 const SFX100 = [100, 63.5, 125];
+const SUPERFLOWER = "https://www.super-flower.com.tw/products-detail/";
 const SUPPLIES = [
+  [/SUPER FLOWER.*LEADEX VIII PRO/i, { grille: "weave", band: [null, null, "LEADEX VIII", "SUPER FLOWER"], sockets: "end", outer: [125, 86, 150], seen: `${SUPERFLOWER}LVIII-P-PRO/` }],
+  [/SUPER FLOWER.*LEADEX VII PRO/i, { grille: "weave", band: [null, null, "LEADEX VII", "SUPER FLOWER"], sockets: "end", outer: ATX150, seen: `${SUPERFLOWER}LVII-P-PRO/` }],
+  [/SUPER FLOWER.*LEADEX (III|SE)\b/i, { grille: "weave", band: [null, null, "LEADEX", "SUPER FLOWER"], sockets: "end" }],
+  [/SUPER FLOWER.*ZILLION DB/i, { grille: "slats", band: [0x0c0d0f, "#f2f3f5", "%W", "ZILLION"], outer: ATX140 }],
+  [/SUPER FLOWER.*ZILLION SFX/i, { grille: "slats", band: [0x0c0d0f, "#f2a11c", "ZILLION", "SUPER FLOWER"], sockets: "end", outer: SFX100 }],
   [/ANTEC.*(NE(850|1000|1300)G ?M|NEO ?ECO? .*(850|1000|1300)G M).*ATX ?3\.1/i, { grille: "slots", badge: "ANTEC", band: [0xe0a81c, "#15171a", "NeoECO", "NE%G M"], sockets: "end", outer: ATX140, seen: `${ANTEC_PSU}ne1000g-m-atx3` }],
   [/ANTEC.*(NE(850|1000|1300)G ?M|NEO ?ECO? .*(850|1000|1300)G M).*ATX ?3/i, { grille: "slots", badge: "ANTEC", band: [0xe0a81c, "#15171a", "NeoECO", "NE%G M"], sockets: "end" }],
   [/ANTEC.*CSK ?-?(PRO )?(850|1000).*PRO|ANTEC.*CSK PRO/i, { grille: "slots", band: [0x101113, "#f2f3f5", "CSK Pro", "%W"], sockets: "half", outer: ATX140, seen: `${ANTEC_PSU}csk-pro-atx-3-1-1000` }],

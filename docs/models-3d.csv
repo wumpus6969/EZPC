@@ -1054,14 +1054,14 @@ memory,crucial-ram-ddr5-pro-16gb-6400mhz-cl38-white,CP16G64C38U5W,Crucial RAM DD
 memory,transcend-ddr4-udimm-8gb-jm3200hlg-8g,JM3200HLG-8G,Transcend DDR4 UDIMM 8GB JM3200HLG-8G,memory-qgert140zqdg,42,plain
 psu,corsair-rm1000x-shift-1000w-80-gold-atx-3-1-psu,CP-9020253-NA,Corsair RM1000x Shift 1000W 80+ Gold ATX 3.1,psu-ty5tz0ztu7eg,12,line
 psu,corsair-rm850x-shift-850w-80-gold-atx-3-1-psu,,Corsair RM850x Shift 850W 80+ Gold ATX 3.1,psu-ty5tz0ztu7eg,12,approximate
-psu,be-quiet-straight-power-12-1000w-80-platinum-psu,,be quiet! Straight Power 12 1000W 80+ Platinum,psu-vwy5z0dnj14e,134,plain
-psu,seasonic-focus-gx-atx-3-1-1000w-gold-white-modular-psu,,SeaSonic FOCUS GX ATX 3.1 1000W Gold White Modular,psu-vwy5z0dnj14e,134,plain
+psu,be-quiet-straight-power-12-1000w-80-platinum-psu,,be quiet! Straight Power 12 1000W 80+ Platinum,psu-vwy5z0dnj14e,124,plain
+psu,seasonic-focus-gx-atx-3-1-1000w-gold-white-modular-psu,,SeaSonic FOCUS GX ATX 3.1 1000W Gold White Modular,psu-vwy5z0dnj14e,124,plain
 psu,asus-rog-strix-1200w-platinum-modular-psu,,ASUS ROG Strix 1200W Platinum Modular,psu-r2rdu1a3p08w,1,plain
-psu,corsair-sf750-750w-platinum-fully-modular-sfx-psu,CP-9020284-NA,Corsair SF750 750W Platinum Fully Modular SFX,psu-jzw9606t1shy,9,plain
-psu,corsair-sf1000-1000w-platinum-fully-modular-sfx-psu,CP-9020257-NA,Corsair SF1000 1000W Platinum Fully Modular SFX,psu-jzw9606t1shy,9,plain
-psu,corsair-hx1200i-1200w-platinum-modular-atx-3-1-psu,CP-9020307,Corsair HX1200i 1200W Platinum Modular ATX 3.1,psu-vwy5z0dnj14e,134,plain
-psu,corsair-hx1500i-ultra-low-noise-1500w-platinum-psu,CP-9020309-NA,Corsair HX1500i Ultra-Low Noise 1500W Platinum,psu-vwy5z0dnj14e,134,plain
-psu,thermaltake-toughpower-gf-a3-snow-850w-gold-psu,,Thermaltake Toughpower GF A3 Snow 850W Gold,psu-vwy5z0dnj14e,134,plain
+psu,corsair-sf750-750w-platinum-fully-modular-sfx-psu,CP-9020284-NA,Corsair SF750 750W Platinum Fully Modular SFX,psu-jzw9606t1shy,8,plain
+psu,corsair-sf1000-1000w-platinum-fully-modular-sfx-psu,CP-9020257-NA,Corsair SF1000 1000W Platinum Fully Modular SFX,psu-jzw9606t1shy,8,plain
+psu,corsair-hx1200i-1200w-platinum-modular-atx-3-1-psu,CP-9020307,Corsair HX1200i 1200W Platinum Modular ATX 3.1,psu-vwy5z0dnj14e,124,plain
+psu,corsair-hx1500i-ultra-low-noise-1500w-platinum-psu,CP-9020309-NA,Corsair HX1500i Ultra-Low Noise 1500W Platinum,psu-vwy5z0dnj14e,124,plain
+psu,thermaltake-toughpower-gf-a3-snow-850w-gold-psu,,Thermaltake Toughpower GF A3 Snow 850W Gold,psu-vwy5z0dnj14e,124,plain
 psu,cooler-master-v850-sfx-gold-850w-modular-psu,,Cooler Master V850 SFX Gold 850W Modular,psu-pbut4137b79y,1,checked
 psu,lian-li-edge-series-1000w-platinum-black-modular-psu,,Lian Li Edge Series 1000W Platinum Black Modular,psu-lj3ux0cduocj,5,checked
 psu,asus-tuf-gaming-550b,,ASUS TUF Gaming 550W Bronze,psu-52lhs0lu92hu,3,line
@@ -1073,23 +1073,23 @@ psu,asus-tuf-gaming-1000g,,ASUS TUF Gaming 1000W Gold,psu-w6dhq0x735n5,6,plain
 psu,asus-tuf-gaming-1200g,,ASUS TUF Gaming 1200W Gold,psu-w6dhq0x735n5,6,plain
 psu,asus-ap-750g,,ASUS AP-750G,psu-w6dhq0x735n5,6,plain
 psu,asus-ap-850g,,ASUS AP-850G,psu-w6dhq0x735n5,6,plain
-psu,be-quiet-pure-power-13-m-650w,,be quiet! Pure Power 13 M 650W,psu-vwy5z0dnj14e,134,plain
-psu,be-quiet-pure-power-13-m-750w,,be quiet! Pure Power 13 M 750W,psu-vwy5z0dnj14e,134,plain
-psu,be-quiet-pure-power-13-m-1000w,,be quiet! Pure Power 13 M 1000W,psu-vwy5z0dnj14e,134,plain
-psu,be-quiet-power-zone-2-1000w-platinum-fully-modular-atx-psu,,be quiet! Power Zone 2 1000W,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rm750e-cybenetics-gold-750w-modular-psu,CP-9020295-NA,Corsair RM750e Black,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rm750e-white-750w-gold-modular-psu,CP-9020292-NA,Corsair RM750e White,psu-vwy5z0dnj14e,134,plain
+psu,be-quiet-pure-power-13-m-650w,,be quiet! Pure Power 13 M 650W,psu-vwy5z0dnj14e,124,plain
+psu,be-quiet-pure-power-13-m-750w,,be quiet! Pure Power 13 M 750W,psu-vwy5z0dnj14e,124,plain
+psu,be-quiet-pure-power-13-m-1000w,,be quiet! Pure Power 13 M 1000W,psu-vwy5z0dnj14e,124,plain
+psu,be-quiet-power-zone-2-1000w-platinum-fully-modular-atx-psu,,be quiet! Power Zone 2 1000W,psu-vwy5z0dnj14e,124,plain
+psu,corsair-rm750e-cybenetics-gold-750w-modular-psu,CP-9020295-NA,Corsair RM750e Black,psu-vwy5z0dnj14e,124,plain
+psu,corsair-rm750e-white-750w-gold-modular-psu,CP-9020292-NA,Corsair RM750e White,psu-vwy5z0dnj14e,124,plain
 psu,corsair-cx750-atx-3-1-black,CP-9020326-EU,Corsair CX750 ATX 3.1 Black,psu-0xtgx0rrfuz9,33,line
 psu,corsair-cx750-atx-3-1-white,CP-9020329-EU,Corsair CX750 ATX 3.1 White,psu-0xtgx0rrfuz9,33,line
 psu,corsair-cx650-atx-3-1-black,CP-9020325-EU,Corsair CX650 ATX 3.1 Black,psu-0xtgx0rrfuz9,33,line
 psu,corsair-cx650-atx-3-1-white,CP-9020328-EU,Corsair CX650 ATX 3.1 White,psu-0xtgx0rrfuz9,33,line
-psu,corsair-rm1200e-atx-3-1-white,CP-9020317-EU,Corsair RM1200e ATX 3.1 White,psu-vwy5z0dnj14e,134,plain
+psu,corsair-rm1200e-atx-3-1-white,CP-9020317-EU,Corsair RM1200e ATX 3.1 White,psu-vwy5z0dnj14e,124,plain
 psu,antec-neoeco-ne1000g-m-1000w-80-plus-gold-atx-3-1-0-761345-11393-9,0-761345-11393-9,Antec NeoECO NE1000G M 1000W 80 PLUS Gold ATX 3.1 0-761345-11393-9,psu-w0sag0sk4ef8,5,checked
-psu,antec-gsk750-v2-750w-80-plus-gold-atx-3-1-pcie-5-1-223948,,Antec GSK750 V2 750W 80 PLUS Gold ATX 3.1 PCIe 5.1,psu-vwy5z0dnj14e,134,plain
+psu,antec-gsk750-v2-750w-80-plus-gold-atx-3-1-pcie-5-1-223948,,Antec GSK750 V2 750W 80 PLUS Gold ATX 3.1 PCIe 5.1,psu-vwy5z0dnj14e,124,plain
 psu,antec-atom-b750-750w-80-plus-bronze-0-761345-20001-1,0-761345-20001-1,Antec Atom B750 750W 80 PLUS Bronze 0-761345-20001-1,psu-0xtgx0rrfuz9,33,approximate
 psu,cooler-master-mwe-v4-750w-gold,MPM-75F4-AFG-C3B0CNP,Cooler Master MWE V4 750W Gold,psu-0xtgx0rrfuz9,33,approximate
-psu,gigabyte-aorus-p1600w-titanium-gray,GP-AP1600TM AI TOP,Gigabyte AORUS P1600W Titanium Gray,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-ud1000gm-pg5-v2-ice-white,GP-UD1000GM PG5 ICE,Gigabyte UD1000GM PG5 V2 ICE White,psu-vwy5z0dnj14e,134,plain
+psu,gigabyte-aorus-p1600w-titanium-gray,GP-AP1600TM AI TOP,Gigabyte AORUS P1600W Titanium Gray,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-ud1000gm-pg5-v2-ice-white,GP-UD1000GM PG5 ICE,Gigabyte UD1000GM PG5 V2 ICE White,psu-vwy5z0dnj14e,124,plain
 psu,cooler-master-elite-platinum-1000w-black,MPE-A0F1-AFP-C3B0CNP,Cooler Master Elite Platinum 1000W Black,psu-up5bq1lqf0qg,3,approximate
 psu,cooler-master-elite-platinum-1300w-black,MPE-D0F1-AFP-C3B0CNP,Cooler Master Elite Platinum 1300W Black,psu-up5bq1lqf0qg,3,approximate
 psu,lian-li-edge-platinum-v2-1350w-eg1350p-w-white,EG1350P-W,Lian Li EDGE Platinum V2 1350W EG1350P-W White,psu-4nace0wubtr0,6,checked
@@ -1099,57 +1099,57 @@ psu,lian-li-edge-platinum-v2-1200w-eg1200p-b-black,EG1200P-B,Lian Li EDGE Platin
 psu,lian-li-edge-platinum-v2-1000w-eg1000p-w-white,EG1000P-W,Lian Li EDGE Platinum V2 1000W EG1000P-W White,psu-4nace0wubtr0,6,checked
 psu,lian-li-edge-platinum-v2-1000w-eg1000p-b-black,EG1000P-B,Lian Li EDGE Platinum V2 1000W EG1000P-B Black,psu-4nace0wubtr0,6,checked
 psu,antec-atom-g750-black,0-761345-20035-6,Antec Atom G750 Black,psu-0xtgx0rrfuz9,33,approximate
-psu,gamdias-aura-gp550-black,,GAMDIAS AURA GP550 Black,psu-vwy5z0dnj14e,134,plain
-psu,gamdias-helios-e1-600-pro-black,,GAMDIAS HELIOS E1-600 PRO Black,psu-vwy5z0dnj14e,134,plain
-psu,gamdias-helios-e1-500-pro-black,,GAMDIAS HELIOS E1-500 PRO Black,psu-vwy5z0dnj14e,134,plain
-psu,msi-mag-a1000gl-pcie5-white,,MSI MAG A1000GL PCIE5 White,psu-vwy5z0dnj14e,134,plain
+psu,gamdias-aura-gp550-black,,GAMDIAS AURA GP550 Black,psu-vwy5z0dnj14e,124,plain
+psu,gamdias-helios-e1-600-pro-black,,GAMDIAS HELIOS E1-600 PRO Black,psu-vwy5z0dnj14e,124,plain
+psu,gamdias-helios-e1-500-pro-black,,GAMDIAS HELIOS E1-500 PRO Black,psu-vwy5z0dnj14e,124,plain
+psu,msi-mag-a1000gl-pcie5-white,,MSI MAG A1000GL PCIE5 White,psu-vwy5z0dnj14e,124,plain
 psu,antec-high-current-gamer-750w-80-plus-gold-hcg750-retail-hcg750gold,HCG750GOLD,Antec High Current Gamer 750W 80+ Gold HCG750 Retail HCG750GOLD,psu-wx6ky0oseb9g,2,checked
-psu,cooler-master-mps-k001-afbp-nbwo-222875,MPS-K001-AFBP-NBWO,Cooler Master MPS-K001-AFBP-NBWO,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-gp-gme1000gm-pg5-ice-white,GP-GME1000GM PG5 ICE,Gigabyte GP-GME1000GM PG5 ICE White,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-gp-gme850gm-pg5-ice-white,GP-GME850GM PG5 ICE,Gigabyte GP-GME850GM PG5 ICE White,psu-vwy5z0dnj14e,134,plain
-psu,cooler-master-mpw-a001-afag-bwo-222871,MPW-A001-AFAG-BWO,Cooler Master MPW-A001-AFAG-BWO,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-gp-gme750gm-pg5-ice-white,GP-GME750GM PG5 ICE,Gigabyte GP-GME750GM PG5 ICE White,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-gp-gme750gm-pg5-222868,GP-GME750GM PG5,Gigabyte GP-GME750GM PG5,psu-vwy5z0dnj14e,134,plain
-psu,cooler-master-mpm-85f4-afg-c3b0cnp-222867,MPM-85F4-AFG-C3B0CNP,Cooler Master MPM-85F4-AFG-C3B0CNP,psu-vwy5z0dnj14e,134,plain
+psu,cooler-master-mps-k001-afbp-nbwo-222875,MPS-K001-AFBP-NBWO,Cooler Master MPS-K001-AFBP-NBWO,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-gp-gme1000gm-pg5-ice-white,GP-GME1000GM PG5 ICE,Gigabyte GP-GME1000GM PG5 ICE White,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-gp-gme850gm-pg5-ice-white,GP-GME850GM PG5 ICE,Gigabyte GP-GME850GM PG5 ICE White,psu-vwy5z0dnj14e,124,plain
+psu,cooler-master-mpw-a001-afag-bwo-222871,MPW-A001-AFAG-BWO,Cooler Master MPW-A001-AFAG-BWO,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-gp-gme750gm-pg5-ice-white,GP-GME750GM PG5 ICE,Gigabyte GP-GME750GM PG5 ICE White,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-gp-gme750gm-pg5-222868,GP-GME750GM PG5,Gigabyte GP-GME750GM PG5,psu-vwy5z0dnj14e,124,plain
+psu,cooler-master-mpm-85f4-afg-c3b0cnp-222867,MPM-85F4-AFG-C3B0CNP,Cooler Master MPM-85F4-AFG-C3B0CNP,psu-vwy5z0dnj14e,124,plain
 psu,gigabyte-gp-p750bs-222865,GP-P750BS,Gigabyte GP-P750BS,psu-0xtgx0rrfuz9,33,approximate
-psu,corsair-hx1500i-ultra-low-noise-platinum-atx-3-1-1500w-222424,,Corsair HX1500i Ultra-Low Noise Platinum ATX 3.1 1500W,psu-vwy5z0dnj14e,134,plain
-psu,corsair-hx1200i-1200w-platinum-fully-modular-222423,,Corsair HX1200i 1200W Platinum Fully Modular,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rme-series-rm650e-650w-222416,,Corsair RMe Series RM650e 650W,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rm1200e-rme-series-1200w-fully-modular-222402,,Corsair RM1200e RMe Series 1200W Fully Modular,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rm1000e-rme-series-1000w-fully-modular-black,,Corsair RM1000e RMe Series 1000W Fully Modular Black,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rm850e-rme-series-850w-fully-modular-222399,,Corsair RM850e RMe Series 850W Fully Modular,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rm850e-rme-series-850w-fully-modular-white,,Corsair RM850e RMe Series 850W Fully Modular White,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rm750e-rme-series-750w-fully-modular-222398,,Corsair RM750e RMe Series 750W Fully Modular,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rm750e-rme-series-750w-fully-modular-white,,Corsair RM750e RMe Series 750W Fully Modular White,psu-vwy5z0dnj14e,134,plain
+psu,corsair-hx1500i-ultra-low-noise-platinum-atx-3-1-1500w-222424,,Corsair HX1500i Ultra-Low Noise Platinum ATX 3.1 1500W,psu-vwy5z0dnj14e,124,plain
+psu,corsair-hx1200i-1200w-platinum-fully-modular-222423,,Corsair HX1200i 1200W Platinum Fully Modular,psu-vwy5z0dnj14e,124,plain
+psu,corsair-rme-series-rm650e-650w-222416,,Corsair RMe Series RM650e 650W,psu-vwy5z0dnj14e,124,plain
+psu,corsair-rm1200e-rme-series-1200w-fully-modular-222402,,Corsair RM1200e RMe Series 1200W Fully Modular,psu-vwy5z0dnj14e,124,plain
+psu,corsair-rm1000e-rme-series-1000w-fully-modular-black,,Corsair RM1000e RMe Series 1000W Fully Modular Black,psu-vwy5z0dnj14e,124,plain
+psu,corsair-rm850e-rme-series-850w-fully-modular-222399,,Corsair RM850e RMe Series 850W Fully Modular,psu-vwy5z0dnj14e,124,plain
+psu,corsair-rm850e-rme-series-850w-fully-modular-white,,Corsair RM850e RMe Series 850W Fully Modular White,psu-vwy5z0dnj14e,124,plain
+psu,corsair-rm750e-rme-series-750w-fully-modular-222398,,Corsair RM750e RMe Series 750W Fully Modular,psu-vwy5z0dnj14e,124,plain
+psu,corsair-rm750e-rme-series-750w-fully-modular-white,,Corsair RM750e RMe Series 750W Fully Modular White,psu-vwy5z0dnj14e,124,plain
 psu,corsair-cx650-80-plus-bronze-650w-222372,,Corsair CX650 80 PLUS Bronze 650W,psu-0xtgx0rrfuz9,33,approximate
 psu,corsair-cx650-80-plus-bronze-650w-cp-9020278-eu,CP-9020278-EU,Corsair CX650 80 PLUS Bronze 650W CP-9020278-EU,psu-0xtgx0rrfuz9,33,line
 psu,corsair-cx550-80-plus-bronze-550w-222371,,Corsair CX550 80 PLUS Bronze 550W,psu-0xtgx0rrfuz9,33,approximate
-psu,corsair-rm1000e-1000w-atx-3-1-cybenetics-platinum-cp-9020337-eu,CP-9020337-EU,Corsair RM1000e 1000W ATX 3.1 Cybenetics Platinum CP-9020337-EU,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rm850e-850w-atx-3-1-cybenetics-platinum-cp-9020336-eu,CP-9020336-EU,Corsair RM850e 850W ATX 3.1 Cybenetics Platinum CP-9020336-EU,psu-vwy5z0dnj14e,134,plain
-psu,antec-psu-gsk-750w-v2-atx3-1-80-plus-gold-full-modular-gsk750v2,GSK750V2,Antec PSU GSK 750W V2 ATX3.1 80+ Gold Full Modular GSK750V2,psu-vwy5z0dnj14e,134,plain
-psu,antec-ne1200-neoeco-psu-1200w-atx3-1-platinum-full-modular-ne1200p-221403,NE1200P,Antec NE1200 NeoECO PSU 1200W ATX3.1 Platinum Full Modular NE1200P,psu-vwy5z0dnj14e,134,plain
-psu,antec-psu-1000w-ne1000-neoeco-atx3-1-platinum-full-modular-ne1000p-221402,NE1000P,Antec PSU 1000W NE1000 NeoECO ATX3.1 Platinum Full Modular NE1000P,psu-vwy5z0dnj14e,134,plain
-psu,ippon-1200w-80-plus-platinum-ipp-1200pm,IPP-1200PM,Ippon 1200W 80+ Platinum IPP-1200PM,psu-vwy5z0dnj14e,134,plain
-psu,antec-gsk750-atx-3-1-750w-80-plus-gold-full-modular-0-761345-20056-1,0-761345-20056-1,Antec GSK750 ATX 3.1 750W 80 PLUS Gold Full Modular 0-761345-20056-1,psu-vwy5z0dnj14e,134,plain
-psu,antec-mega-850w-atx3-1-80-plus-gold-fully-modular-mega850,MEGA850,Antec MEGA 850W ATX3.1 80+ Gold Fully Modular MEGA850,psu-vwy5z0dnj14e,134,plain
-psu,super-flower-leadex-viii-pro-1200w-atx3-1-platinum-sf-1200f14sp-wh,SF-1200F14SP-WH,Super Flower Leadex VIII PRO 1200W ATX3.1 Platinum SF-1200F14SP-WH,psu-vwy5z0dnj14e,134,plain
-psu,super-flower-leadex-viii-pro-1200w-atx3-1-platinum-sf-1200f14sp,SF-1200F14SP,Super Flower Leadex VIII PRO 1200W ATX3.1 Platinum SF-1200F14SP,psu-vwy5z0dnj14e,134,plain
-psu,super-flower-leadex-viii-pro-1000w-atx3-1-platinum-sf-1000f14sp,SF-1000F14SP,Super Flower Leadex VIII PRO 1000W ATX3.1 Platinum SF-1000F14SP,psu-vwy5z0dnj14e,134,plain
-psu,super-flower-leadex-viii-pro-1000w-atx3-1-platinum-sf-1000f14sp-wh,SF-1000F14SP-WH,Super Flower Leadex VIII PRO 1000W ATX3.1 Platinum SF-1000F14SP-WH,psu-vwy5z0dnj14e,134,plain
+psu,corsair-rm1000e-1000w-atx-3-1-cybenetics-platinum-cp-9020337-eu,CP-9020337-EU,Corsair RM1000e 1000W ATX 3.1 Cybenetics Platinum CP-9020337-EU,psu-vwy5z0dnj14e,124,plain
+psu,corsair-rm850e-850w-atx-3-1-cybenetics-platinum-cp-9020336-eu,CP-9020336-EU,Corsair RM850e 850W ATX 3.1 Cybenetics Platinum CP-9020336-EU,psu-vwy5z0dnj14e,124,plain
+psu,antec-psu-gsk-750w-v2-atx3-1-80-plus-gold-full-modular-gsk750v2,GSK750V2,Antec PSU GSK 750W V2 ATX3.1 80+ Gold Full Modular GSK750V2,psu-vwy5z0dnj14e,124,plain
+psu,antec-ne1200-neoeco-psu-1200w-atx3-1-platinum-full-modular-ne1200p-221403,NE1200P,Antec NE1200 NeoECO PSU 1200W ATX3.1 Platinum Full Modular NE1200P,psu-vwy5z0dnj14e,124,plain
+psu,antec-psu-1000w-ne1000-neoeco-atx3-1-platinum-full-modular-ne1000p-221402,NE1000P,Antec PSU 1000W NE1000 NeoECO ATX3.1 Platinum Full Modular NE1000P,psu-vwy5z0dnj14e,124,plain
+psu,ippon-1200w-80-plus-platinum-ipp-1200pm,IPP-1200PM,Ippon 1200W 80+ Platinum IPP-1200PM,psu-vwy5z0dnj14e,124,plain
+psu,antec-gsk750-atx-3-1-750w-80-plus-gold-full-modular-0-761345-20056-1,0-761345-20056-1,Antec GSK750 ATX 3.1 750W 80 PLUS Gold Full Modular 0-761345-20056-1,psu-vwy5z0dnj14e,124,plain
+psu,antec-mega-850w-atx3-1-80-plus-gold-fully-modular-mega850,MEGA850,Antec MEGA 850W ATX3.1 80+ Gold Fully Modular MEGA850,psu-vwy5z0dnj14e,124,plain
+psu,super-flower-leadex-viii-pro-1200w-atx3-1-platinum-sf-1200f14sp-wh,SF-1200F14SP-WH,Super Flower Leadex VIII PRO 1200W ATX3.1 Platinum SF-1200F14SP-WH,psu-euy6n02at59k,4,checked
+psu,super-flower-leadex-viii-pro-1200w-atx3-1-platinum-sf-1200f14sp,SF-1200F14SP,Super Flower Leadex VIII PRO 1200W ATX3.1 Platinum SF-1200F14SP,psu-euy6n02at59k,4,checked
+psu,super-flower-leadex-viii-pro-1000w-atx3-1-platinum-sf-1000f14sp,SF-1000F14SP,Super Flower Leadex VIII PRO 1000W ATX3.1 Platinum SF-1000F14SP,psu-euy6n02at59k,4,checked
+psu,super-flower-leadex-viii-pro-1000w-atx3-1-platinum-sf-1000f14sp-wh,SF-1000F14SP-WH,Super Flower Leadex VIII PRO 1000W ATX3.1 Platinum SF-1000F14SP-WH,psu-euy6n02at59k,4,checked
 psu,seasonic-core-bc-750-750w-atx-3-1-80-plus-bronze-srp-cbc751-a5a51jf,SRP-CBC751-A5A51JF,Seasonic CORE BC-750 750W ATX 3.1 80+ Bronze SRP-CBC751-A5A51JF,psu-0xtgx0rrfuz9,33,line
-psu,seasonic-focus-spx-750-v2-750w-80-plus-platinum-y7751pxsfs,Y7751PXSFS,Seasonic Focus SPX-750 (V2) 750W 80+ Platinum Y7751PXSFS,psu-vwy5z0dnj14e,134,plain
-psu,seasonic-focus-gx-1000-1000w-atx-3-1-80-plus-gold-white,SRP-FGX102-A5A32SFW,Seasonic Focus GX-1000 1000W ATX 3.1 80+ Gold White,psu-vwy5z0dnj14e,134,plain
-psu,seasonic-focus-sgx-650-v2-650w-80-plus-gold-y7651gxsfs,Y7651GXSFS,Seasonic Focus SGX-650 (V2) 650W 80+ Gold Y7651GXSFS,psu-vwy5z0dnj14e,134,plain
-psu,seasonic-prime-tx-700-700w-ssr-700tl,SSR-700TL,Seasonic Prime TX-700 700W SSR-700TL,psu-vwy5z0dnj14e,134,plain
-psu,silverstone-triton-1000rz-1000w-atx-3-1-white,SST-TR1000R-GM-WWW,SilverStone Triton 1000Rz 1000W ATX 3.1 White,psu-vwy5z0dnj14e,134,plain
-psu,silverstone-triton-1000rz-atx-3-1-1000w-gold,SST-TR1000R-GM,SilverStone Triton 1000Rz 1000W ATX 3.1 Gold,psu-vwy5z0dnj14e,134,plain
-psu,super-flower-zillion-db-650w-atx3-1-sf-650z12db-d,SF-650Z12DB-D,Super Flower Zillion DB 650W ATX3.1 SF-650Z12DB-D,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-850w-gaming-850gm-pg5-atx3-1-80-plus-gold-gp-gme850gmpg5,GP-GME850GMPG5,Gigabyte 850W GAMING 850GM PG5 ATX3.1 80 PLUS Gold GP-GME850GMPG5,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-1000w-gaming-1000gm-pg5-atx3-1-80-plus-gold-gp-gme1000gmpg5,GP-GME1000GMPG5,Gigabyte 1000W GAMING 1000GM PG5 ATX3.1 80+ Gold GP-GME1000GMPG5,psu-vwy5z0dnj14e,134,plain
-psu,antec-gsk-850-v2-850w-white,GSK850V2-W,Antec GSK 850 V2 850W White,psu-vwy5z0dnj14e,134,plain
+psu,seasonic-focus-spx-750-v2-750w-80-plus-platinum-y7751pxsfs,Y7751PXSFS,Seasonic Focus SPX-750 (V2) 750W 80+ Platinum Y7751PXSFS,psu-vwy5z0dnj14e,124,plain
+psu,seasonic-focus-gx-1000-1000w-atx-3-1-80-plus-gold-white,SRP-FGX102-A5A32SFW,Seasonic Focus GX-1000 1000W ATX 3.1 80+ Gold White,psu-vwy5z0dnj14e,124,plain
+psu,seasonic-focus-sgx-650-v2-650w-80-plus-gold-y7651gxsfs,Y7651GXSFS,Seasonic Focus SGX-650 (V2) 650W 80+ Gold Y7651GXSFS,psu-vwy5z0dnj14e,124,plain
+psu,seasonic-prime-tx-700-700w-ssr-700tl,SSR-700TL,Seasonic Prime TX-700 700W SSR-700TL,psu-vwy5z0dnj14e,124,plain
+psu,silverstone-triton-1000rz-1000w-atx-3-1-white,SST-TR1000R-GM-WWW,SilverStone Triton 1000Rz 1000W ATX 3.1 White,psu-vwy5z0dnj14e,124,plain
+psu,silverstone-triton-1000rz-atx-3-1-1000w-gold,SST-TR1000R-GM,SilverStone Triton 1000Rz 1000W ATX 3.1 Gold,psu-vwy5z0dnj14e,124,plain
+psu,super-flower-zillion-db-650w-atx3-1-sf-650z12db-d,SF-650Z12DB-D,Super Flower Zillion DB 650W ATX3.1 SF-650Z12DB-D,psu-cpmx10s75jg6,1,line
+psu,gigabyte-850w-gaming-850gm-pg5-atx3-1-80-plus-gold-gp-gme850gmpg5,GP-GME850GMPG5,Gigabyte 850W GAMING 850GM PG5 ATX3.1 80 PLUS Gold GP-GME850GMPG5,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-1000w-gaming-1000gm-pg5-atx3-1-80-plus-gold-gp-gme1000gmpg5,GP-GME1000GMPG5,Gigabyte 1000W GAMING 1000GM PG5 ATX3.1 80+ Gold GP-GME1000GMPG5,psu-vwy5z0dnj14e,124,plain
+psu,antec-gsk-850-v2-850w-white,GSK850V2-W,Antec GSK 850 V2 850W White,psu-vwy5z0dnj14e,124,plain
 psu,antec-csk-650-dc-650w-80-plus-bronze-csk650dc,CSK650DC,Antec CSK 650 DC 650W 80+ Bronze CSK650DC,psu-0xtgx0rrfuz9,33,line
 psu,corsair-rm850x-shift-80-plus-gold-fully-modular-atx-black,,Corsair RM850x Shift 80 PLUS Gold Fully Modular ATX Black,psu-ty5tz0ztu7eg,12,approximate
-psu,corsair-rm1000e-white,,Corsair RM1000e White,psu-vwy5z0dnj14e,134,plain
+psu,corsair-rm1000e-white,,Corsair RM1000e White,psu-vwy5z0dnj14e,124,plain
 psu,gigabyte-p650ss-ice-650w-80-plus-white-white,GP-P650SS-ICE,Gigabyte P650SS ICE 650W 80+ White White,psu-0xtgx0rrfuz9,33,line
 psu,lian-li-sx1200p-1200w-platinum-white,SX1200P-W,Lian Li SX1200P 1200W Platinum White,psu-l5d7t06sg4yr,6,checked
 psu,lian-li-sx1200p-1200w-platinum-black,SX1200P-B,Lian Li SX1200P 1200W Platinum Black,psu-l5d7t06sg4yr,6,checked
@@ -1166,75 +1166,75 @@ psu,lian-li-sp750-v2-750w-80-plus-gold-sfx-sp0750g,SP0750G,Lian Li SP750 V2 750W
 psu,lian-li-sp1000p-1000w-platinum-sfx-white,SP1000P-W,Lian Li SP1000P 1000W Platinum SFX White,psu-do73s0e70iji,4,checked
 psu,lian-li-sp850p-850w-platinum-sfx-white,SP0850P-W,Lian Li SP850P 850W Platinum SFX White,psu-do73s0e70iji,4,checked
 psu,lian-li-sp850p-850w-platinum-sfx-sp0850p-b,SP0850P-B,Lian Li SP850P 850W Platinum SFX SP0850P-B,psu-do73s0e70iji,4,checked
-psu,msi-mag-a750bn-pcie5-iii-black,,MSI MAG A750BN PCIE5 III Black,psu-vwy5z0dnj14e,134,plain
-psu,seasonic-focus-v4-gx-1000-1000w-atx-3-1-80-plus-gold-srp-fgx102-a5a32sf,SRP-FGX102-A5A32SF,Seasonic Focus (V4) GX-1000 1000W ATX 3.1 80+ Gold SRP-FGX102-A5A32SF,psu-vwy5z0dnj14e,134,plain
-psu,seasonic-focus-v4-gx-850-850w-atx-3-1-80-plus-gold-srp-fgx851-a5a32sf,SRP-FGX851-A5A32SF,Seasonic Focus (V4) GX-850 850W ATX 3.1 80+ Gold SRP-FGX851-A5A32SF,psu-vwy5z0dnj14e,134,plain
-psu,seasonic-focus-v4-gx-750-750w-80-plus-gold-srp-fgx751-a5a32sf,SRP-FGX751-A5A32SF,Seasonic Focus (V4) GX-750 750W 80+ Gold SRP-FGX751-A5A32SF,psu-vwy5z0dnj14e,134,plain
-psu,seasonic-gx-850-core-v2-850w-white,SRP-CGX851-A5A32SF-W,Seasonic GX-850 CORE (V2) 850W White,psu-vwy5z0dnj14e,134,plain
-psu,seasonic-core-gx-850-850w-srp-cgx851-a5a32sf,SRP-CGX851-A5A32SF,Seasonic CORE GX-850 850W SRP-CGX851-A5A32SF,psu-vwy5z0dnj14e,134,plain
+psu,msi-mag-a750bn-pcie5-iii-black,,MSI MAG A750BN PCIE5 III Black,psu-vwy5z0dnj14e,124,plain
+psu,seasonic-focus-v4-gx-1000-1000w-atx-3-1-80-plus-gold-srp-fgx102-a5a32sf,SRP-FGX102-A5A32SF,Seasonic Focus (V4) GX-1000 1000W ATX 3.1 80+ Gold SRP-FGX102-A5A32SF,psu-vwy5z0dnj14e,124,plain
+psu,seasonic-focus-v4-gx-850-850w-atx-3-1-80-plus-gold-srp-fgx851-a5a32sf,SRP-FGX851-A5A32SF,Seasonic Focus (V4) GX-850 850W ATX 3.1 80+ Gold SRP-FGX851-A5A32SF,psu-vwy5z0dnj14e,124,plain
+psu,seasonic-focus-v4-gx-750-750w-80-plus-gold-srp-fgx751-a5a32sf,SRP-FGX751-A5A32SF,Seasonic Focus (V4) GX-750 750W 80+ Gold SRP-FGX751-A5A32SF,psu-vwy5z0dnj14e,124,plain
+psu,seasonic-gx-850-core-v2-850w-white,SRP-CGX851-A5A32SF-W,Seasonic GX-850 CORE (V2) 850W White,psu-vwy5z0dnj14e,124,plain
+psu,seasonic-core-gx-850-850w-srp-cgx851-a5a32sf,SRP-CGX851-A5A32SF,Seasonic CORE GX-850 850W SRP-CGX851-A5A32SF,psu-vwy5z0dnj14e,124,plain
 psu,corsair-rm750x-shift-750w-80-plus-gold-cp-9020298-eu,CP-9020298-EU,Corsair RM750x SHIFT 750W 80+ Gold CP-9020298-EU,psu-ty5tz0ztu7eg,12,line
 psu,corsair-rm1000x-shift-1000w-80-plus-gold-cp-9020300-eu,CP-9020300-EU,Corsair RM1000x SHIFT 1000W 80+ Gold CP-9020300-EU,psu-ty5tz0ztu7eg,12,line
 psu,corsair-rm850x-shift-850w-80-plus-gold-cp-9020299-eu,CP-9020299-EU,Corsair RM850x SHIFT 850W 80+ Gold CP-9020299-EU,psu-ty5tz0ztu7eg,12,line
-psu,silverstone-fx600z-600w-platinum-sst-fx600-pm,SST-FX600-PM,SilverStone FX600z 600W Platinum SST-FX600-PM,psu-vwy5z0dnj14e,134,plain
-psu,silverstone-triton-750rx-750w-sst-tr750r-gf,SST-TR750R-GF,SilverStone Triton 750Rx 750W SST-TR750R-GF,psu-vwy5z0dnj14e,134,plain
-psu,silverstone-triton-650rx-650w-sst-tr650r-gf,SST-TR650R-GF,SilverStone Triton 650Rx 650W SST-TR650R-GF,psu-vwy5z0dnj14e,134,plain
-psu,silverstone-extreme-650rz-650w-sfx-gold,SST-EX650R-GM,SilverStone Extreme 650Rz 650W SFX Gold,psu-jzw9606t1shy,9,plain
+psu,silverstone-fx600z-600w-platinum-sst-fx600-pm,SST-FX600-PM,SilverStone FX600z 600W Platinum SST-FX600-PM,psu-vwy5z0dnj14e,124,plain
+psu,silverstone-triton-750rx-750w-sst-tr750r-gf,SST-TR750R-GF,SilverStone Triton 750Rx 750W SST-TR750R-GF,psu-vwy5z0dnj14e,124,plain
+psu,silverstone-triton-650rx-650w-sst-tr650r-gf,SST-TR650R-GF,SilverStone Triton 650Rx 650W SST-TR650R-GF,psu-vwy5z0dnj14e,124,plain
+psu,silverstone-extreme-650rz-650w-sfx-gold,SST-EX650R-GM,SilverStone Extreme 650Rz 650W SFX Gold,psu-jzw9606t1shy,8,plain
 psu,silverstone-extreme-1200r-1200w-platinum-sfx-l-sst-ex1200r-pl,SST-EX1200R-PL,SilverStone Extreme 1200R 1200W Platinum SFX-L SST-EX1200R-PL,psu-th91i0u0g5jz,1,plain
-psu,silverstone-triton-850rz-850w-atx3-1-gold,SST-TR850R-GM,SilverStone Triton 850Rz 850W ATX3.1 Gold,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-ud850gm-pg5-ice-v2-850w-atx3-1-80-plus-white,GP-UD850GM-PG5-ICE,Gigabyte UD850GM PG5 ICE V2 850W ATX3.1 80+ White,psu-vwy5z0dnj14e,134,plain
+psu,silverstone-triton-850rz-850w-atx3-1-gold,SST-TR850R-GM,SilverStone Triton 850Rz 850W ATX3.1 Gold,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-ud850gm-pg5-ice-v2-850w-atx3-1-80-plus-white,GP-UD850GM-PG5-ICE,Gigabyte UD850GM PG5 ICE V2 850W ATX3.1 80+ White,psu-vwy5z0dnj14e,124,plain
 psu,lian-li-sp850-v2-850w-80-plus-gold-sfx-black,SP0850G,Lian Li SP850 V2 850W 80+ Gold SFX Black,psu-odfrg0qivcq6,3,checked
 psu,lian-li-sp1000-1000w-platinum-sp1000p,SP1000P,Lian Li SP1000 1000W Platinum SP1000P,psu-do73s0e70iji,4,checked
 psu,lian-li-rb-750w-80-plus-bronze-rb0750b,RB0750B,Lian Li RB 750W 80+ Bronze RB0750B,psu-usjf40f7anq9,3,checked
 psu,lian-li-rb-650w-80-plus-bronze-rb0650b,RB0650B,Lian Li RB 650W 80+ Bronze RB0650B,psu-usjf40f7anq9,3,checked
 psu,lian-li-rb-550w-80-plus-bronze-rb0550b,RB0550B,Lian Li RB 550W 80+ Bronze RB0550B,psu-usjf40f7anq9,3,checked
-psu,1stplayer-sfx-750w-80-plus-platinum-white,PS-750SFX-W,1stPlayer SFX 750W 80+ Platinum White,psu-jzw9606t1shy,9,plain
+psu,1stplayer-sfx-750w-80-plus-platinum-white,PS-750SFX-W,1stPlayer SFX 750W 80+ Platinum White,psu-jzw9606t1shy,8,plain
 psu,corsair-hx1500i-shift-1500w-fully-modular-80-plus-platinum-cp-9020269-eu,CP-9020269-EU,Corsair HX1500i SHIFT 1500W Fully Modular 80+ Platinum CP-9020269-EU,psu-ty5tz0ztu7eg,12,approximate
 psu,corsair-hx1000i-shift-1000w-fully-modular-80-plus-platinum-cp-9020265-eu,CP-9020265-EU,Corsair HX1000i SHIFT 1000W Fully Modular 80+ Platinum CP-9020265-EU,psu-ty5tz0ztu7eg,12,line
 psu,corsair-hx1200i-shift-1200w-fully-modular-80-plus-platinum-cp-9020267-eu,CP-9020267-EU,Corsair HX1200i SHIFT 1200W Fully Modular 80+ Platinum CP-9020267-EU,psu-ty5tz0ztu7eg,12,approximate
-psu,silverstone-extreme-1000rz-1000w-platinum-sst-ex1000r-pm,SST-EX1000R-PM,SilverStone Extreme 1000Rz 1000W Platinum SST-EX1000R-PM,psu-jzw9606t1shy,9,plain
-psu,gigabyte-p650g-pg5-650w-80-plus-gold-atx-3-1-pcie-5-1-gp-p650g-pg5,GP-P650G-PG5,"Gigabyte P650G PG5 650W 80 PLUS Gold, ATX 3.1 PCIe 5.1 GP-P650G-PG5",psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-pg5-v2-850w-atx3-1-80-plus-gp-ud850gm-pg5v2,GP-UD850GM-PG5V2,Gigabyte PG5 V2 850W ATX3.1 80+ GP-UD850GM-PG5V2,psu-vwy5z0dnj14e,134,plain
-psu,super-flower-leadex-vii-pro-850w-atx3-1-platinum-sf-850f14xp,SF-850F14XP,Super Flower Leadex VII PRO 850W ATX3.1 Platinum SF-850F14XP,psu-vwy5z0dnj14e,134,plain
-psu,super-flower-zillion-sfx-850w-atx3-1-sf-850z92sfg,SF-850Z92SFG,Super Flower Zillion SFX 850W ATX3.1 SF-850Z92SFG,psu-jzw9606t1shy,9,plain
-psu,gigabyte-aorus-elite-p850w-ice-850w-white,GP-AE850PM-PG5-ICE,Gigabyte AORUS ELITE P850W ICE 850W White,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-ud1000gm-pg5-v2-ice-1000w-80-plus-white,GP-UD1000GM-PG5-V2-ICE,Gigabyte UD1000GM PG5 V2 ICE 1000W 80+ White,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-aorus-elite-p850w-850w-80-plus-platinum-gp-ae850pm-pg5,GP-AE850PM-PG5,Gigabyte AORUS ELITE P850W 850W 80+ Platinum GP-AE850PM-PG5,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-ud1000gm-pg5-v2-1000w-80-plus-gp-ud1000gm-pg5-v2,GP-UD1000GM-PG5-V2,Gigabyte UD1000GM PG5 V2 1000W 80+ GP-UD1000GM-PG5-V2,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-ud750gm-pg5-v2-ice-750w-80-plus-pcie-5-1-white,GP-UD750GM-PG5-V2-ICE,Gigabyte UD750GM PG5 V2 ICE 750W 80+ PCIe 5.1 White,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-ud750gm-pg5-v2-750w-80-plus-gp-ud750gm-pg5-v2,GP-UD750GM-PG5-V2,Gigabyte UD750GM PG5 V2 750W 80+ GP-UD750GM-PG5-V2,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rm1000e-1000w-atx-3-1-fully-modular-gold,CP-9020294-EU,Corsair RM1000e 1000W ATX 3.1 Fully Modular Gold,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rm850e-850w-atx-3-1-fully-modular-gold,CP-9020293-EU,Corsair RM850e 850W ATX 3.1 Fully Modular Gold,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rm850e-850w-atx-3-1-gold-cp-9020296-eu,CP-9020296-EU,Corsair RM850e 850W ATX 3.1 Fully Modular Gold CP-9020296-EU,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-ud1600pm-pg5-ai-top-1600w-pcie-5-0-80-plus-platinum-gp-ud1600pm-pg5,GP-UD1600PM-PG5,Gigabyte UD1600PM PG5 AI TOP 1600W PCIe 5.0 80+ Platinum GP-UD1600PM-PG5,psu-vwy5z0dnj14e,134,plain
-psu,lenovo-thinksystem-800w-230v-115v-titanium-hot-swap-4p57a87056-gray,4P57A87056,Lenovo ThinkSystem 800W 230V/115V Titanium Hot-Swap 4P57A87056 Gray,psu-vwy5z0dnj14e,134,plain
+psu,silverstone-extreme-1000rz-1000w-platinum-sst-ex1000r-pm,SST-EX1000R-PM,SilverStone Extreme 1000Rz 1000W Platinum SST-EX1000R-PM,psu-jzw9606t1shy,8,plain
+psu,gigabyte-p650g-pg5-650w-80-plus-gold-atx-3-1-pcie-5-1-gp-p650g-pg5,GP-P650G-PG5,"Gigabyte P650G PG5 650W 80 PLUS Gold, ATX 3.1 PCIe 5.1 GP-P650G-PG5",psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-pg5-v2-850w-atx3-1-80-plus-gp-ud850gm-pg5v2,GP-UD850GM-PG5V2,Gigabyte PG5 V2 850W ATX3.1 80+ GP-UD850GM-PG5V2,psu-vwy5z0dnj14e,124,plain
+psu,super-flower-leadex-vii-pro-850w-atx3-1-platinum-sf-850f14xp,SF-850F14XP,Super Flower Leadex VII PRO 850W ATX3.1 Platinum SF-850F14XP,psu-x564500pj6wk,2,checked
+psu,super-flower-zillion-sfx-850w-atx3-1-sf-850z92sfg,SF-850Z92SFG,Super Flower Zillion SFX 850W ATX3.1 SF-850Z92SFG,psu-dn37r1f9szou,1,line
+psu,gigabyte-aorus-elite-p850w-ice-850w-white,GP-AE850PM-PG5-ICE,Gigabyte AORUS ELITE P850W ICE 850W White,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-ud1000gm-pg5-v2-ice-1000w-80-plus-white,GP-UD1000GM-PG5-V2-ICE,Gigabyte UD1000GM PG5 V2 ICE 1000W 80+ White,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-aorus-elite-p850w-850w-80-plus-platinum-gp-ae850pm-pg5,GP-AE850PM-PG5,Gigabyte AORUS ELITE P850W 850W 80+ Platinum GP-AE850PM-PG5,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-ud1000gm-pg5-v2-1000w-80-plus-gp-ud1000gm-pg5-v2,GP-UD1000GM-PG5-V2,Gigabyte UD1000GM PG5 V2 1000W 80+ GP-UD1000GM-PG5-V2,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-ud750gm-pg5-v2-ice-750w-80-plus-pcie-5-1-white,GP-UD750GM-PG5-V2-ICE,Gigabyte UD750GM PG5 V2 ICE 750W 80+ PCIe 5.1 White,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-ud750gm-pg5-v2-750w-80-plus-gp-ud750gm-pg5-v2,GP-UD750GM-PG5-V2,Gigabyte UD750GM PG5 V2 750W 80+ GP-UD750GM-PG5-V2,psu-vwy5z0dnj14e,124,plain
+psu,corsair-rm1000e-1000w-atx-3-1-fully-modular-gold,CP-9020294-EU,Corsair RM1000e 1000W ATX 3.1 Fully Modular Gold,psu-vwy5z0dnj14e,124,plain
+psu,corsair-rm850e-850w-atx-3-1-fully-modular-gold,CP-9020293-EU,Corsair RM850e 850W ATX 3.1 Fully Modular Gold,psu-vwy5z0dnj14e,124,plain
+psu,corsair-rm850e-850w-atx-3-1-gold-cp-9020296-eu,CP-9020296-EU,Corsair RM850e 850W ATX 3.1 Fully Modular Gold CP-9020296-EU,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-ud1600pm-pg5-ai-top-1600w-pcie-5-0-80-plus-platinum-gp-ud1600pm-pg5,GP-UD1600PM-PG5,Gigabyte UD1600PM PG5 AI TOP 1600W PCIe 5.0 80+ Platinum GP-UD1600PM-PG5,psu-vwy5z0dnj14e,124,plain
+psu,lenovo-thinksystem-800w-230v-115v-titanium-hot-swap-4p57a87056-gray,4P57A87056,Lenovo ThinkSystem 800W 230V/115V Titanium Hot-Swap 4P57A87056 Gray,psu-vwy5z0dnj14e,124,plain
 psu,1stplayer-ack-750w-80-plus-bronze-ha-750aa2-205920,HA-750AA2,1stPlayer ACK 750W 80+ Bronze HA-750AA2,psu-0xtgx0rrfuz9,33,line
-psu,1stplayer-sfx-850w-80-plus-gold-black,PS-850SFX,1stPlayer SFX 850W 80+ Gold Black,psu-jzw9606t1shy,9,plain
+psu,1stplayer-sfx-850w-80-plus-gold-black,PS-850SFX,1stPlayer SFX 850W 80+ Gold Black,psu-jzw9606t1shy,8,plain
 psu,antec-csk750dc-750w-80-plus-bronze-black,CSK750DC,Antec CSK750DC 750W 80+ Bronze Black,psu-0xtgx0rrfuz9,33,line
 psu,antec-csk750dc-750w-80-plus-bronze-white,CSK750DC-W,Antec CSK750DC 750W 80+ Bronze White,psu-0xtgx0rrfuz9,33,line
-psu,silverstone-triton-850rx-atx-3-1-850w-gold,SST-TR850R-GF,SilverStone Triton 850Rx ATX 3.1 850W Gold,psu-vwy5z0dnj14e,134,plain
-psu,super-flower-leadex-iii-1300w-atx3-1-80-plus-gold-sf-1300f14ge,SF-1300F14GE,Super Flower Leadex III 1300W ATX3.1 80+ Gold SF-1300F14GE,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rm1000x-1000w-atx-3-1-gold,CP-9020271-EU,Corsair RM1000x 1000W ATX 3.1 Gold,psu-vwy5z0dnj14e,134,plain
+psu,silverstone-triton-850rx-atx-3-1-850w-gold,SST-TR850R-GF,SilverStone Triton 850Rx ATX 3.1 850W Gold,psu-vwy5z0dnj14e,124,plain
+psu,super-flower-leadex-iii-1300w-atx3-1-80-plus-gold-sf-1300f14ge,SF-1300F14GE,Super Flower Leadex III 1300W ATX3.1 80+ Gold SF-1300F14GE,psu-7tu9211ulgof,3,line
+psu,corsair-rm1000x-1000w-atx-3-1-gold,CP-9020271-EU,Corsair RM1000x 1000W ATX 3.1 Gold,psu-vwy5z0dnj14e,124,plain
 psu,antec-atom-g650-650w-80-plus-gold-black,0-761345-20032-5,Antec ATOM G650 650W 80 PLUS Gold Black,psu-0xtgx0rrfuz9,33,approximate
-psu,gigabyte-elite-p1000w-1000w-pcie-5-0-80-plus-platinum-gp-ae1000pm-pg5,GP-AE1000PM-PG5,Gigabyte ELITE P1000W 1000W PCIe 5.0 80+ Platinum GP-AE1000PM-PG5,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-elite-p1000w-ice-1000w-pcie-5-0-80-plus-platinum-white,GP-AE1000PM-PG5-ICE,Gigabyte ELITE P1000W ICE 1000W PCIe 5.0 80+ Platinum White,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rm650e-650w-atx-3-1-gold,CP-9020302-EU,Corsair RM650e 650W ATX 3.1 Gold,psu-vwy5z0dnj14e,134,plain
-psu,1stplayer-ack-850w-atx-3-1-80-plus-ha-850ba7-silver,HA-850BA7,1stPlayer ACK 850W ATX 3.1 80+ HA-850BA7 Silver,psu-vwy5z0dnj14e,134,plain
-psu,1stplayer-ha-750ba7-750w-atx-3-1-80-plus-silver,HA-750BA7,1stPlayer HA-750BA7 750W ATX 3.1 80+ Silver,psu-vwy5z0dnj14e,134,plain
+psu,gigabyte-elite-p1000w-1000w-pcie-5-0-80-plus-platinum-gp-ae1000pm-pg5,GP-AE1000PM-PG5,Gigabyte ELITE P1000W 1000W PCIe 5.0 80+ Platinum GP-AE1000PM-PG5,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-elite-p1000w-ice-1000w-pcie-5-0-80-plus-platinum-white,GP-AE1000PM-PG5-ICE,Gigabyte ELITE P1000W ICE 1000W PCIe 5.0 80+ Platinum White,psu-vwy5z0dnj14e,124,plain
+psu,corsair-rm650e-650w-atx-3-1-gold,CP-9020302-EU,Corsair RM650e 650W ATX 3.1 Gold,psu-vwy5z0dnj14e,124,plain
+psu,1stplayer-ack-850w-atx-3-1-80-plus-ha-850ba7-silver,HA-850BA7,1stPlayer ACK 850W ATX 3.1 80+ HA-850BA7 Silver,psu-vwy5z0dnj14e,124,plain
+psu,1stplayer-ha-750ba7-750w-atx-3-1-80-plus-silver,HA-750BA7,1stPlayer HA-750BA7 750W ATX 3.1 80+ Silver,psu-vwy5z0dnj14e,124,plain
 psu,corsair-cx750-750w-80-plus-bronze-atx-12cm-fan-182909,,Corsair CX750 750W 80 PLUS Bronze ATX 12cm Fan,psu-0xtgx0rrfuz9,33,approximate
 psu,lian-li-edge-850w-eg0850g-b-gold,EG0850G-B,Lian Li EDGE 850W EG0850G-B Gold,psu-lj3ux0cduocj,5,line
 psu,lian-li-edge-750w-eg0750g-b-gold,EG0750G-B,Lian Li EDGE 750W EG0750G-B Gold,psu-lj3ux0cduocj,5,line
 psu,lian-li-edge-1200w-eg1200g-b-gold,EG1200G-B,Lian Li EDGE 1200W EG1200G-B Gold,psu-lj3ux0cduocj,5,line
 psu,lian-li-edge-1000w-eg1000g-b-gold,EG1000G-B,Lian Li EDGE 1000W EG1000G-B Gold,psu-lj3ux0cduocj,5,line
-psu,corsair-rm850x-850w-atx-3-1-modular-gold,CP-9020270-EU,Corsair RM850x 850W ATX 3.1 Modular Gold,psu-vwy5z0dnj14e,134,plain
-psu,corsair-rm750x-750w-atx-3-1-modular-gold,CP-9020285-EU,Corsair RM750x 750W ATX 3.1 Modular Gold,psu-vwy5z0dnj14e,134,plain
-psu,super-flower-leadex-iii-850w-atx3-1-sf-850f14ge-gold,SF-850F14GE,Super Flower Leadex III 850W ATX3.1 SF-850F14GE Gold,psu-vwy5z0dnj14e,134,plain
+psu,corsair-rm850x-850w-atx-3-1-modular-gold,CP-9020270-EU,Corsair RM850x 850W ATX 3.1 Modular Gold,psu-vwy5z0dnj14e,124,plain
+psu,corsair-rm750x-750w-atx-3-1-modular-gold,CP-9020285-EU,Corsair RM750x 750W ATX 3.1 Modular Gold,psu-vwy5z0dnj14e,124,plain
+psu,super-flower-leadex-iii-850w-atx3-1-sf-850f14ge-gold,SF-850F14GE,Super Flower Leadex III 850W ATX3.1 SF-850F14GE Gold,psu-7tu9211ulgof,3,line
 psu,antec-atom-g850-850w-atom-g850,ATOM-G850,Antec Atom G850 850W ATOM-G850,psu-0xtgx0rrfuz9,33,line
-psu,antec-gsk850-850w-80-plus-gold-171773,GSK850,"Antec GSK850 850W, 80 PLUS Gold",psu-vwy5z0dnj14e,134,plain
+psu,antec-gsk850-850w-80-plus-gold-171773,GSK850,"Antec GSK850 850W, 80 PLUS Gold",psu-vwy5z0dnj14e,124,plain
 psu,antec-csk-pro-850w-atx3-1-80-plus-bronze-csk850pro,CSK850PRO,Antec CSK Pro 850W ATX3.1 80+ Bronze CSK850PRO,psu-vyfq01iss530,3,checked
 psu,antec-csk-pro-1000w-atx3-1-80-plus-bronze-csk1000pro,CSK1000PRO,Antec CSK Pro 1000W ATX3.1 80+ Bronze CSK1000PRO,psu-vyfq01iss530,3,checked
-psu,1stplayer-ngdp-1300w-atx-3-1-80-plus-platinum-ha-1300ba3,HA-1300BA3,1stPlayer NGDP 1300W ATX 3.1 80+ Platinum HA-1300BA3,psu-vwy5z0dnj14e,134,plain
-psu,1stplayer-ngdp-850w-atx-3-1-80-plus-gold-ha-850ba4,HA-850BA4,1stPlayer NGDP 850W ATX 3.1 80+ Gold HA-850BA4,psu-vwy5z0dnj14e,134,plain
-psu,1stplayer-armour-750w-80-plus-gold-ps-750ar-171704,PS-750AR,1stPlayer ARMOUR 750W 80+ GOLD PS-750AR,psu-vwy5z0dnj14e,134,plain
+psu,1stplayer-ngdp-1300w-atx-3-1-80-plus-platinum-ha-1300ba3,HA-1300BA3,1stPlayer NGDP 1300W ATX 3.1 80+ Platinum HA-1300BA3,psu-vwy5z0dnj14e,124,plain
+psu,1stplayer-ngdp-850w-atx-3-1-80-plus-gold-ha-850ba4,HA-850BA4,1stPlayer NGDP 850W ATX 3.1 80+ Gold HA-850BA4,psu-vwy5z0dnj14e,124,plain
+psu,1stplayer-armour-750w-80-plus-gold-ps-750ar-171704,PS-750AR,1stPlayer ARMOUR 750W 80+ GOLD PS-750AR,psu-vwy5z0dnj14e,124,plain
 psu,corsair-psu-750w-rm750x-shift-80-plus-gold-fully-modular-white,CP-9020273-EU,Corsair PSU 750W RM750x SHIFT 80+ Gold Fully Modular White,psu-ty5tz0ztu7eg,12,line
 psu,cooler-master-650w-mwe-v3-230v-bronze-mpe-6501-acabw-3b,MPE-6501-ACABW-3B,Cooler Master 650W MWE V3 230V Bronze MPE-6501-ACABW-3B,psu-0xtgx0rrfuz9,33,line
 psu,cooler-master-1250w-gx-iii-atx3-0-80-plus-fully-modular-mpx-c503-afag-167379,MPX-C503-AFAG,Cooler Master 1250W GX III (ATX3.0) 80+ Fully Modular MPX-C503-AFAG,psu-2kph60cq402e,2,checked
@@ -1243,66 +1243,66 @@ psu,cooler-master-750w-mwe-v3-230v-atx-3-1-bronze-mpe-7501-acabw-3b,MPE-7501-ACA
 psu,antec-psu-850w-hcg850-atx3-1-pro-platinum-hcg850prop-165980,HCG850PROP,Antec PSU 850W HCG850 (ATX3.1) PRO Platinum HCG850PROP,psu-sgmpu0c52sgy,3,checked
 psu,antec-psu-1200w-hcg1200-atx3-1-pro-platinum-hcg1200prop-165979,HCG1200PROP,Antec PSU 1200W HCG1200 (ATX3.1) PRO Platinum HCG1200PROP,psu-sgmpu0c52sgy,3,checked
 psu,antec-psu-1000w-hcg1000-atx3-1-pro-platinum-hcg1000prop-165978,HCG1000PROP,Antec PSU 1000W HCG1000 (ATX3.1) PRO Platinum HCG1000PROP,psu-sgmpu0c52sgy,3,checked
-psu,kolink-psu-regulator-1000w-atx-3-0-80-plus-gold-kl-r1000fg-164614,KL-R1000FG,Kolink PSU Regulator 1000W (ATX 3.0) 80 PLUS Gold KL-R1000FG,psu-vwy5z0dnj14e,134,plain
-psu,kolink-psu-regulator-1200w-atx-3-0-80-plus-gold-kl-r1200fg-164608,KL-R1200FG,Kolink PSU Regulator 1200W (ATX 3.0) 80 PLUS Gold KL-R1200FG,psu-vwy5z0dnj14e,134,plain
-psu,super-flower-leadex-vii-pro-1200w-black,SF-1200F14XP,Super Flower Leadex VII PRO 1200W Black,psu-vwy5z0dnj14e,134,plain
+psu,kolink-psu-regulator-1000w-atx-3-0-80-plus-gold-kl-r1000fg-164614,KL-R1000FG,Kolink PSU Regulator 1000W (ATX 3.0) 80 PLUS Gold KL-R1000FG,psu-vwy5z0dnj14e,124,plain
+psu,kolink-psu-regulator-1200w-atx-3-0-80-plus-gold-kl-r1200fg-164608,KL-R1200FG,Kolink PSU Regulator 1200W (ATX 3.0) 80 PLUS Gold KL-R1200FG,psu-vwy5z0dnj14e,124,plain
+psu,super-flower-leadex-vii-pro-1200w-black,SF-1200F14XP,Super Flower Leadex VII PRO 1200W Black,psu-x564500pj6wk,2,checked
 psu,cooler-master-elite-nex-w700-80plus-white,MPW-7001-ACBW-BWO,Cooler Master ELITE NEX W700 80Plus White,psu-0xtgx0rrfuz9,33,line
 psu,antec-psu-atom-v750-750w-atom-v750-162606,ATOM-V750,Antec PSU Atom V750 750W ATOM-V750,psu-0xtgx0rrfuz9,33,line
 psu,corsair-cx750-80-plus-bronze-750w-cp-9020279-eu,CP-9020279-EU,Corsair CX750 80+ Bronze 750W CP-9020279-EU,psu-0xtgx0rrfuz9,33,line
 psu,msi-mag-a750bn-pcie5-750w-80-plus-bronze-161258,,MSI MAG A750BN PCIE5 750W 80+ Bronze,psu-0xtgx0rrfuz9,33,line
-psu,msi-mag-a850gl-pcie5-80-plus-gold-black,,MSI MAG A850GL PCIE5 80+ Gold Black,psu-vwy5z0dnj14e,134,plain
-psu,corsair-psu-1000w-hx1000i-ultra-low-noise-modular-platinum-cp-9020259-eu,CP-9020259-EU,Corsair PSU 1000W HX1000i Ultra Low Noise Modular Platinum CP-9020259-EU,psu-vwy5z0dnj14e,134,plain
+psu,msi-mag-a850gl-pcie5-80-plus-gold-black,,MSI MAG A850GL PCIE5 80+ Gold Black,psu-vwy5z0dnj14e,124,plain
+psu,corsair-psu-1000w-hx1000i-ultra-low-noise-modular-platinum-cp-9020259-eu,CP-9020259-EU,Corsair PSU 1000W HX1000i Ultra Low Noise Modular Platinum CP-9020259-EU,psu-vwy5z0dnj14e,124,plain
 psu,cooler-master-mwe-850w-v2-full-modular-atx3-0-mpe-8501-afaag-3wo,MPE-8501-AFAAG-3WO,Cooler Master MWE 850W V2 Full Modular ATX3.0 MPE-8501-AFAAG-3WO,psu-0xtgx0rrfuz9,33,line
-psu,gigabyte-psu-650w-80-plus-p650g-gp-p650g-157397,GP-P650G,Gigabyte PSU 650W 80+ P650G GP-P650G,psu-vwy5z0dnj14e,134,plain
-psu,oem-sama-atx-500w-500w-120-157266,ATX-500W,OEM SAMA ATX-500W 500W 120,psu-vwy5z0dnj14e,134,plain
+psu,gigabyte-psu-650w-80-plus-p650g-gp-p650g-157397,GP-P650G,Gigabyte PSU 650W 80+ P650G GP-P650G,psu-vwy5z0dnj14e,124,plain
+psu,oem-sama-atx-500w-500w-120-157266,ATX-500W,OEM SAMA ATX-500W 500W 120,psu-vwy5z0dnj14e,124,plain
 psu,antec-psu-1000w-ne1000g-m-atx-3-0-neoeco-gold,NE1000GM-W-ATX3.0,Antec PSU 1000W NE1000G M (ATX 3.0) NeoECO Gold,psu-w0sag0sk4ef8,5,line
 psu,antec-psu-850w-ne850g-m-atx-3-0-neoeco-modular-ne850gm-atx3-0-gold,NE850GM-ATX3.0,Antec PSU 850W NE850G M (ATX 3.0) NeoECO Modular NE850GM-ATX3.0 Gold,psu-w0sag0sk4ef8,5,line
 psu,be-quiet-system-power-10-850w-black,BN330,be quiet! SYSTEM POWER 10 850W Black,psu-0xtgx0rrfuz9,33,line
-psu,gigabyte-1300w-80-plus-gp-ud1300gm-pg5-black,GP-UD1300GM-PG5,Gigabyte 1300W 80+ GP-UD1300GM PG5 Black,psu-vwy5z0dnj14e,134,plain
-psu,silverstone-hela-1300w-platinum-sst-ha1300r-pm-black,SST-HA1300R-PM,SilverStone HELA 1300W Platinum SST-HA1300R-PM Black,psu-vwy5z0dnj14e,134,plain
-psu,msi-mpg-a1000g-black,,MSI MPG A1000G Black,psu-vwy5z0dnj14e,134,plain
+psu,gigabyte-1300w-80-plus-gp-ud1300gm-pg5-black,GP-UD1300GM-PG5,Gigabyte 1300W 80+ GP-UD1300GM PG5 Black,psu-vwy5z0dnj14e,124,plain
+psu,silverstone-hela-1300w-platinum-sst-ha1300r-pm-black,SST-HA1300R-PM,SilverStone HELA 1300W Platinum SST-HA1300R-PM Black,psu-vwy5z0dnj14e,124,plain
+psu,msi-mpg-a1000g-black,,MSI MPG A1000G Black,psu-vwy5z0dnj14e,124,plain
 psu,cooler-master-1250w-mwe-v2-gold,MPE-C501-AFCAG-3WO,Cooler Master 1250W MWE V2 Gold,psu-0xtgx0rrfuz9,33,line
-psu,gigabyte-1000w-80-plus-gp-ud1000gm-pg5-black,GP-UD1000GM-PG5,Gigabyte 1000W 80+ GP-UD1000GM PG5 Black,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-850w-80-plus-gp-ud850gm-pg5-gp-ud850gm-pg5,GP-UD850GM-PG5,Gigabyte 850W 80+ GP-UD850GM PG5 GP-UD850GM-PG5,psu-vwy5z0dnj14e,134,plain
-psu,cooler-master-v850-i-850w-gold,MPZ-8501-AFAG-BWO,Cooler Master V850 I 850W Gold,psu-vwy5z0dnj14e,134,plain
+psu,gigabyte-1000w-80-plus-gp-ud1000gm-pg5-black,GP-UD1000GM-PG5,Gigabyte 1000W 80+ GP-UD1000GM PG5 Black,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-850w-80-plus-gp-ud850gm-pg5-gp-ud850gm-pg5,GP-UD850GM-PG5,Gigabyte 850W 80+ GP-UD850GM PG5 GP-UD850GM-PG5,psu-vwy5z0dnj14e,124,plain
+psu,cooler-master-v850-i-850w-gold,MPZ-8501-AFAG-BWO,Cooler Master V850 I 850W Gold,psu-vwy5z0dnj14e,124,plain
 psu,antec-csk-650w-80-plus-bronze-csk650,CSK650,Antec CSK 650W 80+ Bronze CSK650,psu-k8tzs1ln99cq,1,checked
 psu,antec-atom-v550-12-black,ATOMV550,Antec Atom V550 12 Black,psu-0xtgx0rrfuz9,33,approximate
-psu,super-flower-leadex-se-1200w-platinum-sf-1200f14mp-128090,SF-1200F14MP,Super Flower Leadex SE 1200W Platinum SF-1200F14MP,psu-vwy5z0dnj14e,134,plain
-psu,cooler-master-v850-fully-modular-gold,RS-850-AFBA-G1-WO,Cooler Master V850 Fully Modular Gold,psu-vwy5z0dnj14e,134,plain
-psu,cooler-master-2000w-m2000-platinum-black,MPZ-K001-AFFBP-WO,Cooler Master 2000W M2000 Platinum Black,psu-vwy5z0dnj14e,134,plain
-psu,antec-psu-850w-ne850-neoeco-platinum-modular-ne850platinum-105384,NE850PLATINUM,Antec PSU 850W NE850 NeoECO Platinum Modular NE850PLATINUM,psu-vwy5z0dnj14e,134,plain
-psu,antec-neoeco-850w-ne850gm-104191,NE850GM,Antec NeoECO 850W NE850GM,psu-vwy5z0dnj14e,134,plain
-psu,cooler-master-v1000-1000w-black,RS-A00-AFBA-G1-WO,Cooler Master V1000 1000W Black,psu-vwy5z0dnj14e,134,plain
+psu,super-flower-leadex-se-1200w-platinum-sf-1200f14mp-128090,SF-1200F14MP,Super Flower Leadex SE 1200W Platinum SF-1200F14MP,psu-7tu9211ulgof,3,line
+psu,cooler-master-v850-fully-modular-gold,RS-850-AFBA-G1-WO,Cooler Master V850 Fully Modular Gold,psu-vwy5z0dnj14e,124,plain
+psu,cooler-master-2000w-m2000-platinum-black,MPZ-K001-AFFBP-WO,Cooler Master 2000W M2000 Platinum Black,psu-vwy5z0dnj14e,124,plain
+psu,antec-psu-850w-ne850-neoeco-platinum-modular-ne850platinum-105384,NE850PLATINUM,Antec PSU 850W NE850 NeoECO Platinum Modular NE850PLATINUM,psu-vwy5z0dnj14e,124,plain
+psu,antec-neoeco-850w-ne850gm-104191,NE850GM,Antec NeoECO 850W NE850GM,psu-vwy5z0dnj14e,124,plain
+psu,cooler-master-v1000-1000w-black,RS-A00-AFBA-G1-WO,Cooler Master V1000 1000W Black,psu-vwy5z0dnj14e,124,plain
 psu,antec-atom-650w-apfc-80-plus-bronze-atom-b650-black,ATOM-B650,Antec Atom 650W APFC 80+ Bronze ATOM-B650 Black,psu-0xtgx0rrfuz9,33,line
-psu,be-quiet-dark-power-12-750w-bn314-100483,BN314,be quiet! DARK POWER 12 750W BN314,psu-vwy5z0dnj14e,134,plain
-psu,antec-750w-ne750-platinum-black,0-761345-11724-1,Antec 750W NE750 Platinum Black,psu-vwy5z0dnj14e,134,plain
+psu,be-quiet-dark-power-12-750w-bn314-100483,BN314,be quiet! DARK POWER 12 750W BN314,psu-vwy5z0dnj14e,124,plain
+psu,antec-750w-ne750-platinum-black,0-761345-11724-1,Antec 750W NE750 Platinum Black,psu-vwy5z0dnj14e,124,plain
 psu,cooler-master-1250w-mwe-fully-modular-gold,MPE-C501-AFCAG-EU,Cooler Master 1250W MWE Fully Modular Gold,psu-0xtgx0rrfuz9,33,line
-psu,gigabyte-1000w-pfc-80-plus-gp-p1000gm-99464,GP-P1000GM,Gigabyte 1000W PFC 80+ GP-P1000GM,psu-vwy5z0dnj14e,134,plain
-psu,gigabyte-850w-pfc-80-plus-modular-gp-p850gm-94881,GP-P850GM,Gigabyte 850W PFC 80+ Modular GP-P850GM,psu-vwy5z0dnj14e,134,plain
-psu,cooler-master-mpy-750v-afbag-mpy-750v-afbag-wo,MPY-750V-AFBAG-WO,Cooler Master MPY-750V-AFBAG MPY-750V-AFBAG-WO,psu-vwy5z0dnj14e,134,plain
-psu,be-quiet-straight-power-11-platinum-650w-bn306-90736,BN306,be quiet! STRAIGHT POWER 11 PLATINUM 650W BN306,psu-vwy5z0dnj14e,134,plain
+psu,gigabyte-1000w-pfc-80-plus-gp-p1000gm-99464,GP-P1000GM,Gigabyte 1000W PFC 80+ GP-P1000GM,psu-vwy5z0dnj14e,124,plain
+psu,gigabyte-850w-pfc-80-plus-modular-gp-p850gm-94881,GP-P850GM,Gigabyte 850W PFC 80+ Modular GP-P850GM,psu-vwy5z0dnj14e,124,plain
+psu,cooler-master-mpy-750v-afbag-mpy-750v-afbag-wo,MPY-750V-AFBAG-WO,Cooler Master MPY-750V-AFBAG MPY-750V-AFBAG-WO,psu-vwy5z0dnj14e,124,plain
+psu,be-quiet-straight-power-11-platinum-650w-bn306-90736,BN306,be quiet! STRAIGHT POWER 11 PLATINUM 650W BN306,psu-vwy5z0dnj14e,124,plain
 psu,antec-1300w-signature-platinum-sp1300-black,SP1300,Antec 1300W Signature Platinum SP1300 Black,psu-en7wa1jsa27m,1,checked
-psu,cooler-master-v1300-platinum-black,MPZ-D001-AFBAPV-WO,Cooler Master V1300 Platinum Black,psu-vwy5z0dnj14e,134,plain
-psu,be-quiet-dark-power-pro-11-850w-bn253-76024,BN253,be quiet! DARK POWER PRO 11 850W BN253,psu-vwy5z0dnj14e,134,plain
-psu,corsair-sf450-450w-80-plus-platinum-sfx-cp-9020181-eu,CP-9020181-EU,Corsair SF450 450W 80+ Platinum SFX CP-9020181-EU,psu-jzw9606t1shy,9,plain
-psu,fsp-sfx-400w-400-60ghs-black,400-60GHS,FSP SFX 400W 400-60GHS Black,psu-jzw9606t1shy,9,plain
+psu,cooler-master-v1300-platinum-black,MPZ-D001-AFBAPV-WO,Cooler Master V1300 Platinum Black,psu-vwy5z0dnj14e,124,plain
+psu,be-quiet-dark-power-pro-11-850w-bn253-76024,BN253,be quiet! DARK POWER PRO 11 850W BN253,psu-vwy5z0dnj14e,124,plain
+psu,corsair-sf450-450w-80-plus-platinum-sfx-cp-9020181-eu,CP-9020181-EU,Corsair SF450 450W 80+ Platinum SFX CP-9020181-EU,psu-jzw9606t1shy,8,plain
+psu,fsp-sfx-400w-400-60ghs-black,400-60GHS,FSP SFX 400W 400-60GHS Black,psu-jzw9606t1shy,8,plain
 psu,antec-high-current-gamer-850w-hcg850gold,HCG850GOLD,Antec High Current Gamer 850W HCG850GOLD,psu-wx6ky0oseb9g,2,checked
-psu,fsp-twins-700w-redundant-fsp700-50rghbe1-red,FSP700-50RGHBE1,FSP Twins 700W Redundant FSP700-50RGHBE1 Red,psu-vwy5z0dnj14e,134,plain
-psu,fsp-aurum-xilenser-500w-80-plus-gold-pfc-au-500fl-48807,AU-500FL,FSP Aurum Xilenser 500W 80+ Gold PFC AU-500FL,psu-vwy5z0dnj14e,134,plain
-psu,fsp-250w-ipc-fsp250-50lc-48803,FSP250-50LC,FSP 250W IPC FSP250-50LC,psu-vwy5z0dnj14e,134,plain
-psu,antec-gsk-850-atx3-1-ready-full-modular-80plus-gold-bf6eebdca71c,,Antec GSK 850 ATX3.1 Ready Full-Modular 80Plus Gold,psu-vwy5z0dnj14e,134,plain
-psu,cooler-master-800w-80-plus-gold-none-modular-psu-mpw-8001-acaag-eu,MPW-8001-ACAAG-EU,Cooler Master 800W 80 PLUS GOLD none Modular PSU MPW-8001-ACAAG-EU,psu-vwy5z0dnj14e,134,plain
-psu,cooler-master-g-750-v2-750w-atx3-1-80-plus-gold-gold,MPE-7502-ACAAG-WO,Cooler Master G 750 V2 750W ATX3.1 80 Plus Gold Gold,psu-vwy5z0dnj14e,134,plain
+psu,fsp-twins-700w-redundant-fsp700-50rghbe1-red,FSP700-50RGHBE1,FSP Twins 700W Redundant FSP700-50RGHBE1 Red,psu-vwy5z0dnj14e,124,plain
+psu,fsp-aurum-xilenser-500w-80-plus-gold-pfc-au-500fl-48807,AU-500FL,FSP Aurum Xilenser 500W 80+ Gold PFC AU-500FL,psu-vwy5z0dnj14e,124,plain
+psu,fsp-250w-ipc-fsp250-50lc-48803,FSP250-50LC,FSP 250W IPC FSP250-50LC,psu-vwy5z0dnj14e,124,plain
+psu,antec-gsk-850-atx3-1-ready-full-modular-80plus-gold-bf6eebdca71c,,Antec GSK 850 ATX3.1 Ready Full-Modular 80Plus Gold,psu-vwy5z0dnj14e,124,plain
+psu,cooler-master-800w-80-plus-gold-none-modular-psu-mpw-8001-acaag-eu,MPW-8001-ACAAG-EU,Cooler Master 800W 80 PLUS GOLD none Modular PSU MPW-8001-ACAAG-EU,psu-vwy5z0dnj14e,124,plain
+psu,cooler-master-g-750-v2-750w-atx3-1-80-plus-gold-gold,MPE-7502-ACAAG-WO,Cooler Master G 750 V2 750W ATX3.1 80 Plus Gold Gold,psu-vwy5z0dnj14e,124,plain
 psu,antec-full-modular-plus-antec-neo-eco-1300g-m-atx3-0-80-gold,,Antec full modular +Antec Neo Eco 1300G M ATX3.0 80 Gold,psu-w0sag0sk4ef8,5,approximate
 psu,antec-csk-850-pro-atx3-1-rdy-semi-modular-80plus-bronze-88965f6cff11,,Antec CSK 850 PRO ATX3.1 Rdy Semi-Modular 80Plus Bronze,psu-vyfq01iss530,3,checked
 psu,antec-csk-750dc-non-modular-750w-80-plus-bronze-120mm-white,,Antec CSK 750DC Non-Modular 750W 80 PLUS Bronze 120MM White,psu-0xtgx0rrfuz9,33,approximate
 psu,antec-full-modular-plus-antec-neo-eco-1000g-m-atx3-0-80-gold,,Antec full modular +Antec Neo Eco 1000G M ATX3.0 80 Gold,psu-w0sag0sk4ef8,5,approximate
-psu,antec-gsk850-v2-80-plus-gold-modular-atx-3-1-pcie-5-1-8319afdd7851,,Antec GSK850 V2 80 Plus Gold Modular ATX 3.1 PCIE 5.1,psu-vwy5z0dnj14e,134,plain
+psu,antec-gsk850-v2-80-plus-gold-modular-atx-3-1-pcie-5-1-8319afdd7851,,Antec GSK850 V2 80 Plus Gold Modular ATX 3.1 PCIE 5.1,psu-vwy5z0dnj14e,124,plain
 psu,corsair-rm750x-shift-80-plus-gold-fully-modular-atx-cp-9020251-eu,CP-9020251-EU,Corsair RM750x SHIFT 80 PLUS Gold Fully Modular ATX CP-9020251-EU,psu-ty5tz0ztu7eg,12,approximate
-psu,corsair-rm1000e-fully-modular-80plus-gold-atx-psu-atx3-1-cp-9020297-eu,CP-9020297-EU,Corsair RM1000e Fully Modular 80Plus Gold ATX PSU ATX3.1 CP-9020297-EU,psu-vwy5z0dnj14e,134,plain
+psu,corsair-rm1000e-fully-modular-80plus-gold-atx-psu-atx3-1-cp-9020297-eu,CP-9020297-EU,Corsair RM1000e Fully Modular 80Plus Gold ATX PSU ATX3.1 CP-9020297-EU,psu-vwy5z0dnj14e,124,plain
 psu,cooler-master-elite-1000w-80plus-gold-atx3-1-fully-modular-mor-22641,CLM-P1010,Cooler Master Elite 1000W 80Plus Gold ATX3.1 Fully Modular,psu-up5bq1lqf0qg,3,approximate
 psu,corsair-rm1200i-shift-80plus-platinum-fully-modular-atx3-1-mor-23807,220-HX1200S267,Corsair RM1200i SHIFT 80plus Platinum Fully Modular ATX3.1,psu-ty5tz0ztu7eg,12,approximate
-psu,cooler-master-x-mighty-2000w-platinum-psu-atx-3-1-mor-22643,CLM-P2020,Cooler Master X Mighty 2000W Platinum PSU ATX 3.1,psu-vwy5z0dnj14e,134,plain
+psu,cooler-master-x-mighty-2000w-platinum-psu-atx-3-1-mor-22643,CLM-P2020,Cooler Master X Mighty 2000W Platinum PSU ATX 3.1,psu-vwy5z0dnj14e,124,plain
 motherboard,asus-rog-strix-x870e-e-gaming-wifi-am5-atx-motherboard,90MB1IB0-M0EAY0,ASUS ROG Strix X870E-E Gaming WiFi,motherboard-7rdyi0gqp3rl,13,line
 motherboard,msi-mag-x870-tomahawk-wifi-am5-atx-motherboard,,MSI MAG X870 Tomahawk WiFi,motherboard-lfdtr0jm8mur,41,line
 motherboard,gigabyte-z890-aorus-elite-wifi7-lga1851-atx-motherboard,GZ890AORUSELITEWIFI7P,Gigabyte Z890 AORUS Elite WiFi7,motherboard-6fsj21nf2kzb,16,line
