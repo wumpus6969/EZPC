@@ -39,24 +39,34 @@ for (const file of ["/js/strings.he.js", "/js/ui.js"]) test(`an old ${file} in t
   expect(visits()).toBe(2);
 });
 
+// A test machine without WebGL gets the text about it instead, as in site.spec.mjs. With WebGL, a missing picture is a failure.
+const webgl = async (page) => {
+  const has = await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2")));
+  if (!has) test.info().annotations.push({ type: "note", description: "no WebGL here: only the fallback was checked" });
+  return has;
+};
+const shown = (page, has) => has ? expect(page.locator("canvas.scene-canvas")).toBeVisible({ timeout: 20_000 }) : expect(page.locator(".scene [role=alert]")).toContainText("אי אפשר להציג", { timeout: 20_000 });
 for (const file of ["/js/strings.he.js", "/js/scene/looks.js"]) test(`3D view: an old ${file} in the browser is replaced, and the view opens by itself`, async ({ page }) => {
   [old, once] = [file, true];
   await page.goto(`${origin}/builder/`);
+  const has = await webgl(page);
   await page.locator(".scene-head button").click();
-  await expect(page.locator("canvas.scene-canvas")).toBeVisible({ timeout: 20_000 });
-  expect(asked.filter((path) => path === "/builder/")).toHaveLength(2);
+  await shown(page, has);
+  // Without WebGL the texts of the view are never asked for, so an old text file does no harm.
+  expect(asked.filter((path) => path === "/builder/")).toHaveLength(has || file.includes("scene") ? 2 : 1);
 });
 
 test("3D view: files that stay broken are loaded again once, and the button tries again", async ({ page }) => {
   old = "/js/scene/looks.js";
   await page.goto(`${origin}/builder/`);
+  const has = await webgl(page);
   const opener = page.locator(".scene-head button");
   await opener.click();
   await expect(page.locator(".scene [role=alert]")).toBeVisible({ timeout: 20_000 });
   expect(asked.filter((path) => path === "/builder/")).toHaveLength(2);
   old = null;
   await opener.click();
-  await expect(page.locator("canvas.scene-canvas")).toBeVisible({ timeout: 20_000 });
+  await shown(page, has);
 });
 
 test("a page that stays broken is loaded again once, and its button gets new files", async ({ page }) => {
