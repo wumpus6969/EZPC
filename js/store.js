@@ -32,7 +32,7 @@ export async function loadCategories(categories, { all = false } = {}) {
 export async function loadHome() {
   const [common, home] = await Promise.all([loadCommon(), load("home")]);
   const read = (rows) => rows.map((row) => attachOffers(flatten({ category: row.category, products: [row.product] }), { ...common, prices: pricesOf(row.offers, common.retailers) })[0]);
-  return { ...common, ...home, picks: read(home.picks), across: read(home.across) };
+  return { ...common, ...home, picks: read(home.picks), across: read(home.across), tour: read(home.tour ?? []) };
 }
 
 export const loadIndex = () => load("search-index");
