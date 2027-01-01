@@ -2,6 +2,7 @@
 import { onListChange, readList } from "./saved.js";
 import { initGraphics } from "./graphics.js";
 import { initMenu } from "./menu.js";
+import { swap } from "./motion.js";
 import { initSuggest } from "./suggest.js";
 import { LANG, t } from "./i18n.js";
 import { h } from "./dom.js";
@@ -13,10 +14,12 @@ const theme = $("#theme");
 const paintTheme = () => theme.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "dark"));
 theme.addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
   try { localStorage.setItem("ezpc-theme", next); } catch { /* The choice lasts for this page only. */ }
-  document.querySelector("meta[name=theme-color]")?.setAttribute("content", next === "dark" ? "#080c12" : "#f8fafc");
-  paintTheme();
+  swap(() => {
+    document.documentElement.dataset.theme = next;
+    document.querySelector("meta[name=theme-color]")?.setAttribute("content", next === "dark" ? "#080c12" : "#f8fafc");
+    paintTheme();
+  });
 });
 paintTheme();
 
@@ -38,6 +41,14 @@ if (!chosen && wanted && (wanted === "iw" ? "he" : wanted) !== LANG) {
     h("p", {}, t("lang.offer")), h("a", { class: "button primary", href: `${new URL(lang.href).pathname}${location.search}`, onclick: () => keepLang(target) }, t("lang.offer.yes")), button(t("lang.offer.no"), () => { keepLang(LANG); bar.remove(); }));
   document.body.append(bar);
 }
+
+// A plain step to another page of the site changes softly (js/theme.js).
+addEventListener("click", (event) => {
+  const way = event.target.closest?.("a[href]");
+  if (!way || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || way.target || way.origin !== location.origin || way.pathname === location.pathname) return;
+  globalThis.soften?.(true);
+});
+addEventListener("pageshow", (event) => { if (event.persisted) globalThis.soften?.(false); });
 
 initMenu();
 initGraphics();

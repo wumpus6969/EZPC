@@ -104,3 +104,37 @@ for (const base of ["", "/en"]) test(`about, questions and glossary ${base || "/
     }
   }
 });
+
+// Two round holes that touched once closed the cover over the fans, in the hall and in the builder alike.
+test("nothing covers the fans of a graphics card", async ({ page, browserName }, info) => {
+  test.skip(browserName !== "chromium" || info.project.name !== "desktop", "The shape is the same everywhere.");
+  await page.goto("/faq/");
+  const hidden = await page.evaluate(async () => {
+    const { layout } = await import("/js/scene/layout.js");
+    const { SAMPLE } = await import("/js/hall/sample.js");
+    const out = {};
+    for (const [folder, three] of [["hall", "hall/three.js"], ["scene", "vendor/three.js"]]) {
+      const T = await import(`/js/${three}`);
+      const { library } = await import(`/js/${folder}/models.js`);
+      for (const name of ["AORUS", "TUF", "ASUS PRIME", "ZOTAC"]) {
+        const part = { ...SAMPLE.gpu, name, title: name, modelName: name };
+        const card = library().gpu(layout({ gpu: part }).at.gpu, part, {});
+        card.updateMatrixWorld(true);
+        const fans = card.children.filter((item) => item.children.some((child) => child.name === "rotor") && item.rotation.x > 0);
+        let covered = fans.length ? 0 : 99;
+        for (const fan of fans) {
+          const box = new T.Box3().setFromObject(fan);
+          const middle = box.getCenter(new T.Vector3());
+          const reach = (box.max.x - box.min.x) / 2;
+          for (let angle = 0; angle < 6.2; angle += 0.4) for (const part of [0.15, 0.5, 0.8]) {
+            const [hit] = new T.Raycaster(new T.Vector3(middle.x + Math.cos(angle) * reach * part, -50, middle.z + Math.sin(angle) * reach * part), new T.Vector3(0, 1, 0)).intersectObject(card, true);
+            if (hit && hit.point.y < box.min.y - 0.8) covered += 1;
+          }
+        }
+        out[`${folder} ${name}`] = covered;
+      }
+    }
+    return out;
+  });
+  for (const [card, count] of Object.entries(hidden)) expect(count, card).toBe(0);
+});

@@ -28,28 +28,33 @@ export const round = (x, y, radius, steps = 40, from = 0) => Array.from({ length
 
 export function workshop(glow) {
   const store = new Map();
+  const surfaces = typeof document === "undefined" ? {} : grains();
   const keep = (key, make) => { if (!store.has(key)) store.set(key, make()); return store.get(key); };
   const standard = (key, options) => keep(`m-${key}`, () => new T.MeshStandardMaterial(options));
 
   // Materials. The names say what the thing is made of.
   // Pure white leaves no room for light and shadow, so pale colours are toned down a little.
   const calm = (color) => { const own = new T.Color(color); return own.r + own.g + own.b > 1.35 ? own.multiplyScalar(0.5) : own; };
-  const paint = (color) => standard(`paint${color}`, { color: calm(color), roughness: 0.5, metalness: 0.35 });
-  const plastic = (color) => standard(`plastic${color}`, { color: calm(color), roughness: 0.62, metalness: 0 });
+  // "grain" gives the surface its own fine texture: powder on painted steel, brush marks on metal, the skin of moulded plastic.
+  const grain = (kind, cell, depth) => (surfaces[kind] ? { ...surfaces[kind], normalScale: new T.Vector2(depth, depth), userData: { cell } } : {});
+  const paint = (color) => standard(`paint${color}`, { color: calm(color), roughness: 0.52, metalness: 0.3, ...grain("powder", 9, 0.16) });
+  const plastic = (color) => standard(`plastic${color}`, { color: calm(color), roughness: 0.62, metalness: 0, ...grain("powder", 14, 0.1) });
   const gloss = (color) => standard(`gloss${color}`, { color, roughness: 0.16, metalness: 0.1 });
-  const metal = (color, roughness = 0.34) => standard(`metal${color}-${roughness}`, { color, roughness, metalness: 1 });
+  const metal = (color, roughness = 0.34) => standard(`metal${color}-${roughness}`, { color, roughness, metalness: 1, ...(roughness > 0.33 ? grain("brushed", 26, 0.12) : {}) });
   const rubber = standard("rubber", { color: 0x101114, roughness: 0.9 });
   const gold = metal(0xd9a93f, 0.3);
   const copper = metal(0xc47a4a, 0.25);
   const steel = metal(0xc3c8d0, 0.3);
   const clear = (color, opacity) => keep(`clear${color}${opacity}`, () => new T.MeshPhysicalMaterial({ color, transparent: true, opacity, roughness: 0.06, metalness: 0, clearcoat: 1, depthWrite: false, side: T.DoubleSide }));
+  // A clear pane only adds what it mirrors and takes a little light away, as real glass does.
+  const glass = (key, tint) => keep(`glass${key}`, () => new T.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.03, metalness: 0, envMapIntensity: 0.6, transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.ConstantColorFactor, blendColor: new T.Color(...tint) }));
   const rainbow = glow === "rainbow";
   const unlit = glow === null;
   // Diffusers: white plastic that is lit from behind, or plain when the lighting is off.
   const light = unlit ? standard("unlit", { color: 0xb9c0cc, roughness: 0.5 }) : keep("light", () => new T.MeshBasicMaterial({ color: rainbow ? 0xffffff : glow, vertexColors: rainbow, toneMapped: false }));
   const halo = unlit ? standard("frost", { color: 0xc4cad4, roughness: 0.45, side: T.DoubleSide }) : keep("halo", () => rainbow
-    ? new T.MeshBasicMaterial({ color: 0xb8b8b8, vertexColors: true, side: T.DoubleSide })
-    : new T.MeshStandardMaterial({ color: 0xd5dbe6, roughness: 0.45, emissive: glow, emissiveIntensity: 0.62, side: T.DoubleSide }));
+    ? new T.MeshBasicMaterial({ color: 0x8c8c8c, vertexColors: true, side: T.DoubleSide })
+    : new T.MeshStandardMaterial({ color: 0x5d6470, roughness: 0.45, emissive: glow, emissiveIntensity: 0.55, side: T.DoubleSide }));
   const double = (color) => standard(`blade${color}`, { color: calm(color), roughness: 0.42, metalness: 0.05, side: T.DoubleSide });
 
   // A picture made in the browser. Nothing is loaded.
@@ -163,14 +168,15 @@ export function workshop(glow) {
         });
         const material = keep(`signm${key}${lit}`, () => (lit && !unlit
           ? new T.MeshBasicMaterial({ map: image, transparent: !back, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })
-          : new T.MeshStandardMaterial({ map: image, transparent: !back, roughness: 0.5, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })));
+          : new T.MeshStandardMaterial({ map: image, color: 0xa4a4a4, transparent: !back, roughness: 0.5, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })));
         signs.push([material, width, height, facing(face, x, y, z, turn)]);
         return self;
       },
       // Joins everything into one mesh for each material.
-      done(group = new T.Group()) {
+      done(group = new T.Group(), { lasting = false } = {}) {
         for (const [material, pieces] of piles) {
-          const geometry = join(pieces, material.vertexColors);
+          const geometry = join(pieces, material.vertexColors, material.userData.cell);
+          geometry.userData.own = !lasting;
           store.set(geometry, geometry);
           const made = new T.Mesh(geometry, material);
           made.castShadow = !material.transparent && material !== light;
@@ -191,7 +197,8 @@ export function workshop(glow) {
   }
 
   // In a rainbow each point of a light has its own colour: around the middle for a ring, along the length for a bar.
-  function join(pieces, colored) {
+  // "cell": the material has a fine texture that repeats every so many millimetres, laid on from the side a surface faces.
+  function join(pieces, colored, cell = 0) {
     const count = pieces.reduce((sum, [geometry]) => sum + geometry.attributes.position.count, 0);
     const position = new Float32Array(count * 3);
     const normal = new Float32Array(count * 3);
@@ -211,8 +218,12 @@ export function workshop(glow) {
         point.fromBufferAttribute(own.normal, index);
         if (turn) { const e = turn.elements; point.set(e[0] * point.x + e[4] * point.y + e[8] * point.z, e[1] * point.x + e[5] * point.y + e[9] * point.z, e[2] * point.x + e[6] * point.y + e[10] * point.z).normalize(); }
         point.toArray(normal, at * 3);
-        uv[at * 2] = own.uv.getX(index);
-        uv[at * 2 + 1] = own.uv.getY(index);
+        if (cell) {
+          const [x, y, z] = [position[at * 3], position[at * 3 + 1], position[at * 3 + 2]];
+          const [a, b, c] = [Math.abs(point.x), Math.abs(point.y), Math.abs(point.z)];
+          uv[at * 2] = (a >= b && a >= c ? z : x) / cell;
+          uv[at * 2 + 1] = (b >= a && b >= c ? z : y) / cell;
+        } else { uv[at * 2] = own.uv.getX(index); uv[at * 2 + 1] = own.uv.getY(index); }
       }
     }
     const joined = new T.BufferGeometry();
@@ -242,7 +253,7 @@ export function workshop(glow) {
 
   // A fan lies in x and y, blows along z and is centred on zero. lit: "ring", "blades", "hub" or nothing.
   function fan(size, depth = 25, { frame = TONE.black, blades = 9, color = 0x22252b, lit = null, ring = false, hub = null, pads = null } = {}) {
-    const build = (key, make) => keep(`fan-${key}`, () => { const group = make(bench()).done(); return group; });
+    const build = (key, make) => keep(`fan-${key}`, () => { const group = make(bench()).done(undefined, { lasting: true }); return group; });
     const id = [size, depth, frame, blades, color, lit, ring, hub, pads].join("|");
     const r = size / 2 - (frame === null ? 1 : 3.5);
     const group = new T.Group();
@@ -274,5 +285,40 @@ export function workshop(glow) {
     return group;
   }
 
-  return { keep, paint, plastic, gloss, metal, rubber, gold, copper, steel, clear, light, halo, mesh, wood, picture, bench, fan, unlit, dispose: () => { for (const item of store.values()) item.dispose?.(); } };
+  // Another colour or strength of the lights, without building anything again.
+  const relight = (color, power) => {
+    if (unlit) return;
+    light.color.set(rainbow ? 0xffffff : color).multiplyScalar(power);
+    if (!rainbow) halo.emissive.set(color);
+  };
+  // Gives back the memory of one part. What it shares with others stays.
+  const release = (group) => group.traverse((item) => { if (item.geometry?.userData.own) { store.delete(item.geometry); item.geometry.dispose(); } });
+
+  return { relight, release, keep, paint, plastic, gloss, metal, rubber, gold, copper, steel, clear, glass, light, halo, mesh, wood, picture, bench, fan, unlit, dispose: () => { for (const item of [...store.values(), ...Object.values(surfaces).flatMap((maps) => Object.values(maps))]) item.dispose?.(); } };
+}
+
+// Fine surfaces, worked out once: a height for each point, and from it the slope that the light sees.
+function grains() {
+  const size = 128;
+  let state = 4711;
+  const next = () => { state = (state * 16807) % 2147483647; return state / 2147483647; };
+  const wrap = (value) => (value + size) % size;
+  const map = (height, strength) => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: size, height: size });
+    const pen = canvas.getContext("2d");
+    const image = pen.createImageData(size, size);
+    for (let y = 0; y < size; y += 1) for (let x = 0; x < size; x += 1) {
+      const slope = [height[y * size + wrap(x - 1)] - height[y * size + wrap(x + 1)], height[wrap(y + 1) * size + x] - height[wrap(y - 1) * size + x]].map((value) => value * strength);
+      const long = Math.hypot(...slope, 1);
+      image.data.set([...slope.map((value) => 127.5 + (127.5 * value) / long), 127.5 + 127.5 / long, 255], (y * size + x) * 4);
+    }
+    pen.putImageData(image, 0, 0);
+    const texture = new T.CanvasTexture(canvas);
+    texture.wrapS = texture.wrapT = T.RepeatWrapping;
+    texture.anisotropy = 4;
+    return texture;
+  };
+  const soft = (list, across, along) => list.map((_, index) => { const x = index % size; const y = Math.floor(index / size); let sum = 0; for (let i = -across; i <= across; i += 1) for (let j = -along; j <= along; j += 1) sum += list[wrap(y + j) * size + wrap(x + i)]; return sum / ((across * 2 + 1) * (along * 2 + 1)); });
+  const noise = Array.from({ length: size * size }, next);
+  return { powder: { normalMap: map(soft(noise, 1, 1), 5) }, brushed: { normalMap: map(soft(noise, 14, 0), 6) } };
 }

@@ -8,7 +8,7 @@ import { formatMoney, path, plural, t } from "../i18n.js";
 import { art, toNode } from "../art.js";
 import { bestOffer } from "../pricing.js";
 import { search } from "../search.js";
-import { loadCategories } from "../store.js";
+import { loadShapes, loadCategories } from "../store.js";
 import { announce, button, buyLink, copyLink, field, ltr, priceBlock, productUrl, specLine } from "../ui.js";
 
 const PICKER_LIMIT = 40;
@@ -193,14 +193,14 @@ export default async function builder(root) {
     if (scene) { scene.stop(); scene = null; stage.replaceChildren(); stage.hidden = true; opener.textContent = t("scene.open"); opener.setAttribute("aria-expanded", "false"); return; }
     opener.disabled = true;
     stage.hidden = false;
-    stage.replaceChildren(h("p", { class: "muted", role: "status" }, t("scene.loading")));
+    stage.replaceChildren(h("div", { class: "scene-loading", role: "status" }, h("span", { "aria-hidden": "true" }), t("scene.loading")));
     let able = true;
     try {
-      const { mountScene, supported } = await import("../scene/view.js");
+      const [{ mountScene, supported }, shapes] = await Promise.all([import("../scene/view.js"), loadShapes()]);
       able = supported();
       if (!able) throw new Error("WebGL 2 is off or missing in this browser");
       const reason = (slot) => checkBuild(parts()).checks.find((check) => check.status === "incompatible" && ABOUT[check.id.split("-")[0]]?.includes(slot))?.message ?? null;
-      const made = mountScene(stage, { price: (slot) => { const part = parts()[slot]; return part ? priceOf(part) ?? build.prices[slot] ?? null : null; }, reason, change: openPicker });
+      const made = mountScene(stage, { shapes, price: (slot) => { const part = parts()[slot]; return part ? priceOf(part) ?? build.prices[slot] ?? null : null; }, reason, change: openPicker });
       made.update(parts());
       scene = made;
       opener.textContent = t("scene.close");

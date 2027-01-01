@@ -3,9 +3,12 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
+    cooldown: { default-days: 7 } # A bad release is usually found within days. Security fixes do not wait.
   - package-ecosystem: npm
     directory: /server
     schedule: { interval: weekly }
+    cooldown: { default-days: 7 } # A bad release is usually found within days. Security fixes do not wait.
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+    cooldown: { default-days: 7 } # A bad release is usually found within days. Security fixes do not wait.

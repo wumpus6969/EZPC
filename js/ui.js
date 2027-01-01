@@ -7,6 +7,7 @@ import { formatSpec } from "./format.js";
 import { formatDate, formatMoney, formatWhen, has, LANG, path, plural, t } from "./i18n.js";
 import { bestOffer, seenOffer } from "./pricing.js";
 import { COMPARE_LIMIT, readList, toggle } from "./saved.js";
+import { fly, pop } from "./motion.js";
 import { isVerified } from "./store-core.js";
 import { outLink } from "./urls.js";
 
@@ -88,6 +89,8 @@ function listButton(name, product, words, { text = false } = {}) {
     const message = { added: words.added, removed: words.removed, full: "list.full", blocked: "list.blocked" }[result];
     announce(t(message, { name: product.name, limit: COMPARE_LIMIT }));
     paint();
+    pop(node.querySelector("svg"));
+    if (result === "added") fly((node.closest(".card") ?? document.querySelector(".product"))?.querySelector(".art"), name);
   });
   paint();
   return node;
@@ -103,7 +106,7 @@ export function addToBuild(product) {
   const stored = saveBuild(build);
   announce(stored ? t("product.added") : t("list.blocked"), h("a", { href: path(stored ? "/builder/" : `/builder/?${new URLSearchParams({ [product.category]: product.id })}`) }, t("product.goBuild")));
 }
-export const addButton = (product) => BUILD_SLOTS.includes(product.category) && h("button", { type: "button", class: "icon-button", title: t("card.add"), "aria-label": t("card.add.label", { name: product.name }), onclick: () => addToBuild(product) }, sign("add"));
+export const addButton = (product) => BUILD_SLOTS.includes(product.category) && h("button", { type: "button", class: "icon-button", title: t("card.add"), "aria-label": t("card.add.label", { name: product.name }), onclick: (event) => { addToBuild(product); pop(event.currentTarget.querySelector("svg")); fly(event.currentTarget.closest(".card")?.querySelector(".art"), "builder"); } }, sign("add"));
 
 // Two or three facts in one line: enough to tell similar models apart.
 export function specLine(product, limit = 3, tag = "p") {

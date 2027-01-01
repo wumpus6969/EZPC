@@ -26,7 +26,9 @@ const atTop = async (page) => {
   await expect(page.locator("html.find-off")).toHaveCount(0);
   await page.locator(".top .find").evaluate((find) => Promise.all(find.getAnimations().map((animation) => animation.finished)));
 };
-const axe = async (page, off = []) => (await new AxeBuilder({ page }).withTags(TAGS).disableRules(off).analyze()).violations.map(({ id, nodes }) => ({ id, target: nodes.slice(0, 3).map((node) => `${node.target} ${node.any[0]?.message ?? ""}`) }));
+// Colours are measured when a short movement is over, as a reader sees them. A movement without an end is not waited for.
+const calm = (page) => page.evaluate(async () => { const short = () => document.getAnimations().filter((one) => one.playState === "running" && one.timeline === document.timeline && one.effect?.getComputedTiming().endTime < 3000); for (let i = 0; i < 5 && short().length; i += 1) await Promise.allSettled(short().map((one) => one.finished)); });
+const axe = async (page, off = []) => (await calm(page), await new AxeBuilder({ page }).withTags(TAGS).disableRules(off).analyze()).violations.map(({ id, nodes }) => ({ id, target: nodes.slice(0, 3).map((node) => `${node.target} ${node.any[0]?.message ?? ""}`) }));
 // Empty when the page fits its width. Otherwise the kinds of element without which it would fit, outermost first.
 const overflow = (page) => page.evaluate(() => {
   const root = document.documentElement;
@@ -230,6 +232,7 @@ test("the 3D view: opens on request, a part is chosen and replaced, and the page
   await page.keyboard.press("Escape");
   await expect(panel.locator(".scene-info button").first()).toBeFocused(); // Back to where the visitor was.
   expect(await overflow(page)).toEqual([]);
+  await atTop(page);
   expect(await axe(page)).toEqual([]);
   await opener.click();
   await expect(panel.locator("canvas")).toHaveCount(0);
@@ -705,16 +708,13 @@ test("the site does what the accessibility statement says", async ({ page, isMob
   }
 });
 
-test("phone: the bottom bar, the first categories and the price strip", async ({ page, isMobile }) => {
+test("phone: the bottom bar, the wall of categories and the price strip", async ({ page, isMobile }) => {
   test.skip(!isMobile, "only a phone shows them");
   await page.setViewportSize({ width: 320, height: 568 }); // The price box starts below the screen.
   await ready(page, "/");
   const bar = page.locator(".bar");
   await expect(bar.locator("a[aria-current]")).toHaveAttribute("href", "/");
-  await expect(page.locator(".tiles > li:visible")).toHaveCount(6);
-  await page.locator("#more-tiles").click();
-  await expect(page.locator(".tiles > li:visible")).toHaveCount(await page.locator(".tiles > li").count());
-  await expect(page.locator(".tiles > li:nth-child(7) a")).toBeFocused();
+  await expect(page.locator(".rooms > li:visible")).toHaveCount(await page.locator(".rooms > li").count()); // Every category, in two columns.
   await settled(page);
   await ready(page, `/product/?id=${SHARED}`);
   await expect(page.locator(".buy-strip")).toBeHidden();

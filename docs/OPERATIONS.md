@@ -83,3 +83,9 @@ Wrong price or compatibility result: set the record aside, correct it, and check
 The site holds no user accounts or personal data. The theme, build, saved and compared products stay in the visitor's browser. The host processes IP addresses. Before adding analytics, forms, accounts or email, or turning on the assistant, list the data, purpose, recipients, storage time and deletion method, update the privacy page and get a legal review.
 
 Two people should hold access to GitHub, the domain and DNS, each with two-factor sign-in. Remove access the day someone leaves.
+
+## Security checks
+
+`.github/workflows/security.yml` runs on every pull request, on `main` and every day: keys in the files and the whole history (gitleaks, rules in `.gitleaks.toml`), packages with known weaknesses, signatures of packages, and `tests/unit/security.test.mjs`. CodeQL runs next to it. The price job hides every part of a shop's key in its log and stops before anything is published when a key stands in the data or the log (`scripts/check-leaks.mjs`).
+
+A shop's key is one secret, `FEED_<SHOP>`. To replace it: ask the shop for a new link, change that secret under Settings > Secrets and variables > Actions, run **Update prices** with the id of that shop, and ask the shop to cancel the old link. No other shop is affected. When something has leaked: [INCIDENT-RESPONSE.md](INCIDENT-RESPONSE.md).

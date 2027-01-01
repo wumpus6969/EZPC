@@ -32,10 +32,11 @@ export async function loadCategories(categories, { all = false } = {}) {
 export async function loadHome() {
   const [common, home] = await Promise.all([loadCommon(), load("home")]);
   const read = (rows) => rows.map((row) => attachOffers(flatten({ category: row.category, products: [row.product] }), { ...common, prices: pricesOf(row.offers, common.retailers) })[0]);
-  return { ...common, ...home, picks: read(home.picks), across: read(home.across) };
+  return { ...common, ...home, picks: read(home.picks), across: read(home.across), tour: read(home.tour ?? []) };
 }
 
 export const loadIndex = () => load("search-index");
+export const loadShapes = () => optional("shapes", {});
 export const loadModels = () => optional("models-3d", { models: {} });
 // data/features.json says whether the assistant is part of the site, and where its server is when that is another address.
 // The server then says whether it answers right now: the owner can stop it, and its money for the day can run out.
