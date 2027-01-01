@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createMatcher } from "../../scripts/lib/offers.mjs";
-import { readCatalog } from "../../scripts/lib/catalog.mjs";
+import { readFile } from "node:fs/promises";
+import { readCatalog, readJson } from "../../scripts/lib/catalog.mjs";
 import { importerOf, titleSpecs } from "../../scripts/lib/product-text.mjs";
 import { otherThing, shopRecord } from "../../scripts/lib/shop-item.mjs";
 import { LISTINGS, toRecord } from "../../scripts/retailers/onepc.mjs";
@@ -171,4 +172,13 @@ test("two shops with one price list count as one", () => {
   const prices = { offers: Object.fromEntries(["a", "b"].map((id) => [id, { offerId: id, productId: "g5070", retailerId: id, price: 100, currency: "ILS", condition: "new", availability: "in-stock" }])) };
   const shops = (seller) => judge({ files: { gpu: files().gpu }, prices, rules: {}, seller }).get("g5070").shops;
   assert.deepEqual([shops(() => "a"), shops()], [1, 2]);
+});
+test("visitors see the names of the shops that are read, and nothing about how we read them", async () => {
+  const { retailers } = await readJson("retailers");
+  for (const [path, name] of [["methodology", (shop) => shop.name], ["en/methodology", (shop) => shop.nameEn ?? shop.name]]) {
+    const html = await readFile(new URL(`../../${path}/index.html`, import.meta.url), "utf8");
+    assert.deepEqual([...html.match(/<ul class="shops">(.*?)<\/ul>/)[1].matchAll(/<bdi>(.*?)<\/bdi>/g)].map((match) => match[1]), retailers.filter((shop) => shop.enabled).map(name), path);
+    for (const { access } of retailers) for (const text of [access.needs, access.needsEn, access.summary]) if (text) assert.ok(!html.includes(text), `${path}: ${text}`);
+    assert.doesNotMatch(html, /robots\.txt|EZPCBot/);
+  }
 });
