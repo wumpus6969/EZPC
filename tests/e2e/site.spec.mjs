@@ -530,7 +530,11 @@ test("an answer that opens with the page does not push the page down", async ({ 
   expect(await page.evaluate(() => globalThis.shift)).toBeLessThan(0.1);
 });
 
-for (const base of ["", "/en"]) test(`contact${base}: the message is ready in the visitor's mail program`, async ({ page }) => {
+// Every contact test replaces the real sending address, so that no test ever writes to the mailbox.
+const sendTo = (page, address) => page.route("**/js/contact.js", async (route) => route.fulfill({ contentType: "text/javascript", body: (await (await route.fetch()).text()).replace(/SEND_TO = ".*?"/, `SEND_TO = "${address}"`) }));
+
+for (const base of ["", "/en"]) test(`contact${base} without a sending address: the message is ready in the visitor's mail program`, async ({ page }) => {
+  await sendTo(page, "");
   await page.addInitScript(() => addEventListener("click", (event) => event.target.closest?.('a[href^="mailto:"]') && event.preventDefault())); // No mail program here.
   await ready(page, `${base}/contact/?topic=access`);
   await expect(page.locator("#c-topic")).toHaveValue("access");
@@ -547,8 +551,7 @@ test("contact with a sending address: sent only when confirmed, and a message th
   const address = "https://script.google.com/macros/s/test/exec";
   const sent = [];
   let works = false;
-  await page.route("**/js/contact.js", async (route) => route.fulfill({ contentType: "text/javascript", body: (await (await route.fetch()).text()).replace(/SEND_TO = ".*?"/, `SEND_TO = "${address}"`) }));
-  await page.route("**/contact/", async (route) => route.fulfill({ contentType: "text/html", body: (await (await route.fetch()).text()).replace("connect-src 'self'", "connect-src 'self' https://script.google.com") }));
+  await sendTo(page, address);
   await page.route(address, (route) => { sent.push(JSON.parse(route.request().postData())); return route.fulfill({ json: { ok: works }, headers: { "access-control-allow-origin": "*" } }); });
   await ready(page, "/contact/");
   await page.locator("#c-text").fill("The menu does not open");
@@ -579,7 +582,7 @@ test("text pages sit in the middle, and a 4K television gets larger text", async
   for (const [width, height, size] of [[390, 844, 16], [1920, 1080, 16], [3440, 1305, 16], [3840, 2160, 24]]) {
     await page.setViewportSize({ width, height });
     for (const path of ["/contact/", "/privacy/", "/en/guides/monitor/"]) {
-      await page.goto(path);
+      await ready(page, path);
       const seen = await page.evaluate(() => {
         const column = document.querySelector("main > .article").getBoundingClientRect();
         const { clientWidth, scrollWidth } = document.documentElement;
@@ -588,6 +591,7 @@ test("text pages sit in the middle, and a 4K television gets larger text", async
       expect(seen.uneven, `${path} ${width}`).toBeLessThan(2);
       expect(seen.drag, `${path} ${width}`).toBe(0);
       expect(Math.floor(seen.size), `${path} ${width}`).toBe(size);
+      await settled(page);
     }
   }
 });
