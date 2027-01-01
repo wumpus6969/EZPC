@@ -1,6 +1,6 @@
 # Assistant
 
-Off on the public site until a host and a key exist. The page `/assistant/` then says so. The site builds a computer with its own engine (`js/recommend.js`) and reads free text with fixed rules (`js/understand.js`). It says so.
+On since 1 January 2027, from a server on Railway, behind the coming-soon screen ([OPERATIONS.md](OPERATIONS.md)). When it is off, the page `/assistant/` says so. The site builds a computer with its own engine (`js/recommend.js`) and reads free text with fixed rules (`js/understand.js`). It says so.
 
 When it is on, two routes on the server call a language model:
 
@@ -35,12 +35,12 @@ The check covers ids, amounts, and the names of processors and graphics cards. I
 
 ## Retention
 
-The owners decided on 1 January 2027 that EZPC keeps no conversations, and that the assistant stays off until the provider does not keep them either.
+EZPC keeps no conversations. haviv6969 decided on 1 January 2027 that the assistant may work behind the coming-soon screen without a zero-retention arrangement, and that the site's texts speak of an outside provider without its name.
 
 - **Browser:** the conversation lives in the open page only. It is not written to storage or to an address.
 - **Server:** daily totals only (`server/limits.mjs`). The log has error codes only. Addresses are a keyed hash in memory for up to one hour.
 - **Anthropic:** without a special arrangement, inputs and outputs may be kept for up to 30 days. [Zero data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) is turned on by Anthropic for an organisation, after writing to its sales team. Content may still be kept where the law requires it or when it is flagged for misuse. Models that need 30-day retention, such as Claude Opus 5.6, do not fit unless Anthropic allows it.
-- **Lock:** the server leaves the assistant off unless `EZPC_AI_RETENTION=zero`, and a test fails if `data/features.json` turns it on while the gate `ai-retention` in `launch-gates.json` is open. Set them only when the written confirmation is at hand, and compare the text in `content/legal.mjs` with it first.
+- **Lock:** a test fails if `data/features.json` has the assistant on and the coming-soon screen off while the gate `ai-retention` in `launch-gates.json` is open.
 
 ## Turn it on
 
@@ -59,7 +59,6 @@ The owners decided on 1 January 2027 that EZPC keeps no conversations, and that 
 | `EZPC_AI_DB` | `/data/assistant.sqlite`, on a disk that survives restarts |
 | `EZPC_AI_FALLBACKS` | `off` if the model does not support server-side fallbacks |
 | `EZPC_AI_PRIVACY_APPROVED` | `yes`, after step 2 |
-| `EZPC_AI_RETENTION` | `zero`, only after the written confirmation described under Retention |
 
 4. Test on staging with real questions in both languages: a build within a budget, a product that does not exist, a part that does not fit, a request to ignore the rules. Compare each price with the product page.
 
@@ -99,7 +98,7 @@ An owner chose Railway on 1 January 2027, starting with its free 30 days ([HOSTI
 
    An owner types `EZPC_ADMIN_PASSWORD` and `ANTHROPIC_API_KEY` there, and nowhere else.
 2. **Deploy.** Then add a volume with the mount path `/data`, and **Settings > Generate Domain**.
-3. Until both owners agree and the privacy text is approved, leave out `EZPC_AI_ENABLED` and `EZPC_AI_PRIVACY_APPROVED`. The server then runs with the assistant off, and `/healthz` says `"assistant": false`.
+3. The owners approved on 1 January 2027, so both are set. To turn the assistant off at the server, leave out `EZPC_AI_ENABLED` and `EZPC_AI_PRIVACY_APPROVED`. The server then runs with the assistant off, and `/healthz` says `"assistant": false`.
 
 `RAILWAY_RUN_UID=0` lets the server write to the disk, which belongs to root.
 

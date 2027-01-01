@@ -43,6 +43,8 @@ const overflow = (page) => page.evaluate(() => {
 
 test.beforeEach(async ({ page }, info) => {
   await page.clock.setFixedTime(DATA_TIME + 60_000); // Prices are current at this time.
+  // The tests never ask the real assistant. A test that needs it answers for it.
+  await page.route("**/data/features.json", (route) => route.fulfill({ json: { assistant: false } }));
   const problems = (info.problems = []);
   page.on("pageerror", (error) => problems.push(error.message));
   page.on("dialog", async (dialog) => { problems.push("dialog"); await dialog.dismiss(); });
@@ -377,7 +379,7 @@ test("the assistant: the visitor is told first, and the question stays nowhere i
   const requests = [];
   page.on("request", (request) => requests.push([request.url(), request.postData() ?? ""]));
   await page.route("**/api/advise", (route) => route.fulfill({ json: { answer: "ANSWERWORD", products: [] } }));
-  for (const [path, words] of [["/assistant/", ["Anthropic", "בינה מלאכותית", "רפואי", "רשות", "לא שומר"]], ["/en/assistant/", ["Anthropic", "Artificial intelligence", "medical", "optional", "does not keep"]]]) {
+  for (const [path, words] of [["/assistant/", ["ספק בינה מלאכותית חיצוני", "עלולה לטעות", "רפואי", "רשות", "לא שומר", "עשוי לשמור"]], ["/en/assistant/", ["outside artificial intelligence provider", "can be wrong", "medical", "optional", "does not keep", "may keep"]]]) {
     await ready(page, `${path}?q=FROMLINK`);
     await expect(page.locator("#ask")).toHaveValue(""); // A question in an address would reach the host's log.
     await expect(page.locator("#ask")).toHaveAttribute("aria-describedby", "ask-note");

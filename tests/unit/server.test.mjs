@@ -29,18 +29,17 @@ const FULL = { type: "pc", budget: 5000, use: "gaming", resolution: null, os: nu
 test("settings: the assistant and the dashboard stay off, and half a setup does not start", () => {
   assert.deepEqual([readConfig({}).ai, readConfig({}).adminPassword], [null, null]);
   assert.throws(() => readConfig({ EZPC_ADMIN_PASSWORD: "short" }), /16/);
-  const env = { EZPC_AI_ENABLED: "1", ANTHROPIC_API_KEY: "k", EZPC_AI_MODEL: "m", EZPC_ORIGIN: ORIGIN, EZPC_AI_DB: "x", EZPC_AI_INPUT_USD: "4", EZPC_AI_OUTPUT_USD: "20", EZPC_AI_DAILY_USD: "2", EZPC_AI_RETENTION: "zero" };
+  const env = { EZPC_AI_ENABLED: "1", ANTHROPIC_API_KEY: "k", EZPC_AI_MODEL: "m", EZPC_ORIGIN: ORIGIN, EZPC_AI_DB: "x", EZPC_AI_INPUT_USD: "4", EZPC_AI_OUTPUT_USD: "20", EZPC_AI_DAILY_USD: "2" };
   assert.throws(() => readConfig(env), /privacy/);
   assert.throws(() => readConfig({ ...env, EZPC_AI_PRIVACY_APPROVED: "yes" }), /MONTHLY/);
   assert.equal(readConfig({ ...env, EZPC_AI_PRIVACY_APPROVED: "yes", EZPC_AI_MONTHLY_USD: "20" }).ai.dailyUsd, 2);
-  const held = readConfig({ ...env, EZPC_AI_RETENTION: undefined, EZPC_AI_PRIVACY_APPROVED: "yes", EZPC_AI_MONTHLY_USD: "20" });
-  assert.deepEqual([held.ai, held.held], [null, true], "no assistant while the provider may keep what visitors write");
 });
-test("the assistant is not on in the site before the provider's zero retention was confirmed", async () => {
+test("the assistant is not open to the public before the provider's zero retention was confirmed", async () => {
   const read = async (path) => JSON.parse(await readFile(new URL(`../../${path}`, import.meta.url), "utf8"));
   const gate = (await read("docs/launch-gates.json")).find(({ id }) => id === "ai-retention");
   assert.ok(gate, "the gate exists");
-  if ((await read("data/features.json")).assistant) assert.ok(gate.confirmedOn && gate.confirmedBy, "see docs/ASSISTANT.md, Retention");
+  const { assistant, comingSoon } = await read("data/features.json");
+  if (assistant && !comingSoon) assert.ok(gate.confirmedOn && gate.confirmedBy, "see docs/ASSISTANT.md, Retention");
 });
 test("nothing a visitor wrote, and no address, is left in the logs or on the disk", async () => {
   const folder = await mkdtemp(join(tmpdir(), "ezpc-privacy-"));
