@@ -85,6 +85,11 @@ export function rankOffers(offers, rules) {
 // A boxed processor comes with a box, sometimes a cooler, and another warranty. It is not compared with a bare one.
 export const samePack = (product, a, b) => product.category !== "cpu" || (a.offer.record.variant ?? null) === (b.offer.record.variant ?? null);
 
+// Two shops with one and the same price list count as one seller (`samePricesAs` in data/retailers.json). Both are listed, but
+// together they never make "the lowest of two shops".
+export const sellerOf = (retailer) => retailer.samePricesAs ?? retailer.id;
+export const sellerById = (retailers) => { const owner = new Map(retailers.map((retailer) => [retailer.id, sellerOf(retailer)])); return (id) => owner.get(id) ?? id; };
+
 // The one price to show for a product. It is called the lowest only among the shops that were checked, only when
 // at least two of them have a current price for the same variant, and only when prices are comparable: new against
 // new, and shops in Israel against shops in Israel unless every cost is known.
@@ -96,7 +101,7 @@ export function bestOffer(product, rules, { abroad = false } = {}) {
   const all = near.length || !abroad ? near : open;
   if (!all.length) return null;
   const live = all.filter((row) => samePack(product, row, all[0]));
-  const retailers = new Set(live.map(({ offer }) => offer.retailerId)).size;
+  const retailers = new Set(live.map(({ offer }) => sellerOf(offer.retailer))).size;
   const price = round(live[0].itemIls);
   const totals = live.every(({ cost }) => cost.complete);
   const alike = live.every(({ offer }) => offer.record.condition !== "used" && offer.record.condition !== "refurbished") && (totals || live.every(({ offer }) => offer.retailer.region === "IL" && offer.record.vatIncluded === true));

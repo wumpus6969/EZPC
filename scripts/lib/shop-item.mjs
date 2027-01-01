@@ -96,7 +96,8 @@ const sizes = (text) => new Set([...plain(text).matchAll(CAPACITY)].map(([, numb
 // item: { itemId, url, name, brand, mpn, gtin, price, available, condition, warranty, importer, shipping, method }
 export function shopRecord(item, { brands, fetchedAt, adds = [] }) {
   const raw = plain(item.name);
-  const category = kindOf(raw);
+  // A feed can know the category from the exact part number. Otherwise the name decides.
+  const category = item.category ?? kindOf(raw);
   if (!category || CHANGED.test(raw) || otherThing(category, raw)) return null;
   if (USED.test(raw) || (item.condition && item.condition !== "new")) return null;
   const brand = makerOf(raw, item.brand, brands[category] ?? []);

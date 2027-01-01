@@ -5,7 +5,7 @@ import { checkBuild } from "../compat.js";
 import { h } from "../dom.js";
 import { formatSpec } from "../format.js";
 import { formatDate, formatMoney, formatWhen, path, t } from "../i18n.js";
-import { bestOffer, previousPrice, rankOffers, samePack } from "../pricing.js";
+import { bestOffer, previousPrice, rankOffers, samePack, sellerOf } from "../pricing.js";
 import { loadByIds } from "../store.js";
 import { groupKey, groupVersions, specValue } from "../store-core.js";
 import { outLink } from "../urls.js";
@@ -122,7 +122,9 @@ export default async function product(root, data) {
   const offers = rankOffers(item.offers, rules);
   const known = offers.filter(({ offer }) => offer.price.state !== "none");
   const links = offers.filter(({ offer }) => offer.price.state === "none");
-  const stores = new Set(known.filter(({ offer }) => offer.price.state === "fresh" && offer.price.availability !== "out-of-stock").map(({ offer }) => offer.retailerId)).size;
+  const stores = new Set(known.filter(({ offer }) => offer.price.state === "fresh" && offer.price.availability !== "out-of-stock").map(({ offer }) => sellerOf(offer.retailer))).size;
+  const shown = new Map(known.map(({ offer }) => [offer.retailer.id, offer.retailer]));
+  const alike = [...shown.values()].filter((retailer) => [...shown.values()].some((other) => other !== retailer && sellerOf(other) === sellerOf(retailer))).map(storeName);
   const silent = [...new Set(known.filter(({ offer }) => offer.record.condition === "unknown").map(({ offer }) => storeName(offer.retailer)))];
   const buildable = BUILD_SLOTS.includes(item.category);
   const current = buildable ? byId.get(loadBuild().parts[item.category]) : null;
@@ -158,6 +160,7 @@ export default async function product(root, data) {
       links.length > 0 && h("p", {}, t("product.offers.links")),
       links.length > 0 && h("ul", { class: "offer-links" }, ...links.map(({ offer }) => h("li", {}, link(storeName(offer.retailer), offer.url, { rel: "noopener noreferrer external", "aria-label": t("product.offers.link", { store: storeName(offer.retailer) }) })))),
       item.category === "cpu" && known.some(({ offer }) => offer.record.variant === "Tray") && h("p", { class: "muted" }, t("offers.tray")),
+      alike.length > 0 && h("p", { class: "muted" }, t("offers.same", { stores: alike.join(", ") })),
       silent.length > 0 && h("p", { class: "muted" }, t("offers.condition", { stores: silent.join(", ") })),
       offers.length > 0 && h("p", { class: "muted" }, t("product.offers.note"), " ", t(offers.some(({ offer }) => outLink(offer).sponsored) ? "offers.paid" : "offers.unpaid")),
       known.some(({ offer }) => offer.retailer.region !== "IL") && h("p", { class: "muted" }, t("offers.abroad")),

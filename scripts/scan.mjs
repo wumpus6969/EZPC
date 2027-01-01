@@ -8,11 +8,13 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { appendHistory, carryOver, createMatcher, mergePrice, nameKey, partNumber, problem, toPrice } from "./lib/offers.mjs";
 import { readCatalog, readJson, writeJson } from "./lib/catalog.mjs";
+import { sellerById } from "../js/pricing.js";
 import { ADAPTERS } from "./retailers/index.mjs";
 
 const { values: options } = parseArgs({ options: { retailer: { type: "string" }, limit: { type: "string" }, pages: { type: "string" }, scope: { type: "string" }, details: { type: "string" } } });
 const [files, { retailers }, prices, history, status, rules] = await Promise.all([readCatalog(), readJson("retailers"), readJson("prices"), readJson("price-history", { schemaVersion: 1, offers: {} }), readJson("status", { schemaVersion: 1, retailers: {} }), readJson("cost-rules")]);
 const links = await readJson("link-status", { schemaVersion: 1, offers: {} });
+const seller = sellerById(retailers);
 const matcher = createMatcher(files, Object.values(prices.offers));
 // Names that a person already matched to a product, for the records that no part number connects.
 const { names: decided = {} } = await readJson("quality-decisions", {});
@@ -148,7 +150,7 @@ function addShared() {
     const amounts = rows.map(({ record }) => record.price);
     // Two shops that name another graphics card for one part number cannot both be right, so nobody's word is taken.
     const cards = new Set(rows.flatMap(({ record }) => `${record.fullName ?? record.name}`.match(/\b(?:RTX|RX) ?\d{4}(?: ?(?:Ti|XT|Super))?/gi)?.map((name) => name.replace(/ /g, "").toLowerCase()) ?? []));
-    if (cards.size > 1 || new Set(rows.map((row) => row.retailerId)).size < 2 || Math.max(...amounts) > Math.min(...amounts) * 1.6) continue;
+    if (cards.size > 1 || new Set(rows.map((row) => seller(row.retailerId))).size < 2 || Math.max(...amounts) > Math.min(...amounts) * 1.6) continue;
     // The first record names the product, so the one with the most facts goes first.
     rows.sort((a, b) => Object.keys(b.record.specs).length - Object.keys(a.record.specs).length || a.record.name.length - b.record.name.length);
     for (const row of rows) { taken.add(row); row.accept(); }
@@ -169,7 +171,7 @@ function addNamed() {
     // Two computers under one name can differ inside, so a computer needs a part number.
     if (["laptop", "desktop"].includes(rows[0].record.category) && !rows.some(({ record }) => record.mpn || record.gtin)) continue;
     const several = (read) => new Set(rows.map(({ record }) => read(record)).filter(Boolean)).size > 1;
-    if (rows.length < 2 || new Set(rows.map((row) => row.retailerId)).size < rows.length || Math.max(...amounts) > Math.min(...amounts) * 1.6) continue;
+    if (new Set(rows.map((row) => seller(row.retailerId))).size < 2 || new Set(rows.map((row) => row.retailerId)).size < rows.length || Math.max(...amounts) > Math.min(...amounts) * 1.6) continue;
     if (several((record) => record.mpn && partNumber(record.brand, record.mpn)) || several((record) => record.gtin) || several((record) => record.specs.color) || (!isNew(rows[0].record) && rows.some(({ record }) => !record.mpn && matcher.near(record).length))) { unsure.push(`${rows[0].record.category}: ${rows[0].record.fullName.trim()} (${rows.map((row) => `${row.retailerId} ${row.record.price}`).join(", ")})`); continue; }
     rows.sort((a, b) => Boolean(b.record.mpn || b.record.gtin) - Boolean(a.record.mpn || a.record.gtin) || Object.keys(b.record.specs).length - Object.keys(a.record.specs).length);
     const id = rows[0].accept();

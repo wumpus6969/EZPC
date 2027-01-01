@@ -64,7 +64,8 @@ export async function safeFetch(input, { allowedHosts, contentTypes, method = "G
       url = target ? safeHttpsUrl(new URL(target, url).href, allowedHosts) : null;
       continue;
     }
-    if (response.status !== 200) throw new Error(`HTTP ${response.status}`);
+    // The type tells the shop's own short refusal (text/plain) from the page of a service that guards the site (text/html).
+    if (response.status !== 200) throw new Error(`HTTP ${response.status}${/^[\w./+-]+/.test(response.headers["content-type"] ?? "") ? ` (${response.headers["content-type"].match(/^[\w./+-]+/)[0]})` : ""}`);
     if (response.body.length > maxBytes) throw new Error("Response too large");
     const type = String(response.headers["content-type"] ?? "").split(";")[0].trim().toLowerCase();
     if (!contentTypes.includes(type)) throw new Error(`Unexpected content type ${type || "(none)"}`);
