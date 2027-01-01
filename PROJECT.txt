@@ -26,6 +26,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 -----------------------------
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
 T-38 | Session A | IN PROGRESS | ezpc-phase-2 | 01.01 23:10 | שלב 2 של חוויית השימוש: אולם לטלפון, תנועה בכל האתר, הרכבה מונפשת סביב הבילדר. נוגע ב-js/hall, js/pages, assets/site.css, ובתוספת קטנה ל-js/scene/view.js
+T-43 | Session B | IN PROGRESS | claude/project-thread-mw49rr | 01.01 23:57 | הסתרת מידע פנימי מהמבקרים: content/methodology.mjs, js/strings (home.shops.note), _config.yml
 T-31 | Session B | TESTING | claude/project-thread-p0vpfp | 01.01 19:21 | CServ ו-DotPC באתר החי. GamingPC ממתינה לאישור גישה מצד החנות
 T-39 | Session B | IN PROGRESS | claude/project-thread-ogfeuc | 01.01 22:34 | שדרוג מקיף של בונה התלת-ממד: js/scene, js/vendor, js/pages/builder.js, הסגנונות של .scene ב-assets/site.css. המיזוג של השינוי בבונה מחכה לאישור שני הבעלים
 
@@ -74,6 +75,7 @@ T-35 | P1 | Session B | DEPLOYED | תלת-ממד: לתקן את הבנייה ו�
 T-38 | P2 | Session B | DONE | אותם עשרה כלי עיצוב לשני הסוכנים, בגרסאות נעולות (בקשת wumpus6969): .claude-plugin/marketplace.json, scripts/design-tools.mjs, הסעיף Design ב-CLAUDE.md | תלוי: אין | עודכן 1.1 | הבא: Session A מריץ node scripts/design-tools.mjs וכותב בסעיף 10 מה התקבל
 T-39 | P1 | Session B | IN PROGRESS | שדרוג מקיף של בונה התלת-ממד (בקשת wumpus6969): מודל אחד לכל המוצרים שנראים אותו דבר, רינדור ריאליסטי, חוויית שימוש, מצבי איכות ומדידות | תלוי: אישור של haviv6969, לפי הכלל שלו מ-21:02 (סעיף 10) | עודכן 1.1 | הבא: ניתוח הקטלוג ותשתית המודלים בענף. אין מיזוג של js/scene לפני אישור שני הבעלים
 T-41 | P0 | Session B | DEPLOYED | משימה חסויה (אבטחה), לפנות לבעלים | תלוי: אין | עודכן 1.1 | הבא: פעולות של הבעלים, נמסרו להם בפרטי
+T-43 | P1 | Session B | IN PROGRESS | הסתרת מידע שרלוונטי רק לבעלים מהאתר (בקשת wumpus6969): בעמוד השיטה נשארים רק שמות החנויות | תלוי: אין | עודכן 1.1 | הבא: לסיים, לבדוק ולפרסם
 
 
 4. COMPLETED TASKS
