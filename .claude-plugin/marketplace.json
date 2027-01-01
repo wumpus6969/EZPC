@@ -7,12 +7,12 @@
     {
       "name": "taste-skill",
       "description": "Taste: design and review of original pages.",
-      "source": { "source": "github", "repo": "Leonxlnx/taste-skill", "ref": "v2.6.0", "sha": "7de35f0ae302b709f3d3e402d637288bd0298632" }
+      "source": { "source": "url", "url": "https://github.com/Leonxlnx/taste-skill.git", "ref": "v2.6.0", "sha": "7de35f0ae302b709f3d3e402d637288bd0298632" }
     },
     {
       "name": "archify",
       "description": "Archify and Archify PR: architecture, flow and pull request diagrams.",
-      "source": { "source": "github", "repo": "tt-a1i/archify", "ref": "v3.5.0", "sha": "e34325a0509413d9e69b4c7a51ad7d79e6f28ab8" }
+      "source": { "source": "url", "url": "https://github.com/tt-a1i/archify.git", "ref": "v3.5.0", "sha": "e34325a0509413d9e69b4c7a51ad7d79e6f28ab8" }
     },
     {
       "name": "impeccable",
@@ -22,12 +22,12 @@
     {
       "name": "diagram-design",
       "description": "Diagram Design: editorial diagrams as HTML and SVG.",
-      "source": { "source": "github", "repo": "cathrynlavery/diagram-design", "sha": "d11bed3ec1e1da14d7c35999b493090a4f28f69a" }
+      "source": { "source": "url", "url": "https://github.com/cathrynlavery/diagram-design.git", "sha": "d11bed3ec1e1da14d7c35999b493090a4f28f69a" }
     },
     {
       "name": "ui-ux-pro-max",
       "description": "UI/UX Pro Max: searchable styles, palettes, fonts and UX rules.",
-      "source": { "source": "github", "repo": "nextlevelbuilder/ui-ux-pro-max-skill", "sha": "6232af2d96dd32274d7fbbac67c3ae3f3fffc71d" }
+      "source": { "source": "url", "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git", "sha": "6232af2d96dd32274d7fbbac67c3ae3f3fffc71d" }
     },
     {
       "name": "frontend-design",
@@ -37,7 +37,7 @@
     {
       "name": "emil",
       "description": "Emil Kowalski's skills: motion, gestures and polish.",
-      "source": { "source": "github", "repo": "emilkowalski/skills", "ref": "v2.1.0", "sha": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717" }
+      "source": { "source": "url", "url": "https://github.com/emilkowalski/skills.git", "ref": "v2.1.0", "sha": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717" }
     },
     {
       "name": "web-design-guidelines",
