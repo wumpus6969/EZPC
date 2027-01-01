@@ -69,14 +69,18 @@ const header = (address, isHome) => `<header class="top"><div class="top-in">
 <a class="brand" href="${path("/")}" aria-label="EZPC, ${t("nav.home")}"><bdi>EZ<b>PC</b></bdi></a>
 ${isHome ? '<span class="find-space"></span>' : searchForm()}
 <div class="tools">
-<a href="${path("/compare/")}">${svg('<path d="M8 5v14M8 5 5 8m3-3 3 3M16 19V5m0 14-3-3m3 3 3-3"/>')}<span class="word">${t("nav.compare")}</span><span class="badge" id="count-compare" hidden></span></a>
-<a href="${path("/saved/")}">${svg('<path d="M6.5 4h11v16l-5.5-4-5.5 4z"/>')}<span class="word">${t("nav.saved")}</span><span class="badge" id="count-saved" hidden></span></a>
+<a href="${path("/compare/")}">${svg('<path d="M4 4h6v16H4zM14 4h6v16h-6z"/>')}<span class="word">${t("nav.compare")}</span><span class="badge" id="count-compare" data-count="compare" hidden></span></a>
+<a href="${path("/saved/")}">${svg('<path d="M6.5 4h11v16l-5.5-4-5.5 4z"/>')}<span class="word">${t("nav.saved")}</span><span class="badge" id="count-saved" data-count="saved" hidden></span></a>
 <a id="lang" href="${LANGS[other()].base}${address}" lang="${other()}" hreflang="${other()}" aria-label="${t("lang.switch.label")}">${t("lang.switch")}</a>
 <button type="button" id="theme" aria-pressed="false" aria-label="${t("theme.dark")}">${svg('<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>')}</button>
 </div></div>
 <nav class="quick" aria-label="${t("nav.categories")}"><ul>${li([a("/components/", t("nav.components")), ...["phone", "laptop", "desktop", "monitor"].filter((name) => names.includes(name)).map((name) => a(CATEGORIES[name].path, t(`cat.${name}`))), a("/builder/", t("nav.builder")), ...(assistant ? [a("/assistant/", t("nav.assistant"))] : []), a("/recommend/", t("nav.recommend")), a("/guides/", t("nav.guides"))])}</ul></nav></header>
 ${drawer(address)}`;
-const footer = () => `<footer class="foot"><div class="foot-in"><p class="brand"><bdi>EZ<b>PC</b></bdi></p><nav aria-label="${t("nav.categories.all")}"><ul>${li([...cats("devices"), ...cats("parts"), ...cats("extras")])}</ul></nav><nav aria-label="${t("nav.footer")}"><ul>${li([a("/guides/", t("nav.guides")), a("/methodology/", t("nav.methodology")), a("/contact/", t("nav.contact")), a("/privacy/", t("nav.privacy")), a("/terms/", t("nav.terms")), a("/accessibility/", t("nav.accessibility"))])}</ul></nav><p>${t("footer.note")} ${t("footer.models")}</p></div></footer>`;
+const footer = () => `<footer class="foot"><div class="foot-in"><p class="brand"><bdi>EZ<b>PC</b></bdi></p><nav aria-label="${t("nav.categories.all")}">${[["devices", "devices"], ["components", "parts"], ["extras", "extras"]].map(([key, group]) => `<div><p class="foot-title">${t(`nav.${key}`)}</p><ul>${li(cats(group))}</ul></div>`).join("")}</nav><nav aria-label="${t("nav.footer")}"><p class="foot-title"><bdi>EZPC</bdi></p><ul>${li([a("/guides/", t("nav.guides")), a("/methodology/", t("nav.methodology")), a("/contact/", t("nav.contact")), a("/privacy/", t("nav.privacy")), a("/terms/", t("nav.terms")), a("/accessibility/", t("nav.accessibility"))])}</ul></nav><p>${t("footer.note")} ${t("footer.models")}</p></div></footer>`;
+
+// The places people return to, within reach of a thumb. Only on a phone, where the header has no room for words.
+const SHAPES = { home: '<path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z"/>', builder: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 2.5V6m5-3.5V6m-5 12v3.5m5-3.5v3.5M2.5 9.5H6m-3.5 5H6m12-5h3.5m-3.5 5h3.5"/>', assistant: '<path d="M4 5h16v11h-8l-5 4v-4H4z"/>', compare: '<path d="M4 4h6v16H4zM14 4h6v16h-6z"/>', saved: '<path d="M6.5 4h11v16l-5.5-4-5.5 4z"/>' };
+const bar = (address) => `<nav class="bar" aria-label="${t("bar.label")}"><ul>${li([["home", "/"], ["builder", "/builder/"], ...(assistant ? [["assistant", "/assistant/"]] : []), ["compare", "/compare/"], ["saved", "/saved/"]].map(([key, href]) => `<a href="${path(href)}"${href === address ? ' aria-current="page"' : ""}><span class="bar-sign">${svg(SHAPES[key])}${["compare", "saved"].includes(key) ? `<span class="badge" data-count="${key}" hidden></span>` : ""}</span><span>${t(`bar.${key}`)}</span></a>`))}</ul></nav>`;
 
 const FONTS = { he: ["hebrew-400", "hebrew-600"], en: ["latin-400", "latin-600"] };
 function page({ path: address, title, description, lead, crumbs = [], view, data = {}, body = "", app = false, heading = true, noindex = false, canonical = true, single = false }) {
@@ -110,6 +114,7 @@ ${trail}${heading ? `<div class="page-head"><h1>${esc(title)}</h1>${lead ? `<p>$
 ${body}${app ? `<div id="app" aria-busy="true"><p class="muted">${t("loading")}</p></div>` : ""}
 </main>
 ${footer()}
+${bar(single ? "" : address)}
 <div id="toast" role="status"></div>
 </body>
 </html>
@@ -137,11 +142,11 @@ const video = ({ id, partner, ...words }) => {
 const homeBody = (guides) => `<div class="hero"><div class="hero-in"><div class="hero-text"><h1>${t("home.title")}</h1><p>${t("home.lead")}</p>${searchForm(" find-big")}
 <p class="try"><span>${t("home.try")}:</span> ${TRY.map((words) => `<a href="${path(`/search/?q=${encodeURIComponent(words)}`)}"><bdi>${words}</bdi></a>`).join(" ")}</p>
 <ul class="facts-line" id="facts"><li>${t("nav.methodology")}</li></ul></div>${HERO}</div></div>
-<section class="home-block" aria-labelledby="h-categories"><h2 id="h-categories">${t("home.categories")}</h2>${tiles([...inGroup("devices"), ...inGroup("parts"), ...inGroup("extras")], ["phone", "laptop"])}</section>
+<section class="home-block" aria-labelledby="h-categories"><h2 id="h-categories">${t("home.categories")}</h2>${tiles([...inGroup("devices"), ...inGroup("parts"), ...inGroup("extras")], ["phone", "laptop"])}<button type="button" class="button more-tiles" id="more-tiles">${t("home.categories.more")}</button></section>
 <section class="plan" aria-labelledby="h-plan"><div><h2 id="h-plan">${t("home.plan")}</h2><p>${t("home.plan.text")}</p></div>
 <form data-plan action="${path("/recommend/")}" method="get"><input type="hidden" name="type" value="pc"><div class="field"><label for="plan-budget">${t("recommend.budget")}</label><input id="plan-budget" name="budget" type="number" inputmode="numeric" min="1000" max="999999" step="100" value="5000" required></div><div class="field"><label for="plan-use">${t("recommend.use")}</label><select id="plan-use" name="use">${options(["gaming", "office", "study", "content", "workstation"], "recommend.use")}</select></div><div class="field"><label for="plan-resolution">${t("recommend.resolution")}</label><select id="plan-resolution" name="resolution">${options(["1080p", "1440p", "4k"], "recommend.resolution")}</select></div><button class="button primary" type="submit">${t("home.plan.submit")}</button></form></section>
 <section class="home-block" id="across-block" aria-labelledby="h-across" hidden><h2 id="h-across">${t("home.across")}</h2><p class="muted">${t("home.across.note")}</p><ul class="across" id="across"></ul></section>
-<section class="home-block" id="picks-block" aria-labelledby="h-picks" hidden><h2 id="h-picks">${t("home.checked")}</h2><p class="muted">${t("home.checked.note")}</p><div class="rail" id="picks" tabindex="0" role="group" aria-labelledby="h-picks"></div></section>
+<section class="home-block" id="picks-block" aria-labelledby="h-picks" hidden><div class="rail-head"><div><h2 id="h-picks">${t("home.checked")}</h2><p class="muted">${t("home.checked.note")}</p></div><div class="rail-moves"><button type="button" class="icon-button" data-move="-1" aria-controls="picks" aria-label="${t("rail.back")}">${svg('<path d="m15 5-7 7 7 7"/>')}</button><button type="button" class="icon-button" data-move="1" aria-controls="picks" aria-label="${t("rail.on")}">${svg('<path d="m9 5 7 7-7 7"/>')}</button></div></div><div class="rail" id="picks" tabindex="0" role="group" aria-labelledby="h-picks"></div></section>
 <section class="home-block" id="shops-block" aria-labelledby="h-shops" hidden><h2 id="h-shops">${t("home.shops")}</h2><p class="muted">${t("home.shops.note")}</p><ul class="shops" id="shops"></ul></section>
 <section class="duo">${["build", "upgrade"].map((key) => `<a class="duo-${key}" href="${path(key === "build" ? "/builder/" : "/upgrade/")}"><strong>${t(`home.${key}`)}</strong><span>${t(`home.${key}.text`)}</span>${sketch(key === "build" ? "motherboard" : "gpu")}</a>`).join("")}</section>
 <section class="home-block" aria-labelledby="h-videos"><h2 id="h-videos">${t("videos.title")}</h2><div class="rail videos" tabindex="0" role="group" aria-labelledby="h-videos">${VIDEOS.map(video).join("")}</div></section>

@@ -14,5 +14,5 @@
     // Without storage there is no saved choice.
   }
 })();
-// A link to "Help me choose" that already holds the request opens wide, so the page does not jump when the answer comes.
-document.documentElement.toggleAttribute("data-answer", new URLSearchParams(location.search).has("type"));
+// A link to "Help me choose" or "Upgrade" that already holds the request opens wide, so the page does not jump when the answer comes.
+document.documentElement.toggleAttribute("data-answer", ["type", "part"].some((key) => new URLSearchParams(location.search).has(key)));
