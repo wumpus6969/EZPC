@@ -27,6 +27,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
 T-27 | Session A | IN PROGRESS | ezpc-accessibility | 01.01 18:38 | הצהרת נגישות בנוסח של haviv6969, ובדיקה שלה מול האתר
 T-29 | Session A | IN PROGRESS | ezpc-ai-privacy | 01.01 18:54 | פרטיות עוזר ה-AI: בלי שמירת תוכן, שקיפות לפני שליחה, ומנגנון שלא נותן להפעיל בלי הסדר אי-שמירה מול הספק
+T-31 | Session B | IN PROGRESS | claude/project-thread-p0vpfp | 01.01 19:21 | חנויות מוכרות נוספות שמתירות קריאה: בדיקת robots.txt ותקנון, וחיבור המתאימות
 
 
 3. SHARED TO DO LIST
@@ -62,6 +63,7 @@ T-24 | P2 | Session A | DEPLOYED | עמוד יצירת הקשר באמצע המ�
 T-25 | P2 | Session A | DEPLOYED | עמודי טקסט באמצע המסך וגודל קריא בטלוויזיית 4K, assets/site.css | תלוי: אין | עודכן 1.1 | הבא: אין
 T-27 | P1 | Session A | WAITING FOR OWNER | הצהרת נגישות, עברית ואנגלית (בקשת haviv6969) | תלוי: אישור חדש ומפורש של wumpus6969 | עודכן 1.1 | הבא: הנוסח עודכן אחרי האישור מ-18:43: התאמות שבוצעו, מה נבדק, מגבלות ידועות. לא למזג לפני אישור ב-PR 84
 T-29 | P0 | Session A | IN PROGRESS | מדיניות פרטיות חדשה לעוזר ה-AI (החלטת haviv6969) | תלוי: אישור מפורש של wumpus6969, הסדר Zero Data Retention | עודכן 1.1 | הבא: בקשת מיזוג לקריאה. T-11 לא מופעל עד אז
+T-31 | P1 | Session B | IN PROGRESS | הוספת חנויות מוכרות וגדולות (בקשת wumpus6969), data/retailers.json, scripts/retailers, docs/RETAILERS.md | תלוי: אין | עודכן 1.1 | הבא: בדיקת חנויות שעוד לא נבדקו. KSP, Ivory, TMS ו-BUG דורשות אישור שלהן
 
 
 4. COMPLETED TASKS
