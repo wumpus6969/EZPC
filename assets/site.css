@@ -347,6 +347,7 @@ main:has(> .hero) > :not(.hero, noscript), main > noscript > * { width: min(100%
 
 main:has(> .article), :root:not([data-answer]) [data-page="recommend"] main:not(:has(.recommend > :last-child:is(.waiting, :not(:empty)))), :root:not([data-options]) [data-page="upgrade"] main:not(:has(.answer:not(:empty))) { max-width: 46.5rem; } /* The text column and the side padding, in the middle of the screen. */
 .article { max-width: 44rem; display: grid; gap: .95rem; font-size: 1.05rem; } .article ul, .article ol { padding-inline-start: 1.4rem; display: grid; gap: .45rem; } .article h2 { margin-block-start: 1rem; }
+.article .shops { display: flex; padding: 0; }
 kbd { padding: .05rem .4rem; border-radius: 5px; background: var(--sunken); font-family: inherit; }
 
 @media (min-width: 48rem) {
