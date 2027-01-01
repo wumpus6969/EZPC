@@ -603,7 +603,7 @@
    "lastSuccess": "2027-01-01T19:13:42.577Z"
   },
   "gamingpc": {
-   "lastAttempt": "2027-01-01T21:03:30.235Z",
+   "lastAttempt": "2027-01-01T21:14:52.811Z",
    "result": "failed",
    "mode": "live",
    "scope": "full",
@@ -617,7 +617,7 @@
    "held": [],
    "rejected": [],
    "failed": [],
-   "error": "HTTP 403",
+   "error": "HTTP 403 (text/html)",
    "lastSuccess": null
   },
   "cserv": {
@@ -721,7 +721,7 @@
    "lastSuccess": "2027-01-01T21:03:34.221Z"
   }
  },
- "generatedAt": "2027-01-01T21:03:34.228Z",
+ "generatedAt": "2027-01-01T21:14:52.922Z",
  "scans": {
   "full": "2027-01-01T18:31:52.212Z",
   "popular": "2027-01-01T07:28:14.427Z",
