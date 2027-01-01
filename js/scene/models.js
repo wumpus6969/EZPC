@@ -107,6 +107,15 @@ export function library({ glow = 0x2f7bff } = {}) {
       b.box(body, edge + ((index + 1) * w) / 11 - 1.1, y, edge, 2.2, 2, d);
       b.box(body, edge, y, edge + ((index + 1) * d) / 11 - 1.1, w, 2, 2.2);
     }
+    // Links of three short bars that turn into each other, with a gap where two links meet.
+    if (kind === "weave") for (const row of range(Math.ceil(d / 17))) for (const index of range(Math.ceil(w / 19.6))) {
+      const [x, z] = [edge + (index + (row % 2 ? 0.95 : 0.45)) * 19.6, edge + (row + 0.5) * (d / Math.ceil(d / 17))];
+      for (const turn of range(3)) {
+        const way = (turn * PI * 2) / 3 + 0.25;
+        const [px, pz] = [x + Math.cos(way) * 4.6, z + Math.sin(way) * 4.6];
+        if (px > edge + 4 && px < length - edge - 4 && pz > edge + 4 && pz < depth - edge - 4) b.tilted(body, px, y + 1, pz, 11, 2, 3.4, "Y", -way);
+      }
+    }
     if (kind === "cross") for (const index of range(8)) for (const side of range(2)) {
       // Four fields of bars, each turned a quarter against its neighbours.
       const step = (index + 0.5) / 8;
@@ -782,6 +791,7 @@ export function library({ glow = 0x2f7bff } = {}) {
         flat.position.y = height;
         return new T.Group().add(flat);
       }
+      const own = detail("storage", part);
       const style = look("storage", part);
       const b = bench();
       const size = style.size ? (style.size >= 1000 ? `${Number((style.size / 1000).toFixed(1))}TB` : `${style.size}GB`) : "";
@@ -791,7 +801,8 @@ export function library({ glow = 0x2f7bff } = {}) {
         b.box(rubber, width - 4.6, 5.4, -0.05, 4.8, 1.3, 1.2);
         if (style.sink) { b.block(metal(style.tone, 0.4), 3, 0.2, 0.9, width - 12, height - 0.4, 1, { r: 1, soft: 0.2 }); for (const index of range(7)) b.box(metal(style.tone, 0.4), 4, 1 + index * 3, 1.6, width - 14, 1.5, depth - 0.8); } else {
           for (const [x, w] of [[6, 15], [24, 15], [44, 11], [58, 11]]) b.block(plastic(0x1b1c20), x, 3, 0.9, w, height - 6, 1.2, { r: 0.5, soft: 0.15 });
-          b.sign("+z", width * 0.44, height / 2, 2.25, width * 0.76, height - 3.5, tag(style, size, "NVMe SSD"));
+          if (own.label) b.sign("+z", width * 0.475, height / 2, 2.4, width * 0.89, height - 1.6, sticker(own, size));
+          else b.sign("+z", width * 0.44, height / 2, 2.25, width * 0.76, height - 3.5, tag(style, size, "NVMe SSD"));
         }
         return b.done();
       }
@@ -800,12 +811,14 @@ export function library({ glow = 0x2f7bff } = {}) {
         b.block(metal(0xc2c7cf, 0.3), 1.5, height - 2, 1.5, width - 3, 1.8, depth - 3, { axis: "y", r: 4 });
         b.rod(metal(0xaeb4bd, 0.35), "y", width * 0.6, height + 0.1, depth / 2, 42, 0.6, { sides: 48 });
         for (const [x, z] of [[6, 6], [width - 6, 6], [6, depth - 6], [width - 6, depth - 6], [width / 2, 5], [width / 2, depth - 5]]) b.screw("y", x, height, z, 2.4);
-        b.sign("+y", width * 0.44, height + 0.5, depth / 2, width * 0.66, depth * 0.72, tag(style, size, "3.5\" HDD"));
+        if (own.label) b.sign("+y", width / 2, height + 1, depth / 2, width * (own.label === "arc" ? 0.95 : own.label === "data" ? 0.64 : 0.77), depth * (own.label === "arc" ? 0.94 : 0.99), sticker(own, size));
+        else b.sign("+y", width * 0.44, height + 0.5, depth / 2, width * 0.66, depth * 0.72, tag(style, size, "3.5\" HDD"));
         b.sign("+z", width / 2, height / 2, depth + 0.1, 66, 11, `${style.text} ${size}`, { color: "#30353d" });
         return b.done();
       }
       b.block(metal(0x2a2d33, 0.42), 0, 0, 0, width, height, depth, { axis: "y", r: 3 });
-      b.sign("+y", width / 2, height + 0.06, depth / 2, width * 0.84, depth * 0.78, tag(style, size, "2.5\" SSD"));
+      if (own.label) b.sign("+y", width / 2, height + 0.06, depth / 2, width * 0.84, depth * 0.96, sticker(own, size));
+      else b.sign("+y", width / 2, height + 0.06, depth / 2, width * 0.84, depth * 0.78, tag(style, size, "2.5\" SSD"));
       b.sign("+z", width / 2, height / 2, depth + 0.1, 60, 5, `${style.text} ${size}`);
       return b.done();
     },
@@ -825,7 +838,7 @@ export function library({ glow = 0x2f7bff } = {}) {
       const [height, depth] = [tall, wide];
       const own = detail("psu", part);
       const style = { ...look("psu", part), ...own };
-      const color = stated(part) ?? BLACK;
+      const color = stated(part) ?? (/-WH\b|\bWHITE\b/i.test(part?.name ?? "") ? WHITE : BLACK);
       const b = bench();
       const body = paint(pale(color) ? color : 0x1d1f23);
       if (own.shelf) {
@@ -1013,7 +1026,7 @@ export function library({ glow = 0x2f7bff } = {}) {
           if (style.edge) { const strip = wood(style.trim); for (const z of [z0 + 0.6, W - 6]) b.block(strip, front - 2, 2, z, 3.4, H - 4, 6, { axis: "y", r: 1.5, soft: 0.5 }); b.block(strip, front - 2, H - 6, z0 + 1, 3.4, 7, faceW - 2, { axis: "x", r: 2 }); }
         } else if (style.relief) b.add(style.relief === "gem" ? shell : mesh(shade, "fine"), relief(style.relief, hole.w, hole.h), new T.Matrix4().makeRotationY(PI / 2).setPosition(front - 3, cy, cz));
         else if (style.form === "mesh") {
-          b.sheet(mesh(shade, style.pattern === "facets" ? "fine" : style.pattern), "+x", front - 3, cy, cz, hole.w, hole.h, { round: 12, fine: 30, facets: 30, triangle: 20, hex: 14, dash: 22 }[style.pattern] ?? 10);
+          b.sheet(mesh(shade, style.pattern === "facets" ? "fine" : style.pattern), "+x", front - 3, cy, cz, hole.w, hole.h, { round: 12, fine: 30, facets: 30, triangle: 20, hex: 14, dash: 22, open: 72 }[style.pattern] ?? 10);
           if (style.pattern === "facets") for (const index of range(5)) b.tilted(shell, front - 2.5, 30 + index * ((H - 60) / 4), midZ, 1.6, 2, faceW * 1.02, "X", index % 2 ? 0.36 : -0.36);
         }
         // Lines over the mesh or the closed front, from edge to edge: [z, y] as parts of the open part, from the window side.
@@ -1169,6 +1182,70 @@ export function library({ glow = 0x2f7bff } = {}) {
     write(style.text, w * 0.1, h * 0.36, h * 0.34, w * 0.56); write(kind, w * 0.1, h * 0.72, h * 0.2, w * 0.5, 400);
     pen.textAlign = "right"; write(size, w * 0.95, h * 0.5, h * 0.36, w * 0.28);
   }, { key: `tag${style.text}${size}${kind}${style.label}` });
+  // The labels of drives after the pictures of their makers (details.js). Words only, no emblems.
+  const sticker = (own, size) => Object.assign((pen, w, h) => {
+    const font = "'IBM Plex Sans Hebrew', Arial, sans-serif";
+    const words = (text, x, y, px, color, { align = "left", weight = 700, limit = 0.9 * W } = {}) => {
+      pen.font = `${weight} ${px}px ${font}`; pen.fillStyle = color; pen.textAlign = align; pen.textBaseline = "middle";
+      const wide = pen.measureText(text).width; if (wide > limit) pen.font = `${weight} ${(px * limit) / wide}px ${font}`;
+      pen.fillText(text, x, y);
+    };
+    const fill = (color, x, y, a, b) => { pen.fillStyle = color; pen.fillRect(x, y, a, b); };
+    const area = (color, points) => { pen.fillStyle = color; pen.beginPath(); points.forEach(([x, y], index) => pen[index ? "lineTo" : "moveTo"](x * W, y * H)); pen.fill(); };
+    const disk = ["wd", "arc", "data"].includes(own.label);
+    // The label of a 3.5 inch drive stands upright on the short side.
+    if (disk) { pen.translate(w, 0); pen.rotate(PI / 2); }
+    const [W, H] = disk ? [h, w] : [w, h];
+    const [main, second, third] = own.tint ?? [];
+        pen.save();
+    if (own.label === "wd") {
+      pen.beginPath(); pen.roundRect(0, 0, W, H, [0, W * 0.2, 0, 0]); pen.clip(); fill(main, 0, 0, W, H);
+      pen.fillStyle = third; pen.beginPath(); pen.arc(W * 0.82, H * 0.62, W * 0.38, 0, 7); pen.fill();
+      area(second, [[0, 0.52], [0.52, 1], [0, 1]]);
+      words(own.name, W * 0.07, H * 0.2, H * 0.1, "#fff", { limit: W * 0.8 }); words(own.sub, W * 0.07, H * 0.31, H * 0.05, "#fff", { weight: 400 });
+      words(size, W * 0.07, H * 0.9, H * 0.1, "#fff", { limit: W * 0.36 }); words("Western Digital", W * 0.94, H * 0.92, H * 0.04, "#fff", { align: "right" });
+    } else if (own.label === "arc") {
+      pen.beginPath(); pen.roundRect(0, 0, W, H, W * 0.05); pen.clip(); fill(main, 0, 0, W, H * 0.5); fill(second, 0, H * 0.5, W, H * 0.5);
+      pen.fillStyle = "#08090a"; pen.beginPath(); pen.ellipse(W / 2, H * 0.49, W * 0.72, H * 0.36, -0.06, 0, 7); pen.fill();
+      words("SEAGATE", W / 2, H * 0.085, H * 0.05, "#fff", { align: "center", weight: 400 });
+      words(own.name, W / 2, H * 0.53, H * 0.085, third, { align: "center", limit: W * 0.72 });
+      words(size, W * 0.94, H * 0.92, H * 0.1, "#08090a", { align: "right", limit: W * 0.4 });
+    } else if (own.label === "data") {
+      fill("#08090b", 0, 0, W, H); words("Western Digital", W * 0.08, H * 0.12, H * 0.055, "#fff");
+      words("Ultrastar", W * 0.08, H * 0.31, H * 0.13, "#fff", { weight: 400 }); words(own.name, W * 0.08, H * 0.46, H * 0.1, "#fff"); words("DATA CENTER DRIVE", W * 0.08, H * 0.55, H * 0.04, "#fff");
+      const ray = pen.createLinearGradient(0, 0, W, 0); ray.addColorStop(0, "#e0355f"); ray.addColorStop(0.5, "#7b4fd0"); ray.addColorStop(1, "#2f7fe0");
+      fill(ray, 0, H * 0.73, W, H * 0.02); words(size, W / 2, H * 0.875, H * 0.17, "#fff", { align: "center" });
+    } else if (own.label === "wedge") {
+      fill(main, 0, 0, W, H); area(second, [[0, 0], [0.13, 0], [0.42, 1], [0, 1]]); area("#e8402c", [[0.36, 0.82], [1, 0.82], [1, 1], [0.415, 1]]); fill("#e8402c", 0, 0, W * 0.012, H);
+      words(own.name, W * 0.95, H * 0.37, H * 0.2, "#fff", { align: "right" }); words(own.sub, W * 0.95, H * 0.58, H * 0.11, "#fff", { align: "right", weight: 400 });
+      words(size, W * 0.17, H * 0.72, H * 0.2, "#fff", { limit: W * 0.14 }); words("SANDISK", W * 0.95, H * 0.915, H * 0.1, "#fff", { align: "right" });
+    } else if (own.label === "black") {
+      fill("#08080a", 0, 0, W, H); fill("#d8402f", 0, 0, W * 0.012, H); words("WD_BLACK SN850X NVMe SSD", W * 0.06, H * 0.16, H * 0.11, "#d9dbe0", { weight: 400 });
+      words("WD_BLACK", W * 0.95, H * 0.15, H * 0.14, "#fff", { align: "right" }); words(own.name, W * 0.95, H * 0.33, H * 0.15, "#f08a24", { align: "right" });
+      fill("#e2202b", W * 0.59, H * 0.78, W * 0.36, H * 0.19); words("POWERED BY SANDISK", W * 0.77, H * 0.88, H * 0.09, "#fff", { align: "center", limit: W * 0.32 });
+    } else if (own.label === "rays") {
+      fill(main, 0, 0, W, H); pen.strokeStyle = second; pen.lineWidth = H * 0.035;
+      if (own.name === "OPTIMUS") { pen.setLineDash([H * 0.12, H * 0.09]); for (const index of range(7)) { pen.beginPath(); pen.moveTo(0, H * (0.1 + index * 0.133)); pen.lineTo(W * (0.38 - Math.abs(index - 3) * 0.03), H * (0.5 + (index - 3) * 0.075)); pen.stroke(); } } else for (const index of range(5)) { pen.beginPath(); [[0, 0], [0.07, 0.28], [0.1, 0.42], [0.16, 0.62], [0.18, 0.8], [0.23, 1]].forEach(([x, y], step) => pen[step ? "lineTo" : "moveTo"](W * (0.03 + index * 0.047 + x * (1 - index * 0.06)), H * y)); pen.stroke(); }
+      words("SANDISK", W * 0.44, H * 0.24, H * 0.16, "#e0202a"); words(own.name, W * 0.44, H * 0.42, H * 0.16, "#fff", { limit: W * 0.5 });
+      words("NVMe SSD", W * 0.44, H * 0.85, H * 0.09, "#fff", { weight: 400 }); words(own.sub, W * 0.96, H * 0.84, H * 0.15, "#fff", { align: "right" });
+    } else if (own.label === "samsung") {
+      fill("#111215", 0, 0, W, H); const [accent, strip] = own.tint; fill(strip, W * 0.94, H * 0.06, W * 0.045, H * 0.88);
+      if (own.sub) {
+        words("SAMSUNG", W * 0.05, H * 0.14, H * 0.12, "#fff"); words(own.name, W * 0.05, H * 0.36, H * 0.24, "#fff");
+        own.sub.split(" ").forEach((word, index) => words(word, W * 0.05, H * (0.59 + index * 0.21), H * 0.22, index ? "#fff" : accent));
+        words(size, W * 0.28, H * 0.82, H * 0.14, "#d9dbe0");
+      } else {
+        const [number, word] = own.name.split(" ");
+        words("V-NAND SSD", W * 0.05, H * 0.17, H * 0.13, "#d9dbe0", { weight: 400 }); words(number, W * 0.05, H * 0.39, H * 0.25, "#fff"); words(word, W * 0.05 + pen.measureText(`${number} `).width, H * 0.39, H * 0.25, accent);
+        fill(accent, W * 0.05, H * 0.54, W * 0.24, H * 0.02); words("PCIe 4.0 NVMe M.2 SSD", W * 0.05, H * 0.65, H * 0.1, "#d9dbe0", { weight: 400 }); words(size, W * 0.36, H * 0.83, H * 0.15, "#fff"); words("SAMSUNG", W * 0.91, H * 0.17, H * 0.14, "#fff", { align: "right" });
+      }
+    } else {
+      fill(main, 0, 0, W, H * 0.48); fill("#08090a", 0, H * 0.5, W, H * 0.5); fill("#d9dbe0", 0, H * 0.48, W, H * 0.025);
+      words(own.name.slice(2), W * 0.93, H * 0.27, H * 0.52, "#0b0c0e", { align: "right" }); words("Lexar", W * 0.06, H * 0.74, H * 0.24, "#fff");
+      words(own.name, W * 0.95, H * 0.68, H * 0.14, "#fff", { align: "right" }); words(own.sub, W * 0.95, H * 0.84, H * 0.08, "#fff", { align: "right", limit: W * 0.45 });
+    }
+    pen.restore();
+  }, { key: `sticker${own.label}${own.name}${own.sub}${size}${own.tint}` });
   // Words that run along a stick of memory.
   const vertical = (words, color) => Object.assign((pen, w, h) => { pen.translate(w / 2, h / 2); pen.rotate(-PI / 2); pen.fillStyle = color; pen.textAlign = "center"; pen.textBaseline = "middle"; let px = w * 0.8; pen.font = `700 ${px}px 'IBM Plex Sans Hebrew', Arial, sans-serif`; const wide = pen.measureText(words).width; if (wide > h * 0.96) pen.font = `700 ${(px *= (h * 0.96) / wide)}px 'IBM Plex Sans Hebrew', Arial, sans-serif`; pen.fillText(words, 0, 0); }, { key: `vertical${words}${color}` });
 
