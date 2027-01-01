@@ -15,6 +15,11 @@
 //   lines   [from, to, kind, width] over the front, each end as parts of its open area: across from the window side, and up
 //   ribs: upright ribs over the closed strip at the far side.  cut: the far front corner is cut off.  raised: letters pressed into the post
 //   fans    [size, number] behind the front
+//   strip   a dark closed band behind the front glass at the far side, in mm.  plank: a wooden board over the closed far strip
+//   sides, below, deck   how many fans stand beside the board, on the floor and on the cover of the power supply of a glass corner case
+//   portholes  large round openings with fans in a closed front, behind glass.  screen: a screen over the closed part below
+//   board   the largest board it takes, from the maker's page, for a product whose own facts do not say; for the drawing only
+//   sill    a wooden strip along the bottom of the open side.  base "fins": upright fins
 const ANTEC = "https://www.antec.com/product/case/";
 const LIANLI = "https://lian-li.com/product/";
 const ASUS_CASE = "https://www.asus.com/motherboards-components/cases/";
@@ -55,7 +60,38 @@ const CASES = [
   [/\bNX420\b/i, { ...TOWER, text: "", pattern: "fine", near: 11, far: 11, chin: 12, brow: 12, fans: [120, 3], feet: "wedge", lines: [...[[0, 0.48], [1, 0.52]].flatMap(([from, to]) => slant(9, 0.2, 5).map(([a, b, ...rest]) => [[from + (to - from) * a[0], a[1] * 0.5], [from + (to - from) * b[0], b[1] * 0.5], ...rest])), ...[[0, 0.48], [1, 0.52]].flatMap(([from, to]) => slant(9, -0.2, 5).map(([a, b, ...rest]) => [[from + (to - from) * a[0], 0.5 + a[1] * 0.5], [from + (to - from) * b[0], 0.5 + b[1] * 0.5], ...rest])), [[0.5, 0.03], [0.5, 0.97], "light", 3.5]], outer: [416, 463, 221] }],
   [/\bNX200M\b/i, { ...TOWER, text: "", pattern: "round", near: 36, far: 8, chin: 14, brow: 14, fans: [120, 2], feet: "peg", lines: HIVE, outer: [351, 390, 200], seen: `${ANTEC}nx200m` }],
   [/\bP20CE\b/i, { ...TOWER, text: "", pattern: "triangle", near: 24, far: 9, chin: 12, brow: 12, fans: [120, 3], feet: "blocks", lines: [[[-0.07, 0.32], [-0.07, 0.99], "gold", 3], [[-0.05, 0.02], [-0.05, 0.28], "ridge", 9]], outer: [469, 490, 220] }],
+  [/ANTEC.*FLUX REAR/i, { form: "mesh", pattern: "fine", text: "", near: 7, far: 42, chin: 98, brow: 16, fans: [140, 2], base: "mesh", feet: "wedge", lines: [[[1.04, -0.24], [1.04, 1.02], "wood", 9]], outer: [460, 460, 240], seen: `${ANTEC}flux-rear` }],
+  [/ANTEC.*\bP30\b/i, { form: "mesh", pattern: "fine", text: "", near: 22, far: 12, chin: 104, brow: 10, fans: [140, 2], base: "mesh", feet: "blocks", lines: [[[-0.05, -0.02], [-0.05, 1.01], "wood", 9], [[0, 0.5], [1, 0.95], "dark", 7], [[0, 0.06], [1, 0.52], "dark", 7]], outer: [478, 465, 222], seen: `${ANTEC}p30-argb` }],
+  [/ANTEC.*P120 CRYSTAL/i, { form: "pano", dual: true, sides: 0, feet: "wedge", outer: [476, 485, 234], seen: `${ANTEC}p120-crystal` }],
+  [/ANTEC.*AX1000 ARGB(?! LITE)/i, { ...TOWER, text: "", pattern: "round", near: 20, far: 20, chin: 8, brow: 8, fans: [140, 3], feet: "wedge", lines: [[[-0.05, 0.02], [-0.05, 0.3], "ridge", 5], [[-0.05, 0.3], [0.06, 0.36], "ridge", 5], [[0.06, 0.36], [0.06, 0.64], "ridge", 5], [[0.06, 0.64], [-0.05, 0.7], "ridge", 5], [[-0.05, 0.7], [-0.05, 0.98], "ridge", 5], [[1.05, 0.02], [1.05, 0.3], "ridge", 5], [[1.05, 0.3], [0.94, 0.36], "ridge", 5], [[0.94, 0.36], [0.94, 0.64], "ridge", 5], [[0.94, 0.64], [1.05, 0.7], "ridge", 5], [[1.05, 0.7], [1.05, 0.98], "ridge", 5]], outer: [480, 470, 235], seen: `${ANTEC}ax1000-argb` }],
+  [/ANTEC.*AX61/i, { ...TOWER, text: "", pattern: "fine", near: 24, far: 14, chin: 16, brow: 48, fans: [120, 3], feet: "peg", outer: [405, 449, 200] }],
+  [/ANTEC.*AX67/i, { ...TOWER, text: "", pattern: "fine", near: 24, far: 10, chin: 22, brow: 30, fans: [120, 3], feet: "peg", lines: [[[0, 0.98], [0.62, 0.74], "dark", 7], [[0.38, 0.27], [1, 0.03], "dark", 7]], outer: [405, 449, 200], seen: `${ANTEC}ax67-argb` }],
+  [/ANTEC.*AX83/i, { ...TOWER, text: "", relief: "star", near: 8, far: 8, chin: 8, brow: 8, fans: [120, 3], feet: "peg", outer: [380, 486, 218] }],
+  [/ANTEC.*NX292/i, { ...TOWER, text: "", relief: "star", near: 13, far: 13, chin: 14, brow: 14, fans: [120, 3], feet: "peg", outer: [406, 450, 206], seen: `${ANTEC}nx292` }],
+  [/ANTEC.*NX500M/i, { ...TOWER, pattern: "round", near: 9, far: 9, chin: 34, brow: 22, base: true, feet: "peg", outer: [384, 451, 200] }],
+  [/ANTEC C2M/i, { form: "pano", dual: true, base: "ribs", ports: "front", feet: "wedge", strip: 14, outer: [440, 440, 222], seen: `${ANTEC}c2m-argb` }],
+  [/ANTEC C3 /i, { form: "pano", dual: true, sides: 3, feet: "wedge", strip: 26, outer: [470, 485, 210], seen: `${ANTEC}c3` }],
+  [/ANTEC C5 CURVE/i, { form: "pano", dual: true, sides: 0, feet: "wedge", strip: 14, outer: [465, 400, 285] }],
+  [/ANTEC C5 /i, { form: "pano", dual: true, sides: 3, feet: "wedge", strip: 16, outer: [469, 400, 285], seen: `${ANTEC}c5` }],
+  [/ANTEC C6 CURVE/i, { form: "pano", dual: true, sides: 0, deck: 2, base: "fins", ports: "front", feet: "wedge", outer: [480, 470, 235] }],
+  [/ANTEC C6 WOOD/i, { form: "pano", dual: true, sides: 0, deck: 2, base: true, ports: "front", feet: "wedge", sill: 0xa9704a, outer: [455, 485, 235], seen: `${ANTEC}c6-wood` }],
+  [/ANTEC C7 /i, { form: "pano", dual: true, sides: 3, base: "mesh", ports: "front", feet: "wedge", strip: 26, outer: [485, 504, 241], seen: `${ANTEC}c7-argb` }],
+  [/ANTEC C8 CURVE/i, { form: "pano", dual: true, sides: 0, below: 0, feet: "wedge", wood: false, plank: 0x6a4836, outer: [464, 476, 303] }],
+  [/ANTEC C8 WOOD/i, { form: "pano", dual: true, sides: 0, below: 0, feet: "wedge", wood: false, plank: 0x6a4836, outer: [464, 476, 303], seen: `${ANTEC}c8-wood` }],
+  [/ANTEC C8 ARGB/i, { form: "pano", dual: true, sides: 0, below: 2, feet: "wedge", outer: [464, 476, 303], seen: `${ANTEC}c8-argb` }],
+  [/ANTEC C8 CASE/i, { form: "pano", dual: true, sides: 0, below: 0, feet: "wedge", outer: [464, 476, 303], seen: `${ANTEC}c8` }],
+  [/ANTEC CX ?MIRROR/i, { form: "pano", dual: true, sides: 3, feet: "wedge", outer: [438, 400, 275], seen: `${ANTEC}cx-mirror` }],
+  [/ANTEC CX200M RGB ELITE/i, { board: "Micro-ATX", form: "pano", dual: true, sides: 0, deck: 2, base: "mesh", ports: "front", feet: "peg", strip: 12, outer: [350, 392, 210], seen: `${ANTEC}cx200m-rgb-elite` }],
+  [/ANTEC CX300 ARGB/i, { form: "pano", dual: true, sides: 3, feet: "wedge", strip: 26, outer: [450, 456, 219], seen: `${ANTEC}cx300-argb` }],
+  [/ANTEC CX500M ARGB/i, { form: "pano", dual: true, base: "mesh", ports: "front", feet: "wedge", strip: 22, outer: [436, 446, 210], seen: `${ANTEC}cx500m-argb` }],
+  [/ANTEC CX60M ARGB/i, { form: "pano", dual: true, sides: 0, feet: "wedge", outer: [346, 354, 275], seen: `${ANTEC}cx60m-argb` }],
+  [/ANTEC CX700/i, { form: "pano", dual: true, sides: 2, base: "mesh", ports: "front", feet: "wedge", strip: 22, outer: [436, 486, 210] }],
+  [/ANTEC CX800/i, { form: "pano", dual: true, sides: 0, feet: "wedge", outer: [435, 390, 302] }],
+  [/ANTEC AX20/i, { ...TOWER, pattern: "dash", near: 18, far: 10, chin: 34, brow: 16, fans: [120, 3], base: true, feet: "peg", outer: [358, 451, 207] }],
+  [/ANTEC PERFORMANCE 1 M/i, { ...TOWER, text: "", pattern: "bars", bars: [6.4, 4], near: 6, far: 6, chin: 6, brow: 6, side: "mesh", feet: "legs", outer: [424, 260, 175] }],
+  [/ANTEC CX705 ARGB/i, { form: "pano", dual: true, base: "mesh", ports: "front", feet: "blocks", strip: 10, outer: [460, 466, 222], seen: `${ANTEC}cx705-argb` }],
   [/LANCOOL 206/i, { ...LANCOOL, chin: 30, brow: 22, near: 9, far: 9, outer: [462, 488.2, 220], seen: `${LIANLI}lancool-206/` }],
+  [/LANCOOL 207 DIGITAL/i, { ...LANCOOL, chin: 92, brow: 9, near: 12, far: 12, fans: [140, 2], screen: true, outer: [455.6, 456, 219], seen: `${LIANLI}lancool-207-digital/` }],
   [/LANCOOL 207/i, { ...LANCOOL, chin: 92, near: 12, far: 12 }],
   [/LANCOOL 205M.*MESH/i, { ...LANCOOL, chin: 70, base: false, fans: [120, 2] }],
   [/LANCOOL 205\b(?!.*MESH)/i, { form: "solid", base: true, feet: "blocks", lines: [[[0.02, 0.01], [0.02, 0.99], "dark", 3]], outer: [415, 485, 205], seen: `${LIANLI}lancool-205/` }],
@@ -78,6 +114,19 @@ const CASES = [
   [/FRACTAL.*NORTH(?! XL)/i, { slats: [18.6, 9.6], solid: 78, feet: "peg", seen: "https://www.fractal-design.com/products/cases/north-series/north/north-chalk-white/" }],
   [/CORSAIR.*\b4000D/i, { rim: 27, feet: "wedge", seen: "https://www.corsair.com/us/en/p/pc-cases/cc-9011200-ww/4000d-airflow-tempered-glass-mid-tower-atx-case-black-cc-9011200-ww" }],
   [/FRACTAL.*NORTH XL/i, { slats: [18.6, 9.6], solid: 78, feet: "peg" }],
+  [/LANCOOL 217 INF/i, { form: "solid", text: "LIAN LI", portholes: 2, pattern: "none", near: 9, far: 9, chin: 22, brow: 12, base: true, feet: "blocks", outer: [482, 503, 238], seen: `${LIANLI}lancool-217-inf/` }],
+  [/LANCOOL 217/i, { form: "mesh", pattern: "bars", bars: [19, 9], text: "", near: 13, far: 13, chin: 13, brow: 13, frame: 0x8a5a3c, big: 2, base: true, feet: "blocks", outer: [482, 503, 238], seen: `${LIANLI}lancool-217/` }],
+  [/VECTOR V150/i, { form: "solid", dual: false, text: "LIAN LI", portholes: 2, pattern: "none", near: 9, far: 9, chin: 22, brow: 12, base: true, feet: "blocks", outer: [470, 443.9, 221.5], seen: `${LIANLI}vector-v150inf/` }],
+  [/VECTOR V100R? MINI/i, { form: "pano", dual: true, sides: 3, base: true, feet: "wedge", strip: 22, outer: [436, 443.9, 221.5], seen: `${LIANLI}vector-v100-mini/` }],
+  [/VECTOR V100/i, { form: "pano", dual: true, sides: 3, base: true, feet: "wedge", strip: 16, outer: [446, 484.7, 235.5], seen: `${LIANLI}vector-v100/` }],
+  [/LIAN LI.*SUP01/i, { form: "mesh", dual: false, pattern: "fine", text: "", near: 5, far: 5, chin: 104, brow: 5, base: true, feet: "blocks", lines: [[[-0.02, -0.01], [1.02, -0.01], "light", 3]], outer: [403.5, 534, 212], seen: `${LIANLI}sup-01/` }],
+  [/LIAN LI.*A4[- ]?H2O/i, { form: "solid", dual: false, text: "", side: "mesh", ports: "side", lines: [], outer: [326, 244, 140] }],
+  [/O11 VISION[ -]*M\b/i, { form: "pano", dual: true, roof: false, sides: 0, below: 0, feet: "wedge", outer: [419.6, 395.2, 275.1], seen: `${LIANLI}o11-vision-m/` }],
+  [/O11 VISION COMPACT/i, { bare: true, ports: "front", sides: 0, below: 0, feet: "wedge", outer: [447.5, 446.4, 287.5], seen: `${LIANLI}o11-vision-compact/` }],
+  [/O11 DYNAMIC MINI V2 FLOW/i, { form: "pano", dual: true, ports: "front", feet: "blocks", outer: [423.6, 392, 273.3] }],
+  [/O11 DYNAMIC MINI V2/i, { form: "pano", dual: true, sides: 0, below: 0, ports: "front", feet: "blocks", outer: [423.6, 392, 273.3], seen: `${LIANLI}o11-dynamic-mini-v2/` }],
+  [/LIAN LI.*(O11|011) DYNAMIC MINI/i, { form: "pano", dual: true, sides: 0, below: 0, feet: "wedge", outer: [420, 380, 269.5] }],
+  [/LIAN LI.*PC-?(O11|011) DYNAMIC/i, { form: "pano", dual: true, sides: 0, below: 0, ports: "post", feet: "wedge" }],
   [/O11 VISION(?![ -]*(M\b|COMPACT))/i, { bare: true, ports: "front", feet: "wedge", seen: "https://lian-li.com/product/o11-vision/" }],
   [/O11 VISION/i, { bare: true, ports: "front", feet: "wedge" }],
   [/H6 FLOW/i, { ports: "front", cut: true, feet: "blocks", seen: "https://nzxt.com/products/h6-flow" }],

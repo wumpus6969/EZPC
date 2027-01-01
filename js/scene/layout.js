@@ -30,7 +30,7 @@ export function layout(parts) {
   const boardSize = fact(motherboard, "formFactor");
   // Some shops list only the smallest board a case takes, so its slot openings and the chosen board count too.
   const openings = fact(chassis, "expansionSlots") ?? 0;
-  const room = largest([...(fact(chassis, "motherboardFormFactors") ?? (BOARD[boardSize] ? [] : ["ATX"])), boardSize, openings >= 7 ? "ATX" : openings >= 4 ? "Micro-ATX" : null]);
+  const room = largest([...(fact(chassis, "motherboardFormFactors") ?? (chassis?.outer && detail("case", chassis).board ? [detail("case", chassis).board] : BOARD[boardSize] ? [] : ["ATX"])), boardSize, openings >= 7 ? "ATX" : openings >= 4 ? "Micro-ATX" : null]);
   const [boardWidth, boardHeight] = BOARD[boardSize] ?? BOARD[room];
   const [roomWidth, roomHeight] = BOARD[room];
   const gpuRoom = measure("case", "maxGpuLengthMm", fact(chassis, "maxGpuLengthMm"), 360);
