@@ -68,6 +68,10 @@ jobs:
       - name: Check
         if: steps.due.outputs.scope != 'skip'
         run: node scripts/check-data.mjs 2>&1 | tee -a run.log; exit ${PIPESTATUS[0]}
+      # Files that this run did not change stay out, so that a setting merged while the shops were read is not undone.
+      - name: Keep only what changed
+        if: steps.due.outputs.scope != 'skip'
+        run: git ls-files data | while IFS= read -r file; do ! git diff --quiet -- "$file" || rm "$file"; done
       - name: Hand over
         if: always() && steps.due.outputs.scope != 'skip'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -104,18 +108,23 @@ jobs:
         run: |
           # Only data files are taken over. The pages are built here, from the reviewed code.
           mkdir "$RUNNER_TEMP/before" && cp data/prices.json "$RUNNER_TEMP/before/"
-          (cd "$RUNNER_TEMP/update/data" && find . -type f -name '*.json' -print0 | xargs -0 cp --parents -t "$GITHUB_WORKSPACE/data")
-          node scripts/check-data.mjs
+          take() { (cd "$RUNNER_TEMP/update/data" && find . -type f -name '*.json' -print0 | xargs -0 cp --parents -t "$GITHUB_WORKSPACE/data"); node scripts/check-data.mjs; }
+          take
           # Stops here when far fewer offers are left than on the site now. The site then keeps what it has.
           node scripts/health.mjs --before "$RUNNER_TEMP/before" --problems "$RUNNER_TEMP/shops.tsv" > "$RUNNER_TEMP/health.md" || { cat "$RUNNER_TEMP/health.md" | tee -a "$GITHUB_STEP_SUMMARY" "$RUNNER_TEMP/update/run.log"; exit 1; }
           cat "$RUNNER_TEMP/health.md" | tee -a "$GITHUB_STEP_SUMMARY" "$RUNNER_TEMP/update/run.log"
-          node scripts/build-pages.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- data en '*.html' sitemap.xml
-          git diff --cached --quiet && exit 0
-          git commit -q -m "Update prices"
-          git push
+          # When someone merges at the same moment the push is refused. The pages are then built again on the newest code.
+          for try in 1 2 3; do
+            [ "$try" = 1 ] || { git fetch -q origin "$GITHUB_REF_NAME"; git reset -q --hard FETCH_HEAD; take; }
+            node scripts/build-pages.mjs
+            git add -A -- data en '*.html' sitemap.xml
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Update prices"
+            if git push; then break; fi
+            [ "$try" != 3 ] || exit 1
+          done
           # GitHub Pages does not build by itself after a push made with the workflow token, so the build is asked for.
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
           # The update counts as done only when the public site shows it.

@@ -31,7 +31,8 @@ export function toItem(html, path, host, source = {}) {
   const product = productData(html);
   if (!product) return undefined;
   const offer = [product.offers].flat()[0];
-  const price = Number(offer?.price);
+  // A shop whose page shows the price for cash or a bank transfer: what paying by card costs is what other shops show.
+  const price = source.cardFee ? Math.round(Number(offer?.price) * (1 + source.cardFee)) : Number(offer?.price);
   const itemId = idOf(product, path, source);
   if (!itemId || offer?.priceCurrency !== "ILS" || !(price > 0)) return null;
   const rate = Number([offer.shippingDetails].flat()[0]?.shippingRate?.value);

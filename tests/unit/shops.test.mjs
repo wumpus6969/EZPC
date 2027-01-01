@@ -62,6 +62,8 @@ test("structured data: only a real price in shekels; a department page is not a 
   const item = jsonld.toItem(product({}), "/p/44", "shop.test", { idFrom: "sku" });
   assert.deepEqual([item.itemId, item.price, item.available, item.shipping], ["44", 2990, true, null]);
   assert.equal(jsonld.toItem(product({ price: 0 }), "/p/44", "shop.test", { idFrom: "sku" }), null);
+  // DotPC lists the price for cash; its own page shows 1,151 for a card where the listed price is 1,123.
+  assert.equal(jsonld.toItem(product({ price: "1123.00" }), "/p/44", "shop.test", { idFrom: "sku", cardFee: 0.025 }).price, 1151);
   assert.equal(jsonld.toItem(product({ priceCurrency: "USD" }), "/p/44", "shop.test", { idFrom: "sku" }), null);
   assert.equal(jsonld.toItem("<h1>מחשבים</h1>", "/p", "shop.test"), undefined);
   assert.equal(jsonld.identify(product({}), "https://shop.test/p/44", { idFrom: "sku" }), "44");
