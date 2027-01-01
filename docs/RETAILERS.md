@@ -1,6 +1,6 @@
 # Retailers
 
-Checked 30 December 2026. **Ten shops are connected.** The dashboard and `data/status.json` show how many offers each has.
+Checked 30 December 2026, well-known shops again on 1 January 2027. **Twelve shops are connected.** The dashboard and `data/status.json` show how many offers each has.
 
 No shop below gave written approval. They are read because `robots.txt` allows the pages and we found no restriction in their terms. Tell each one and ask for approval; remove a shop when it asks (`"enabled": false`).
 
@@ -11,13 +11,14 @@ No shop below gave written approval. They are read because `robots.txt` allows t
 | NVD, דיגיטל האוס, KobiPC | WooCommerce Store API, public and [documented](https://github.com/woocommerce/woocommerce/tree/trunk/docs/apis/store-api) | `woo.mjs` |
 | אי.סי מחשבים אילת | The same. The list price has no VAT, so 18% is added, as on the shop's own pages. Delivery is ₪70 | `woo.mjs` |
 | NEXUS, Future Rigs, Mobile Point | Sitemap, then the schema.org data of each product page | `jsonld.mjs` |
+| [DotPC](https://dotpc.co.il) | The same. The listed price is for cash or a bank transfer, so 2.5% is added, as the shop's own page does for a credit card (`cardFee`). We found no terms on the site. Delivery is ₪50, free above ₪3,999 | `jsonld.mjs` |
+| [BUG](https://www.bug.co.il) | Category pages for the list of products, then the product page for price, stock and warranty, as [llms.txt](https://www.bug.co.il/llms.txt) asks. Adds phones, tablets, laptops and monitors | `bug.mjs` |
 | BAR Digital | Category pages, then the part number on the product page | `modulus.mjs` |
 
 DigitalPhone also has a public Store API, but every price in it is empty, so it is off.
 
 | Not connected | What we found | Code | Needed to connect |
 | --- | --- | --- | --- |
-| BUG | Sent 46 prices in the first version, now expired. Terms and `/llms.txt` allow use with a link back. The site firewall answered EZPCBot with a browser challenge. | Written. Tested on 4 received pages, not live | BUG allows the scanner by user agent or IP address, or sends a feed |
 | TechTalk, LabTop | `robots.txt` and the terms allow reading. Since 30 December 2026 both answer the price job with 403, so they are turned off. | Written and used live before the refusal (`woo.mjs`, `jsonld.mjs`) | The shop allows EZPCBot, or sends a feed. Then `access.status` and `enabled` go back |
 | KSP | `robots.txt` allows the catalog. Pages return 403 to automated visits. An [affiliate program](https://ksp.co.il/affiliate/) exists; joining is by a form and needs approval. | Feed adapter, not run live. Affiliate links are ready (below) | Join the program, then ask for a feed or access |
 | Ivory | Terms 2.1.1 to 2.1.3, 2.1.7, 12.1 and 15.3 forbid crawlers, copying, commercial use and building a database. | Feed adapter, not run live | Written consent or a feed |
@@ -30,8 +31,10 @@ DigitalPhone also has a public Store API, but every price in it is empty, so it 
 | B&H | Pages return 403 to automated visits. | Feed adapter, not run live | Affiliate program and its product feed |
 | Best Buy | Official products API. | Written from the API documentation, not run live | An API key and accepted terms. Check delivery to Israel first |
 | eBay | Official Browse API. Its licence limits showing results beside other sellers. | Not written | Developer account, commercial approval, licence review |
-| RNH PC, PCMaster, Office Depot, טרקלין חשמל, iDigital, WiseBuy, GamingPC, Player1, MK Electronics, Slothy, ליאור חשמל, tnage, King Games, iComp, CFix, Senetic, MDS, STO, Osher4U, Ofek PC, PC365, ShopElectrons | Their terms forbid automated tools, copying or commercial use without written consent. | Feed adapter fits | Written consent or a feed |
-| שקם אלקטריק, iStore, Last Price, ALM, CWC, PC-Online, Carmel PC, Dynamica, eLine, LCDeal | The site refused an automated visit. | None | Written access or a feed |
+| RNH PC, PCMaster, Office Depot, טרקלין חשמל, iDigital, WiseBuy, GamingPC, Player1, MK Electronics, Slothy, ליאור חשמל, tnage, King Games, iComp, CFix, Senetic, MDS, STO, Osher4U, Ofek PC, PC365, ShopElectrons, קרביץ, המשביר 365, ACE, Game Storm, חשמל נטו, P1000, Ronlight, Xiaomi Israel, Samsung Israel, JOY Mobile, XGaming, TM Mor, מסופט, Playzone, White Tiger, פלאפון | Their terms forbid automated tools, copying or commercial use without written consent. | Feed adapter fits | Written consent or a feed |
+| שקם אלקטריק, iStore, Last Price, ALM, CWC, PC-Online, Carmel PC, Dynamica, eLine, LCDeal, שופרסל, Wallashops, Spider3D, Semicom, CMS, Lenovo, Yahav PC, Mini Line, Touch Store, ענקי המחשב, PlayNow, VGames, סלקום, Brimag, PC Deal, Gaming Store, דומינטור, פי.סי סנטר, MRCellular | The site refused an automated visit. | None | Written access or a feed |
+
+BUG answered the scanner with a browser challenge on 30 December 2026 and with normal pages on 1 January 2027. If the challenge returns, its scan stops and its prices expire after 24 hours.
 
 A refusal (HTTP 401, 403 or 429, or a challenge page) stops the scan. The scanner does not solve challenges, change its name or route around a block, and nobody should make it do so.
 
@@ -40,7 +43,7 @@ A refusal (HTTP 401, 403 or 429, or a challenge page) stops the scan. The scanne
 **With permission to read pages**
 
 1. Save the written permission. Set `access.status` to `approved` and `access.evidence` to where it is kept, in `data/retailers.json`.
-2. Set `adapter` and `enabled: true`. For BUG the adapter exists. For another shop, write one like `scripts/retailers/bug.mjs`.
+2. Set `adapter` and `enabled: true`. Write an adapter like `scripts/retailers/bug.mjs`.
 3. Try it: `npm run scan -- --retailer bug --limit 3`. Compare the results with the live pages.
 4. Run the full scan, then `npm run build && npm test`.
 
@@ -92,8 +95,6 @@ Shop photos are not copied. No shop gave permission.
 ## Message to a shop
 
 > שלום, אנחנו מפתחים את EZPC, אתר ישראלי להשוואת מוצרי מחשב ומובייל. נשמח להציג את המוצרים שלכם עם קישור ישיר לעמוד המוצר אצלכם. נוכל לקבל קובץ מוצרים (Google Merchant, CSV או API) עם שם, ברקוד או מק״ט יצרן, מחיר, זמינות, משלוח ואחריות? אם נוח לכם יותר, נבקש אישור בכתב לקרוא את עמודי המוצר פעם ביום בקצב נמוך. המחיר יוצג עם שם החנות ושעת הבדיקה, ונסיר מוצרים לפי בקשתכם.
-
-For BUG, add: הסורק שלנו מזדהה בשם EZPCBot וקיבל אתגר מחומת האתר. נבקש להוסיף אותו לרשימת המורשים.
 
 ## Shops that may refuse the production host
 
