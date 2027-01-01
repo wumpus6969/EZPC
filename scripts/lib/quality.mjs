@@ -40,13 +40,13 @@ export function chip(name) {
 const live = (record) => !record.missingSince && record.availability !== "out-of-stock";
 
 // Returns a map: id → { state: "show" | "hide" | "review", group: "A" | "B" | "C", reasons, shops }.
-export function judge({ files, prices, rules, decisions = {}, popular = [] }) {
+export function judge({ files, prices, rules, decisions = {}, popular = [], seller = (id) => id }) {
   const offers = Map.groupBy(Object.values(prices.offers), (record) => record.productId);
   const wanted = new Set(popular);
   const rows = Object.values(files).flatMap(flatten).map((product) => {
     const own = (offers.get(product.id) ?? []).filter(live);
     const amounts = own.map((record) => convert(record.price, record.currency, "ILS", rules.exchangeRates) ?? Infinity);
-    return { product, own, shops: new Set(own.map((record) => record.retailerId)).size, price: Math.min(...amounts), socket: product.specs.socket?.value, chip: product.category === "cpu" ? chip(product.name) : null };
+    return { product, own, shops: new Set(own.map((record) => seller(record.retailerId))).size, price: Math.min(...amounts), socket: product.specs.socket?.value, chip: product.category === "cpu" ? chip(product.name) : null };
   });
   const sold = rows.filter((row) => Number.isFinite(row.price));
   const chips = sold.filter((row) => row.chip && row.socket);
@@ -84,13 +84,13 @@ export function judge({ files, prices, rules, decisions = {}, popular = [] }) {
 
 // Offers that cost under 70% of what at least three other shops ask, each of them. Often another version or a mistake on
 // the shop's page, so the price is not shown as the lowest one. It returns when the prices agree again.
-export function doubtful(prices, rates) {
+export function doubtful(prices, rates, seller = (id) => id) {
   const held = new Map();
   for (const list of Map.groupBy(Object.values(prices.offers).filter(live), (record) => record.productId).values()) for (const record of list) {
     const ils = (item) => convert(item.price, item.currency, "ILS", rates) ?? Infinity;
-    const others = list.filter((item) => item.retailerId !== record.retailerId);
+    const others = list.filter((item) => seller(item.retailerId) !== seller(record.retailerId));
     const cheapest = Math.min(...others.map(ils));
-    if (new Set(others.map((item) => item.retailerId)).size >= 3 && ils(record) < cheapest * 0.7) held.set(record.offerId, { product: record.productId, price: ils(record), cheapest });
+    if (new Set(others.map((item) => seller(item.retailerId))).size >= 3 && ils(record) < cheapest * 0.7) held.set(record.offerId, { product: record.productId, price: ils(record), cheapest });
   }
   return held;
 }

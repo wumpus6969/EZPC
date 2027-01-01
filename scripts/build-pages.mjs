@@ -1,5 +1,6 @@
 // Writes every HTML page in Hebrew and English, the files the shop pages read, the search index and sitemap.xml.   npm run build
 // --check fails when a committed file is out of date.
+import { sellerOf } from "../js/pricing.js";
 import { readFileSync } from "node:fs";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -228,7 +229,7 @@ const extra = (product) => {
 };
 const quality = report(store.all, store.quality, store.held);
 files.set("data/quality.json", `${JSON.stringify(quality, null, 1)}\n`);
-files.set("data/search-index.json", `${JSON.stringify({ moved: store.moved, items: products.map((product) => [product.id, product.category, product.name, product.manufacturer, extra(product), onSale.has(product.id) ? new Set(product.offers.filter((offer) => offer.record && !offer.record.missingSince && offer.record.availability !== "out-of-stock").map((offer) => offer.retailerId)).size || 1 : 0]) }).replace(/\],\[/g, "],\n[")}\n`);
+files.set("data/search-index.json", `${JSON.stringify({ moved: store.moved, items: products.map((product) => [product.id, product.category, product.name, product.manufacturer, extra(product), onSale.has(product.id) ? new Set(product.offers.filter((offer) => offer.record && !offer.record.missingSince && offer.record.availability !== "out-of-stock").map((offer) => sellerOf(offer.retailer))).size || 1 : 0]) }).replace(/\],\[/g, "],\n[")}\n`);
 for (const [category, file] of Object.entries(shop)) files.set(`data/shop/${category}.json`, shopText(file));
 files.set("data/home.json", `${JSON.stringify(home)}\n`);
 files.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${addresses.map((address) => `<url><loc>${SITE}${address}</loc></url>`).join("\n")}\n</urlset>\n`);

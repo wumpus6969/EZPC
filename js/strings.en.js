@@ -118,7 +118,7 @@ export default {
   "offers.only.stock": "In stock only",
   "offers.only.shipping": "Known delivery price only",
   "offers.shown": "{shown} of {total} offers",
-  "offers.condition": "The product's condition (new or refurbished) is not stated on the page of: {stores}.",
+  "offers.same": "{stores} have the same prices, so they count as one store.", "offers.condition": "The product's condition (new or refurbished) is not stated on the page of: {stores}.",
   "offers.paid": "A link marked as an affiliate link may earn us a commission. It does not change the price or the order.",
   "offers.unpaid": "EZPC earns no commission from these stores, and the order follows the price.",
   "product.offers.all": "All {count} stores",
