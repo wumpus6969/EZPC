@@ -604,6 +604,7 @@ test("the site does what the accessibility statement says", async ({ page, isMob
     });
     expect(seen, url).toEqual({ first: 1, skipped: false, direction: english ? "en ltr" : "he rtl", tables: 0 });
     await expect(page.locator(`.foot a[href="${english ? "/en" : ""}/accessibility/"]`)).toHaveCount(1);
+    await settled(page);
     if (isMobile) continue;
     for (let step = 0; step < 25; step += 1) {
       await page.keyboard.press("Tab");
