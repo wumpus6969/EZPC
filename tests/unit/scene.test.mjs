@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { layout } from "../../js/scene/layout.js";
+import { look } from "../../js/scene/looks.js";
 import { library } from "../../js/scene/models.js";
 import { Box3, Vector3 } from "../../js/vendor/three.js";
 
@@ -40,4 +41,28 @@ test("the drawings have the measurements they were given", () => {
   const cooler = size(kit.cooler(plan.at.cooler, full.cooler, plan));
   assert.ok(Math.abs(cooler.z - 150) < 2, JSON.stringify(cooler));
   assert.ok(Math.abs(size(kit.motherboard(plan.at.motherboard, full.motherboard, plan)).y - 305) < 2);
+});
+test("a product is drawn in the look of its own line, and an unknown one in a plain look", () => {
+  const named = (manufacturer, name, specs = {}) => ({ manufacturer, name, ...part(specs) });
+  const kit = library();
+  const triangles = (object) => {
+    let sum = 0;
+    object.traverse((node) => { if (node.geometry) sum += (node.geometry.index ?? node.geometry.attributes.position).count / 3; });
+    return sum;
+  };
+  const cards = [named("ASUS", "ASUS ROG Astral GeForce RTX 5090"), named("Sapphire", "Sapphire NITRO+ Radeon RX 9070 XT"), named("Nobody", "Nobody Card 1")].map((gpu) => look("gpu", gpu));
+  assert.equal(new Set(cards.map((card) => JSON.stringify(card))).size, 3);
+  // A whole build stays light enough for a phone, and no corner of it is missing a place.
+  const build = { ...full, gpu: named("ASUS", "ASUS ROG Astral GeForce RTX 5090", { lengthMm: 357, slots: 3.8, heightMm: 149 }), case: named("Lian Li", "Lian Li O11 Vision", { maxGpuLengthMm: 455 }), cooler: named("NZXT", "NZXT Kraken Elite 360", { type: "liquid", radiatorMm: 360 }) };
+  const plan = layout(build);
+  let sum = 0;
+  for (const [slot, place] of Object.entries(plan.at)) if (kit[slot] && build[slot]) {
+    const model = kit[slot](place, build[slot], plan);
+    const { x, y, z } = size(model);
+    assert.ok([x, y, z].every((value) => Number.isFinite(value) && value > 0), slot);
+    sum += triangles(model);
+  }
+  assert.ok(sum > 20_000 && sum < 400_000, `${sum} triangles`);
+  const { x, long } = plan.at.cooler;
+  assert.ok(x + long <= plan.inside.depth, `the radiator stays inside the case: ${x} + ${long} in ${plan.inside.depth}`);
 });
