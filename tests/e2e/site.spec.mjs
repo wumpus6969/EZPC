@@ -230,6 +230,7 @@ test("the 3D view: opens on request, a part is chosen and replaced, and the page
   await page.keyboard.press("Escape");
   await expect(panel.locator(".scene-info button").first()).toBeFocused(); // Back to where the visitor was.
   expect(await overflow(page)).toEqual([]);
+  await atTop(page);
   expect(await axe(page)).toEqual([]);
   await opener.click();
   await expect(panel.locator("canvas")).toHaveCount(0);
