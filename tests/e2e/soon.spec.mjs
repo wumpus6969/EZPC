@@ -47,20 +47,32 @@ test("the videos play on the screen, one at a time", async ({ page, browserName 
   expect(paused).toEqual(["/assets/videos/launch.mp4", "/assets/videos/klut.mp4"]);
 });
 
-test("the computer opens once over its picture, and stays a picture for visitors who want less movement", async ({ page }) => {
+test("the computer opens again and again over its picture, a button stops it, and it stays a picture for visitors who want less movement", async ({ page }) => {
+  // The film is not in a format that every test browser can play, so playing is only pretended here.
+  await page.addInitScript(() => {
+    const state = (globalThis.film = { calls: [] });
+    HTMLMediaElement.prototype.play = function play() { state.calls.push("play"); setTimeout(() => this.dispatchEvent(new Event("playing"))); return Promise.resolve(); };
+    HTMLMediaElement.prototype.pause = function pause() { state.calls.push("pause"); };
+  });
+  await page.route("**/assets/soon/*.mp4*", () => {}); // It never answers, so no browser reports a format that it cannot play.
   await page.goto(`${SITE}/`);
   const film = page.locator(".soon-room video");
   const size = page.viewportSize();
   const file = size.width <= 640 || (size.width < 992 && size.height >= size.width) ? "phone" : "he";
-  // A browser that cannot play the format removes the film and keeps the picture.
-  const src = await page.evaluate(() => document.querySelector(".soon-room video")?.getAttribute("src") ?? "");
-  expect(["", `/assets/soon/${file}.mp4`]).toContain(src);
-  if (src) await expect(film).toHaveAttribute("aria-hidden", "true");
+  await expect(film).toHaveAttribute("src", new RegExp(`^/assets/soon/${file}(-2k)?\\.mp4\\?v=\\w{8}$`));
+  await expect(film).toHaveAttribute("aria-hidden", "true");
+  expect(await film.evaluate((node) => node.loop && node.muted)).toBe(true);
+  await page.getByRole("button", { name: "עצירת הסרטון" }).click();
+  await expect(page.getByRole("button", { name: "הפעלת הסרטון" })).toBeVisible();
+  expect(await page.evaluate(() => globalThis.film.calls.at(-1))).toBe("pause");
+  await page.getByRole("button", { name: "הפעלת הסרטון" }).click();
+  expect(await page.evaluate(() => globalThis.film.calls.at(-1))).toBe("play");
   expect(await page.locator(".soon-room img").evaluate(async (img) => { await img.decode(); return img.currentSrc; })).toContain(`/assets/soon/${file}.webp`);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(`${SITE}/`);
   await expect(page.locator(".soon h1")).toBeVisible();
   await expect(film).toHaveCount(0);
+  await expect(page.locator(".soon-stop")).toBeHidden();
 });
 
 test("the screen also covers the site without JavaScript", async ({ browser }) => {
