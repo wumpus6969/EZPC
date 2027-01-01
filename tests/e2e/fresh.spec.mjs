@@ -9,15 +9,16 @@ const OLD = {
   "/js/strings.he.js": (text) => text.replace('"assist.note.ai"', '"assist.note.gone"'), // A text that a new file asks for.
   "/js/ui.js": (text) => text.replace("export function failure", "function failure"), // A function that a new file imports.
 };
-let server, origin, old, asked;
+let server, origin, old, asked, broken;
 test.beforeEach(async () => {
-  [old, asked] = [null, []];
+  [old, asked, broken] = [null, [], null];
   server = createServer((request, response) => {
     const { pathname } = new URL(request.url, "http://localhost");
     asked.push(pathname);
     const send = (type, body) => response.writeHead(200, { "content-type": type, "cache-control": pathname.startsWith("/js/") ? "max-age=600" : "no-store" }).end(body);
     if (pathname === "/start") return send("text/html", "<!doctype html><title>start</title>");
     if (pathname === "/data/features.json") return send("application/json", '{"assistant":true}');
+    if (pathname === broken) return response.destroy();
     if (!/^\/js\/[\w./-]+\.js$/.test(pathname)) return serveFile(request, response);
     const text = readFileSync(new URL(`../..${pathname}`, import.meta.url), "utf8");
     return send("text/javascript", pathname === old ? OLD[pathname](text) : text);
@@ -55,4 +56,12 @@ test("a page that stays broken is loaded again once, and its button gets new fil
   await again.click();
   await expect(page.locator("#ask")).toBeVisible();
   expect(visits()).toBe(3);
+});
+
+// Leaving a page cuts off its files. Loading it again at that moment would take the visitor back.
+for (const file of ["/data/shop/monitor.json", "/js/pages/category.js"]) test(`a page does not load again when ${file} does not arrive`, async ({ page }) => {
+  broken = file;
+  await page.goto(`${origin}/monitors/`);
+  await expect(page.locator("#app [role=alert] button")).toBeVisible();
+  expect(asked.filter((path) => path === "/monitors/")).toHaveLength(1);
 });

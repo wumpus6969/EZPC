@@ -125,7 +125,7 @@ C-05 | DONE | הניטור היומי רץ לבד, 31.12 ב-15:25 | בקשה 28 
 
 
 8. TECHNICAL LESSONS
-- GitHub Pages מורה לדפדפן לשמור קבצים 10 דקות, ולכן מיד אחרי מיזוג דף יכול לקבל קובצי js ישנים ליד חדשים. Ctrl+F5 לא תמיד מחליף מודולים שנטענים ב-import() דינמי. freshScripts ב-js/theme.js מביא אותם מחדש וטוען את הדף שוב פעם אחת. הסימון נשמר ב-history.state, ולכן ב-replaceState מעבירים history.state ולא null. page.route של Playwright מכבה את המטמון, ולכן tests/e2e/fresh.spec.mjs משתמש בשרת משלו.
+- GitHub Pages מורה לדפדפן לשמור קבצים 10 דקות, ולכן מיד אחרי מיזוג דף יכול לקבל קובצי js ישנים ליד חדשים. Ctrl+F5 לא תמיד מחליף מודולים שנטענים ב-import() דינמי. freshScripts ב-js/theme.js מביא אותם מחדש וטוען את הדף שוב פעם אחת. הסימון נשמר ב-history.state, ולכן ב-replaceState מעבירים history.state ולא null. page.route של Playwright מכבה את המטמון, ולכן tests/e2e/fresh.spec.mjs משתמש בשרת משלו. קובץ שלא הגיע לא גורם לטעינה חוזרת: זה קורה גם כשהמבקר עוזב דף שעוד נטען, וב-Firefox הטעינה החוזרת החזירה אותו לדף שעזב.
 --------------------
 - כל עוד comingSoon פעיל, js/main.js נטען דרך js/soon.js, ורק בעמוד פתוח. עמוד חדש שצריך להישאר פתוח לכולם נוסף ל-PUBLIC ב-content/soon.mjs.
 - בבדיקת webkit, לעבור לעמוד אחר בזמן שקובץ נתונים עוד נטען נרשם כשגיאה "Load failed". לחכות לסיום הטעינה עם settled ב-tests/e2e/site.spec.mjs.

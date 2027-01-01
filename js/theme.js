@@ -34,8 +34,6 @@ globalThis.freshScripts = async (asked = false) => {
   return true;
 };
 // When main.js or a file that it imports cannot start, main.js cannot react. It takes this away once it runs.
-globalThis.onScriptFailure = (event) => {
-  const source = event.target?.src || event.filename || "";
-  if (source.startsWith(`${location.origin}/js/`)) globalThis.freshScripts();
-};
-addEventListener("error", globalThis.onScriptFailure, true);
+// A file that did not arrive does not come here: that is an event of the script element, not of the window.
+globalThis.onScriptFailure = ({ filename }) => { if (filename?.startsWith(`${location.origin}/js/`)) globalThis.freshScripts(); };
+addEventListener("error", globalThis.onScriptFailure);

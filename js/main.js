@@ -60,12 +60,14 @@ if (page) {
       root.removeAttribute("aria-busy");
     } catch (error) {
       console.error(error);
-      // theme.js can itself be an older file, without this function.
-      if (await globalThis.freshScripts?.()) return;
+      // A file that did not arrive is no sign of old scripts. It also happens when the visitor leaves before the page is
+      // ready, and loading again would then bring them back. theme.js can itself be an older file, without this function.
+      const connection = error.connection || /dynamically imported module|Importing a module script failed/.test(error.message);
+      if (!connection && await globalThis.freshScripts?.()) return;
       root.removeAttribute("aria-busy");
       failure(root, async () => { if (!await globalThis.freshScripts?.(true)) location.reload(); });
     }
   };
   start();
 }
-removeEventListener("error", globalThis.onScriptFailure, true);
+removeEventListener("error", globalThis.onScriptFailure);
