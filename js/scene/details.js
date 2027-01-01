@@ -206,7 +206,40 @@ const BOARDS = [
   [/ASUS PRIME (A520|H[4-8]10|B\d+M-[KR]\b)/i, { line: "slim", mark: "PRIME", slashes: true }],
   [/ASUS PRIME/i, { line: "prime", mark: "ASUS", slashes: true }],
 ];
-const LISTS = { case: CASES, gpu: CARDS, cooler: COOLERS, memory: STICKS, motherboard: BOARDS };
+// Power supplies. Without a grille named here, the drawing has the usual rings.
+//   outer   depth (away from the back wall), height, width, in mm
+//   grille  slots, mesh, hex, squares, slats, cross, facets or rings; frame: a bright frame around it; badge: the plate in the middle, or "corner"
+//   shelf   a low step behind the body that carries the sockets (the sockets look the same way as the fan)
+//   band    the label on the side: [colour, colour of the letters, the large word, the small line], % stands for the wattage
+const COOLERMASTER = "https://www.coolermaster.com/en-global/products/";
+const ANTEC_PSU = "https://www.antec.com/product/power/";
+const ATX140 = [140, 86, 150];
+const ATX150 = [150, 86, 150];
+const ATX160 = [160, 86, 150];
+const SFX100 = [100, 63.5, 125];
+const SUPPLIES = [
+  [/ANTEC.*(NE(850|1000|1300)G ?M|NEO ?ECO? .*(850|1000|1300)G M).*ATX ?3\.1/i, { grille: "slots", badge: "ANTEC", band: [0xe0a81c, "#15171a", "NeoECO", "NE%G M"], sockets: "end", outer: ATX140, seen: `${ANTEC_PSU}ne1000g-m-atx3` }],
+  [/ANTEC.*(NE(850|1000|1300)G ?M|NEO ?ECO? .*(850|1000|1300)G M).*ATX ?3/i, { grille: "slots", badge: "ANTEC", band: [0xe0a81c, "#15171a", "NeoECO", "NE%G M"], sockets: "end" }],
+  [/ANTEC.*CSK ?-?(PRO )?(850|1000).*PRO|ANTEC.*CSK PRO/i, { grille: "slots", band: [0x101113, "#f2f3f5", "CSK Pro", "%W"], sockets: "half", outer: ATX140, seen: `${ANTEC_PSU}csk-pro-atx-3-1-1000` }],
+  [/ANTEC.*CSK ?650W?\b(?! ?DC)/i, { grille: "rings", badge: "gold", band: [0xf0c000, "#15171a", "CSK", "%W"], sockets: "loose", outer: ATX140, seen: `${ANTEC_PSU}csk-650-bronze` }],
+  [/ANTEC.*HCG.*PRO PLATINUM/i, { grille: "slots", badge: "ANTEC", band: [0x17191c, "#f2f3f5", "HCG PRO", "%"], sockets: "end", outer: ATX160, seen: `${ANTEC_PSU}hcg1000-pro-platinum-atx31` }],
+  [/ANTEC.*(HCG(750|850)GOLD|HIGH CURRENT GAMER.*GOLD)/i, { grille: "hex", badge: "ANTEC", band: [0x26282c, "#e3b32c", "HCG", "%"], sockets: "end", outer: ATX140, seen: `${ANTEC_PSU}hcg-gold850` }],
+  [/ANTEC.*SIGNATURE PLATINUM/i, { grille: "hex", frame: 0xb9bdc4, band: [0x1f2124, "#f2f3f5", "Signature", "PLATINUM"], sockets: "end", outer: [170, 86, 150], seen: `${ANTEC_PSU}signature-platinum-1300` }],
+  [/LIAN LI.*EDGE PLATINUM V2/i, { grille: "facets", badge: "corner", shelf: [32, 20], outer: [182, 86, 150], seen: `${LIANLI}edge-platinum-v2/` }],
+  [/LIAN LI.*EDGE.*PLATINUM/i, { grille: "mesh", badge: "corner", shelf: [32, 20], outer: [182, 86, 150], seen: `${LIANLI}edge/` }],
+  [/LIAN LI.*EDGE/i, { grille: "mesh", badge: "corner", shelf: [32, 20], outer: [182, 86, 150] }],
+  [/LIAN LI.*\bRS ?(HUB )?\d{4}/i, { grille: "squares", badge: "LIAN LI", band: [null, null, "RS%G", "Rotational Shift Power Supply"], sockets: "end", outer: ATX150, seen: `${LIANLI}rs/` }],
+  [/LIAN LI.*\bSX ?\d+/i, { grille: "facets", badge: "corner", sockets: "end", outer: ATX140, seen: `${LIANLI}sx-platinum/` }],
+  [/LIAN LI.*\bSP(850|1000)P?\b.*PLATINUM/i, { grille: "slats", badge: "corner", band: [null, null, "SP%P", "LIAN LI"], sockets: "end", outer: SFX100, seen: `${LIANLI}sp-platinum/` }],
+  [/LIAN LI.*\bSP(750|850) V2/i, { grille: "slats", badge: "edge", band: [null, null, "SP%", "LIAN LI"], sockets: "end", outer: SFX100, seen: `${LIANLI}sp-v2/` }],
+  [/LIAN LI.*\bRB\b/i, { grille: "cross", badge: "LIAN LI", band: [null, null, "RB0%B", "LIAN LI"], sockets: "loose", outer: ATX150, seen: `${LIANLI}rb-psu/` }],
+  [/COOLER MASTER.*GX III/i, { grille: "hex", badge: "mark", band: [null, null, "GX III %W", ""], sockets: "end", outer: ATX160, seen: `${COOLERMASTER}gx-iii-gold-1250.html` }],
+  [/COOLER MASTER.*ELITE.*(GOLD|PLATINUM)/i, { grille: "hex", band: [0x4a474b, "#f2f3f5", "ELITE %", ""], sockets: "end" }],
+  [/COOLER MASTER.*V850 SFX GOLD/i, { grille: "rings", badge: "mark", band: [0x2a2d31, "#f2f3f5", "V850", ""], sockets: "end", outer: SFX100, seen: `${COOLERMASTER}v850-sfx-gold.html` }],
+  [/ASUS ROG STRIX 1200W PLATINUM/i, { outer: ATX160 }],
+  [/ASUS (TUF GAMING (550|650|750|850|1000|1200)W|AP-\d+G)/i, { outer: ATX150 }],
+];
+const LISTS = { psu: SUPPLIES, case: CASES, gpu: CARDS, cooler: COOLERS, memory: STICKS, motherboard: BOARDS };
 
 export function detail(slot, part) {
   const name = `${part?.manufacturer ?? ""} ${part?.name ?? ""}`.replace(/^(\S+) \1 /i, "$1 ");

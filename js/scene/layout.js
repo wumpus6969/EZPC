@@ -47,7 +47,8 @@ export function layout(parts) {
   const typical = card && { lengthMm: card.fans === 3 ? 305 : card.fans === 2 ? 245 : 270, slots: 2.5, heightMm: 125, ...card.typical };
   const gpuSize = card && [measure("gpu", "lengthMm", fact(gpu, "lengthMm") ?? outer(gpu, 0), typical.lengthMm), measure("gpu", "slots", fact(gpu, "slots") ?? outer(gpu, 1), typical.slots) * SLOT, measure("gpu", "heightMm", fact(gpu, "heightMm"), typical.heightMm)];
   let floor = compact ? Math.max(12, gpuSize ? gpuSize[1] - 18 : 0) : dual ? 42 : 100; // Elsewhere the supply lies under a cover.
-  const supply = psu && (PSU[fact(psu, "formFactor")] ?? PSU.ATX);
+  const common = psu && (PSU[fact(psu, "formFactor")] ?? PSU.ATX);
+  const supply = psu && [outer(psu, 2) ?? common[0], outer(psu, 1) ?? common[1], outer(psu, 0) ?? common[2]];
   // The radiator hangs under the top, so the case is drawn at least as deep as the radiator is long.
   const radiator = cooler && fact(cooler, "type") === "liquid" ? radiatorOf(cooler) ?? 240 : 0;
   const roomy = { depth: Math.max(gpuRoom + 30, roomWidth + 90, compact ? 360 : dual ? 430 : 0, radiator + 56), height: floor + roomHeight + 72, width: Math.max(coolerRoom + 28, gpuSize ? gpuSize[2] + 22 : 0, supply && !dual ? (compact ? supply[1] + (radiator ? 54 : 22) : supply[0] + 12) : 0, radiator ? (radiator % 140 === 0 ? 140 : 120) + 8 : 0) };
