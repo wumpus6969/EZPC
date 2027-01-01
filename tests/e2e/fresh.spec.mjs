@@ -6,7 +6,8 @@ import { serveFile } from "../../server/static.mjs";
 
 // Like GitHub Pages: script files stay in the browser for ten minutes. page.route() would turn that cache off.
 const OLD = {
-  "/js/strings.he.js": (text) => text.replace('"assist.note.ai"', '"assist.note.gone"'), // A text that a new file asks for.
+  "/js/strings.he.js": (text) => text.replace('"assist.note.ai"', '"assist.note.gone"').replace('"scene.glow.rainbow"', '"scene.glow.gone"'), // Texts that a new file asks for.
+  "/js/scene/looks.js": (text) => text.replace("export const look", "const look"), // A part of the 3D view, loaded later.
   "/js/ui.js": (text) => text.replace("export function failure", "function failure"), // A function that a new file imports.
 };
 let server, origin, old, once, asked, broken;
@@ -30,12 +31,42 @@ test.beforeEach(async () => {
 test.afterEach(() => { server.closeAllConnections(); server.close(); });
 
 const visits = () => asked.filter((path) => path === "/assistant/").length;
-for (const file of Object.keys(OLD)) test(`an old ${file} in the browser is replaced and the page works`, async ({ page }) => {
+for (const file of ["/js/strings.he.js", "/js/ui.js"]) test(`an old ${file} in the browser is replaced and the page works`, async ({ page }) => {
   [old, once] = [file, true]; // The release happens right after: the old file is now in the browser for ten minutes.
   await page.goto(`${origin}/assistant/`).catch(() => {}); // The repair can interrupt the first load.
   await expect(page.locator("#ask")).toBeVisible();
   await expect(page.locator("#app[aria-busy], #app [role=alert]")).toHaveCount(0);
   expect(visits()).toBe(2);
+});
+
+// A test machine without WebGL gets the text about it instead, as in site.spec.mjs. With WebGL, a missing picture is a failure.
+const webgl = async (page) => {
+  const has = await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2")));
+  if (!has) test.info().annotations.push({ type: "note", description: "no WebGL here: only the fallback was checked" });
+  return has;
+};
+const shown = (page, has) => has ? expect(page.locator("canvas.scene-canvas")).toBeVisible({ timeout: 20_000 }) : expect(page.locator(".scene [role=alert]")).toContainText("אי אפשר להציג", { timeout: 20_000 });
+for (const file of ["/js/strings.he.js", "/js/scene/looks.js"]) test(`3D view: an old ${file} in the browser is replaced, and the view opens by itself`, async ({ page }) => {
+  [old, once] = [file, true];
+  await page.goto(`${origin}/builder/`);
+  const has = await webgl(page);
+  await page.locator(".scene-head button").click();
+  await shown(page, has);
+  // Without WebGL the texts of the view are never asked for, so an old text file does no harm.
+  expect(asked.filter((path) => path === "/builder/")).toHaveLength(has || file.includes("scene") ? 2 : 1);
+});
+
+test("3D view: files that stay broken are loaded again once, and the button tries again", async ({ page }) => {
+  old = "/js/scene/looks.js";
+  await page.goto(`${origin}/builder/`);
+  const has = await webgl(page);
+  const opener = page.locator(".scene-head button");
+  await opener.click();
+  await expect(page.locator(".scene [role=alert]")).toBeVisible({ timeout: 20_000 });
+  expect(asked.filter((path) => path === "/builder/")).toHaveLength(2);
+  old = null;
+  await opener.click();
+  await shown(page, has);
 });
 
 test("a page that stays broken is loaded again once, and its button gets new files", async ({ page }) => {

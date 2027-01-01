@@ -4,7 +4,19 @@ import { isVerified, specValue } from "./store-core.js";
 
 export const PAGE_SIZE = 24;
 const LISTS = ["brand", "store"];
-const valueOf = (product, key) => (key === "modelName" ? product.modelName : specValue(product, key));
+// SSD or hard disk: NVMe and M.2 drives are always SSDs and a 3.5" drive is a hard disk. Any other drive counts only when its name says so.
+export function driveKind(product) {
+  const placement = specValue(product, "placement");
+  if (/\bSSD\b/i.test(product.name) || placement === "M.2" || specValue(product, "interface") === "NVMe") return "SSD";
+  return placement === '3.5"' || /\bHDD\b|\b\d{4,5} ?RPM\b|\b3\.5"/i.test(product.name) ? "HDD" : undefined;
+}
+const READ = {
+  modelName: (product) => product.modelName,
+  driveKind,
+  // Some shops write GOLD. It is one grade, so it is one choice.
+  efficiency: (product) => specValue(product, "efficiency")?.toLowerCase().replace(/^./, (letter) => letter.toUpperCase()),
+};
+const valueOf = (product, key) => (READ[key] ?? specValue)(product, key);
 const asList = (value) => (Array.isArray(value) ? value : value === undefined || value === null ? [] : [value]).filter((item) => typeof item !== "object").map(String);
 
 const amount = (text) => { const number = Math.round(Number(text)); return number > 0 && number < 1_000_000 ? number : null; };
@@ -70,8 +82,9 @@ export function apply(products, state, definition, { except = null, searchFn = n
 export const inStock = (product) => product.offers.some(({ price }) => price.state === "fresh" && price.availability === "in-stock");
 const natural = new Intl.Collator("en", { numeric: true }).compare;
 
-// Options with the number of products each would leave, given the other filters.
-export function facets(products, state, definition, searchFn, priceOf) {
+// Options with the number of products each would leave, given the other filters. The options come from "known",
+// which can be wider than the products, so that a chosen option does not vanish when the list gets shorter.
+export function facets(products, state, definition, searchFn, priceOf, known = products) {
   const count = (key, values) => {
     const counts = new Map(values.map((value) => [value, 0]));
     const pool = apply(products, state, definition, { except: key, searchFn, priceOf });
@@ -81,7 +94,7 @@ export function facets(products, state, definition, searchFn, priceOf) {
     }
     return values.map((value) => ({ value, count: counts.get(value) }));
   };
-  const distinct = (read) => [...new Set(products.flatMap(read))].sort(natural);
+  const distinct = (read) => [...new Set(known.flatMap(read))].sort(natural);
   const groups = [];
   const brands = distinct((product) => [product.manufacturer]);
   if (brands.length > 1) groups.push({ key: "brand", type: "enum", options: count("brand", brands) });
