@@ -43,6 +43,8 @@ const overflow = (page) => page.evaluate(() => {
 
 test.beforeEach(async ({ page }, info) => {
   await page.clock.setFixedTime(DATA_TIME + 60_000); // Prices are current at this time.
+  // The tests never ask the real assistant. A test that needs it answers for it.
+  await page.route("**/data/features.json", (route) => route.fulfill({ json: { assistant: false } }));
   const problems = (info.problems = []);
   page.on("pageerror", (error) => problems.push(error.message));
   page.on("dialog", async (dialog) => { problems.push("dialog"); await dialog.dismiss(); });

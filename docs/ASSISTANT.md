@@ -1,6 +1,6 @@
 # Assistant
 
-Off on the public site until a host and a key exist. The page `/assistant/` then says so. The site builds a computer with its own engine (`js/recommend.js`) and reads free text with fixed rules (`js/understand.js`). It says so.
+On since 1 January 2027, from a server on Railway, behind the coming-soon screen ([OPERATIONS.md](OPERATIONS.md)). When it is off, the page `/assistant/` says so. The site builds a computer with its own engine (`js/recommend.js`) and reads free text with fixed rules (`js/understand.js`). It says so.
 
 When it is on, two routes on the server call a language model:
 
@@ -89,7 +89,7 @@ An owner chose Railway on 1 January 2027, starting with its free 30 days ([HOSTI
 
    An owner types `EZPC_ADMIN_PASSWORD` and `ANTHROPIC_API_KEY` there, and nowhere else.
 2. **Deploy.** Then add a volume with the mount path `/data`, and **Settings > Generate Domain**.
-3. Until both owners agree and the privacy text is approved, leave out `EZPC_AI_ENABLED` and `EZPC_AI_PRIVACY_APPROVED`. The server then runs with the assistant off, and `/healthz` says `"assistant": false`.
+3. The owners approved on 1 January 2027, so both are set. To turn the assistant off at the server, leave out `EZPC_AI_ENABLED` and `EZPC_AI_PRIVACY_APPROVED`. The server then runs with the assistant off, and `/healthz` says `"assistant": false`.
 
 `RAILWAY_RUN_UID=0` lets the server write to the disk, which belongs to root.
 
