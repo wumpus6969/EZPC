@@ -2,6 +2,9 @@
 // The address comes from the secret named in the retailer's record, so a private feed link is never committed.
 import { stripTags } from "../lib/html.mjs";
 import { safeFetch } from "../lib/safe-fetch.mjs";
+import { key, partNumber } from "../lib/offers.mjs";
+import { brandName } from "../lib/product-text.mjs";
+import { codesIn, shopRecord } from "../lib/shop-item.mjs";
 import { validGtin } from "./bug.mjs";
 import { CATEGORIES } from "../../js/categories.js";
 
@@ -46,6 +49,32 @@ export function toRecord(row, { categoryMap, fetchedAt }) {
   };
 }
 
+// A feed without categories (`"byPartNumber": true`): sku, name, mpn, brand, price_ils_incl_vat, in_stock, url, image_url.
+// A maker's exact part number that the catalogue has decides the category. Without one the name decides, as in other shops.
+export function partNumbers(files) {
+  const index = new Map();
+  for (const [category, file] of Object.entries(files)) for (const model of file.products) for (const { mpn } of model.variants) {
+    if (!mpn) continue;
+    const id = `${key(model.manufacturer)}|${partNumber(model.manufacturer, mpn)}`;
+    index.set(id, index.has(id) && index.get(id).category !== category ? null : { category, brand: model.manufacturer, mpn });
+  }
+  return index;
+}
+export const makersIn = (index) => [...new Set([...index.values()].filter(Boolean).map((item) => item.brand))].map((brand) => [brand, new RegExp(`(?<![a-z0-9])${brand.replace(/[^a-z0-9 ]/gi, ".")}(?![a-z0-9])`, "i")]);
+export function toItem(row, index, all = makersIn(index)) {
+  const itemId = row.url?.match(/[?&]id=(\d+)/)?.[1];
+  const price = Number(row.price_ils_incl_vat);
+  if (!itemId || !(price > 0)) return null;
+  const stated = brandName(row.brand ?? "");
+  const makers = all.filter(([brand, pattern]) => key(brand) === key(stated) || pattern.test(row.name)).map(([brand]) => brand);
+  // The shop's own number is often the maker's. It counts only when the catalogue has exactly that number.
+  const known = [row.mpn, row.sku, ...codesIn(row.name)].filter(Boolean).flatMap((code) => makers.map((brand) => index.get(`${key(brand)}|${partNumber(brand, code)}`))).find(Boolean);
+  return {
+    itemId, url: row.url, name: row.name, brand: known?.brand ?? stated, category: known?.category, mpn: known?.mpn ?? row.mpn, price,
+    available: /^yes$/i.test(row.in_stock), method: "retailer-feed",
+  };
+}
+
 export async function* records(context) {
   const { feed } = context.retailer;
   const address = process.env[feed?.secret ?? ""];
@@ -54,5 +83,14 @@ export async function* records(context) {
   const fetchedAt = new Date().toISOString();
   const rows = text.trimStart().startsWith("<") ? parseXml(text) : /^\s*[[{]/.test(text) ? [JSON.parse(text)].flat() : parseDelimited(text);
   context.discovered += rows.length;
+  if (feed.byPartNumber) {
+    const index = partNumbers(context.files);
+    const makers = makersIn(index);
+    for (const row of rows.slice(0, context.limit)) {
+      const item = toItem(row, index, makers);
+      if (!context.wanted || context.wanted.has(item?.itemId)) yield item && shopRecord(item, { brands: context.brands, fetchedAt });
+    }
+    return;
+  }
   for (const row of rows) yield toRecord(row, { categoryMap: feed.categoryMap, fetchedAt });
 }

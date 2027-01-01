@@ -46,6 +46,8 @@ jobs:
           RAKUTEN_CLIENT_SECRET: ${{ secrets.RAKUTEN_CLIENT_SECRET }}
           RAKUTEN_ACCOUNT_ID: ${{ secrets.RAKUTEN_ACCOUNT_ID }}
           FEED_BUG: ${{ secrets.FEED_BUG }}
+          FEED_CSERV: ${{ secrets.FEED_CSERV }}
+          FEED_GAMINGPC: ${{ secrets.FEED_GAMINGPC }}
           FEED_IVORY: ${{ secrets.FEED_IVORY }}
           FEED_KSP: ${{ secrets.FEED_KSP }}
           FEED_PAYNGO: ${{ secrets.FEED_PAYNGO }}

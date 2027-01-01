@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { CATEGORIES } from "../../js/categories.js";
 import { attachOffers, flatten } from "../../js/store-core.js";
 import { doubtful, judge, shown } from "./quality.mjs";
+import { sellerById } from "../../js/pricing.js";
 
 export const dataDir = () => process.env.EZPC_DATA_DIR ?? fileURLToPath(new URL("../../data", import.meta.url));
 export const readJson = async (name, fallback) => {
@@ -29,9 +30,10 @@ export async function readCatalog() {
 // What the site and the assistant work with: the catalogue after the quality rules. `quality` says why a product is left out.
 export async function readStore({ now } = {}) {
   const [all, { retailers }, every, rules, decisions, policy] = await Promise.all([readCatalog(), readJson("retailers"), readJson("prices"), readJson("cost-rules"), readJson("quality-decisions", { products: {} }), readJson("update-policy", { popularProducts: [] })]);
-  const held = doubtful(every, rules.exchangeRates);
+  const seller = sellerById(retailers);
+  const held = doubtful(every, rules.exchangeRates, seller);
   const prices = { ...every, offers: Object.fromEntries(Object.entries(every.offers).filter(([id]) => !held.has(id))) };
-  const quality = judge({ files: all, prices, rules, decisions: decisions.products, popular: policy.popularProducts });
+  const quality = judge({ files: all, prices, rules, decisions: decisions.products, popular: policy.popularProducts, seller });
   const files = shown(all, quality);
   return { files, all, quality, held, moved: decisions.merged ?? {}, retailers, prices, rules, products: attachOffers(Object.values(files).flatMap(flatten), { retailers, prices, rules, now }) };
 }
