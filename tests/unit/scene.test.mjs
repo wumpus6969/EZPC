@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { checkBuild } from "../../js/compat.js";
 import { layout } from "../../js/scene/layout.js";
 import { look } from "../../js/scene/looks.js";
 import { library } from "../../js/scene/models.js";
+import { flatten } from "../../js/store-core.js";
+import { withShape } from "../../js/scene/shape.js";
 import { Box3, Vector3 } from "../../js/vendor/three.js";
 
 const part = (specs) => ({ specs: Object.fromEntries(Object.entries(specs).map(([key, value]) => [key, { value }])) });
@@ -65,4 +69,35 @@ test("a product is drawn in the look of its own line, and an unknown one in a pl
   assert.ok(sum > 20_000 && sum < 400_000, `${sum} triangles`);
   const { x, long } = plan.at.cooler;
   assert.ok(x + long <= plan.inside.depth, `the radiator stays inside the case: ${x} + ${long} in ${plan.inside.depth}`);
+});
+test("in builds from the real catalogue no part runs through another one or out of the case", () => {
+  const slots = ["case", "motherboard", "cpu", "memory", "gpu", "storage", "psu", "cooler"];
+  const catalog = Object.fromEntries(slots.map((slot) => [slot, flatten(JSON.parse(readFileSync(new URL(`../../data/catalog/${slot}.json`, import.meta.url))))]));
+  const shapes = JSON.parse(readFileSync(new URL("../../data/shapes.json", import.meta.url)));
+  let seed = 7;
+  const pick = (list) => list[(seed = (seed * 16807) % 2147483647) % list.length];
+  // How far the drawing of one part reaches into the box of another one.
+  const depth = (points, box) => points.reduce((most, { x, y, z }) => Math.max(most, Math.min(x - box.min.x, box.max.x - x, y - box.min.y, box.max.y - y, z - box.min.z, box.max.z - z)), 0);
+  for (let made = 0; made < 40;) {
+    const parts = Object.fromEntries(slots.map((slot) => [slot, withShape(slot, pick(catalog[slot]), shapes)]));
+    if (checkBuild(parts).status === "incompatible") continue;
+    made += 1;
+    const plan = layout(parts);
+    const { at, inside } = plan;
+    const kit = library();
+    const drawn = {};
+    for (const slot of ["cpu", "memory", "gpu", "storage", "psu", "cooler"]) if (at[slot]) {
+      const group = kit[slot](at[slot], parts[slot], plan);
+      const place = at[slot].block ?? at[slot];
+      group.position.set(place.x, place.y, place.z);
+      group.updateMatrixWorld(true);
+      const points = [];
+      group.traverse(({ geometry, matrixWorld }) => { const list = geometry?.attributes.position; for (let index = 0; index < (list?.count ?? 0); index += 5) points.push(new Vector3().fromBufferAttribute(list, index).applyMatrix4(matrixWorld)); });
+      drawn[slot] = { points, box: new Box3().setFromObject(group) };
+    }
+    const names = `${Object.values(parts).map((item) => item.name).join(" | ")}`;
+    for (const [one, { points }] of Object.entries(drawn)) for (const [other, { box }] of Object.entries(drawn)) if (one !== other && other !== "cooler") assert.ok(depth(points, box) <= 6, `${one} runs into ${other}: ${names}`);
+    for (const [slot, { box }] of Object.entries(drawn)) if (slot !== "cooler") assert.ok(box.max.z <= inside.width + 6 && box.min.y >= -4 && box.max.y <= inside.height + 4, `${slot} leaves the case: ${names}`);
+    kit.dispose();
+  }
 });

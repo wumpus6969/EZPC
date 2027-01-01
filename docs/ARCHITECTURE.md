@@ -32,6 +32,10 @@ A price is current for 24 hours. Lists show only products with a current price. 
 
 **3D view** (`js/scene/`): an extra on the builder page, loaded only when opened. `layout.js` turns known facts into sizes and positions and marks every size that is only typical. `looks.js` holds rules by maker and product line: shape, fans, colours, lights. An unknown product gets a plain look. `models.js` draws the parts from the sizes and the look, with the materials and tools of `kit.js`. It is a drawing of the product line, not an exact model of each product. `official.js` replaces a drawing with a licensed maker file when one is registered. `view.js` draws, moves the camera and lists the parts as normal buttons. It never decides whether parts fit: conflicts come from `js/compat.js`.
 
+*One model for many products:* `shape.js` gives every product a model key from its outline and sizes only. Products with one key share one drawing; colour, lettering and lights are finishes. `node scripts/models-3d.mjs --list` writes `docs/models-3d.csv`: the model and the accuracy level of each product. Levels: official, checked (compared with the maker's pictures), line, approximate, plain. The page shows the level. Outer sizes come from `data/shapes.json`, and what was seen on a maker's pictures is in `details.js`. Do not put either into `looks.js`: the product pictures of the site are bound to what `look()` returns, and a change there loses them.
+
+*Picture:* `picture.js`. While something moves, one frame is drawn at a time. When the view rests, up to some dozens of frames with slightly moved lamps and camera are added up, which gives soft shadows, contact shadows and smooth edges. Saver mode draws directly, without this and without `post.js`. Automatic mode starts from the device, and goes down when frames take too long. Nothing is drawn when nothing changes or the view is off the screen. Only a changed part is built again.
+
 **Processor and board:** the board's own list decides. Without it, the maker's families; without them, the platform table in `js/compat.js`, which can say "not supported" or "ask about the BIOS" but never "compatible".
 
 ## Languages

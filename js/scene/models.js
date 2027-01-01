@@ -3,6 +3,7 @@
 // official model replaces one of them only through data/models-3d.json (see docs/ASSETS.md).
 import * as T from "../vendor/three.js";
 import { TONE, chamfered, rect, round, workshop } from "./kit.js";
+import { detail } from "./details.js";
 import { look } from "./looks.js";
 
 export { GLOWS } from "./kit.js";
@@ -293,7 +294,7 @@ export function library({ glow = 0x2f7bff } = {}) {
       return group;
     },
 
-    cooler(place, part, { inside }) {
+    cooler(place, part, { inside, compact }) {
       const style = look("cooler", part);
       const own = stated(part);
       const noctua = style.fan !== null;
@@ -347,12 +348,13 @@ export function library({ glow = 0x2f7bff } = {}) {
         const middle = Math.min(height - size / 2 - 1, Math.max(size / 2 + 24, from + (finTop - from) / 2));
         const spots = twin ? [-7, 69].slice(0, style.fans) : style.fans ? [-deep / 2 + 63] : [];
         for (const [index, x] of spots.entries()) {
-          const wheel = fan(twin && index ? 120 : size, 25, fanLook);
+          const across = twin && index ? 120 : size;
+          const wheel = fan(across, 25, fanLook);
           wheel.rotation.y = PI / 2;
-          wheel.position.set(x, 0, twin && index ? Math.min(height - 61, Math.max(middle, 50 + 61)) : middle);
+          wheel.position.set(x, 0, twin && index ? Math.max(Math.min(height - 61, Math.max(middle, 50 + 61)), (place.clear ?? 0) + 61) : middle);
           group.add(wheel);
           const clip = bench();
-          for (const y of [-1, 1]) clip.hose(steel, [[x + 12, y * (size / 2 - 8), middle + size * 0.3], [x - 14, y * (w + 1), middle + size * 0.26], [x - 14, y * (w + 1), middle - size * 0.26], [x + 12, y * (size / 2 - 8), middle - size * 0.3]], 0.8, { steps: 12, sides: 6 });
+          for (const y of [-1, 1]) clip.hose(steel, [[x + 12, y * (across / 2 - 8), wheel.position.z + across * 0.3], [x - 14, y * (w + 1), wheel.position.z + across * 0.26], [x - 14, y * (w + 1), wheel.position.z - across * 0.26], [x + 12, y * (across / 2 - 8), wheel.position.z - across * 0.3]], 0.8, { steps: 12, sides: 6 });
           clip.done(group);
         }
         return group;
@@ -377,7 +379,7 @@ export function library({ glow = 0x2f7bff } = {}) {
       const face = style.screen ? dial(style.pump) : null;
       if (face) b.sign("+z", 0, 0, capTop - 0.2, style.pump === "square" ? 56 : 62, style.pump === "square" ? 56 : 62, face, { lit: true });
       else { b.sign("+z", 0, 0, capTop - 0.2, 42, 10, style.text, { color: "#dfe3ea", lit: style.lit }); if (style.lit && style.pump !== "square") b.ring(light, "z", 0, 0, capTop - 0.6, 27, 0.9, { steps: 56 }); }
-      b.block(shellSkin, 26, -17, 20, 14, 34, 15, { r: 3 });
+      b.block(shellSkin, 26, -17, 40, 14, 34, 15, { r: 3 });
       const { long, unit, count } = place;
       const radiator = new T.Group();
       const r = bench();
@@ -402,16 +404,24 @@ export function library({ glow = 0x2f7bff } = {}) {
       for (const way of [-1, 1]) {
         const y = way * 9;
         const far = [place.x + long - 9 - bx.x, place.y - 3 - bx.y, midZ + way * 15];
-        const out = Math.min(92, inside.width - 52 - bx.z) + way * 3;
-        const points = [[40, y, 28], [56, y, 31], [84, y + 10, out - 14], [(84 + far[0]) / 2 + 12, y + 20 + (far[1] - 40) * 0.25, out - 4], [far[0] - 4, far[1] - 62, (out + far[2]) / 2], [far[0], far[1] - 24, far[2]], far];
+        const out = (compact ? inside.width - 26 - bx.z : Math.min(92, inside.width - 52 - bx.z)) + way * 3;
+        const over = Math.max(56, (place.clear ?? 0) + 9); // Above the memory, not through it.
+        const points = [[40, y, 48], [50, y, 49], [64, y + 2, over], [86, y + 10, Math.max(out - 14, over)], [(84 + far[0]) / 2 + 12, y + 20 + (far[1] - 40) * 0.25, out - 4], ...(compact ? [[far[0] - 30, far[1] - 44, out], [far[0], far[1] - 20, (out + far[2]) / 2]] : [[far[0] - 4, far[1] - 62, (out + far[2]) / 2], [far[0], far[1] - 24, far[2]]]), far];
         b.hose(sleeve, points, 6, { steps: 72, sides: 14 });
-        b.rod(nickel, "x", 42, y, 28, 7.4, 7, { sides: 18 });
+        b.rod(nickel, "x", 42, y, 48, 7.4, 7, { sides: 18 });
         b.rod(metal(0x2a2c31, 0.4), "y", far[0], far[1], far[2], 7.6, 12, { sides: 18 });
       }
       return b.done(group);
     },
 
-    storage({ size: [width, height, depth], kind }, part) {
+    storage(place, part) {
+      const { size: [width, height, depth], kind } = place;
+      if (kind !== "M.2" && height > depth) { // Standing on its side, with the label to the front.
+        const flat = parts.storage({ ...place, size: [width, depth, height] }, part);
+        flat.rotation.x = PI / 2;
+        flat.position.y = height;
+        return new T.Group().add(flat);
+      }
       const style = look("storage", part);
       const b = bench();
       const size = style.size ? (style.size >= 1000 ? `${Number((style.size / 1000).toFixed(1))}TB` : `${style.size}GB`) : "";
@@ -466,43 +476,52 @@ export function library({ glow = 0x2f7bff } = {}) {
       // Sockets for the cables, or a bundle that comes out of the box.
       if (style.sockets === "end") for (const row of range(2)) for (const index of range(6)) { const z = depth * 0.07 + index * depth * 0.147; b.block(dark, length - 0.4, height * 0.16 + row * height * 0.34, z, 1.6, height * 0.24, depth * 0.125, { axis: "x", r: 1 }); for (const i of range(4)) for (const j of range(2)) b.box(rubber, length + 1.1, height * 0.18 + row * height * 0.34 + j * height * 0.1, z + 1.4 + i * depth * 0.028, 0.3, height * 0.07, depth * 0.02); }
       if (style.sockets === "side") for (const index of range(6)) socket(b, length * 0.1 + index * length * 0.135, height * 0.06, depth - 0.2, length * 0.11, 6, 1.2, 4, 1);
-      if (style.sockets === "loose") { b.rod(rubber, "x", length, height * 0.45, depth * 0.3, 15, 3, { sides: 24 }); for (const index of range(6)) b.hose(rubber, [[length, height * 0.45 + Math.sin(index) * 8, depth * 0.3 + Math.cos(index) * 8], [length + 24, height * 0.42 + Math.sin(index) * 8, depth * 0.3 + Math.cos(index) * 9], [length + 40, height * 0.3, depth * 0.24 + Math.cos(index) * 8], [length + 44, 8, 2]], 3, { steps: 12, sides: 7 }); }
+      if (style.sockets === "loose") { b.rod(rubber, "x", length, height * 0.45, depth * 0.3, 15, 3, { sides: 24 }); for (const index of range(6)) b.hose(rubber, [[length, height * 0.45 + Math.sin(index) * 8, depth * 0.3 + Math.cos(index) * 8], [length + 14, height * 0.42 + Math.sin(index) * 8, depth * 0.3 + Math.cos(index) * 9], [length + 22, height * 0.3, depth * 0.24 + Math.cos(index) * 8], [length + 23, 8, 2]], 3, { steps: 12, sides: 7 }); }
       return b.done();
     },
 
-    case(place, part, { inside: { depth: D, height: H, width: W }, floor, compact, slotY, behind, dual, color: chosen, glass = true }) {
-      const style = look("case", part);
+    case(place, part, { inside: { depth: D, height: H, width: W }, floor, compact, slotY, top = H - 66, behind, dual, color: chosen, glass = true }) {
+      const style = { ...look("case", part), ...detail("case", part) };
       const color = TONE[chosen] ?? stated(part) ?? BLACK;
       const white = pale(color);
       const shell = white ? plastic(color) : paint(color === BLACK ? 0x1c1e23 : color);
       const inner = white ? plastic(0xd9dce1) : paint(0x202227);
       const shade = white ? 0xdfe2e7 : color === BLACK ? 0x33363d : color;
       const wall = 1.6;
+      const corner = style.dual && !compact; // Glass from the front to the side, with or without a second chamber.
       const b = bench();
       const back = -behind;
       const whole = W + behind;
       // The wall that carries the board, with its cable openings.
-      const openings = compact ? [rect(190, H - 130, 16, 70, 7)] : [rect(262, H - 190, 20, 78, 9), rect(262, H - 300, 20, 78, 9), rect(40, H - 24, 44, 15, 7), rect(150, H - 24, 44, 15, 7), rect(60, floor + 6, 44, 13, 6), rect(160, floor + 6, 44, 13, 6)];
+      const openings = compact ? [rect(190, top - 64, 16, 70, 7)] : [rect(262, top - 124, 20, 78, 9), rect(262, top - 234, 20, 78, 9), rect(40, H - 24, 44, 15, 7), rect(150, H - 24, 44, 15, 7), rect(60, floor + 6, 44, 13, 6), rect(160, floor + 6, 44, 13, 6)];
       b.plate(inner, "z", rect(0, 0, D, H), 0, wall, { holes: openings, soft: 0 });
       for (const hole of openings) { const xs = hole.map(([x]) => x); const ys = hole.map(([, y]) => y); b.box(rubber, Math.min(...xs) - 1.5, Math.min(...ys) - 1.5, -1.4, Math.max(...xs) - Math.min(...xs) + 3, Math.max(...ys) - Math.min(...ys) + 3, 1.2); }
-      for (const [x, y] of [[14, H - 74], [140, H - 75], [242, H - 74], [14, H - 230], [140, H - 230], [242, H - 230]]) if (x < D - 20 && y > floor) b.rod(gold, "z", x, y, 5, 3, 7, { sides: 6 });
+      for (const [x, y] of [[14, top - 8], [140, top - 9], [242, top - 8], [14, top - 164], [140, top - 164], [242, top - 164]]) if (x < D - 20 && y > floor) b.rod(gold, "z", x, y, 5, 3, 7, { sides: 6 });
       // Outer walls.
       b.block(shell, -wall, -wall, back - wall, D + wall * 2, H + wall * 2, wall, { r: 3, soft: 0.5 });
       b.box(shell, -wall, -wall, back, D + wall * 2, wall, whole);
       for (const [x, y] of [[-3, H * 0.9], [-3, H * 0.1]]) b.rod(steel, "x", x, y, back + 8, 4.5, 5, { sides: 16 });
       // The top: a frame around a fine filter.
-      b.plate(shell, "y", rect(-wall, back - wall, D + wall * 2, whole + wall, 3), H, 2.4, { holes: [rect(24, back + 16, D - 74, whole - 34, 6)], soft: 0.6 });
+      if (style.bare) b.plate(shell, "y", rect(-wall, back - wall, D + wall * 2, behind + wall, 3), H, 2.4, { soft: 0.6 });
+      else b.plate(shell, "y", rect(-wall, back - wall, D + wall * 2, whole + wall, 3), H, 2.4, { holes: [rect(24, back + 16, D - 74, whole - 34, 6)], soft: 0.6 });
       if (!style.roof) b.sheet(mesh(shade, "fine"), "+y", D / 2 - 13, H + 1.2, back + 16 + (whole - 34) / 2, D - 74, whole - 34, 30);
       // Sockets and the power button, on the top at the front.
       const portX = D - 26;
+      if (style.ports === "front") {
+        const face = D + wall + (corner ? 4 : 22);
+        const from = back + Math.max(9, (behind - 92) / 2);
+        b.rod(metal(0x9ba1ab, 0.3), "x", face, 14, from, 4.5, 1.6, { sides: 24 });
+        for (const [index, wide] of [9, 14, 14].entries()) b.block(rubber, face - 0.3, 11, from + 14 + index * 21, 0.8, 6, wide, { axis: "x", r: 1.5, soft: 0.1 });
+      } else {
       b.rod(metal(0x9ba1ab, 0.3), "y", portX, H + 2.8, W - 20, 6, 1.6, { sides: 24 });
       if (style.lit) b.ring(light, "y", portX, H + 3.5, W - 20, 5, 0.5, { sides: 5, steps: 24 });
       for (const [index, tall] of [14, 14, 9].entries()) b.block(rubber, portX - 3, H + 2, W - 50 - index * 20, 6, 0.8, tall, { axis: "y", r: 1.5, soft: 0.1 });
       b.rod(rubber, "y", portX, H + 2.5, W - 106, 2.6, 0.6, { sides: 14 });
+      }
       // The back wall: fan, sockets of the board, slot covers, power supply.
       const fanZ = Math.min(W - 62, 108);
-      const fanY = H - 72 - 74;
-      const io = [H - 66 - 158, 8, 156, 42];
+      const fanY = top - 80;
+      const io = [top - 158, 8, 156, 42];
       const supply = compact ? null : dual ? rect(20, back + 6, 150, Math.min(86, behind - 10)) : rect(8, 16, 82, 136, 4);
       const slots = range(compact ? 2 : 7).map((index) => rect(slotY - 12 - index * 20.32, 12, 16, Math.min(104, W - 26), 1.5)).filter((points) => points[0][1] > floor - 4);
       b.plate(shell, "x", [[-wall, back - wall], [H + wall, back - wall], [H + wall, W], [-wall, W]], -wall, wall, { holes: [round(fanY, fanZ, 57, 40), rect(...io, 2), ...slots, ...(supply ? [supply] : [])], soft: 0 });
@@ -511,7 +530,7 @@ export function library({ glow = 0x2f7bff } = {}) {
       for (const points of slots) { const y = points[0][1]; b.plate(shell, "x", rect(y - 0.5, 13, 16, Math.min(102, W - 28), 1.5), -wall - 0.3, 1.2, { holes: range(4).map((index) => rect(y + 2, 20 + index * 22, 11, 14, 3)), soft: 0 }); b.rod(steel, "y", 3, y + 8, Math.min(118, W - 12), 3.4, 2, { sides: 14 }); }
       // The cover over the power supply, open where the supply shows.
       if (!compact && !dual) {
-        const long = D - 52;
+        const long = corner ? D - 6 : D - 52;
         b.plate(inner, "y", rect(0, wall, long, W - 4, 2), floor - 4, 2, { holes: range(2).map((index) => rect(long - 92 - index * 100, 22, 80, W - 52, 5)), soft: 0.4 });
         for (const index of range(2)) b.sheet(mesh(shade, "slot"), "+y", long - 52 - index * 100, floor - 3, 22 + (W - 52) / 2, 80, W - 52, 20);
         b.plate(inner, "z", [[0, 0], [long, 0], [long, floor - 2], [0, floor - 2]], W - 4, 2, { holes: [chamfered(8, 10, 144, floor - 22, 8)], soft: 0.5 });
@@ -520,26 +539,27 @@ export function library({ glow = 0x2f7bff } = {}) {
       if (dual) b.plate(inner, "y", rect(0, wall, D - 10, W - 4, 2), 5, 2, { soft: 0.4 });
       // Frame on the open side and at the front.
       b.box(shell, -wall, -wall, W - 6, 11, H + wall * 2, 6);
-      b.box(shell, -wall, H - 7, W - 6, D + wall, 7 + wall, 6);
+      if (!style.bare) b.box(shell, -wall, H - 7, W - 6, D + wall, 7 + wall, 6);
+      if (style.solid) b.box(shell, D - style.solid, 7, W - 2, style.solid, H - 12, 5.4);
       b.box(shell, -wall, -wall, W - 6, D + wall, 9, 6);
-      if (!dual) b.box(shell, D - 9, -wall, W - 6, 9 + wall, H + wall * 2, 6);
+      if (!corner) b.box(shell, D - 9, -wall, W - 6, 9 + wall, H + wall * 2, 6);
       // The front.
-      const thick = dual ? 4 : 22;
+      const thick = corner ? 4 : 22;
       const fx = D + wall;
       const faceW = whole + wall;
       const midZ = back + faceW / 2 - wall / 2;
       const size = style.big && W >= 150 ? 180 : W >= 145 ? 140 : 120;
       const count = style.big && size === 180 ? Math.min(2, Math.floor(H / 190)) : Math.min(3, Math.floor((H - 8) / size));
-      if (dual) {
+      if (corner) {
         // Glass from the front to the side. The post behind it is where the chambers meet.
         b.block(shell, fx - 4, -wall, back - wall, thick + 4, H + wall * 2, behind + 6, { axis: "x", r: 3 });
         if (style.wood) for (const index of range(Math.floor((behind - 6) / 11))) b.block(wood(style.trim), fx + thick - 1, 8, back + 4 + index * 11, 5, H - 14, 7, { axis: "y", r: 1.5, soft: 0.5 });
         b.block(shell, fx - 4, -wall, 0, thick + 2, 10, W, { axis: "x", r: 2 });
-        b.block(shell, fx - 4, H - 8, 0, thick + 2, 8 + wall, W, { axis: "x", r: 2 });
+        if (!style.bare) b.block(shell, fx - 4, H - 8, 0, thick + 2, 8 + wall, W, { axis: "x", r: 2 });
       } else {
         const open = ["mesh", "glass", "wood"].includes(style.form);
         const z0 = back - wall;
-        const rim = style.form === "glass" ? 5 : 9;
+        const rim = style.rim ?? (style.form === "glass" ? 5 : 9);
         b.plate(shell, "x", rect(-wall, z0, H + wall * 2, faceW + 1, 5), fx, thick, { holes: open ? [rect(rim, z0 + rim, H - rim * 2, faceW - rim * 2 + 1, 4)] : [], soft: 1.4 });
         if (style.form === "mesh" && style.pattern === "slats") for (let y = 18; y < H - 12; y += 17) b.tilted(shell, fx + thick - 7, y, midZ, 4, 11, faceW - 18, "Z", 0.35);
         else if (style.pattern === "bars") {
@@ -547,7 +567,7 @@ export function library({ glow = 0x2f7bff } = {}) {
           for (let z = z0 + 14; z < W - 12; z += 13) b.block(shell, fx + thick - 13, 9, z, 13, H - 18, 7, { axis: "y", r: 1.4, soft: 0.5 });
           if (style.edge) { const strip = wood(style.trim); for (const z of [z0 + 0.6, W - 6]) b.block(strip, fx + thick - 2, 2, z, 3.4, H - 4, 6, { axis: "y", r: 1.5, soft: 0.5 }); b.block(strip, fx + thick - 2, H - 6, z0 + 1, 3.4, 7, faceW - 2, { axis: "x", r: 2 }); }
         } else if (style.form === "mesh") {
-          b.sheet(mesh(shade, style.pattern === "facets" ? "fine" : style.pattern), "+x", fx + thick - 3, H / 2, midZ, faceW - 17, H - 17, { round: 12, fine: 30, facets: 30, triangle: 20, hex: 14 }[style.pattern] ?? 10);
+          b.sheet(mesh(shade, style.pattern === "facets" ? "fine" : style.pattern), "+x", fx + thick - 3, H / 2, midZ, faceW - rim * 2 + 1, H - rim * 2 + 1, { round: 12, fine: 30, facets: 30, triangle: 20, hex: 14 }[style.pattern] ?? 10);
           if (style.pattern === "facets") for (const index of range(5)) b.tilted(shell, fx + thick - 2.5, 30 + index * ((H - 60) / 4), midZ, 1.6, 2, faceW * 1.02, "X", index % 2 ? 0.36 : -0.36);
         }
         if (style.form === "wood") b.sheet(mesh(shade, "fine"), "+x", fx + 4, H / 2, midZ, faceW - 17, H - 17, 30);
@@ -555,22 +575,29 @@ export function library({ glow = 0x2f7bff } = {}) {
         if (style.text) b.sign("+x", fx + thick + 0.1, style.form === "solid" ? 30 : 4.2, midZ, style.form === "solid" ? 62 : 46, style.form === "solid" ? 10 : 6, style.text, { color: white ? "#555b66" : "#aeb5c0" });
       }
       // Feet.
-      for (const x of [16, D - 62]) { b.block(shell, x, -13, back + 4, 46, 12, whole - 8, { axis: "y", r: 6 }); b.block(rubber, x + 3, -15, back + 8, 40, 2, whole - 16, { axis: "y", r: 5 }); }
+      if (style.feet === "peg") for (const x of [34, D - 20]) for (const z of [back + 24, W - 22]) { b.rod(shell, "y", x, -6, z, 11, 10, { sides: 28 }); b.rod(steel, "y", x, -12, z, 11.4, 3, { sides: 28 }); b.rod(rubber, "y", x, -14.2, z, 10, 1.6, { sides: 28 }); }
+      else if (style.feet === "wedge") for (const [x, way] of [[6, 1], [D + 12, -1]]) for (const z of [back + 2, W - 44]) b.plate(shell, "z", [[x, -wall], [x + 74 * way, -wall], [x + 52 * way, -15], [x + 10 * way, -15]], z, 40, { soft: 0.6 });
+      else for (const x of [16, D - 62]) { b.block(shell, x, -13, back + 4, 46, 12, whole - 8, { axis: "y", r: 6 }); b.block(rubber, x + 3, -15, back + 8, 40, 2, whole - 16, { axis: "y", r: 5 }); }
       const plank = style.form === "wood" && white ? 0x8d755a : style.trim; // The light version of a wooden front is oak, the dark one walnut.
-      if (style.form === "wood") for (let z = back - wall + 15; z < W - 12; z += 11.5) b.block(wood(plank), fx + thick - 14, 9, z, 14, H - 18, 7.2, { axis: "y", r: 1.6, soft: 0.5 });
+      if (style.form === "wood") {
+        const [pitch, width] = style.slats ?? [11.5, 7.2];
+        const count2 = Math.floor((faceW - 26) / pitch) + 1;
+        const start = midZ - ((count2 - 1) * pitch + width) / 2;
+        for (const index of range(count2)) b.block(wood(plank), fx + thick - 14, 9, start + index * pitch, style.slats ? 11 : 14, H - 18, width, { axis: "y", r: 1.6, soft: 0.5 });
+      }
       const group = b.done();
       // Panes that belong to the case itself.
-      const pane = (geometry, x, y, z) => { const made = new T.Mesh(geometry, shop.keep(`pane${white}`, () => new T.MeshPhysicalMaterial({ color: white ? 0xe9eef6 : 0xaebccd, transparent: true, opacity: 0.1, roughness: 0.03, metalness: 0, clearcoat: 1, depthWrite: false }))); made.position.set(x, y, z); made.name = "pane"; made.raycast = () => {}; group.add(made); };
-      if (glass && (dual || style.form === "glass")) pane(shop.keep("frontpane", () => new T.BoxGeometry(3, H - 4, dual ? W : faceW - 8)), fx + thick - 1, H / 2, dual ? W / 2 : midZ);
-      if (glass && style.roof) pane(shop.keep("roofpane", () => new T.BoxGeometry(D - 74, 2, whole - 34)), D / 2 - 13, H + 1, back + 16 + (whole - 34) / 2);
+      const pane = (geometry, x, y, z) => { const made = new T.Mesh(geometry, shop.glass("front", [0.93, 0.945, 0.95])); made.position.set(x, y, z); made.name = "pane"; made.raycast = () => {}; group.add(made); };
+      if (glass && (corner || style.form === "glass")) pane(shop.keep(`frontpane${H}|${corner ? W : faceW}`, () => new T.BoxGeometry(3, H - 4, corner ? W : faceW - 8)), fx + thick - 1, H / 2, corner ? W / 2 : midZ);
+      if (glass && style.roof) pane(...(style.bare ? [shop.keep(`roofpane${D}|${W}|bare`, () => new T.BoxGeometry(D + 8, 3, W)), D / 2 + 2, H + 1, W / 2] : [shop.keep(`roofpane${D}|${whole}`, () => new T.BoxGeometry(D - 74, 2, whole - 34)), D / 2 - 13, H + 1, back + 16 + (whole - 34) / 2]));
       // Fans. Those with lights carry them only when the product has them.
       const spin = { frame: color === BLACK ? 0x17191d : color, color: white ? 0xe4e7ec : 0x24272c, lit: style.lit ? "ring" : null, blades: 9 };
       const place3 = (fanSize, x, y, z, axis, name) => { const wheel = fan(fanSize, 25, spin); if (axis === "x") wheel.rotation.y = PI / 2; if (axis === "y") wheel.rotation.x = -PI / 2; wheel.position.set(x, y, z); wheel.name = name; group.add(wheel); };
-      if (dual) {
+      if (corner) {
         const row = Math.min(3, Math.floor((D - 20) / 122));
-        for (const index of range(row)) place3(120, D - 74 - index * 122, 20, Math.max(62, W / 2), "y", "floor-fan");
+        if (dual) for (const index of range(row)) place3(120, D - 74 - index * 122, 20, Math.max(62, W / 2), "y", "floor-fan");
         const gap = D - 290;
-        if (gap > 120 && !compact) for (const index of range(Math.min(3, Math.floor((H - 50) / 122)))) place3(120, D - 72, H - 74 - index * 122, 15, "z", "side-fan");
+        if (gap > 100 && !compact) for (const index of range(Math.min(3, Math.floor((H - (dual ? 50 : floor + 20)) / 122)))) place3(120, D - 72, H - 74 - index * 122, 15, "z", "side-fan");
       } else if (style.form !== "solid") for (const index of range(count)) place3(size, D - 14, H - 6 - size * (index + 0.5), Math.max(size / 2 + 2, W / 2), "x", "front-fan");
       else for (const index of range(Math.min(2, count))) place3(size, D - 14, H - 6 - size * (index + 0.5), Math.max(size / 2 + 2, W / 2), "x", "front-fan");
       place3(120, 14, fanY, fanZ, "x", "back-fan");
@@ -579,7 +606,8 @@ export function library({ glow = 0x2f7bff } = {}) {
 
     glass({ inside: { depth, height, width } }) {
       const group = new T.Group();
-      const pane = new T.Mesh(new T.BoxGeometry(depth - 2, height + 1, 3), shop.keep("sidepane", () => new T.MeshPhysicalMaterial({ color: 0xaebccd, transparent: true, opacity: 0.085, roughness: 0.03, metalness: 0, clearcoat: 1, depthWrite: false })));
+      const pane = new T.Mesh(new T.BoxGeometry(depth - 2, height + 1, 3), shop.glass("side", [0.9, 0.915, 0.925]));
+      pane.geometry.userData.own = true;
       shop.keep(pane.geometry, () => pane.geometry);
       pane.position.set(depth / 2 + 1, height / 2, width + 1.6);
       group.add(pane);
@@ -651,5 +679,5 @@ export function library({ glow = 0x2f7bff } = {}) {
   // Words that run along a stick of memory.
   const vertical = (words, color) => Object.assign((pen, w, h) => { pen.translate(w / 2, h / 2); pen.rotate(-PI / 2); pen.fillStyle = color; pen.textAlign = "center"; pen.textBaseline = "middle"; let px = w * 0.8; pen.font = `700 ${px}px 'IBM Plex Sans Hebrew', Arial, sans-serif`; const wide = pen.measureText(words).width; if (wide > h * 0.96) pen.font = `700 ${(px *= (h * 0.96) / wide)}px 'IBM Plex Sans Hebrew', Arial, sans-serif`; pen.fillText(words, 0, 0); }, { key: `vertical${words}${color}` });
 
-  return { ...parts, fan, dispose: shop.dispose };
+  return { ...parts, fan, relight: shop.relight, release: shop.release, dispose: shop.dispose };
 }
