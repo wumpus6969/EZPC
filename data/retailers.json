@@ -482,6 +482,38 @@
    }
   },
   {
+   "id": "dotpc",
+   "name": "DotPC",
+   "nameEn": "DotPC",
+   "region": "IL",
+   "hosts": [
+    "dotpc.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "adapter": "jsonld",
+   "source": {
+    "sitemap": "/sitemap.xml",
+    "path": "^/product/",
+    "idFrom": "sku",
+    "cardFee": 0.025,
+    "adds": []
+   },
+   "access": {
+    "status": "open",
+    "checkedOn": "2027-01-01",
+    "summary": "נתונים מובנים בדפי המוצר, לפי מפת האתר. המחיר בחנות הוא למזומן או להעברה, ומוצג כאן המחיר בכרטיס אשראי (2.5% יותר)",
+    "robots": "מתיר הכול",
+    "terms": "לא מצאנו תקנון באתר, ולכן גם לא הגבלה על קריאה או על ציטוט מחיר עם קישור",
+    "evidence": "https://dotpc.co.il/robots.txt",
+    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
+    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+   }
+  },
+  {
    "id": "bug",
    "name": "BUG",
    "region": "IL",

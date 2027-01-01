@@ -1,6 +1,6 @@
 # Retailers
 
-Checked 30 December 2026, well-known shops again on 1 January 2027. **Eleven shops are connected.** The dashboard and `data/status.json` show how many offers each has.
+Checked 30 December 2026, well-known shops again on 1 January 2027. **Twelve shops are connected.** The dashboard and `data/status.json` show how many offers each has.
 
 No shop below gave written approval. They are read because `robots.txt` allows the pages and we found no restriction in their terms. Tell each one and ask for approval; remove a shop when it asks (`"enabled": false`).
 
@@ -11,6 +11,7 @@ No shop below gave written approval. They are read because `robots.txt` allows t
 | NVD, דיגיטל האוס, KobiPC | WooCommerce Store API, public and [documented](https://github.com/woocommerce/woocommerce/tree/trunk/docs/apis/store-api) | `woo.mjs` |
 | אי.סי מחשבים אילת | The same. The list price has no VAT, so 18% is added, as on the shop's own pages. Delivery is ₪70 | `woo.mjs` |
 | NEXUS, Future Rigs, Mobile Point | Sitemap, then the schema.org data of each product page | `jsonld.mjs` |
+| [DotPC](https://dotpc.co.il) | The same. The listed price is for cash or a bank transfer, so 2.5% is added, as the shop's own page does for a credit card (`cardFee`). We found no terms on the site. Delivery is ₪50, free above ₪3,999 | `jsonld.mjs` |
 | [BUG](https://www.bug.co.il) | Category pages for the list of products, then the product page for price, stock and warranty, as [llms.txt](https://www.bug.co.il/llms.txt) asks. Adds phones, tablets, laptops and monitors | `bug.mjs` |
 | BAR Digital | Category pages, then the part number on the product page | `modulus.mjs` |
 
