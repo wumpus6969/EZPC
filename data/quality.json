@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
- "total": 5142,
- "shown": 4941,
- "onSale": 4615,
- "severalShops": 770,
+ "total": 5144,
+ "shown": 4943,
+ "onSale": 4619,
+ "severalShops": 787,
  "groups": {
-  "A": 2204,
-  "B": 2411,
+  "A": 2214,
+  "B": 2405,
   "C": 201
  },
  "reasons": {

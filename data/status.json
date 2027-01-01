@@ -16,30 +16,51 @@
    "lastSuccess": "2026-12-30T12:54:09.488Z"
   },
   "onepc": {
-   "lastAttempt": "2027-01-01T07:28:14.428Z",
-   "result": "ok",
+   "lastAttempt": "2027-01-01T15:59:11.262Z",
+   "result": "partial",
    "mode": "live",
-   "scope": "popular",
-   "discovered": 961,
-   "read": 953,
-   "published": 953,
+   "scope": "known",
+   "discovered": 5112,
+   "read": 4582,
+   "published": 4578,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
    "skipped": 0,
-   "held": [],
+   "held": [
+    {
+     "itemId": "214257",
+     "name": "Antec P30 ARGB",
+     "reason": "price moved from 285 to 392"
+    },
+    {
+     "itemId": "164622",
+     "name": "Antec C5 ARGB",
+     "reason": "price moved from 368 to 578"
+    },
+    {
+     "itemId": "205495",
+     "name": "Acer Nitro XV240F6bmiiprx",
+     "reason": "price moved from 3801 to 2408"
+    },
+    {
+     "itemId": "204357",
+     "name": "Acer SA242Y H1bi",
+     "reason": "price moved from 523 to 315"
+    }
+   ],
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-01T07:29:16.828Z"
+   "lastSuccess": "2027-01-01T16:05:55.021Z"
   },
   "avisofer": {
-   "lastAttempt": "2027-01-01T07:28:14.493Z",
+   "lastAttempt": "2027-01-01T15:59:17.364Z",
    "result": "ok",
    "mode": "live",
-   "scope": "popular",
+   "scope": "known",
    "discovered": 42,
-   "read": 42,
+   "read": 61,
    "published": 23,
    "newProducts": 0,
    "matched": 0,
@@ -49,16 +70,16 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-01T07:29:20.731Z"
+   "lastSuccess": "2027-01-01T16:01:50.693Z"
   },
   "futurerigs": {
-   "lastAttempt": "2027-01-01T07:28:14.534Z",
+   "lastAttempt": "2027-01-01T15:59:54.970Z",
    "result": "ok",
    "mode": "live",
-   "scope": "popular",
-   "discovered": 111,
-   "read": 111,
-   "published": 111,
+   "scope": "known",
+   "discovered": 462,
+   "read": 462,
+   "published": 462,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
@@ -67,16 +88,16 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-01T07:31:56.777Z"
+   "lastSuccess": "2027-01-01T16:15:36.723Z"
   },
   "nexus": {
-   "lastAttempt": "2027-01-01T07:28:14.527Z",
+   "lastAttempt": "2027-01-01T15:59:48.320Z",
    "result": "partial",
    "mode": "live",
-   "scope": "popular",
-   "discovered": 128,
-   "read": 126,
-   "published": 126,
+   "scope": "known",
+   "discovered": 339,
+   "read": 335,
+   "published": 335,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
@@ -85,8 +106,16 @@
    "rejected": [],
    "failed": [
     {
+     "itemId": "/product/MOR-22853",
+     "reason": "/product/MOR-22853: HTTP 410"
+    },
+    {
      "itemId": "/product/MOR-21705",
      "reason": "/product/MOR-21705: HTTP 410"
+    },
+    {
+     "itemId": "/product/MOR-23204",
+     "reason": "/product/MOR-23204: HTTP 410"
     },
     {
      "itemId": "/product/MOR-24924",
@@ -94,16 +123,16 @@
     }
    ],
    "error": null,
-   "lastSuccess": "2027-01-01T07:32:30.766Z"
+   "lastSuccess": "2027-01-01T16:11:30.513Z"
   },
   "mobilepoint": {
-   "lastAttempt": "2027-01-01T07:28:14.540Z",
+   "lastAttempt": "2027-01-01T16:00:01.145Z",
    "result": "ok",
    "mode": "live",
-   "scope": "popular",
-   "discovered": 20,
-   "read": 20,
-   "published": 20,
+   "scope": "known",
+   "discovered": 27,
+   "read": 27,
+   "published": 27,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
@@ -112,7 +141,7 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-01T07:28:54.763Z"
+   "lastSuccess": "2027-01-01T16:01:06.701Z"
   },
   "labtop": {
    "lastAttempt": "2026-12-31T16:34:24.518Z",
@@ -133,28 +162,44 @@
    "lastSuccess": "2026-12-30T18:58:12.830Z"
   },
   "nvd": {
-   "lastAttempt": "2027-01-01T07:28:14.500Z",
-   "result": "refused",
-   "mode": "live",
-   "scope": "popular",
-   "discovered": 0,
-   "read": 0,
-   "published": 0,
-   "newProducts": 0,
-   "matched": 0,
-   "newFacts": 0,
-   "skipped": 0,
-   "held": [],
-   "rejected": [],
-   "failed": [],
-   "error": "www.nvd.co.il answered with a challenge page",
-   "lastSuccess": "2026-12-31T23:24:35.512Z"
-  },
-  "bardigital": {
-   "lastAttempt": "2027-01-01T07:28:14.548Z",
+   "lastAttempt": "2027-01-01T15:59:23.533Z",
    "result": "partial",
    "mode": "live",
-   "scope": "popular",
+   "scope": "known",
+   "discovered": 1506,
+   "read": 1532,
+   "published": 566,
+   "newProducts": 1,
+   "matched": 25,
+   "newFacts": 1,
+   "skipped": 398,
+   "held": [
+    {
+     "itemId": "35982",
+     "name": "Razer DeathAdder V3 30K Optical Sensor Wired Gaming Mouse",
+     "reason": "matched by model words but the price is far from the other shops"
+    },
+    {
+     "itemId": "9702",
+     "name": "Cudy AC1200 Mesh WiFi Extender",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "4071",
+     "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
+     "reason": "matches 2 products"
+    }
+   ],
+   "rejected": [],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2027-01-01T16:01:07.703Z"
+  },
+  "bardigital": {
+   "lastAttempt": "2027-01-01T16:00:07.573Z",
+   "result": "partial",
+   "mode": "live",
+   "scope": "known",
    "discovered": 889,
    "read": 740,
    "published": 418,
@@ -207,51 +252,159 @@
     }
    ],
    "error": null,
-   "lastSuccess": "2027-01-01T07:31:09.075Z"
+   "lastSuccess": "2027-01-01T16:03:08.254Z"
   },
   "kobipc": {
-   "lastAttempt": "2027-01-01T07:28:14.522Z",
-   "result": "refused",
-   "mode": "live",
-   "scope": "popular",
-   "discovered": 0,
-   "read": 0,
-   "published": 0,
-   "newProducts": 0,
-   "matched": 0,
-   "newFacts": 0,
-   "skipped": 0,
-   "held": [],
-   "rejected": [],
-   "failed": [],
-   "error": "kobipc.co.il answered with a challenge page",
-   "lastSuccess": "2026-12-31T23:23:58.665Z"
-  },
-  "digitalhouse": {
-   "lastAttempt": "2027-01-01T07:28:14.507Z",
-   "result": "refused",
-   "mode": "live",
-   "scope": "popular",
-   "discovered": 0,
-   "read": 0,
-   "published": 0,
-   "newProducts": 0,
-   "matched": 0,
-   "newFacts": 0,
-   "skipped": 0,
-   "held": [],
-   "rejected": [],
-   "failed": [],
-   "error": "digital-house.co.il answered with a challenge page",
-   "lastSuccess": "2026-12-31T23:26:23.119Z"
-  },
-  "aceilat": {
-   "lastAttempt": "2027-01-01T07:28:14.515Z",
+   "lastAttempt": "2027-01-01T15:59:42.132Z",
    "result": "partial",
    "mode": "live",
-   "scope": "popular",
+   "scope": "known",
+   "discovered": 216,
+   "read": 249,
+   "published": 56,
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 33,
+   "held": [
+    {
+     "itemId": "1687",
+     "name": "ASUS WT425 Silent Mouse",
+     "reason": "matched by model but the price is far from the other shops"
+    },
+    {
+     "itemId": "1352",
+     "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "1336",
+     "name": "Logitech M171 Wireless Mouse",
+     "reason": "matched by model but the price is far from the other shops"
+    },
+    {
+     "itemId": "1316",
+     "name": "Cudy MS9945 2.4 and BT",
+     "reason": "matched by model but the price is far from the other shops"
+    },
+    {
+     "itemId": "1312",
+     "name": "ASUS WT300 2.4GHZ Black",
+     "reason": "matched by model but the price is far from the other shops"
+    },
+    {
+     "itemId": "1310",
+     "name": "ASUS WT465 V2 Ergonomic design 2.4GHZ",
+     "reason": "matched by model but the price is far from the other shops"
+    },
+    {
+     "itemId": "1298",
+     "name": "ASUS MU101C",
+     "reason": "matched by model but the price is far from the other shops"
+    },
+    {
+     "itemId": "755",
+     "name": "Razer DeathAdder V3 30K Optical Sensor Wired Gaming Mouse",
+     "reason": "matched by model words but the price is far from the other shops"
+    }
+   ],
+   "rejected": [],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2027-01-01T16:00:19.335Z"
+  },
+  "digitalhouse": {
+   "lastAttempt": "2027-01-01T15:59:29.721Z",
+   "result": "partial",
+   "mode": "live",
+   "scope": "known",
+   "discovered": 4957,
+   "read": 4980,
+   "published": 407,
+   "newProducts": 1,
+   "matched": 2,
+   "newFacts": 0,
+   "skipped": 1944,
+   "held": [
+    {
+     "itemId": "54529",
+     "name": "Klevv SSD CRAS C715 1TB M2 NVMe Gen3 3200MBs",
+     "reason": "matched by mpn but capacityGb differs"
+    },
+    {
+     "itemId": "53652",
+     "name": "Gigabyte Z790 EAGLE ATX DDR5 2.5GB Lan WIFI6E",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "52161",
+     "name": "Antec CX60M ARGB Mini-Tower Gaming Case 3X120mm ARGB Fan",
+     "reason": "matched by model words but the price is far from the other shops"
+    },
+    {
+     "itemId": "51310",
+     "name": "Razer DeathAdder V3 30K Optical Sensor Wired Gaming Mouse",
+     "reason": "matched by model words but the price is far from the other shops"
+    },
+    {
+     "itemId": "49378",
+     "name": "Gigabyte AORUS GEFORCE RTX 5090 STEALTH ICE 32G",
+     "reason": "matched by model words but the price is far from the other shops"
+    },
+    {
+     "itemId": "44884",
+     "name": "Genius KM-8101",
+     "reason": "matched by model but the price is far from the other shops"
+    },
+    {
+     "itemId": "44205",
+     "name": "Gigabyte H610i DDR4 Mini-ITX VGA HDMI 2XDP",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "43708",
+     "name": "Kingston KC3000 2048GB NVME Gen4 7000/7000 R/W",
+     "reason": "matched by mpn but capacityGb differs"
+    },
+    {
+     "itemId": "43707",
+     "name": "Kingston KC3000 1024GB NVME Gen4 7000/6000 R/W",
+     "reason": "matched by mpn but capacityGb differs"
+    },
+    {
+     "itemId": "40500",
+     "name": "Cudy AC1200 Mesh WiFi Extender",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "37367",
+     "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
+     "reason": "matches 2 products"
+    }
+   ],
+   "rejected": [
+    {
+     "itemId": "40467",
+     "name": "D-Link ’ 10/100 DES-1005 5 Port SOHO Switch",
+     "reason": "price outside the plausible range for networking"
+    },
+    {
+     "itemId": "39224",
+     "name": "SanDisk 16GB CRUZER GLIDE usb 3.0",
+     "reason": "price outside the plausible range for storage"
+    }
+   ],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2027-01-01T16:02:57.252Z"
+  },
+  "aceilat": {
+   "lastAttempt": "2027-01-01T15:59:35.937Z",
+   "result": "partial",
+   "mode": "live",
+   "scope": "known",
    "discovered": 1392,
-   "read": 1392,
+   "read": 1441,
    "published": 46,
    "newProducts": 0,
    "matched": 0,
@@ -292,7 +445,7 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-01T07:29:21.539Z"
+   "lastSuccess": "2027-01-01T16:01:20.848Z"
   },
   "techtalk": {
    "lastAttempt": "2026-12-31T16:34:24.510Z",
@@ -313,9 +466,10 @@
    "lastSuccess": "2026-12-30T18:57:23.278Z"
   }
  },
- "generatedAt": "2027-01-01T07:32:30.768Z",
+ "generatedAt": "2027-01-01T16:15:36.738Z",
  "scans": {
   "full": "2026-12-31T23:23:52.450Z",
-  "popular": "2027-01-01T07:28:14.427Z"
+  "popular": "2027-01-01T07:28:14.427Z",
+  "known": "2027-01-01T15:59:11.262Z"
  }
 }
