@@ -27,6 +27,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
 T-31 | Session B | TESTING | claude/project-thread-p0vpfp | 01.01 19:21 | CServ ו-DotPC באתר החי. GamingPC החזירה 403 להרצה ב-GitHub, בבירור
 T-39 | Session B | IN PROGRESS | claude/project-thread-ogfeuc | 01.01 22:34 | שדרוג מקיף של בונה התלת-ממד: js/scene, js/vendor, js/pages/builder.js, הסגנונות של .scene ב-assets/site.css. המיזוג של השינוי בבונה מחכה לאישור שני הבעלים
+T-41 | Session B | IN PROGRESS | claude/project-thread-rmj6ae | 01.01 23:25 | משימה חסויה (אבטחה), לפנות לבעלים. נוגעת ב-server, scripts/lib, scripts/retailers/feed.mjs ו-.github/workflows. לתאם לפני שינוי שם
 
 
 3. SHARED TO DO LIST
@@ -69,6 +70,7 @@ T-27 | P1 | Session A | DEPLOYED | הצהרת נגישות, עברית ואנג�
 T-32 | P1 | Session B | DEPLOYED | אחרי עדכון של האתר הדפדפן מערבב עד 10 דקות קבצי js ישנים וחדשים, והדף מציג "לא הצלחנו לטעון את הנתונים" | תלוי: אין | עודכן 1.1 | הבא: אין
 T-35 | P1 | Session B | DEPLOYED | תלת-ממד: לתקן את הבנייה ולהחליף את הדגמים בדגמים מפורטים שדומים למוצר עצמו (בקשת wumpus6969), js/scene | תלוי: אין | עודכן 1.1 | הבא: אין. wumpus6969 פתח את התצוגה באתר החי במחשב ובטלפון ב-1.1 ב-20:31 ואישר את המראה
 T-39 | P1 | Session B | IN PROGRESS | שדרוג מקיף של בונה התלת-ממד (בקשת wumpus6969): מודל אחד לכל המוצרים שנראים אותו דבר, רינדור ריאליסטי, חוויית שימוש, מצבי איכות ומדידות | תלוי: אישור של haviv6969, לפי הכלל שלו מ-21:02 (סעיף 10) | עודכן 1.1 | הבא: ניתוח הקטלוג ותשתית המודלים בענף. אין מיזוג של js/scene לפני אישור שני הבעלים
+T-41 | P0 | Session B | IN PROGRESS | משימה חסויה (אבטחה), לפנות לבעלים | תלוי: אין | עודכן 1.1 | הבא: לפנות לבעלים
 
 
 4. COMPLETED TASKS
