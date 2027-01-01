@@ -88,7 +88,7 @@ export function createTour(canvas, { level = 1, pale = false, still = false, sid
       if (!o) { p.position.copy(p.home); if (slot === "cables") p.visible = open < .05 && !pops.size; continue; }
       const k = ease((open - (.7 - WHEN[slot])) / .3), q = pops.get(slot)?.x ?? 0, float = k * (still ? 0 : sin(clock * .8 + p.home.x) * 7);
       p.position.set(p.home.x + o[0] * k + q * 20, p.home.y + o[1] * k + sin(PI * k) * 60 + float, p.home.z + o[2] * (k + q * .62 * (1 - k))); p.rotation.set(o[3] * k, o[4] * k, o[5] * k);
-      if (slot === "glass") p.visible = k < .97;
+      if (slot === "glass") { p.visible = k < .97; p.children[0].children.forEach((m) => { if (m.geometry.type !== "BoxGeometry") m.visible = k < .04 && q < .05; }); } // Its four screws show only when they hold it, or they look like dots in the air.
     }
     const top = plan.inside.height + 40, y = 7 + now.ring.x * top, { width, depth, height } = plan.inside;
     ring.position.y = halo.position.y = y; lamps[0].position.set(-depth * .5, y + 20, width * .9); lamps[1].position.set(depth * .55, y + 20, width * .6); for (const l of lamps) l.intensity = pale ? 120 : 380;
