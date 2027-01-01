@@ -26,6 +26,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 -----------------------------
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
 T-31 | Session B | TESTING | claude/project-thread-p0vpfp | 01.01 19:21 | DotPC באתר החי. BUG סירבה וכובתה. עוקבים אחרי הקריאה הבאה של 1PC
+T-38 | Session B | IN PROGRESS | claude/project-thread-ii2lxw | 01.01 22:28 | אותם כלי עיצוב לשני הסוכנים (בקשת wumpus6969). קבצים: .claude-plugin, .claude, scripts/design-tools.mjs, CLAUDE.md. האתר לא משתנה
 
 
 3. SHARED TO DO LIST
