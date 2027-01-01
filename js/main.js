@@ -1,8 +1,8 @@
 // Starts the parts every page shares, then the page's own script.
 import { onListChange, readList } from "./saved.js";
-import { initGraphics } from "./graphics.js";
+import { initGraphics, still } from "./graphics.js";
 import { initMenu } from "./menu.js";
-import { swap } from "./motion.js";
+import { gates, swap } from "./motion.js";
 import { initSuggest } from "./suggest.js";
 import { LANG, t } from "./i18n.js";
 import { h } from "./dom.js";
@@ -22,6 +22,17 @@ theme.addEventListener("click", () => {
   });
 });
 paintTheme();
+
+// The logo answers a press. On the home page it goes back to the top; from another page the home page opens at once, and the gates open there.
+const logo = $(".top .brand");
+logo.addEventListener("click", (event) => {
+  if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  gates(logo);
+  if (logo.pathname !== location.pathname) return;
+  event.preventDefault();
+  scrollTo({ top: 0, behavior: still() ? "instant" : "smooth" });
+});
+if (logo.pathname === location.pathname && document.referrer.startsWith(`${location.origin}/`) && performance.getEntriesByType("navigation")[0]?.type === "navigate") gates(logo);
 
 // The language link leads to the same page, with the same product, filters or build.
 const keepLang = (lang) => { try { localStorage.setItem("ezpc-lang", lang); } catch { /* The address holds the language. */ } };
