@@ -230,7 +230,10 @@ summary { cursor: pointer; }
 .scene-tools { display: grid; gap: .7rem; }
 .result { display: grid; gap: .9rem; align-content: start; padding: 1.2rem; background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--lift); }
 .sum { display: grid; } .sum strong { font-size: 2.1rem; line-height: 1.15; letter-spacing: -.01em; }
-.meter { height: .6rem; border-radius: 1rem; background: var(--sunken); overflow: hidden; } .meter svg { width: 100%; height: 100%; }
+.meter { display: flex; gap: 2px; height: .75rem; border-radius: 1rem; background: var(--sunken); overflow: hidden; } .meter i { flex: none; min-width: 0; background: var(--blue); } .meter i:nth-child(even) { background: color-mix(in srgb, var(--blue) 62%, var(--go)); } .meter.over i { background: var(--bad); } .meter.over i:nth-child(even) { background: color-mix(in srgb, var(--bad) 74%, var(--surface)); }
+.steps { display: grid; gap: .45rem; margin-block-end: .9rem; } .steps-bar { display: flex; gap: .3rem; } .steps-bar i { flex: 1; height: .4rem; border-radius: 1rem; background: color-mix(in srgb, var(--muted) 28%, transparent); transform-origin: 0 50%; } [dir="rtl"] .steps-bar i { transform-origin: 100% 50%; }
+.steps-bar .on { background: var(--blue); } .steps-bar .is-compatible { background: var(--good); } .steps-bar .is-incompatible { background: var(--bad); } .steps-bar :is(.is-unverified, .is-missing) { background: var(--warn); } .steps-bar.whole i { animation: whole .7s var(--out) backwards; } .steps-bar.whole i:nth-child(2n) { animation-delay: .08s; } @keyframes whole { 40% { transform: scaleY(2.2); } }
+.fit { margin-block-start: .35rem; font-size: .94rem; } .fit summary { width: fit-content; padding-block: .2rem; } .fit ul { padding-inline-start: 1.1rem; } .fit[open] { padding-block-end: .3rem; }
 .verdict { padding: .9rem 1.1rem; border-radius: var(--radius); background: var(--blue-soft); }
 .verdict strong { font-size: 1.2rem; }
 .verdict-compatible { background: var(--good-soft); } .verdict-incompatible { background: var(--bad-soft); } .verdict-not-verified { background: var(--warn-soft); }
@@ -526,7 +529,7 @@ dialog:not([open]) { opacity: 0; transform: translateY(14px) scale(.985); } dial
 .assist-question, .assist-reply > * { animation: reply .28s var(--out) backwards; } @keyframes reply { from { opacity: 0; transform: translateY(10px); } }
 .flying { position: fixed; z-index: 60; margin: 0; pointer-events: none; will-change: transform, opacity; }
 [data-graphics="performance"] .card:hover { transform: none; }
-@media (prefers-reduced-motion: reduce) { .card:hover, .card:active { transform: none !important; } .check input, .active-filters li, .badge[data-count], .assist-question, .assist-reply > * { animation: none !important; } details::details-content { transition: none !important; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .card:hover, .card:active { transform: none !important; } .check input, .active-filters li, .badge[data-count], .assist-question, .assist-reply > *, .steps-bar.whole i { animation: none !important; } details::details-content { transition: none !important; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 [data-still] .card:hover { transform: none !important; } [data-still]::view-transition-group(*), [data-still]::view-transition-old(*), [data-still]::view-transition-new(*) { animation: none !important; }
 
 /* The home page below the showroom */

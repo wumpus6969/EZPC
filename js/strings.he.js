@@ -199,6 +199,7 @@ export default {
   "scene.move": "סיבוב וקירוב", "scene.left": "סיבוב שמאלה", "scene.right": "סיבוב ימינה", "scene.up": "מבט מלמעלה יותר", "scene.down": "מבט מלמטה יותר", "scene.in": "קירוב", "scene.out": "הרחקה",
   "scene.views": "זוויות", "scene.view.angle": "זווית", "scene.view.side": "צד", "scene.view.front": "חזית", "scene.view.top": "מלמעלה",
   "scene.glass": "דופן זכוכית", "scene.spread": "פירוק לחלקים", "scene.spin": "סיבוב אוטומטי", "scene.color": "צבע המארז", "scene.color.product": "לפי המוצר", "scene.glow": "תאורה", "scene.glow.rainbow": "צבעונית", "scene.glow.off": "כבויה",
+  "builder.steps": "נבחרו {count} מתוך {total} רכיבים", "builder.steps.done": "ההרכבה שלמה", "builder.cost.most": "החלק היקר ביותר: {part}, {share}% מהעלות", "builder.cost.swap": "{part} עד {amount} יחזיר אתכם לתקציב", "builder.about.cpu": "מריץ את התוכנות.", "builder.about.motherboard": "מחבר את כל הרכיבים.", "builder.about.memory": "מה שפתוח עכשיו. יותר זיכרון, יותר דברים במקביל.", "builder.about.gpu": "מצייר את המשחקים ואת המסך.", "builder.about.storage": "שומר את המערכת, המשחקים והקבצים.", "builder.about.psu": "נותן חשמל לכל הרכיבים.", "builder.about.case": "הבית של המחשב. קובע מה נכנס.", "builder.about.cooler": "שומר על טמפרטורת המעבד.",
   "builder.title": "הרכבת מחשב",
   "builder.lead": "בוחרים רכיבים. הבדיקה מתעדכנת אחרי כל בחירה.",
   "builder.parts": "רכיבים",
