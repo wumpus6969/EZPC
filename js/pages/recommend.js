@@ -6,6 +6,7 @@ import { nextActions } from "../compat.js";
 import { h } from "../dom.js";
 import { formatSpec } from "../format.js";
 import { formatMoney, path, plural, t } from "../i18n.js";
+import { settle } from "../motion.js";
 import { bestOffer } from "../pricing.js";
 import { recommendBuild, recommendLaptops, recommendMonitors, recommendPhones, recommendTablets } from "../recommend.js";
 import { loadCategories, loadFeatures } from "../store.js";
@@ -112,7 +113,9 @@ export default async function recommend(root) {
     history.replaceState(history.state, "", `?${query}`);
     assist = [];
     const content = request.type === "pc" ? await showBuild() : await showDevices(request.type, ENGINES[request.type]);
+    const again = output.childElementCount > 0;
     output.replaceChildren(...[...content, features.assistant && assist.length && assistPanel(assist)].filter(Boolean));
+    if (again || document.activeElement !== document.body) settle(output);
   }
   form.addEventListener("submit", async (event) => { event.preventDefault(); await submit(); output.focus({ preventScroll: true }); output.scrollIntoView({ block: "start" }); });
   const parse = async () => {

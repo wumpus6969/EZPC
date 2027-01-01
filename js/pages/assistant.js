@@ -13,5 +13,6 @@ export default async function assistant(root) {
   }
   const params = new URLSearchParams(location.search);
   const ids = (params.get("ids") ?? "").split(",").filter((id) => /^[a-z0-9-]{1,120}$/.test(id)).slice(0, 10);
-  root.replaceChildren(assistPanel(ids, { title: t("assistant.ask"), examples: ids.length ? [t("assistant.example.worth"), t("assistant.example.where")] : ["build", "phone", "upgrade", "psu", "laptop", "memory"].map((key) => t(`assistant.example.${key}`)) }));
+  const ask = ["build", "laptop", "monitor"].find((name) => name === params.get("ask")); // An example that was picked on the home page. The visitor sends it.
+  root.replaceChildren(assistPanel(ids, { text: ask && t(`home.talk.${ask}`), title: t("assistant.ask"), examples: ids.length ? [t("assistant.example.worth"), t("assistant.example.where")] : ["build", "phone", "upgrade", "psu", "laptop", "memory"].map((key) => t(`assistant.example.${key}`)) }));
 }
