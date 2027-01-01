@@ -135,25 +135,37 @@ export default async function builder(root) {
       h("div", { class: "row" }, button(t("builder.share"), () => copyLink(`${location.origin}${location.pathname}?${encode(build, { prices: false })}`)), button(t("builder.clear"), () => { const before = build; build = emptyBuild(); update("#change-cpu"); announce(t("builder.cleared"), button(t("builder.undo"), () => { build = before; update("#change-cpu"); })); })),
       h("p", { class: "muted" }, t("builder.share.note")));
   }
+  const closeLater = () => history.replaceState({ ...history.state, scene: undefined }, "");
   // The 3D view is an extra. Its code is fetched only when it is opened, and the page works in full without it.
   let scene = null;
+  let failed = false;
   const stage = h("div", { class: "scene", hidden: true });
   const opener = button(t("scene.open"), async () => {
     if (scene) { scene.stop(); scene = null; stage.replaceChildren(); stage.hidden = true; opener.textContent = t("scene.open"); opener.setAttribute("aria-expanded", "false"); return; }
     opener.disabled = true;
     stage.hidden = false;
     stage.replaceChildren(h("p", { class: "muted", role: "status" }, t("scene.loading")));
+    let able = true;
     try {
       const { mountScene, supported } = await import("../scene/view.js");
-      if (!supported()) throw new Error("no WebGL");
+      able = supported();
+      if (!able) throw new Error("WebGL 2 is off or missing in this browser");
       const reason = (slot) => checkBuild(parts()).checks.find((check) => check.status === "incompatible" && ABOUT[check.id.split("-")[0]]?.includes(slot))?.message ?? null;
       const made = mountScene(stage, { price: (slot) => { const part = parts()[slot]; return part ? priceOf(part) ?? build.prices[slot] ?? null : null; }, reason, change: openPicker });
       made.update(parts());
       scene = made;
       opener.textContent = t("scene.close");
       opener.setAttribute("aria-expanded", "true");
-    } catch {
-      stage.replaceChildren(h("p", { class: "notice" }, t("scene.failed")));
+    } catch (error) {
+      console[able ? "error" : "warn"]("3D view:", error);
+      // After a release the browser can hold old script files next to new ones. Get new files, load the page again once, and open the view there.
+      if (able) {
+        history.replaceState({ ...history.state, scene: true }, "");
+        if (await globalThis.freshScripts?.(failed)) return;
+        closeLater();
+        failed = true;
+      }
+      stage.replaceChildren(h("p", { class: "notice", role: "alert" }, t(able ? "load.error" : "scene.failed")));
     }
     opener.disabled = false;
   }, { class: "button primary", "aria-expanded": "false" });
@@ -163,4 +175,5 @@ export default async function builder(root) {
   const notice = shared && Object.keys(mine.parts).length && encode(mine).toString() !== encode(shared).toString() ? h("p", { class: "notice" }, `${t("builder.loaded")}. `, button(t("builder.keepMine"), () => { build = mine; notice.remove(); update("#change-cpu"); }, { class: "chip" })) : null;
   root.replaceChildren(...(notice ? [notice] : []), h("div", { class: "builder" }, viewer, h("section", { "aria-labelledby": "parts-title" }, h("h2", { id: "parts-title", class: "sr" }, t("builder.parts")), slots), result), dialog);
   paint();
+  if (history.state?.scene) { closeLater(); opener.click(); }
 }
