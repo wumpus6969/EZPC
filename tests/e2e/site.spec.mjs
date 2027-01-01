@@ -575,3 +575,20 @@ test("nothing on the site says that it is a draft", async ({ page }) => {
     await settled(page);
   }
 });
+
+test("text pages sit in the middle, and a 4K television gets larger text", async ({ page }) => {
+  for (const [width, height, size] of [[390, 844, 16], [1920, 1080, 16], [3440, 1305, 16], [3840, 2160, 24]]) {
+    await page.setViewportSize({ width, height });
+    for (const path of ["/contact/", "/privacy/", "/en/guides/monitor/"]) {
+      await page.goto(path);
+      const seen = await page.evaluate(() => {
+        const column = document.querySelector("main > .article").getBoundingClientRect();
+        const { clientWidth, scrollWidth } = document.documentElement;
+        return { uneven: Math.abs(column.left - (clientWidth - column.right)), drag: scrollWidth - clientWidth, size: Number.parseFloat(getComputedStyle(document.documentElement).fontSize) };
+      });
+      expect(seen.uneven, `${path} ${width}`).toBeLessThan(2);
+      expect(seen.drag, `${path} ${width}`).toBe(0);
+      expect(Math.floor(seen.size), `${path} ${width}`).toBe(size);
+    }
+  }
+});
