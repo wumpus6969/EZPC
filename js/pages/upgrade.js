@@ -52,7 +52,7 @@ export default async function upgrade(root) {
   };
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    history.replaceState(null, "", `?${new URLSearchParams({ part, ...(current ? { [part]: current } : {}), ...Object.fromEntries(Object.entries(values).filter(([, value]) => value)) })}`);
+    history.replaceState(history.state, "", `?${new URLSearchParams({ part, ...(current ? { [part]: current } : {}), ...Object.fromEntries(Object.entries(values).filter(([, value]) => value)) })}`);
     show();
     output.focus({ preventScroll: true });
     output.scrollIntoView({ block: "start" });

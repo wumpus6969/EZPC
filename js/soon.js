@@ -12,7 +12,7 @@
 
   // A link that ends with #code=... opens the site. The code leaves the address bar at once.
   const code = new URLSearchParams(location.hash.slice(1)).get("code");
-  if (code !== null) history.replaceState(null, "", location.pathname + location.search);
+  if (code !== null) history.replaceState(history.state, "", location.pathname + location.search);
   const enter = async (text) => {
     if ((await hash(text)) !== key) return "wrong";
     if (stored("ezpc-soon", key) !== key) return "blocked";
