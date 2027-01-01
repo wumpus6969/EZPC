@@ -246,6 +246,7 @@ summary { cursor: pointer; }
 .assist { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; } .assist-log { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; } .assist-log:empty { display: none; }
 .assist-question { justify-self: end; max-width: min(100%, 38rem); padding: .7rem 1.1rem; border-radius: var(--radius-lg); background: var(--blue-soft); overflow-wrap: anywhere; }
 .assist-reply { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; } .assist-reply:focus { outline: none; } .assist-reply > p { max-width: 44rem; white-space: pre-line; overflow-wrap: anywhere; }
+.assist-note { max-width: 44rem; font-size: .9rem; color: var(--muted); } .assist-note ul { margin: 0 0 .4rem; padding-inline-start: 1.1rem; }
 .assist-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; } .assist-start { display: grid; gap: .6rem; } .assist-start ul { list-style: none; padding: 0; } .assist-start .chip { text-align: start; min-height: 2.75rem; }
 .slot.assist-slot { grid-template-columns: minmax(0, 1fr) auto; } .assist-slot h4 { margin: 0; font-size: .94rem; font-weight: 400; color: var(--muted); } .assist-slot .slot-price { display: grid; gap: .3rem; justify-items: end; }
 
