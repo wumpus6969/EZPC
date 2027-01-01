@@ -26,6 +26,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 -----------------------------
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
 T-04 | Session A | IN PROGRESS | אין ענף | 31.12 | מעקב אחרי התזמון של עדכון המחירים
+T-24 | Session A | IN PROGRESS | ezpc-contact-center | 01.01 18:21 | עמוד יצירת הקשר באמצע המסך (בקשת haviv6969)
 
 
 3. SHARED TO DO LIST
@@ -56,6 +57,7 @@ T-20 | P1 | Session B | DEPLOYED | עמוד הבית נגרר הצידה במח�
 T-21 | P1 | Session A | DEPLOYED | רק כותרת מתחת לסרטונים, לבקשת הבעלים | תלוי: אין | עודכן 31.12 | הבא: אין
 T-22 | P1 | Session A | DEPLOYED | האתר נראה סופי: טופס פנייה, בלי הערות טיוטה, בלי הצהרת נגישות | תלוי: אין | עודכן 31.12 | הבא: בעלים מפעיל את docs/contact-form.gs, ואז כותבים את הכתובת ב-SEND_TO (js/contact.js)
 T-23 | P1 | Session B | DEPLOYED | דף "בקרוב" בעברית ובאנגלית, ובדיקה מה נפגע כשהאתר מוסתר (בקשת wumpus6969) | תלוי: אין | עודכן 1.1 | הבא: כיבוי ביום ההשקה, בהחלטת בעלים. הצעדים ב-docs/OPERATIONS.md
+T-24 | P2 | Session A | IN PROGRESS | עמוד יצירת הקשר באמצע המסך, assets/site.css | תלוי: אין | עודכן 1.1 | הבא: בדיקות ופרסום
 
 
 4. COMPLETED TASKS
