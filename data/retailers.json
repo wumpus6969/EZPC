@@ -514,6 +514,73 @@
    }
   },
   {
+   "id": "gamingpc",
+   "name": "GamingPC",
+   "nameEn": "GamingPC",
+   "region": "IL",
+   "hosts": [
+    "gamingpc.co.il"
+   ],
+   "itemUrl": "https://gamingpc.co.il/product.php?id={id}",
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "adapter": "feed",
+   "feed": {
+    "secret": "FEED_GAMINGPC",
+    "hosts": [
+     "gamingpc.co.il"
+    ],
+    "byPartNumber": true
+   },
+   "access": {
+    "status": "approved",
+    "checkedOn": "2027-01-01",
+    "summary": "קובץ מוצרים של החנות, עם אישור בכתב להציג את הנתונים. רק מוצרים שבמלאי",
+    "robots": null,
+    "terms": "אישור בכתב של בעל החנות",
+    "evidence": "2027-01-01, kept by the owners of EZPC",
+    "needs": "",
+    "needsEn": ""
+   }
+  },
+  {
+   "id": "cserv",
+   "name": "CServ",
+   "nameEn": "CServ",
+   "region": "IL",
+   "hosts": [
+    "www.cserv.co.il"
+   ],
+   "itemUrl": "https://www.cserv.co.il/product.php?id={id}",
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "samePricesAs": "gamingpc",
+   "adapter": "feed",
+   "feed": {
+    "secret": "FEED_CSERV",
+    "hosts": [
+     "www.cserv.co.il"
+    ],
+    "byPartNumber": true
+   },
+   "access": {
+    "status": "approved",
+    "checkedOn": "2027-01-01",
+    "summary": "קובץ מוצרים של החנות, עם אישור בכתב להציג את הנתונים. רק מוצרים שבמלאי. המחירים והמלאי זהים לאלה של GamingPC, ולכן שתיהן נספרות כחנות אחת בהשוואה",
+    "robots": null,
+    "terms": "אישור בכתב של בעל החנות",
+    "evidence": "2027-01-01, kept by the owners of EZPC",
+    "needs": "",
+    "needsEn": ""
+   }
+  },
+  {
    "id": "bug",
    "name": "BUG",
    "region": "IL",

@@ -3,7 +3,7 @@ import { CATEGORIES } from "../categories.js";
 import { h } from "../dom.js";
 import { onChange, quick } from "../graphics.js";
 import { formatMoney, formatNumber, formatWhen, plural, t } from "../i18n.js";
-import { bestOffer, rankOffers, samePack } from "../pricing.js";
+import { bestOffer, rankOffers, samePack, sellerOf } from "../pricing.js";
 import { loadHome } from "../store.js";
 import { art } from "../art.js";
 import { card, ltr, productUrl, storeName } from "../ui.js";
@@ -41,7 +41,7 @@ export default async function home() {
     document.querySelector("#picks-block").hidden = false;
   }
   // Only offers that can be compared: this model, new, in shops here, checked in the last day, one from each shop.
-  const same = (product) => { const list = rankOffers(product.offers, rules).filter(({ offer }) => offer.price.state === "fresh" && offer.retailer.region === "IL" && !["used", "refurbished"].includes(offer.record.condition)).sort((a, b) => a.offer.price.price - b.offer.price.price); return list.filter((row, index) => samePack(product, list[0], row) && list.findIndex((other) => other.offer.retailerId === row.offer.retailerId) === index); };
+  const same = (product) => { const list = rankOffers(product.offers, rules).filter(({ offer }) => offer.price.state === "fresh" && offer.retailer.region === "IL" && !["used", "refurbished"].includes(offer.record.condition)).sort((a, b) => a.offer.price.price - b.offer.price.price); return list.filter((row, index) => samePack(product, list[0], row) && list.findIndex((other) => sellerOf(other.offer.retailer) === sellerOf(row.offer.retailer)) === index); };
   const rows = across.map((product) => { const offers = same(product), least = offers[0]?.offer.price.price, most = offers.at(-1)?.offer.price.price; return { product, offers, least, most, gap: most - least }; }).filter(({ offers, gap, least, most }) => offers.length > 2 && gap > 0 && most / least < 1.5).sort((a, b) => b.gap / b.most - a.gap / a.most).slice(0, 6);
   if (!rows.length) return;
   const widest = Math.max(...rows.map(({ gap, least }) => gap / least));

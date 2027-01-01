@@ -1,7 +1,7 @@
 // Builds the small files the site reads: data/shop/<category>.json and data/home.json.
 // The result depends only on data/, never on the clock, so a rebuild without new data changes nothing.
 import { packOffer } from "../../js/shop-format.js";
-import { convert, SEEN_DAYS } from "../../js/pricing.js";
+import { convert, SEEN_DAYS, sellerOf } from "../../js/pricing.js";
 import { BUILD_SLOTS } from "../../js/categories.js";
 import { checkBuild } from "../../js/compat.js";
 import { recommendBuild } from "../../js/recommend.js";
@@ -59,7 +59,7 @@ export function shopFiles({ files, retailers, prices, history, rules }) {
     const prices = counted.map((product) => lowest.get(product.id)).filter(Boolean);
     if (prices.length) home.low[category] = Math.min(...prices);
     // The product to show from each category: most shops, then most known facts, then most versions. Not a ranking by price or by who pays.
-    const storesOf = (product) => new Set(byProduct.get(product.id).map((record) => record.retailerId)).size;
+    const storesOf = (product) => new Set(byProduct.get(product.id).map((record) => sellerOf(shops.get(record.retailerId)))).size;
     const versions = Map.groupBy(flat, groupKey);
     const order = [...flat].sort((a, b) => storesOf(b) - storesOf(a) || Object.keys(b.specs).length - Object.keys(a.specs).length || versions.get(groupKey(b)).length - versions.get(groupKey(a)).length || a.id.localeCompare(b.id));
     const embed = (product) => {
@@ -72,7 +72,7 @@ export function shopFiles({ files, retailers, prices, history, rules }) {
     // The same model in several shops here, new, and read in the last day. A gap above half of the price is more likely a mistake in a listing than a saving.
     for (const product of counted) {
       const rows = current.filter((record) => record.productId === product.id && shops.get(record.retailerId)?.region === "IL" && !["used", "refurbished"].includes(record.condition));
-      const amounts = [...Map.groupBy(rows, (record) => record.retailerId).values()].map((list) => Math.min(...list.map(ils)));
+      const amounts = [...Map.groupBy(rows, (record) => sellerOf(shops.get(record.retailerId))).values()].map((list) => Math.min(...list.map(ils)));
       const low = Math.min(...amounts), high = Math.max(...amounts);
       if (amounts.length >= 3 && low >= 200 && high > low && high / low < 1.5) home.across.push({ shops: amounts.length, share: (high - low) / high, ...embed(product) });
     }

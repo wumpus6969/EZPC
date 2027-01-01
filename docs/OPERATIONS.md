@@ -24,7 +24,7 @@ Development runs on a local copy. Staging needs the host described in [HOSTING.m
 
 Popular categories are read every 6 hours and everything once a day. The full run also opens 150 product pages, the ones checked longest ago, to confirm that each link still leads to the same product. `data/update-policy.json` lists what counts as popular.
 
-GitHub starts scheduled runs hours late and leaves some out. So there is a time slot every two hours, and each run asks `scripts/next-scope.mjs` what is due by the last scans in `data/status.json`. When nothing is due, it reads no shop. A run started by hand always reads everything.
+GitHub starts scheduled runs hours late and leaves some out. So there is a time slot every two hours, and each run asks `scripts/next-scope.mjs` what is due by the last scans in `data/status.json`. When nothing is due, it reads no shop. A run started by hand reads everything, or only the shops named in its `shops` field, such as `gamingpc,cserv`.
 
 There are two ways to run it. Use one, not both, so that a shop is not read twice:
 
