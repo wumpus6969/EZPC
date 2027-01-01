@@ -25,12 +25,8 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 2. ACTIVE TASKS & ASSIGNMENTS
 -----------------------------
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
-<<<<<<< HEAD
 T-31 | Session B | TESTING | claude/project-thread-p0vpfp | 01.01 19:21 | חיבור GamingPC ו-CServ לפי קובץ מוצרים. מחכה להרצת המחירים הראשונה שלהן
-=======
-T-31 | Session B | TESTING | claude/project-thread-p0vpfp | 01.01 19:21 | DotPC באתר החי. BUG סירבה וכובתה. עוקבים אחרי הקריאה הבאה של 1PC
 T-39 | Session B | IN PROGRESS | claude/project-thread-ogfeuc | 01.01 22:34 | שדרוג מקיף של בונה התלת-ממד: js/scene, js/vendor, js/pages/builder.js, הסגנונות של .scene ב-assets/site.css. המיזוג של השינוי בבונה מחכה לאישור שני הבעלים
->>>>>>> origin/main
 
 
 3. SHARED TO DO LIST
