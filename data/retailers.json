@@ -533,7 +533,8 @@
     "hosts": [
      "gamingpc.co.il"
     ],
-    "byPartNumber": true
+    "byPartNumber": true,
+    "stated": { "condition": "new", "shipping": { "amount": 70, "currency": "ILS" } }
    },
    "access": {
     "status": "approved",
@@ -567,7 +568,8 @@
     "hosts": [
      "www.cserv.co.il"
     ],
-    "byPartNumber": true
+    "byPartNumber": true,
+    "stated": { "condition": "new", "shipping": { "amount": 70, "currency": "ILS" } }
    },
    "access": {
     "status": "approved",
