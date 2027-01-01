@@ -4,3 +4,9 @@ node_modules/
 test-results/
 playwright-report/
 .env*
+# What the design tools write while they work
+.playwright-mcp/
+.impeccable/
+.taste-skill/
+/PRODUCT.md
+/DESIGN.md
