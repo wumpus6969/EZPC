@@ -1,7 +1,7 @@
 // Serves the public files only, with the site's security headers.
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
-import { extname, join, normalize, sep } from "node:path";
+import { extname, join, posix, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { dataDir } from "../scripts/lib/catalog.mjs";
 import { brotliCompressSync, constants } from "node:zlib";
@@ -49,11 +49,13 @@ export async function serveFile(request, response, extra = {}) {
   };
   try {
     if (!["GET", "HEAD"].includes(request.method)) throw new Error("method");
+    // Every rule below looks at the address as the disk will see it, after "..", "//" and encoded slashes are resolved.
     let pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
+    if (/[\\\0]/.test(pathname) || pathname !== posix.normalize(pathname)) throw new Error("not served");
     if (pathname.endsWith("/")) pathname += "index.html";
     const isData = pathname.startsWith("/data/");
     if (isData && !PUBLIC_DATA.test(pathname)) throw new Error("not served");
-    const path = isData ? join(dataDir(), pathname.slice(6)) : normalize(join(root, pathname));
+    const path = isData ? join(dataDir(), pathname.slice(6)) : join(root, pathname);
     if ((!isData && !path.startsWith(root)) || PRIVATE.test(pathname) || path.includes(`${sep}.`)) throw new Error("not served");
     if (!extname(path)) {
       await readFile(join(path, "index.html"));

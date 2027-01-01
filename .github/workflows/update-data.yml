@@ -42,6 +42,24 @@ jobs:
           scope=full; [ "$EVENT" != schedule ] || scope="$(node scripts/next-scope.mjs)"
           if [ -n "$SHOPS" ]; then [[ "$SHOPS" =~ ^[a-z0-9]+(,[a-z0-9]+)*$ ]] || { echo "Write shop ids with commas between them"; exit 1; }; scope=shops; fi
           echo "scope=$scope" | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+      # GitHub hides a whole secret in the log. This hides its parts too, such as the key inside a private link.
+      - name: Hide every part of the keys
+        if: steps.due.outputs.scope != 'skip'
+        env:
+          BESTBUY_API_KEY: ${{ secrets.BESTBUY_API_KEY }}
+          RAKUTEN_CLIENT_ID: ${{ secrets.RAKUTEN_CLIENT_ID }}
+          RAKUTEN_CLIENT_SECRET: ${{ secrets.RAKUTEN_CLIENT_SECRET }}
+          RAKUTEN_ACCOUNT_ID: ${{ secrets.RAKUTEN_ACCOUNT_ID }}
+          FEED_BUG: ${{ secrets.FEED_BUG }}
+          FEED_CSERV: ${{ secrets.FEED_CSERV }}
+          FEED_GAMINGPC: ${{ secrets.FEED_GAMINGPC }}
+          FEED_IVORY: ${{ secrets.FEED_IVORY }}
+          FEED_KSP: ${{ secrets.FEED_KSP }}
+          FEED_PAYNGO: ${{ secrets.FEED_PAYNGO }}
+          FEED_PLONTER: ${{ secrets.FEED_PLONTER }}
+          FEED_STARTPC: ${{ secrets.FEED_STARTPC }}
+          FEED_TMS: ${{ secrets.FEED_TMS }}
+        run: node scripts/check-leaks.mjs --mask
       - name: Scan
         id: scan
         if: steps.due.outputs.scope != 'skip'
@@ -77,12 +95,31 @@ jobs:
       - name: Check
         if: steps.due.outputs.scope != 'skip'
         run: node scripts/check-data.mjs 2>&1 | tee -a run.log; exit ${PIPESTATUS[0]}
+      # The data and the log become public. With a key in them nothing leaves this job, so nothing is published.
+      - name: No key in what becomes public
+        id: clean
+        if: always() && steps.due.outputs.scope != 'skip'
+        env:
+          BESTBUY_API_KEY: ${{ secrets.BESTBUY_API_KEY }}
+          RAKUTEN_CLIENT_ID: ${{ secrets.RAKUTEN_CLIENT_ID }}
+          RAKUTEN_CLIENT_SECRET: ${{ secrets.RAKUTEN_CLIENT_SECRET }}
+          RAKUTEN_ACCOUNT_ID: ${{ secrets.RAKUTEN_ACCOUNT_ID }}
+          FEED_BUG: ${{ secrets.FEED_BUG }}
+          FEED_CSERV: ${{ secrets.FEED_CSERV }}
+          FEED_GAMINGPC: ${{ secrets.FEED_GAMINGPC }}
+          FEED_IVORY: ${{ secrets.FEED_IVORY }}
+          FEED_KSP: ${{ secrets.FEED_KSP }}
+          FEED_PAYNGO: ${{ secrets.FEED_PAYNGO }}
+          FEED_PLONTER: ${{ secrets.FEED_PLONTER }}
+          FEED_STARTPC: ${{ secrets.FEED_STARTPC }}
+          FEED_TMS: ${{ secrets.FEED_TMS }}
+        run: touch run.log; node scripts/check-leaks.mjs data run.log
       # Files that this run did not change stay out, so that a setting merged while the shops were read is not undone.
       - name: Keep only what changed
         if: steps.due.outputs.scope != 'skip'
         run: git ls-files data | while IFS= read -r file; do ! git diff --quiet -- "$file" || rm "$file"; done
       - name: Hand over
-        if: always() && steps.due.outputs.scope != 'skip'
+        if: always() && steps.clean.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: update
