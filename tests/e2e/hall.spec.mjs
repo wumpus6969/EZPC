@@ -33,12 +33,18 @@ test("showroom: a product opens its category, with the pointer and with the keyb
   await page.goto("/");
   const phone = page.locator('.hall-items a[data-item="phone"]');
   if (wide({ viewport })) { await phone.hover(); await expect(phone).toHaveClass(/\bon\b/); await page.mouse.move(2, 2); await expect(phone).not.toHaveClass(/\bon\b/); }
+  const settled = () => page.waitForLoadState("networkidle"); // Safari reports a script that is still loading when the page is left.
+  await settled();
   await phone.click();
   await expect(page).toHaveURL(/\/phones\/$/);
+  await settled();
   await page.goBack();
+  await expect(page).toHaveURL(/:\d+\/$/);
+  await settled();
   await phone.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/phones\/$/);
+  await settled();
 });
 
 test("showroom: a chosen product lights up and leads on, and Escape takes it back", async ({ page, viewport }) => {
