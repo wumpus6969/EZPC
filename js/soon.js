@@ -20,6 +20,19 @@
     return null;
   };
 
+  // The computer opens and closes once, over a picture that is its first moment. The picture stays when the visitor asked
+  // for less movement or less data, and when the film cannot play.
+  const film = (room, lang) => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || "still" in root.dataset || root.dataset.graphics === "performance" || navigator.connection?.saveData) return;
+    const video = Object.assign(document.createElement("video"), { muted: true, playsInline: true, disableRemotePlayback: true, src: `/assets/soon/${matchMedia("(max-width: 61.99rem) and (orientation: portrait), (max-width: 40rem)").matches ? "phone" : lang}.mp4` });
+    video.setAttribute("aria-hidden", "true");
+    video.tabIndex = -1;
+    video.addEventListener("playing", () => video.classList.add("on"), { once: true });
+    video.addEventListener("error", () => video.remove());
+    room.append(video);
+    video.play().catch(() => video.remove());
+  };
+
   addEventListener("DOMContentLoaded", () => {
     if (open || "public" in document.body.dataset) {
       const main = document.createElement("script");
@@ -47,7 +60,8 @@
       status.textContent = "";
       attempt(form.querySelector("input").value);
     });
-    const videos = [...screen.querySelectorAll("video")];
+    const videos = [...screen.querySelectorAll(".video video")];
+    film(screen.querySelector(".soon-room"), root.lang);
     for (const video of videos) video.addEventListener("play", () => { for (const item of videos) if (item !== video) item.pause(); });
     const other = screen.querySelector("[hreflang]");
     other.addEventListener("click", () => stored("ezpc-lang", other.lang));

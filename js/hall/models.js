@@ -221,9 +221,12 @@ export function library({ glow = 0x2f7bff } = {}) {
       const step = L > 300 ? 2.9 : 2.5;
       const finTop = thick - 8;
       const finsFrom = 10;
+      const finLow = Math.min(14, finTop - 8); // Above the wheels: blades that reach into the fins look like combs.
+      const inner = metal(white ? 0xb4bac4 : 0x4b5260, 0.55); // Calm behind the wheels. Bright fins and pipes glitter between the blades.
       if (style.form !== "block") {
-        for (let x = finsFrom; x < end - 6; x += step) b.box(fin, x, 7, 6, 0.55, finTop - 7, H - 12);
-        for (const index of range(low ? 1 : 4)) { const z = H * 0.2 + index * H * 0.18; b.rod(nickel, "x", L * 0.52, finTop - 5, z, 3, L * 0.86, { sides: 12 }); }
+        for (let x = finsFrom; x < end - 6; x += step) b.box(inner, x, finLow, 6, 0.55, finTop - finLow, H - 12);
+        b.box(plastic(white ? 0x8b919b : 0x14171c), 8, finTop - 0.4, 1.5, end - 12, 0.5, H - 4); // Nothing bright shines through between the fins.
+        for (const index of range(low ? 1 : 4)) { const z = H * 0.2 + index * H * 0.18; b.rod(inner, "x", L * 0.52, finTop - 5, z, 3, L * 0.86, { sides: 12 }); }
         if (!low) for (const x of [L * 0.24, L * 0.78]) b.hose(metal(0x8d939c, 0.35), [[x - 12, finTop - 9, H - 16], [x - 6, finTop - 9, H - 8], [x + 6, finTop - 9, H - 8], [x + 12, finTop - 9, H - 16]], 2.9, { steps: 14, sides: 10 });
       }
       // The face with the fans.
@@ -242,7 +245,8 @@ export function library({ glow = 0x2f7bff } = {}) {
       const skirt = { plain: [[2, 3], [L - 1, 3], [L - 1, wall], [2, wall]], round: [[2, 3], [L - 14, 3], [L - 3, wall * 0.5], [L - 10, wall], [2, wall]], armour: [[2, 3], [L - 1, 3], [L - 1, wall + 6], [L * 0.78, wall + 6], [L * 0.74, wall], [L * 0.3, wall], [L * 0.26, wall + 6], [2, wall + 6]], sharp: [[2, 3], [L - 6, 3], [L - 1, 10], [L - 12, wall + 9], [L * 0.72, wall + 9], [L * 0.66, wall - 2], [L * 0.34, wall - 2], [L * 0.28, wall + 9], [2, wall + 9]], blower: [[2, 3], [L - 1, 3], [L - 1, thick - 7], [2, thick - 7]], pro: [[2, 3], [L - 1, 3], [L - 1, thick - 8], [2, thick - 8]], block: [[2, 3], [L - 1, 3], [L - 1, thick - 7], [2, thick - 7]] }[style.form];
       if (skirt) { b.plate(cover, "z", skirt, H - 3.2, 2.8, { soft: 0.8 }); b.plate(cover, "z", skirt, 1.4, 2.6, { soft: 0.8 }); }
       if (style.form === "sharp") {
-        for (const [x, w, way] of [[L * 0.06, 34, 1], [L * 0.77, 34, -1]]) b.plate(trim, "z", [[x, 8], [x + w, 8], [x + w + 9 * way, wall + 4], [x + 9 * way, wall + 4]], H - 0.6, 0.9, { soft: 0.25 });
+        const calm = metal(white ? 0xb4bac4 : 0x2c313b, 0.5); // A bright plate here looks like a hole in the cover.
+        for (const [x, w, way] of [[L * 0.06, 34, 1], [L * 0.77, 34, -1]]) b.plate(calm, "z", [[x, 8], [x + w, 8], [x + w + 9 * way, wall + 4], [x + 9 * way, wall + 4]], H - 0.6, 0.9, { soft: 0.25 });
         for (const index of range(count - 1)) { const x = 8 + span * (index + 1); for (const z of [6, H - 18]) b.plate(trim, "y", [[x - 12, z], [x + 12, z], [x, z + (z < 10 ? 12 : -2)], ...(z < 10 ? [] : [[x - 12, z + 11]])].slice(0, 4), 1, 1, { soft: 0.25 }); }
       }
       if (style.form === "armour") { for (const x of [L * 0.03, L * 0.8]) b.block(trim, x, 7, H - 0.8, L * 0.16, wall - 5, 1, { r: 2, soft: 0.3 }); for (const index of range(5)) b.box(rubber, L * 0.82 + index * 7, 10, H + 0.1, 2.4, wall - 11, 0.3); }
@@ -282,7 +286,7 @@ export function library({ glow = 0x2f7bff } = {}) {
       const group = b.done();
       for (const [index, [x, z]] of wheels.entries()) {
         const lit = style.lit === "fans" ? "blades" : null;
-        const turning = fan(wheel, 11, { frame: null, blades: style.blades, color: white ? 0xd5d9df : 0x6a7484, ring: Boolean(style.ring), lit, hub: accent });
+        const turning = fan(wheel, 11, { frame: null, blades: style.blades, color: white ? 0xd5d9df : 0x3d4553, ring: Boolean(style.ring), lit, hub: accent });
         turning.rotation.x = PI / 2;
         if (index % 2) turning.scale.x = -1;
         turning.position.set(x, 7.6, z);
