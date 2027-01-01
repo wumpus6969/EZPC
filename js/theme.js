@@ -31,7 +31,10 @@ document.documentElement.toggleAttribute("data-answer", new URLSearchParams(loca
 // The code of this page, asked for at once. Not behind the coming-soon screen, where nothing of it runs.
 if (!globalThis.leaving && (!document.querySelector("script[data-key]") || "open" in document.documentElement.dataset)) for (const name of document.currentScript.dataset.load?.split(" ") ?? []) {
   const link = document.createElement("link");
-  link.rel = "modulepreload";
+  // Not "modulepreload": Firefox remembers one that was cut off, and the page then stays broken when the visitor comes back to it.
+  link.rel = "preload";
+  link.as = "script";
+  link.crossOrigin = "anonymous";
   link.href = `/js/${name}.js`;
   document.head.append(link);
 }
@@ -46,6 +49,8 @@ globalThis.soften = (on) => {
     document.adoptedStyleSheets = [...document.adoptedStyleSheets.filter((sheet) => sheet !== soft), ...(wanted ? [soft] : [])];
   } catch { /* A browser without it changes the page as usual. */ }
 };
+// A browser may drop the effect, for example in a tab that is not seen. The page is there all the same, so that is no error.
+for (const name of ["pageswap", "pagereveal"]) addEventListener(name, ({ viewTransition: way }) => { for (const step of [way?.ready, way?.finished, way?.updateCallbackDone]) step?.catch(() => {}); });
 if (document.referrer.startsWith(location.origin) && /^\/(?:en\/)?$/.test(new URL(document.referrer).pathname)) {
   globalThis.soften(true);
   addEventListener("load", () => globalThis.soften(false), { once: true });
