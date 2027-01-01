@@ -358,13 +358,13 @@ export function mountScene(host, props) {
     kit ??= library({ glow: GLOWS[settings.glow] });
     if (!root) { root = new T.Group(); scene.add(root); }
     plan = layout(parts);
-    const { inside, at, floor: ground, compact, slotY, top, behind, dual } = plan;
-    const extra = { inside, floor: ground, compact, behind, dual, glass: true, slotY: slotY - (at.motherboard?.y ?? 0), slots: at.memory?.slots ?? parts.motherboard?.specs.dimmSlots?.value ?? (at.motherboard?.size[0] === 170 ? 2 : 4) };
+    const { inside, at, floor: ground, compact, short, slotY, top, behind, dual } = plan;
+    const extra = { inside, floor: ground, compact, short, behind, dual, glass: true, slotY: slotY - (at.motherboard?.y ?? 0), slots: at.memory?.slots ?? parts.motherboard?.specs.dimmSlots?.value ?? (at.motherboard?.size[0] === 170 ? 2 : 4) };
     const color = settings.color === "product" ? null : settings.color;
-    const wanted = new Map([["case", { home: new T.Vector3(), make: () => kit.case(null, parts.case, { ...extra, slotY, top, color }), sign: [inside, ground, compact, behind, dual, slotY, top, color] }]]);
+    const wanted = new Map([["case", { home: new T.Vector3(), make: () => kit.case(null, parts.case, { ...extra, slotY, top, color }), sign: [inside, ground, compact, short, behind, dual, slotY, top, color] }]]);
     for (const slot of ORDER) if (slot !== "case" && at[slot] && parts[slot]) {
       const place = slot === "cooler" ? at[slot].block ?? at[slot] : at[slot];
-      wanted.set(slot, { home: new T.Vector3(place.x, place.y, place.z), make: () => kit[slot](at[slot], parts[slot], extra), sign: [at[slot], slot === "motherboard" && [extra.slots, extra.slotY], slot === "cooler" && [inside, compact, settings.glow]] });
+      wanted.set(slot, { home: new T.Vector3(place.x, place.y, place.z), make: () => kit[slot](at[slot], parts[slot], extra), sign: [at[slot], slot === "motherboard" && [extra.slots, extra.slotY], slot === "cooler" && [inside, compact, short, settings.glow]] });
     }
     for (const [slot, { group }] of groups) if (!wanted.has(slot)) { group.removeFromParent(); kit.release(group); groups.delete(slot); arrivals.delete(slot); }
     for (const [slot, { home, make, sign }] of wanted) {
@@ -397,7 +397,7 @@ export function mountScene(host, props) {
       }).catch(() => {}); // The illustration stays.
     }
     for (const item of extras) { item.removeFromParent(); kit.release(item); }
-    extras = [Object.assign(kit.cables(plan, parts), { name: "cables" }), Object.assign(kit.glass({ inside }), { name: "side-glass" })];
+    extras = [Object.assign(kit.cables(plan, parts), { name: "cables" }), Object.assign(kit.glass(plan, parts.case), { name: "side-glass" })];
     root.add(...extras);
     rotors = root.getObjectsByProperty("name", "rotor");
     middle.set(inside.depth / 2, inside.height / 2, inside.width / 2);
