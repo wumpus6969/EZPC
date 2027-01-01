@@ -577,7 +577,7 @@ test("text pages sit in the middle, and a 4K television gets larger text", async
   for (const [width, height, size] of [[390, 844, 16], [1920, 1080, 16], [3440, 1305, 16], [3840, 2160, 24]]) {
     await page.setViewportSize({ width, height });
     for (const path of ["/contact/", "/privacy/", "/en/guides/monitor/"]) {
-      await page.goto(path);
+      await ready(page, path);
       const seen = await page.evaluate(() => {
         const column = document.querySelector("main > .article").getBoundingClientRect();
         const { clientWidth, scrollWidth } = document.documentElement;
@@ -586,6 +586,7 @@ test("text pages sit in the middle, and a 4K television gets larger text", async
       expect(seen.uneven, `${path} ${width}`).toBeLessThan(2);
       expect(seen.drag, `${path} ${width}`).toBe(0);
       expect(Math.floor(seen.size), `${path} ${width}`).toBe(size);
+      await settled(page);
     }
   }
 });
