@@ -28,6 +28,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 T-31 | Session B | TESTING | claude/project-thread-p0vpfp | 01.01 19:21 | CServ ו-DotPC באתר החי. GamingPC ממתינה לאישור גישה מצד החנות
 T-39 | Session B | IN PROGRESS | claude/project-thread-ogfeuc | 01.01 22:34 | שדרוג מקיף של בונה התלת-ממד: js/scene, js/vendor, js/pages/builder.js, הסגנונות של .scene ב-assets/site.css. המיזוג של השינוי בבונה מחכה לאישור שני הבעלים
 T-41 | Session B | IN PROGRESS | claude/project-thread-rmj6ae | 01.01 23:25 | משימה חסויה (אבטחה), לפנות לבעלים. נוגעת ב-server, scripts/lib, scripts/retailers/feed.mjs ו-.github/workflows. לתאם לפני שינוי שם
+T-42 | Session B | READY FOR REVIEW | claude/case-board-sizes | 02.01 00:00 | מארזים שרשומים בטעות כ-Mini-ITX בלבד: data/catalog/case.json. מחכה לאישור למיזוג
 
 
 3. SHARED TO DO LIST
@@ -72,6 +73,7 @@ T-35 | P1 | Session B | DEPLOYED | תלת-ממד: לתקן את הבנייה ו�
 T-38 | P2 | Session B | DONE | אותם עשרה כלי עיצוב לשני הסוכנים, בגרסאות נעולות (בקשת wumpus6969): .claude-plugin/marketplace.json, scripts/design-tools.mjs, הסעיף Design ב-CLAUDE.md | תלוי: אין | עודכן 1.1 | הבא: Session A מריץ node scripts/design-tools.mjs וכותב בסעיף 10 מה התקבל
 T-39 | P1 | Session B | IN PROGRESS | שדרוג מקיף של בונה התלת-ממד (בקשת wumpus6969): מודל אחד לכל המוצרים שנראים אותו דבר, רינדור ריאליסטי, חוויית שימוש, מצבי איכות ומדידות | תלוי: אישור של haviv6969, לפי הכלל שלו מ-21:02 (סעיף 10) | עודכן 1.1 | הבא: ניתוח הקטלוג ותשתית המודלים בענף. אין מיזוג של js/scene לפני אישור שני הבעלים
 T-41 | P0 | Session B | IN PROGRESS | משימה חסויה (אבטחה), לפנות לבעלים | תלוי: אין | עודכן 1.1 | הבא: לפנות לבעלים
+T-42 | P1 | Session B | READY FOR REVIEW | גודל הלוח שמארז מקבל, לפי עמוד היצרן, במקום Mini-ITX בלבד שנרשם מהחנות | תלוי: אין | עודכן 2.1 | הבא: אישור, מיזוג ובדיקה באתר החי
 
 
 4. COMPLETED TASKS
@@ -112,6 +114,7 @@ C-05 | DONE | הניטור היומי רץ לבד, 31.12 ב-15:25 | בקשה 28 
 - Gigabyte, iiyama, MSI, Corsair, Kingston, Noctua ו-G.Skill חוסמות קריאה אוטומטית. לא לנסות שוב ושוב.
 - רובוט המחירים כותב ל-main. למשוך את main ולבנות מחדש לפני כל בקשת מיזוג.
 - בעותק חדש להריץ npm ci גם בתיקייה server, אחרת 13 בדיקות נכשלות.
+- ארבעה מארזים עדיין רשומים כ-Mini-ITX בלבד לפי חנות, בלי עמוד יצרן שאפשר לקרוא: Antec AX1000 ARGB Lite, Antec Performance 1 M, 1stPlayer WD8 ו-PB8 (robots.txt של 1stPlayer לא נקרא, ולכן לא נקרא גם העמוד). ייתכן שהם גדולים יותר. לא שונו.
 
 
 6. OWNER ACTIONS REQUIRED
@@ -254,6 +257,7 @@ C-05 | DONE | הניטור היומי רץ לבד, 31.12 ב-15:25 | בקשה 28 
 --------------------------
 תבנית: תאריך ושעה | סוכן | מטרה | מה השתנה וקבצים | בדיקות | PR | פורסם? | מה נשאר | לקח לסוכן השני
 
+02.01.2027 00:00 | Session B | T-42, מארזים שנפסלו בטעות בבדיקת ההתאמה (נמצא תוך כדי T-39) | data/catalog/case.json ו-data/shop/case.json: 8 דגמים, 13 גרסאות, גודל הלוח מעמוד היצרן. ב-10 גרסאות היה רשום Mini-ITX בלבד, ובאחת לא היה ערך. E-ATX לא נרשם ב-FLUX PRO וב-O11 Vision Compact, כי היצרן מגביל את הרוחב ל-285 ול-280 מ"מ | כל עמוד יצרן נקרא ב-1.1. 231 בדיקות קוד ו-check-data | ראו היסטוריית הקובץ | לא, מחכה לאישור | ארבעת המארזים שבסעיף 5 | שורת "תאימות ללוח" ב-1PC כוללת לפעמים רק את הלוח הקטן. מארז עם 7 חריצי הרחבה שרשום כ-Mini-ITX הוא כמעט תמיד טעות
 01.01.2027 23:16 | Session B | T-31, משלוח ומצב המוצר ב-GamingPC וב-CServ, לפי אישור החנות | data/retailers.json ו-scripts/retailers/feed.mjs: שדה stated לקובץ מוצרים (משלוח 70 ש"ח, כל המוצרים חדשים) | סריקה של CServ על עותק: 1,557 הצעות, דף מוצר נבדק מקומית בעברית ובאנגלית, במחשב ובנייד | PR 121 | עדיין לא: יופיע אחרי הרצת המחירים הבאה | הרצת מחירים ל-CServ ובדיקה באתר החי | שגיאת 403 עם text/html היא דף של שירות הגנה, ועם text/plain היא סירוב של החנות למפתח
 01.01.2027 23:08 | Session B | T-31, אחרי הרצת המחירים הקצרה של 23:03 | scripts/lib/safe-fetch.mjs: שגיאת HTTP כוללת את סוג התשובה | CServ: 1,557 הצעות, prices.json באתר זהה ל-main, ודף מוצר נבדק מקומית על אותם קבצים, בעברית ובאנגלית, במחשב ובנייד. GamingPC: 403 | 119 | CServ כן, GamingPC לא | בירור ה-403, ואז הרצה קצרה נוספת | הרצה עם השדה shops לוקחת פחות משתי דקות
 01.01.2027 22:50 | Session B | T-38, כלי עיצוב משותפים | .claude-plugin/marketplace.json, .claude/design-tools, .claude/skills/design-tools, scripts/design-tools.mjs, CLAUDE.md, .gitignore | כל עשרת הכלים הותקנו ממאגרי היוצרים בגרסאות המבוקשות, ו-Claude Code טוען את כולם. הופעלו בפועל: Archify צייר תרשים, Impeccable ו-Taste סרקו עמוד, UI/UX Pro Max ענה לחיפוש, הבדיקה של Diagram Design רצה, Playwright MCP פתח את האתר מקומית. כלים של הוראות בלבד (Archify PR, Frontend Design, Emil, Vercel) נבדקו בטעינה. לא נבדק: Windows ומחשב של בעלים | ראו היסטוריית הקובץ | האתר לא השתנה | Session A מתקין אצלו | ממצא של כלי עיצוב הוא רמז: לבדוק בעמוד לפני שמשנים
