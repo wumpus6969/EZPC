@@ -2,63 +2,46 @@
  "schemaVersion": 1,
  "retailers": {
   "bug": {
-   "lastAttempt": "2026-12-30T12:54:09.362Z",
-   "result": "ok",
-   "mode": "saved-pages",
-   "discovered": 46,
-   "read": 46,
-   "published": 46,
-   "newProducts": 46,
-   "held": [],
-   "rejected": [],
-   "failed": [],
-   "error": null,
-   "lastSuccess": "2026-12-30T12:54:09.488Z"
-  },
-  "onepc": {
-   "lastAttempt": "2027-01-01T15:59:11.262Z",
-   "result": "partial",
+   "lastAttempt": "2027-01-01T18:31:52.274Z",
+   "result": "refused",
    "mode": "live",
-   "scope": "known",
-   "discovered": 5112,
-   "read": 4582,
-   "published": 4578,
+   "scope": "full",
+   "discovered": 0,
+   "read": 0,
+   "published": 0,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
    "skipped": 0,
-   "held": [
-    {
-     "itemId": "214257",
-     "name": "Antec P30 ARGB",
-     "reason": "price moved from 285 to 392"
-    },
-    {
-     "itemId": "164622",
-     "name": "Antec C5 ARGB",
-     "reason": "price moved from 368 to 578"
-    },
-    {
-     "itemId": "205495",
-     "name": "Acer Nitro XV240F6bmiiprx",
-     "reason": "price moved from 3801 to 2408"
-    },
-    {
-     "itemId": "204357",
-     "name": "Acer SA242Y H1bi",
-     "reason": "price moved from 523 to 315"
-    }
-   ],
+   "held": [],
    "rejected": [],
    "failed": [],
-   "error": null,
+   "error": "www.bug.co.il refused the request (HTTP 403)",
+   "lastSuccess": "2026-12-30T12:54:09.488Z"
+  },
+  "onepc": {
+   "lastAttempt": "2027-01-01T18:31:52.212Z",
+   "result": "refused",
+   "mode": "live",
+   "scope": "full",
+   "discovered": 0,
+   "read": 0,
+   "published": 0,
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 0,
+   "held": [],
+   "rejected": [],
+   "failed": [],
+   "error": "1pc.co.il refused the request (HTTP 403)",
    "lastSuccess": "2027-01-01T16:05:55.021Z"
   },
   "avisofer": {
-   "lastAttempt": "2027-01-01T15:59:17.364Z",
+   "lastAttempt": "2027-01-01T18:31:52.255Z",
    "result": "ok",
    "mode": "live",
-   "scope": "known",
+   "scope": "full",
    "discovered": 42,
    "read": 61,
    "published": 23,
@@ -70,78 +53,136 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-01T16:01:50.693Z"
+   "lastSuccess": "2027-01-01T18:32:58.439Z"
   },
   "futurerigs": {
-   "lastAttempt": "2027-01-01T15:59:54.970Z",
-   "result": "ok",
-   "mode": "live",
-   "scope": "known",
-   "discovered": 462,
-   "read": 462,
-   "published": 462,
-   "newProducts": 0,
-   "matched": 0,
-   "newFacts": 0,
-   "skipped": 0,
-   "held": [],
-   "rejected": [],
-   "failed": [],
-   "error": null,
-   "lastSuccess": "2027-01-01T16:15:36.723Z"
-  },
-  "nexus": {
-   "lastAttempt": "2027-01-01T15:59:48.320Z",
+   "lastAttempt": "2027-01-01T18:31:52.267Z",
    "result": "partial",
    "mode": "live",
-   "scope": "known",
-   "discovered": 339,
-   "read": 335,
-   "published": 335,
+   "scope": "full",
+   "discovered": 630,
+   "read": 653,
+   "published": 449,
    "newProducts": 0,
-   "matched": 0,
+   "matched": 1,
    "newFacts": 0,
-   "skipped": 0,
-   "held": [],
-   "rejected": [],
-   "failed": [
+   "skipped": 158,
+   "held": [
     {
-     "itemId": "/product/MOR-22853",
-     "reason": "/product/MOR-22853: HTTP 410"
+     "itemId": "d0c2c5fa0396",
+     "name": "Razer VIPER V3 PRO",
+     "reason": "matches 3 products"
     },
     {
-     "itemId": "/product/MOR-21705",
-     "reason": "/product/MOR-21705: HTTP 410"
+     "itemId": "aa5e585bec51",
+     "name": "Razer VIPER V3 PRO",
+     "reason": "matches 2 products"
     },
     {
-     "itemId": "/product/MOR-23204",
-     "reason": "/product/MOR-23204: HTTP 410"
-    },
-    {
-     "itemId": "/product/MOR-24924",
-     "reason": "/product/MOR-24924: HTTP 410"
+     "itemId": "05fed4888f00",
+     "name": "Razer BLACKSHARK V2 HYPERSPEED",
+     "reason": "matched by model words but the price is far from the other shops"
     }
    ],
-   "error": null,
-   "lastSuccess": "2027-01-01T16:11:30.513Z"
-  },
-  "mobilepoint": {
-   "lastAttempt": "2027-01-01T16:00:01.145Z",
-   "result": "ok",
-   "mode": "live",
-   "scope": "known",
-   "discovered": 27,
-   "read": 27,
-   "published": 27,
-   "newProducts": 0,
-   "matched": 0,
-   "newFacts": 0,
-   "skipped": 0,
-   "held": [],
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-01T16:01:06.701Z"
+   "lastSuccess": "2027-01-01T18:52:54.532Z"
+  },
+  "nexus": {
+   "lastAttempt": "2027-01-01T18:31:52.265Z",
+   "result": "partial",
+   "mode": "live",
+   "scope": "full",
+   "discovered": 588,
+   "read": 715,
+   "published": 340,
+   "newProducts": 0,
+   "matched": 5,
+   "newFacts": 0,
+   "skipped": 127,
+   "held": [
+    {
+     "itemId": "MOR-20086",
+     "name": "Corsair CX650 Non modular 650W 80 Plus Bronze PSU",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "MOR-23530",
+     "name": "Antec GSK850 V2 80 Plus Gold Modular ATX 3.1 PCIE 5.1",
+     "reason": "matched by part number in the name but version differs"
+    },
+    {
+     "itemId": "MOR-24151",
+     "name": "Gigabyte B860M E Gen5 DDR5 PCIE5.0",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "MOR-22463",
+     "name": "Gigabyte B760 DS3H DDR5 Gen5 ATX DP HDMI",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "MOR-25159",
+     "name": "Gigabyte X299 UD4 Pro",
+     "reason": "matched by model but the price is far from the other shops"
+    }
+   ],
+   "rejected": [
+    {
+     "itemId": "MOR-5263",
+     "name": "ASUS Vivibook Vivobook S warranty update to 3 Years",
+     "reason": "price outside the plausible range for laptop"
+    }
+   ],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2027-01-01T18:51:30.525Z"
+  },
+  "mobilepoint": {
+   "lastAttempt": "2027-01-01T18:31:52.269Z",
+   "result": "partial",
+   "mode": "live",
+   "scope": "full",
+   "discovered": 104,
+   "read": 123,
+   "published": 28,
+   "newProducts": 0,
+   "matched": 1,
+   "newFacts": 0,
+   "skipped": 24,
+   "held": [
+    {
+     "itemId": "b89af6d08d42",
+     "name": "JBL In Ear Tune T215 BT",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "2e7a001860cc",
+     "name": "JBL In Ear Tune T310C",
+     "reason": "matched by model words but the price is far from the other shops"
+    },
+    {
+     "itemId": "42a9e3fd72e6",
+     "name": "JBL In Ear Tune T125 BT",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "ceb899f34756",
+     "name": "Anker soundcore R60i True Wireless",
+     "reason": "matched by model but the price is far from the other shops"
+    }
+   ],
+   "rejected": [
+    {
+     "itemId": "ea5c3699de88",
+     "name": "SanDisk Cruzer Blade 16GB",
+     "reason": "price outside the plausible range for storage"
+    }
+   ],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2027-01-01T18:35:22.429Z"
   },
   "labtop": {
    "lastAttempt": "2026-12-31T16:34:24.518Z",
@@ -162,17 +203,17 @@
    "lastSuccess": "2026-12-30T18:58:12.830Z"
   },
   "nvd": {
-   "lastAttempt": "2027-01-01T15:59:23.533Z",
+   "lastAttempt": "2027-01-01T18:31:52.257Z",
    "result": "partial",
    "mode": "live",
-   "scope": "known",
+   "scope": "full",
    "discovered": 1506,
-   "read": 1532,
-   "published": 566,
+   "read": 1531,
+   "published": 567,
    "newProducts": 1,
-   "matched": 25,
-   "newFacts": 1,
-   "skipped": 398,
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 397,
    "held": [
     {
      "itemId": "35982",
@@ -193,22 +234,64 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-01T16:01:07.703Z"
+   "lastSuccess": "2027-01-01T18:32:39.333Z"
   },
   "bardigital": {
-   "lastAttempt": "2027-01-01T16:00:07.573Z",
+   "lastAttempt": "2027-01-01T18:31:52.271Z",
    "result": "partial",
    "mode": "live",
-   "scope": "known",
-   "discovered": 889,
-   "read": 740,
-   "published": 418,
+   "scope": "full",
+   "discovered": 890,
+   "read": 981,
+   "published": 427,
    "newProducts": 0,
-   "matched": 0,
+   "matched": 9,
    "newFacts": 0,
-   "skipped": 0,
-   "held": [],
-   "rejected": [],
+   "skipped": 122,
+   "held": [
+    {
+     "itemId": "19051",
+     "name": "Gigabyte B860M E Gen5 DDR5 PCIE5.0",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "15639",
+     "name": "Gigabyte B760 DS3H DDR5 Gen5 ATX DP HDMI",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "18818",
+     "name": "Antec GSK850 V2 80 Plus Gold Modular ATX 3.1 PCIE 5.1",
+     "reason": "matched by part number in the name but version differs"
+    },
+    {
+     "itemId": "13749",
+     "name": "Corsair CX650 Non modular 650W 80 Plus Bronze PSU",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "15695",
+     "name": "Razer DeathAdder V3 30K Optical Sensor Wired Gaming Mouse",
+     "reason": "matched by model words but the price is far from the other shops"
+    },
+    {
+     "itemId": "12360",
+     "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "15381",
+     "name": "Cudy AX3000 2.5G Mesh Wi-Fi 6 System 2 Pack",
+     "reason": "matched by model but version differs"
+    }
+   ],
+   "rejected": [
+    {
+     "itemId": "20400",
+     "name": "Lexar 32GB DDR4 3200 CL22 1.2V",
+     "reason": "price"
+    }
+   ],
    "failed": [
     {
      "itemId": "card /category/943/x",
@@ -252,13 +335,13 @@
     }
    ],
    "error": null,
-   "lastSuccess": "2027-01-01T16:03:08.254Z"
+   "lastSuccess": "2027-01-01T18:39:24.918Z"
   },
   "kobipc": {
-   "lastAttempt": "2027-01-01T15:59:42.132Z",
+   "lastAttempt": "2027-01-01T18:31:52.263Z",
    "result": "partial",
    "mode": "live",
-   "scope": "known",
+   "scope": "full",
    "discovered": 216,
    "read": 249,
    "published": 56,
@@ -311,18 +394,18 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-01T16:00:19.335Z"
+   "lastSuccess": "2027-01-01T18:31:58.390Z"
   },
   "digitalhouse": {
-   "lastAttempt": "2027-01-01T15:59:29.721Z",
+   "lastAttempt": "2027-01-01T18:31:52.259Z",
    "result": "partial",
    "mode": "live",
-   "scope": "known",
+   "scope": "full",
    "discovered": 4957,
    "read": 4980,
    "published": 407,
-   "newProducts": 1,
-   "matched": 2,
+   "newProducts": 0,
+   "matched": 0,
    "newFacts": 0,
    "skipped": 1944,
    "held": [
@@ -396,15 +479,15 @@
    ],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-01T16:02:57.252Z"
+   "lastSuccess": "2027-01-01T18:34:06.128Z"
   },
   "aceilat": {
-   "lastAttempt": "2027-01-01T15:59:35.937Z",
+   "lastAttempt": "2027-01-01T18:31:52.261Z",
    "result": "partial",
    "mode": "live",
-   "scope": "known",
+   "scope": "full",
    "discovered": 1392,
-   "read": 1441,
+   "read": 1434,
    "published": 46,
    "newProducts": 0,
    "matched": 0,
@@ -445,7 +528,7 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-01T16:01:20.848Z"
+   "lastSuccess": "2027-01-01T18:32:57.210Z"
   },
   "techtalk": {
    "lastAttempt": "2026-12-31T16:34:24.510Z",
@@ -464,11 +547,65 @@
    "failed": [],
    "error": "www.tech-talk.co.il refused the request (HTTP 403)",
    "lastSuccess": "2026-12-30T18:57:23.278Z"
+  },
+  "dotpc": {
+   "lastAttempt": "2027-01-01T18:31:52.273Z",
+   "result": "partial",
+   "mode": "live",
+   "scope": "full",
+   "discovered": 1254,
+   "read": 1524,
+   "published": 285,
+   "newProducts": 9,
+   "matched": 276,
+   "newFacts": 0,
+   "skipped": 368,
+   "held": [
+    {
+     "itemId": "22463",
+     "name": "Gigabyte B760 DS3H DDR5 Gen5 ATX DP HDMI",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "24151",
+     "name": "Gigabyte B860M E Gen5 DDR5 PCIE5.0",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "20086",
+     "name": "Corsair CX650 Non modular 650W 80 Plus Bronze PSU",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "22546",
+     "name": "Razer DeathAdder V3 30K Optical Sensor Wired Gaming Mouse",
+     "reason": "matched by model words but the price is far from the other shops"
+    },
+    {
+     "itemId": "22126",
+     "name": "Cudy AX3000 2.5G Mesh Wi-Fi 6 System 2 Pack",
+     "reason": "matched by model words but version differs"
+    },
+    {
+     "itemId": "17906",
+     "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "25159",
+     "name": "Gigabyte X299 UD4 Pro",
+     "reason": "matched by model words but the price is far from the other shops"
+    }
+   ],
+   "rejected": [],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2027-01-01T19:13:42.577Z"
   }
  },
- "generatedAt": "2027-01-01T16:15:36.738Z",
+ "generatedAt": "2027-01-01T19:13:42.638Z",
  "scans": {
-  "full": "2026-12-31T23:23:52.450Z",
+  "full": "2027-01-01T18:31:52.212Z",
   "popular": "2027-01-01T07:28:14.427Z",
   "known": "2027-01-01T15:59:11.262Z"
  }
