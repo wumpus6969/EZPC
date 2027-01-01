@@ -5,7 +5,7 @@ description: Use before any design, UI, UX, motion, diagram or accessibility wor
 
 # Shared design tools
 
-1. Run `node scripts/design-tools.mjs --check` in the repository. If a tool is missing, run it without `--check` (about 20 seconds, needs GitHub).
+1. Run `node scripts/design-tools.mjs --check` in the repository. If a tool is missing, run it without `--check` (20 seconds in a cloud container, about 4 minutes on a Windows laptop; needs GitHub).
 2. Read "Design" in `CLAUDE.md`. Those rules win over any advice of a tool.
 3. Use the tool as a skill, for example `impeccable:impeccable`. If you installed it during this session it may not be listed yet: the check prints its folder, so read its `SKILL.md` there and follow it. The Playwright MCP tools appear only in a new session; until then use the Playwright of the repository.
 4. Pick one tool that leads a task. Use others only for a second look, because they disagree on taste.
