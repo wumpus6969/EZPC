@@ -109,7 +109,7 @@ export default async function recommend(root) {
       return;
     }
     const query = new URLSearchParams(Object.entries({ type: request.type, use: request.use, resolution: request.resolution, os: request.os, priority: request.priority, budget: request.budget, ...extra }).filter(([, value]) => value));
-    history.replaceState(null, "", `?${query}`);
+    history.replaceState(history.state, "", `?${query}`);
     assist = [];
     const content = request.type === "pc" ? await showBuild() : await showDevices(request.type, ENGINES[request.type]);
     output.replaceChildren(...[...content, features.assistant && assist.length && assistPanel(assist)].filter(Boolean));

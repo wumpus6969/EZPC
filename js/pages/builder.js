@@ -45,9 +45,9 @@ export default async function builder(root) {
 
   const slots = h("ul", { class: "slots" });
   const result = h("section", { class: "result", "aria-labelledby": "result-title" });
-  const store = () => { if (!saveBuild(build)) history.replaceState(null, "", `?${encode(build)}`); };
+  const store = () => { if (!saveBuild(build)) history.replaceState(history.state, "", `?${encode(build)}`); };
   const update = (focus) => {
-    if (location.search) history.replaceState(null, "", location.pathname);
+    if (location.search) history.replaceState(history.state, "", location.pathname);
     store();
     paint();
     if (focus) document.querySelector(focus)?.focus();
