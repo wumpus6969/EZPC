@@ -231,7 +231,7 @@ export function library({ glow = 0x2f7bff } = {}) {
       const outline = outlines[style.form] ?? outlines.plain;
       const count = style.form === "block" ? 0 : style.form === "blower" || style.form === "pro" ? 1 : fans;
       const span = (L - 14) / Math.max(1, count);
-      const wheel = Math.min(span - 3, H - 9, 116);
+      const wheel = Math.min(span - 7, H - 9, 116); // Closer than this, the rounded edges of two holes meet and the cover closes over the fans.
       const wheels = range(count).map((index) => [style.form === "blower" ? L - wheel / 2 - 12 : 8 + span * (index + 0.5), H / 2 + 0.5]);
       const wall = Math.max(10, thick * (style.form === "armour" ? 0.62 : 0.54));
       if (style.form !== "small") {
