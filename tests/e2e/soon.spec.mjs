@@ -55,7 +55,7 @@ test("the computer opens again and again over its picture, a button stops it, an
     HTMLMediaElement.prototype.pause = function pause() { state.calls.push("pause"); };
   });
   await page.route("**/assets/soon/*.mp4*", () => {}); // It never answers, so no browser reports a format that it cannot play.
-  await page.goto(`${SITE}/`);
+  await page.goto(`${SITE}/`, { waitUntil: "domcontentloaded" }); // Firefox would wait for the film.
   const film = page.locator(".soon-room video");
   const size = page.viewportSize();
   const file = size.width <= 640 || (size.width < 992 && size.height >= size.width) ? "phone" : "he";

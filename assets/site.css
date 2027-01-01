@@ -591,9 +591,9 @@ dialog:not([open]) { opacity: 0; transform: translateY(14px) scale(.985); } dial
 .tour:not(.live) #h-tour + p { display: none; }
 
 /* The same section in the pictures mode: the opened computer with a card for each part, then a shelf of parts for the budget. */
-.tour:not(.live) .tour-in { --edge: max(1.25rem, 50% - 38rem); padding: 3.5rem 0; gap: 0; } .tour:not(.live) .tour-in > * { margin-inline: var(--edge); }
+.tour:not(.live) .tour-in { --edge: max(1.25rem, 50% - 38rem); grid-template-columns: minmax(0, 1fr); padding: 3.5rem 0; gap: 0; } .tour:not(.live) .tour-in > * { margin-inline: var(--edge); }
 .tour:not(.live) .beat:nth-of-type(3) { margin-block-start: .9rem; } .tour:not(.live) .beat:nth-of-type(3) h2 { font-size: clamp(1.2rem, 1.05rem + .6vw, 1.55rem); line-height: 1.3; letter-spacing: 0; }
-.tour:not(.live) .tour-view { order: 1; margin: 1rem 0 0; aspect-ratio: 5 / 4; -webkit-mask: linear-gradient(transparent, #000 14% 82%, transparent); mask: linear-gradient(transparent, #000 14% 82%, transparent); } .tour:not(.live) .tags { order: 2; } .tour:not(.live) .budget { order: 3; }
+.tour:not(.live) .tour-view { order: 1; width: 100%; align-self: start; margin: 1rem 0 0; aspect-ratio: 5 / 4; -webkit-mask: linear-gradient(transparent, #000 14% 82%, transparent); mask: linear-gradient(transparent, #000 14% 82%, transparent); } .tour:not(.live) .tags { order: 2; } .tour:not(.live) .budget { order: 3; }
 .tour-lines { display: none; fill: none; stroke: #43dfd0; stroke-width: 1.5px; stroke-linecap: round; } .tour-lines path { vector-effect: non-scaling-stroke; } .tour-lines .dot { stroke-width: 9px; } :root:not([data-theme="dark"]) .tour-lines { stroke: #1f45d8; }
 .tour:not(.live) :is(.tags, .bill) { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; } .tour:not(.live) .part-name { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-height: 1.35; margin-block: .1rem .3rem; } .tour:not(.live) :is(.tags, .bill) strong { font-size: 1.15rem; }
 .tour:not(.live) :is(.tags, .bill) a { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; align-items: start; padding: .7rem .9rem .8rem; } .tour:not(.live) :is(.tags, .bill) .art { grid-row: auto; justify-self: center; width: min(8.5rem, 100%); transition: transform .3s var(--out); }
