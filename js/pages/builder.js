@@ -1,13 +1,15 @@
 import { buildCost, decode, emptyBuild, encode, loadBuild, saveBuild } from "../build-state.js";
-import { BUILD_SLOTS } from "../categories.js";
+import { BUILD_SLOTS, filtersOf } from "../categories.js";
 import { checkBuild, nextActions } from "../compat.js";
 import { h } from "../dom.js";
+import { cleared, filterChips, filterGroups, valueLabel, withLimit, withValue } from "../filter-panel.js";
+import { apply, facets, inStock, readState } from "../filters.js";
 import { formatMoney, path, plural, t } from "../i18n.js";
 import { art, toNode } from "../art.js";
 import { bestOffer } from "../pricing.js";
 import { search } from "../search.js";
 import { loadCategories } from "../store.js";
-import { announce, button, buyLink, copyLink, ltr, priceBlock, productUrl, specLine } from "../ui.js";
+import { announce, button, buyLink, copyLink, field, ltr, priceBlock, productUrl, specLine } from "../ui.js";
 
 const PICKER_LIMIT = 40;
 // The parts that each check is about, to mark them in the drawing.
@@ -17,7 +19,7 @@ const one = (slot) => t(`cat.${slot}.one`);
 const meter = (share) => h("div", { class: "meter", "aria-hidden": "true" }, toNode(["svg", { viewBox: "0 0 100 6", preserveAspectRatio: "none" }, ["rect", { width: Math.min(100, share * 100), height: 6, fill: share > 1 ? "#d9455f" : "#2f6bff" }]]));
 
 export default async function builder(root) {
-  let { products, byId, rules } = await loadCategories(BUILD_SLOTS);
+  let { products, byId, rules, retailers } = await loadCategories(BUILD_SLOTS);
   let everything = false;
   const prices = new Map();
   const priceOf = (product) => {
@@ -68,8 +70,13 @@ export default async function builder(root) {
     let query = "";
     let fitting = true;
     let all = false;
+    const definition = filtersOf(slot);
+    const label = valueLabel(retailers);
+    let state = readState(new URLSearchParams(), definition);
     const list = h("ul", { class: "picker-list" });
-    const status = h("p", { class: "muted", role: "status" });
+    const status = h("p", { class: "muted", role: "status", tabindex: "-1" });
+    const active = h("ul", { class: "active-filters", "aria-label": t("filter.active") });
+    const groups = h("div", { class: "filters" });
     const from = document.activeElement?.closest?.(".scene") ? `#scene-${slot}` : `#change-${slot}`;
     const choose = (product) => { build.parts[slot] = product.id; delete build.prices[slot]; dialog.close(); update(from); };
     const row = ({ product, conflict }) => {
@@ -79,19 +86,61 @@ export default async function builder(root) {
         h("span", { class: "pick-text" }, h("strong", {}, ltr(product.name)), specLine(product, 3, "span"), conflict && h("span", { class: "bad" }, t("picker.conflict", { reason: conflict.message }))),
         h("span", { class: "pick-price" }, price === null ? h("span", { class: "muted" }, t("price.none")) : h("strong", {}, formatMoney(price, "ILS")))));
     };
+    const commit = (patch) => {
+      state = { ...state, ...patch };
+      for (const key of ["min", "max"]) if (!state[key]) price[key].value = "";
+      paintList();
+      main.scrollTop = 0;
+    };
+    const onValue = (key, value, on) => commit(withValue(state, key, value, on));
+    const onLimit = (key, limit) => commit(withLimit(state, key, limit));
+    const clear = () => commit(cleared(state));
+    // The price fields are made once: the list follows while an amount is typed.
+    const priceInput = (key) => h("input", { type: "number", inputmode: "numeric", min: "1", max: "999999", id: `picker-${key}`, "aria-label": t(`filter.price.${key}`), placeholder: t(`filter.price.${key}`), oninput: (event) => { const amount = Math.round(Number(event.target.value)); state = { ...state, [key]: amount > 0 && amount < 1_000_000 ? amount : null }; paintList(); } });
+    const price = { min: priceInput("min"), max: priceInput("max") };
+
+    // Rebuilding the groups must not lose the keyboard position or the place in a long list.
+    const paintGroups = (pool) => {
+      const focused = groups.contains(document.activeElement) ? document.activeElement.id : null;
+      const before = new Map([...groups.querySelectorAll("details")].map((item) => [item.dataset.key, { open: item.open, top: item.querySelector("fieldset").scrollTop }]));
+      const known = options.map(({ product }) => product);
+      // What a shop is called and who made the part come after the facts of the part itself.
+      const rows = facets(pool, state, definition, null, priceOf, known).sort((a, b) => ["brand", "store"].indexOf(a.key) - ["brand", "store"].indexOf(b.key))
+        .map((group) => (group.options ? { ...group, options: group.options.filter(({ value, count }) => count || state.values[group.key].includes(value)) } : group))
+        .filter((group) => !group.options || group.options.length > 1 || state.values[group.key].length);
+      groups.replaceChildren(...filterGroups(rows, state, { prefix: "picker-", label, isOpen: (key, index, used) => before.get(key)?.open ?? (index < 2 || used), onValue, onLimit }),
+        ...(pool.some((product) => !inStock(product)) || state.stock ? [check("picker-stock", t("filter.stock"), state.stock, (event) => commit({ stock: event.target.checked }))] : []));
+      for (const item of groups.querySelectorAll("details")) item.querySelector("fieldset").scrollTop = before.get(item.dataset.key)?.top ?? 0;
+      if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
+    };
     const paintList = () => {
       const allowed = query ? new Set(search(options.map(({ product }) => product), query)) : null;
-      const shown = options.filter(({ product, conflict }) => (!fitting || !conflict) && (all || priceOf(product) !== null) && (!allowed || allowed.has(product)));
-      status.textContent = !shown.length ? t("picker.none") : `${shown.length > PICKER_LIMIT ? t("picker.more", { shown: PICKER_LIMIT, count: shown.length }) : plural("filter.count", shown.length)} ${t("picker.sort")}`;
+      const pool = options.filter(({ product, conflict }) => (!fitting || !conflict) && (all || priceOf(product) !== null) && (!allowed || allowed.has(product)));
+      const matching = new Set(apply(pool.map(({ product }) => product), state, definition, { priceOf }));
+      const shown = pool.filter(({ product }) => matching.has(product));
+      paintGroups(pool.map(({ product }) => product));
+      const chips = filterChips(state, definition, { label, focus: () => status.focus({ preventScroll: true }), onValue, onLimit, commit });
+      active.hidden = !chips.length;
+      active.replaceChildren(...chips, h("li", {}, h("button", { type: "button", class: "chip", id: "picker-clear", onclick: () => { clear(); status.focus({ preventScroll: true }); } }, t("filter.clear"))));
+      opener.textContent = chips.length ? `${t("filter.title")} (${chips.length})` : t("filter.title");
+      done.textContent = t("filter.done.count", { results: plural("filter.count", shown.length) });
+      status.textContent = !shown.length ? t(chips.length ? "filter.none.title" : "picker.none") : `${shown.length > PICKER_LIMIT ? t("picker.more", { shown: PICKER_LIMIT, count: shown.length }) : `${plural("filter.count", shown.length)},`} ${t("picker.sort")}`;
       list.replaceChildren(...shown.slice(0, PICKER_LIMIT).map(row));
     };
     const check = (id, label, checked, onchange) => h("div", { class: "check" }, h("input", { type: "checkbox", id, checked, onchange }), h("label", { for: id }, label));
-    dialog.replaceChildren(
-      h("div", { class: "picker-head" }, h("h2", { id: "picker-title" }, t("picker.title", { part: one(slot) })), button(t("picker.close"), () => dialog.close())),
-      h("div", { class: "field" }, h("label", { for: "picker-q" }, t("picker.search", { part: one(slot) })), h("input", { id: "picker-q", type: "search", autocomplete: "off", oninput: (event) => { query = event.target.value; paintList(); } })),
+    const fold = (open) => { side.classList.toggle("open", open); opener.setAttribute("aria-expanded", String(open)); };
+    const opener = button(t("filter.title"), () => fold(!side.classList.contains("open")), { class: "button filter-open", id: "picker-filter", "aria-expanded": "false", "aria-controls": "picker-side" });
+    const done = button(t("filter.done"), () => { fold(false); status.scrollIntoView({ block: "nearest" }); status.focus({ preventScroll: true }); }, { id: "picker-done", class: "button primary" });
+    const side = h("form", { class: "picker-side", id: "picker-side", "aria-label": t("filter.title"), onsubmit: (event) => event.preventDefault() },
+      h("fieldset", { class: "price-range" }, h("legend", {}, t("filter.price")), price.min, price.max), groups, done);
+    const main = h("div", { class: "picker-main" },
       check("picker-fit", t("picker.fit"), true, (event) => { fitting = event.target.checked; paintList(); }),
       check("picker-all", t("picker.all"), false, async (event) => { all = event.target.checked; if (all && !everything) { await loadAll(); options = listOptions(); } paintList(); }),
-      status, list);
+      active, status, list);
+    dialog.replaceChildren(
+      h("div", { class: "picker-head" }, h("h2", { id: "picker-title" }, t("picker.title", { part: one(slot) })), button(t("picker.close"), () => dialog.close())),
+      field(t("picker.search", { part: one(slot) }), h("input", { id: "picker-q", type: "search", autocomplete: "off", oninput: (event) => { query = event.target.value; paintList(); } })),
+      opener, h("div", { class: "picker-body" }, side, main));
     paintList();
     dialog.showModal();
     document.querySelector("#picker-q").focus();

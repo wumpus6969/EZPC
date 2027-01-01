@@ -243,6 +243,46 @@ test("help with choosing: a monitor and a tablet, in both languages", async ({ p
   }
 });
 
+test("the picker filters by the facts of the part and by price, and every filter can be taken back", async ({ page }) => {
+  await ready(page, "/builder/");
+  await page.locator("#change-storage").click();
+  const phone = await page.locator("#picker-filter").isVisible();
+  const side = page.locator("#picker-side");
+  if (phone) { await expect(side).toBeHidden(); await page.locator("#picker-filter").click(); }
+  for (const key of ["driveKind", "capacityGb", "placement", "interface"]) await expect(side.locator(`details[data-key="${key}"]`)).toHaveCount(1);
+  const ssd = side.locator('details[data-key="driveKind"] .check', { hasText: "SSD" }).locator("input");
+  await ssd.focus();
+  await page.keyboard.press("Space");
+  await expect(ssd).toBeChecked();
+  await expect(ssd).toBeFocused();
+  await side.locator('details[data-key="capacityGb"] .check', { hasText: "2TB" }).locator("input").check();
+  const prices = () => page.locator(".pick-price").evaluateAll((nodes) => nodes.map((node) => Number(node.textContent.replace(/[^\d]/g, ""))));
+  const before = await prices();
+  const limit = before[Math.floor(before.length / 2)];
+  await page.locator("#picker-max").pressSequentially(String(limit));
+  await expect(page.locator("#picker-max")).toBeFocused();
+  // On a phone the button floats over the filters until the end of the panel is in view.
+  if (phone) await page.locator("#picker-fit").evaluate((node) => node.scrollIntoView({ block: "end", behavior: "instant" }));
+  for (const theme of ["light", "dark"]) {
+    await page.evaluate((name) => { document.documentElement.dataset.theme = name; }, theme);
+    expect(await axe(page), theme).toEqual([]);
+  }
+  if (phone) { await page.locator("#picker-done").click(); await expect(side).toBeHidden(); expect(await overflow(page)).toEqual([]); }
+  const after = await prices();
+  expect(after.length).toBeGreaterThan(0);
+  expect(after.every((price) => price > 0 && price <= limit)).toBe(true);
+  for (const text of await page.locator(".pick-text").allTextContents()) expect(text).toContain("2TB");
+  await expect(page.locator(".picker .active-filters .chip")).toHaveCount(4);
+  await page.locator("#picker-clear").click();
+  await expect(page.locator("#picker-max")).toHaveValue("");
+  await expect(page.locator(".picker .active-filters")).toBeHidden();
+  // Another part has its own filters, and a chosen part narrows what is offered.
+  await page.keyboard.press("Escape");
+  await page.locator("#change-memory").click();
+  if (phone) await page.locator("#picker-filter").click();
+  await expect(side.locator('details[data-key="memoryType"]')).toHaveCount(1);
+  await expect(side.locator('details[data-key="driveKind"]')).toHaveCount(0);
+});
 test("Escape closes the picker and returns to the button", async ({ page }) => {
   await ready(page, "/builder/");
   await page.locator("#change-gpu").click();
