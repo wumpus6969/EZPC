@@ -701,16 +701,13 @@ test("the site does what the accessibility statement says", async ({ page, isMob
   }
 });
 
-test("phone: the bottom bar, the first categories and the price strip", async ({ page, isMobile }) => {
+test("phone: the bottom bar, the wall of categories and the price strip", async ({ page, isMobile }) => {
   test.skip(!isMobile, "only a phone shows them");
   await page.setViewportSize({ width: 320, height: 568 }); // The price box starts below the screen.
   await ready(page, "/");
   const bar = page.locator(".bar");
   await expect(bar.locator("a[aria-current]")).toHaveAttribute("href", "/");
-  await expect(page.locator(".tiles > li:visible")).toHaveCount(6);
-  await page.locator("#more-tiles").click();
-  await expect(page.locator(".tiles > li:visible")).toHaveCount(await page.locator(".tiles > li").count());
-  await expect(page.locator(".tiles > li:nth-child(7) a")).toBeFocused();
+  await expect(page.locator(".rooms > li:visible")).toHaveCount(await page.locator(".rooms > li").count()); // Every category, in two columns.
   await settled(page);
   await ready(page, `/product/?id=${SHARED}`);
   await expect(page.locator(".buy-strip")).toBeHidden();

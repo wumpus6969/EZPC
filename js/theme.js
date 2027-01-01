@@ -40,8 +40,10 @@ if (!globalThis.leaving && (!document.querySelector("script[data-key]") || "open
 }
 // The soft change from one page of the site to the next. A page takes part only while it holds this rule, so it is added
 // for a press on a link (js/main.js) and taken back after it. Back and Forward change at once.
-let soft = null;
-globalThis.soften = (on) => {
+let soft = null, later = 0;
+globalThis.soften = (on, after = 0) => {
+  clearTimeout(later);
+  if (after) { later = setTimeout(() => globalThis.soften(on), after); return; }
   const { graphics, still } = document.documentElement.dataset;
   try {
     if (!soft) { soft = new CSSStyleSheet(); soft.insertRule("@view-transition { navigation: auto; }"); }
@@ -53,7 +55,7 @@ globalThis.soften = (on) => {
 for (const name of ["pageswap", "pagereveal"]) addEventListener(name, ({ viewTransition: way }) => { for (const step of [way?.ready, way?.finished, way?.updateCallbackDone]) step?.catch(() => {}); });
 if (document.referrer.startsWith(location.origin) && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
   globalThis.soften(true);
-  addEventListener("load", () => globalThis.soften(false), { once: true });
+  addEventListener("load", () => globalThis.soften(false, 800), { once: true }); // The change itself can begin after this event, and it ends when the rule goes.
 }
 
 // Browsers keep script files for some minutes, so right after a release a page can get old files next to new ones and

@@ -8,8 +8,8 @@ import { devices } from "./devices.js";
 import { SAMPLE } from "./sample.js";
 
 const PI = Math.PI, TAU = PI * 2, { sin, cos, min, max, abs, exp, hypot } = Math;
-const clamp = (v, a = 0, b = 1) => min(b, max(a, v));
-const BLUE = 0x426dff, ICE = 0x43dfd0;
+export const clamp = (v, a = 0, b = 1) => min(b, max(a, v));
+export const BLUE = 0x426dff, ICE = 0x43dfd0;
 
 // Where each product stands (x, z), its turn, its size, and the width, depth and height of its stand.
 const SHOW = {
@@ -27,9 +27,9 @@ const SHOW = {
 // SPAN is how much of the room, in mm, the height of the picture shows where the products stand.
 const SPAN = 1380, FAR = 4200;
 
-const loop = (w, d, r, n = 128) => { const p = [], a = w / 2 - r, b = d / 2 - r, side = [[a, b, 0], [-a, b, 1], [-a, -b, 2], [a, -b, 3]], q = n / 4; for (const [x, z, k] of side) for (let i = 0; i < q; i++) { const t = (k + i / (q - 1)) * PI / 2; p.push([x + r * cos(t), z + r * sin(t)]); } return p; };
+export const loop = (w, d, r, n = 128) => { const p = [], a = w / 2 - r, b = d / 2 - r, side = [[a, b, 0], [-a, b, 1], [-a, -b, 2], [a, -b, 3]], q = n / 4; for (const [x, z, k] of side) for (let i = 0; i < q; i++) { const t = (k + i / (q - 1)) * PI / 2; p.push([x + r * cos(t), z + r * sin(t)]); } return p; };
 // A closed tube along a rounded rectangle that stands upright.
-function band(w, d, r, thick, sides = 6) {
+export function band(w, d, r, thick, sides = 6) {
   const way = loop(w, d, r), n = way.length, pos = new Float32Array((n + 1) * (sides + 1) * 3), nor = new Float32Array(pos.length), idx = [];
   for (let i = 0; i <= n; i++) {
     const [x, y] = way[i % n], [x0, y0] = way[(i - 1 + n) % n], [x1, y1] = way[(i + 1) % n], l = hypot(x1 - x0, y1 - y0) || 1, nx = (y1 - y0) / l, ny = -(x1 - x0) / l;
@@ -42,7 +42,7 @@ function band(w, d, r, thick, sides = 6) {
   const g = new T.BufferGeometry(); g.setAttribute("position", new T.BufferAttribute(pos, 3)); g.setAttribute("normal", new T.BufferAttribute(nor, 3)); g.setIndex(idx); return g;
 }
 
-const FLOOR = {
+export const FLOOR = {
   name: "floor", uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, base: { value: new T.Color() }, fog: { value: new T.Color() }, glow: { value: new T.Color() }, power: { value: .6 }, pool: { value: 0 }, spot: { value: new T.Vector2() }, shade: { value: 0 }, dim: { value: 1 } },
   vertexShader: `uniform mat4 textureMatrix; varying vec4 vUv; varying vec3 vP; void main(){ vUv = textureMatrix * vec4(position,1.); vec4 w = modelMatrix * vec4(position,1.); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
   // A polished stone floor: the reflection is sharp near the object and softens with distance. A pool of light lies under the chosen product.
@@ -57,7 +57,7 @@ const FLOOR = {
       #include <colorspace_fragment>
     }`,
 };
-const SKY = {
+export const SKY = {
   side: T.BackSide, depthWrite: false, uniforms: { low: { value: new T.Color() }, high: { value: new T.Color() }, a: { value: new T.Color() }, power: { value: 1 } },
   vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
   fragmentShader: `uniform vec3 low, high, a; uniform float power; varying vec3 vD; float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
@@ -68,10 +68,10 @@ const SKY = {
       #include <colorspace_fragment>
     }`,
 };
-const shaded = (def) => new T.ShaderMaterial({ ...def, uniforms: Object.fromEntries(Object.entries(def.uniforms).map(([k, u]) => [k, { value: u.value?.clone?.() ?? u.value }])) });
+export const shaded = (def) => new T.ShaderMaterial({ ...def, uniforms: Object.fromEntries(Object.entries(def.uniforms).map(([k, u]) => [k, { value: u.value?.clone?.() ?? u.value }])) });
 
 // The lamps that the surfaces mirror.
-function room(renderer, pale) {
+export function room(renderer, pale) {
   const s = new T.Scene(); s.add(new T.Mesh(new T.BoxGeometry(20, 20, 20), new T.MeshBasicMaterial({ color: pale ? 0x9aa3b2 : 0x0b0f17, side: T.DoubleSide })));
   for (const [x, y, z, w, h, d, c] of [[0, 9.5, 0, 9, .2, 2.4, [9, 9.6, 11]], [0, 9.5, 6, 9, .2, .8, [6, 6.4, 7]], [-9.6, 3, 2, .2, 9, 1.2, [4, 5.4, 9]], [-9.6, 3, -4, .2, 9, .5, [2, 4.4, 11]], [9.6, 3, 3, .2, 9, 1.4, [8, 9, 9.6]], [9.6, 3, -3, .2, 9, .4, [2, 9, 9]], [3.5, 4, 9.6, 1.1, 9, .2, [7, 7.4, 8]], [-4, 4, 9.6, .5, 9, .2, [5, 5.4, 6.5]], [0, 2, -9.6, 12, 3, .2, [.9, 1.5, 3.4]]]) {
     const m = new T.Mesh(new T.BoxGeometry(w, h, d), new T.MeshBasicMaterial({ color: new T.Color(...c) })); m.position.set(x, y, z); s.add(m);
@@ -88,7 +88,7 @@ function computer(kit) {
 }
 function card(kit) { const g = new T.Group(); const made = kit.gpu(layout({ gpu: SAMPLE.gpu }).at.gpu ?? layout(SAMPLE).at.gpu, SAMPLE.gpu, { glass: true }); g.add(made); g.rotation.x = -PI / 2 + .1; const out = new T.Group(); out.add(g); return out; }
 // Lit plastic stays a colour and does not burn out, and glass stays clear.
-function tame(root) { root.traverse((m) => { const a = m.material; if (!a) return; if (a.emissiveIntensity > .5 && a.emissive?.getHex()) a.emissiveIntensity = .3; if (a.isMeshPhysicalMaterial && a.transparent) { a.envMapIntensity = .12; a.opacity = min(a.opacity, .07); if (!a.userData.dim) { a.userData.dim = 1; a.color.multiplyScalar(.2); } a.clearcoat = 0; a.specularIntensity = .25; } }); }
+export function tame(root) { root.traverse((m) => { const a = m.material; if (!a) return; if (a.emissiveIntensity > .5 && a.emissive?.getHex()) a.emissiveIntensity = .3; if (a.isMeshPhysicalMaterial && a.transparent) { a.envMapIntensity = .12; a.opacity = min(a.opacity, .07); if (!a.userData.dim) { a.userData.dim = 1; a.color.multiplyScalar(.2); } a.clearcoat = 0; a.specularIntensity = .25; } }); }
 
 // A critically damped spring, solved exactly for the time that passed: it starts from the speed it has, never overshoots and
 // gives the same path at 30 and at 120 frames a second. "pace" is how eager it is: it settles in about 5 / pace seconds.

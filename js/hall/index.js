@@ -7,16 +7,16 @@ import { mode, onChange, quick } from "../graphics.js";
 const DWELL = 55; // A pointer that only passes over a product does not wake it.
 const LEAVE = 260; // The way into a category. The page changes after this time, however far the picture got.
 
-// Asks for a real graphics card. A browser that would draw 3D with the processor alone says no here.
-const able = () => {
+// Asks for a real graphics card. With any: true, whatever can draw is enough, because the visitor asked for it. A browser that would draw 3D with the processor alone says no here.
+export const able = (any = false) => {
   try {
-    const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+    const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: !any });
     if (!gl) return false;
     // Some browsers draw with the processor without saying so. The name is read here and goes nowhere.
     const info = gl.getExtension("WEBGL_debug_renderer_info");
     const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
     gl.getExtension("WEBGL_lose_context")?.loseContext();
-    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+    return any || !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
   } catch { return false; }
 };
 
