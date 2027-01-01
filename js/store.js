@@ -36,6 +36,7 @@ export async function loadHome() {
 }
 
 export const loadIndex = () => load("search-index");
+export const loadShapes = () => optional("shapes", {});
 export const loadModels = () => optional("models-3d", { models: {} });
 // data/features.json says whether the assistant is part of the site, and where its server is when that is another address.
 // The server then says whether it answers right now: the owner can stop it, and its money for the day can run out.

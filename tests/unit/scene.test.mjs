@@ -6,6 +6,7 @@ import { layout } from "../../js/scene/layout.js";
 import { look } from "../../js/scene/looks.js";
 import { library } from "../../js/scene/models.js";
 import { flatten } from "../../js/store-core.js";
+import { withShape } from "../../js/scene/shape.js";
 import { Box3, Vector3 } from "../../js/vendor/three.js";
 
 const part = (specs) => ({ specs: Object.fromEntries(Object.entries(specs).map(([key, value]) => [key, { value }])) });
@@ -72,12 +73,13 @@ test("a product is drawn in the look of its own line, and an unknown one in a pl
 test("in builds from the real catalogue no part runs through another one or out of the case", () => {
   const slots = ["case", "motherboard", "cpu", "memory", "gpu", "storage", "psu", "cooler"];
   const catalog = Object.fromEntries(slots.map((slot) => [slot, flatten(JSON.parse(readFileSync(new URL(`../../data/catalog/${slot}.json`, import.meta.url))))]));
+  const shapes = JSON.parse(readFileSync(new URL("../../data/shapes.json", import.meta.url)));
   let seed = 7;
   const pick = (list) => list[(seed = (seed * 16807) % 2147483647) % list.length];
   // How far the drawing of one part reaches into the box of another one.
   const depth = (points, box) => points.reduce((most, { x, y, z }) => Math.max(most, Math.min(x - box.min.x, box.max.x - x, y - box.min.y, box.max.y - y, z - box.min.z, box.max.z - z)), 0);
   for (let made = 0; made < 40;) {
-    const parts = Object.fromEntries(slots.map((slot) => [slot, pick(catalog[slot])]));
+    const parts = Object.fromEntries(slots.map((slot) => [slot, withShape(slot, pick(catalog[slot]), shapes)]));
     if (checkBuild(parts).status === "incompatible") continue;
     made += 1;
     const plan = layout(parts);

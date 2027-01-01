@@ -201,7 +201,7 @@ export default {
   "scene.glass": "דופן זכוכית", "scene.spread": "פירוק לחלקים", "scene.spin": "סיבוב אוטומטי", "scene.color": "צבע המארז", "scene.color.product": "לפי המוצר", "scene.glow": "תאורה", "scene.glow.rainbow": "צבעונית", "scene.glow.off": "כבויה",
   "scene.fans": "מאווררים פועלים", "scene.full": "מסך מלא", "scene.photo": "שמירת תמונה", "scene.photo.done": "התמונה נשמרה במכשיר.", "scene.photo.mark": "ezpc.co.il · איור להמחשה",
   "scene.studio": "סטודיו", "scene.studio.dark": "כהה", "scene.studio.light": "בהיר", "scene.quality": "איכות", "scene.quality.auto": "אוטומטית", "scene.quality.saver": "חסכונית", "scene.quality.balanced": "מאוזנת", "scene.quality.high": "גבוהה",
-  "scene.level.official": "דגם של היצרן", "scene.level.checked": "האיור הושווה לתמונות ולמידות של היצרן", "scene.level.line": "איור לפי סדרת המוצר והמידות הידועות", "scene.level.approximate": "איור מקורב, לפי סדרת המוצר", "scene.level.plain": "איור כללי: המראה של הדגם הזה עוד לא צויר",
+  "scene.level.official": "דגם של היצרן", "scene.level.checked": "איור במידות החוץ של הדגם, שהושווה לתמונות של היצרן", "scene.level.line": "איור לפי סדרת המוצר והמידות הידועות", "scene.level.approximate": "איור מקורב, לפי סדרת המוצר", "scene.level.plain": "איור כללי: המראה של הדגם הזה עוד לא צויר",
   "builder.title": "הרכבת מחשב",
   "builder.lead": "בוחרים רכיבים. הבדיקה מתעדכנת אחרי כל בחירה.",
   "builder.parts": "רכיבים",

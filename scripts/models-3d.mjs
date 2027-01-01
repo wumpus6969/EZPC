@@ -2,13 +2,14 @@
 //   node scripts/models-3d.mjs          a summary
 //   node scripts/models-3d.mjs --list   also writes docs/models-3d.csv, a row for each product
 import { readFileSync, writeFileSync } from "node:fs";
-import { SLOTS, level, modelKey } from "../js/scene/shape.js";
+import { SLOTS, level, modelKey, withShape } from "../js/scene/shape.js";
 import { flatten } from "../js/store-core.js";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const registry = read("data/models-3d.json");
+const shapes = read("data/shapes.json");
 const LEVELS = ["official", "checked", "line", "approximate", "plain"];
-const rows = SLOTS.flatMap((slot) => flatten(read(`data/catalog/${slot}.json`)).map((part) => ({ slot, id: part.id, mpn: part.mpn ?? "", name: part.name, model: modelKey(slot, part), level: level(slot, part, registry) })));
+const rows = SLOTS.flatMap((slot) => flatten(read(`data/catalog/${slot}.json`)).map((part) => withShape(slot, part, shapes)).map((part) => ({ slot, id: part.id, mpn: part.mpn ?? "", name: part.name, model: modelKey(slot, part), level: level(slot, part, registry) })));
 const users = Map.groupBy(rows, (row) => row.model);
 
 const table = SLOTS.map((slot) => {

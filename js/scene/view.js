@@ -11,7 +11,7 @@ import { layout } from "./layout.js";
 import { GLOWS, library } from "./models.js";
 import { official } from "./official.js";
 import { QUALITY, guess, halton, mirror, pipeline } from "./picture.js";
-import { level } from "./shape.js";
+import { level, withShape } from "./shape.js";
 
 const VIEWS = { angle: [0.66, 1.26], side: [0, 1.5], front: [1.5, 1.42], top: [0.02, 0.32] };
 const ORDER = ["case", "cooler", "cpu", "memory", "motherboard", "gpu", "storage", "psu"];
@@ -358,10 +358,10 @@ export function mountScene(host, props) {
     kit ??= library({ glow: GLOWS[settings.glow] });
     if (!root) { root = new T.Group(); scene.add(root); }
     plan = layout(parts);
-    const { inside, at, floor: ground, compact, slotY, behind, dual } = plan;
+    const { inside, at, floor: ground, compact, slotY, top, behind, dual } = plan;
     const extra = { inside, floor: ground, compact, behind, dual, glass: true, slotY: slotY - (at.motherboard?.y ?? 0), slots: at.memory?.slots ?? parts.motherboard?.specs.dimmSlots?.value ?? (at.motherboard?.size[0] === 170 ? 2 : 4) };
     const color = settings.color === "product" ? null : settings.color;
-    const wanted = new Map([["case", { home: new T.Vector3(), make: () => kit.case(null, parts.case, { ...extra, slotY, color }), sign: [inside, ground, compact, behind, dual, slotY, color] }]]);
+    const wanted = new Map([["case", { home: new T.Vector3(), make: () => kit.case(null, parts.case, { ...extra, slotY, top, color }), sign: [inside, ground, compact, behind, dual, slotY, top, color] }]]);
     for (const slot of ORDER) if (slot !== "case" && at[slot] && parts[slot]) {
       const place = slot === "cooler" ? at[slot].block ?? at[slot] : at[slot];
       wanted.set(slot, { home: new T.Vector3(place.x, place.y, place.z), make: () => kit[slot](at[slot], parts[slot], extra), sign: [at[slot], slot === "motherboard" && [extra.slots, extra.slotY], slot === "cooler" && [inside, compact, settings.glow]] });
@@ -551,7 +551,7 @@ export function mountScene(host, props) {
   document.addEventListener("visibilitychange", awake);
 
   return {
-    update(next) { parts = next; const first = !plan; build(); if (first) dress(); },
+    update(next) { parts = Object.fromEntries(Object.entries(next).map(([slot, part]) => [slot, withShape(slot, part, props.shapes)])); const first = !plan; build(); if (first) dress(); },
     // For the tests and for measuring.
     state: () => ({ quality: quality(), scale, samples: lens?.taken ?? 0, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }),
     stop() {

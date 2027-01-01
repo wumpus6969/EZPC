@@ -5,6 +5,7 @@
 //
 // Products are never joined by name alone: the line decides the look (looks.js), and every measurement that is known for a
 // product takes part in its key. A different known length is a different model.
+import { detail } from "./details.js";
 import { layout } from "./layout.js";
 import { look } from "./looks.js";
 
@@ -12,7 +13,7 @@ const fact = (part, name) => part?.specs?.[name]?.value ?? null;
 // The fields of a look that are geometry. Everything else in it is a finish.
 const BODY = {
   gpu: (style, part) => ({ form: style.form, blades: style.blades, ring: Boolean(style.ring), lit: style.lit, flow: style.flow ?? null, extraFan: Boolean(style.extraFan), plug: style.plug ?? null, wood: style.trim === "wood", plugs: fact(part, "powerConnectors")?.["8-pin"] ?? 0 }),
-  case: (style) => ({ form: style.form, pattern: style.pattern ?? null, lit: Boolean(style.lit), wood: Boolean(style.wood), edge: Boolean(style.edge), roof: Boolean(style.roof), big: style.big }),
+  case: (style, part) => ({ form: style.form, pattern: style.pattern ?? null, lit: Boolean(style.lit), wood: Boolean(style.wood), edge: Boolean(style.edge), roof: Boolean(style.roof), big: style.big, ...Object.fromEntries(Object.entries(detail("case", part)).filter(([name]) => name !== "seen")) }),
   cooler: (style, part) => (fact(part, "type") === "liquid" ? { pump: style.pump, screen: Boolean(style.screen), lit: Boolean(style.lit) } : { shape: style.shape, towers: style.towers, fans: style.fans, top: style.top, lit: Boolean(style.lit) }),
   memory: (style) => (style.bare ? { bare: true } : { side: style.side, top: style.top }),
   psu: (style) => ({ sockets: style.sockets, lit: Boolean(style.lit) }),
@@ -28,6 +29,9 @@ const room = (slot, place, plan) => {
   if (slot === "storage") return [place.kind];
   return slot === "cpu" ? [] : [...place.size];
 };
+
+// The outer sizes in data/shapes.json belong to the drawing alone: the product keeps its own facts.
+export const withShape = (slot, part, shapes) => (part && shapes?.[slot]?.[part.id] ? { ...part, outer: shapes[slot][part.id] } : part);
 
 export const SLOTS = Object.keys(BODY);
 export function shape(slot, part) {
@@ -49,19 +53,19 @@ function code(text) {
 }
 export const modelKey = (slot, part) => `${slot}-${code(JSON.stringify(shape(slot, part)))}`;
 
-// How close the drawing is to the product. Only what is recorded counts: "checked" needs pictures or measurements that were
-// looked at, and their addresses (data/models-3d.json, "checked").
+// How close the drawing is to the product. Only what is recorded counts.
 //   official     the maker's own file, with permission
-//   checked      drawn for this line and compared with the maker's pictures and sizes
+//   checked      drawn for this model, in its outer size, and compared with the maker's pictures (details.js, "seen")
 //   line         drawn in the look of its line, with its own known size; not compared yet
 //   approximate  the look of its line, in a common size
 //   plain        no look for this line yet
-const MEASURES = { gpu: ["lengthMm", "slots"], case: ["maxGpuLengthMm", "maxCoolerHeightMm"], cooler: ["heightMm", "radiatorMm"], memory: ["heightMm"], psu: ["formFactor"], motherboard: ["formFactor"], storage: ["placement"], cpu: ["socket"] };
+const MEASURES = { gpu: ["lengthMm", "slots"], cooler: ["heightMm", "radiatorMm"], memory: ["heightMm"], psu: ["formFactor"], motherboard: ["formFactor"], storage: ["placement"], cpu: ["socket"] };
 export function level(slot, part, registry = {}) {
   if (registry.models?.[part.id]) return "official";
-  if (registry.checked?.[modelKey(slot, part)]) return "checked";
+  if (part.outer && detail(slot, part).seen) return "checked";
   if (!known(slot, part)) return "plain";
-  const measured = slot === "cooler" ? MEASURES.cooler.some((name) => fact(part, name)) : MEASURES[slot].every((name) => fact(part, name));
+  if (slot === "case") return part.outer ? "line" : "approximate"; // The room inside a case does not say how large it is.
+  const measured = slot === "gpu" ? MEASURES.gpu.every((name, index) => fact(part, name) ?? part.outer?.[index]) : slot === "cooler" ? (part.outer || MEASURES.cooler.some((name) => fact(part, name))) : MEASURES[slot].every((name) => fact(part, name));
   return measured ? "line" : "approximate";
 }
 // Whether a rule of looks.js knows this line: its look differs from that of the same product without its name.

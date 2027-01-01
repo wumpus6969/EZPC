@@ -53,8 +53,8 @@ export function workshop(glow) {
   // Diffusers: white plastic that is lit from behind, or plain when the lighting is off.
   const light = unlit ? standard("unlit", { color: 0xb9c0cc, roughness: 0.5 }) : keep("light", () => new T.MeshBasicMaterial({ color: rainbow ? 0xffffff : glow, vertexColors: rainbow, toneMapped: false }));
   const halo = unlit ? standard("frost", { color: 0xc4cad4, roughness: 0.45, side: T.DoubleSide }) : keep("halo", () => rainbow
-    ? new T.MeshBasicMaterial({ color: 0xb8b8b8, vertexColors: true, side: T.DoubleSide })
-    : new T.MeshStandardMaterial({ color: 0xd5dbe6, roughness: 0.45, emissive: glow, emissiveIntensity: 0.62, side: T.DoubleSide }));
+    ? new T.MeshBasicMaterial({ color: 0x8c8c8c, vertexColors: true, side: T.DoubleSide })
+    : new T.MeshStandardMaterial({ color: 0x5d6470, roughness: 0.45, emissive: glow, emissiveIntensity: 0.55, side: T.DoubleSide }));
   const double = (color) => standard(`blade${color}`, { color: calm(color), roughness: 0.42, metalness: 0.05, side: T.DoubleSide });
 
   // A picture made in the browser. Nothing is loaded.
