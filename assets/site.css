@@ -371,7 +371,8 @@ select { appearance: none; padding-inline-end: 2.4rem !important; background-ima
 .field input, .field select, .field textarea, .price-range input { transition: border-color .15s, box-shadow .15s; } .field :is(input, select, textarea):hover, .price-range input:hover { border-color: var(--blue); }
 .button.primary { box-shadow: 0 6px 16px -8px var(--blue); }
 .button:active, .icon-button:active, .chip:active, .tile:active, .bar a:active { transform: scale(.97); }
-.button, .icon-button, .chip { transition: background .15s, border-color .15s, box-shadow .15s, transform .12s, filter .15s; }
+/* The background changes at once, together with the text on it, so the text stays readable. */
+.button, .icon-button, .chip { transition: box-shadow .15s, transform .12s; }
 .card-art .art, .tile .art, .duo .art { transition: transform .3s cubic-bezier(.2, .7, .2, 1); } :is(.card, .tile, .duo a):hover .art { transform: scale(1.05); }
 .tile { transition: box-shadow .2s, transform .2s; } .tile:hover { transform: translateY(-2px); }
 .empty { justify-items: start; } .empty h1 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem); }
