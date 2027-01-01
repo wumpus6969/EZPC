@@ -50,7 +50,7 @@ A refusal (HTTP 401, 403 or 429, or a challenge page) stops the scan. The scanne
 
 1. Record the permission as above. Set `"adapter": "feed"` and add:
    `"feed": { "secret": "FEED_KSP", "hosts": ["files.example.com"], "categoryMap": { "their category text": "cpu" } }`
-   A file without categories takes `"byPartNumber": true` instead of `categoryMap`: the maker's part number, or else the name, decides. The columns are `sku, name, mpn, brand, price_ils_incl_vat, in_stock, url`.
+   A file without categories takes `"byPartNumber": true` instead of `categoryMap`: the maker's part number, or else the name, decides. The columns are `sku, name, mpn, brand, price_ils_incl_vat, in_stock, url`. What the shop confirmed for the whole file goes in `stated`: `condition` and `shipping`.
 2. Store the file's address as a repository secret with that name. Add the name to `.github/workflows/update-data.yml` too.
 3. Continue from step 3 above.
 

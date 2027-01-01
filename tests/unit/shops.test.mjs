@@ -159,6 +159,10 @@ test("a product file without categories: the catalogue's exact part number decid
   assert.equal(item({ in_stock: "no" }).available, false);
   assert.equal(item({ price_ils_incl_vat: "" }), null);
   assert.equal(item({ url: "https://shop.test/" }), null);
+  const stated = { condition: "new", shipping: { amount: 70, currency: "ILS" } };
+  const made = (more) => shopRecord({ ...item(more), ...stated }, { brands: { gpu: ["Gigabyte"] }, fetchedAt: "2027-01-01T00:00:00Z" });
+  assert.deepEqual([made({ mpn: "GV-N5070GAMING OC-12GD" }).condition, made({ mpn: "GV-N5070GAMING OC-12GD" }).shipping.amount], ["new", 70]);
+  assert.equal(made({ mpn: "GV-N5070GAMING OC-12GD", name: "GIGABYTE RTX 5070 OC refurbished" }), null, "the name of one item outweighs it");
 });
 test("two shops with one price list count as one", () => {
   const offer = (id, more = {}) => ({ retailerId: id, retailer: { id, name: id, region: "IL", ...more }, price: { state: "fresh", availability: "in-stock" }, record: { price: 100, currency: "ILS", vatIncluded: true, condition: "new", shipping: null, retailerId: id } });
