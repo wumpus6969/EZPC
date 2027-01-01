@@ -76,7 +76,7 @@ ${isHome ? '<span class="find-space"></span>' : searchForm()}
 </div></div>
 <nav class="quick" aria-label="${t("nav.categories")}"><ul>${li([a("/components/", t("nav.components")), ...["phone", "laptop", "desktop", "monitor"].filter((name) => names.includes(name)).map((name) => a(CATEGORIES[name].path, t(`cat.${name}`))), a("/builder/", t("nav.builder")), ...(assistant ? [a("/assistant/", t("nav.assistant"))] : []), a("/recommend/", t("nav.recommend")), a("/guides/", t("nav.guides"))])}</ul></nav></header>
 ${drawer(address)}`;
-const footer = () => `<footer class="foot"><div class="foot-in"><p class="brand"><bdi>EZ<b>PC</b></bdi></p><nav aria-label="${t("nav.categories.all")}"><ul>${li([...cats("devices"), ...cats("parts"), ...cats("extras")])}</ul></nav><nav aria-label="${t("nav.footer")}"><ul>${li([a("/guides/", t("nav.guides")), a("/methodology/", t("nav.methodology")), a("/contact/", t("nav.contact")), a("/privacy/", t("nav.privacy")), a("/terms/", t("nav.terms"))])}</ul></nav><p>${t("footer.note")} ${t("footer.models")}</p></div></footer>`;
+const footer = () => `<footer class="foot"><div class="foot-in"><p class="brand"><bdi>EZ<b>PC</b></bdi></p><nav aria-label="${t("nav.categories.all")}"><ul>${li([...cats("devices"), ...cats("parts"), ...cats("extras")])}</ul></nav><nav aria-label="${t("nav.footer")}"><ul>${li([a("/guides/", t("nav.guides")), a("/methodology/", t("nav.methodology")), a("/contact/", t("nav.contact")), a("/privacy/", t("nav.privacy")), a("/terms/", t("nav.terms")), a("/accessibility/", t("nav.accessibility"))])}</ul></nav><p>${t("footer.note")} ${t("footer.models")}</p></div></footer>`;
 
 const FONTS = { he: ["hebrew-400", "hebrew-600"], en: ["latin-400", "latin-600"] };
 function page({ path: address, title, description, lead, crumbs = [], view, data = {}, body = "", app = false, heading = true, noindex = false, canonical = true, single = false }) {
@@ -176,8 +176,6 @@ for (const lang of Object.keys(LANGS)) {
     files.set(`${path(item.path).slice(1)}index.html`, item.after ? html.replace("\n</main>", `\n${item.after}</main>`) : html);
     if (!item.noindex && item.canonical !== false && !unlisted(item.path)) addresses.push(path(item.path));
   }
-  // The accessibility statement was taken down. Its address leads to the form, where people can report a difficulty.
-  files.set(`${path("/accessibility/").slice(1)}index.html`, page(moved("/accessibility/", path("/contact/"), t("nav.contact"))));
   // A category that has nothing to show keeps its address and leads on, until products return.
   for (const name of Object.keys(CATEGORIES)) if (!names.includes(name)) files.set(`${path(CATEGORIES[name].path).slice(1)}index.html`, page(moved(CATEGORIES[name].path, path("/components/"), t("nav.components"))));
   if (!comingSoon) addresses.push(...[...onSale].sort().map((id) => path(`/product/?id=${id}`)));
@@ -186,8 +184,7 @@ for (const lang of Object.keys(LANGS)) {
 await setLang("he");
 files.set("404.html", page({ path: "/404.html", title: t("notfound.title"), description: t("notfound.text"), lead: t("notfound.text"), noindex: true, single: true, body: `<p class="row"><a class="button primary" href="/">${t("nav.home")}</a><a class="button" href="/components/">${t("nav.components")}</a></p><p lang="en" dir="ltr"><a class="button" href="/en/">Page not found. Go to the English home page.</a></p>` }));
 files.set("product.html", page({ ...moved("/product.html", "/components/", t("nav.components")), view: "moved", body: `<div id="app" data-short><p>${t("moved.text")}</p><p><a class="button primary" href="/components/">${t("nav.components")}</a></p></div>` }));
-for (const name of ["privacy", "terms"]) files.set(`${name}.html`, page(moved(`/${name}.html`, `/${name}/`, LEGAL_HE[name].title)));
-files.set("accessibility.html", page(moved("/accessibility.html", "/contact/", t("nav.contact"))));
+for (const name of ["privacy", "terms", "accessibility"]) files.set(`${name}.html`, page(moved(`/${name}.html`, `/${name}/`, LEGAL_HE[name].title)));
 
 // [id, category, name, manufacturer, words that people type but the name does not hold, 1 when a shop offers it]
 const extra = (product) => {

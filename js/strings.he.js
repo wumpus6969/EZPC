@@ -18,7 +18,7 @@ export default {
   "nav.iphone": "iPhone",
   "nav.methodology": "איך אנחנו בודקים",
   "nav.privacy": "פרטיות",
-  "nav.terms": "תנאי שימוש",
+  "nav.terms": "תנאי שימוש", "nav.accessibility": "הצהרת נגישות",
   "nav.footer": "קישורים נוספים",
   "nav.breadcrumb": "מיקום באתר",
   "theme.dark": "מצב כהה",

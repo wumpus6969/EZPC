@@ -56,7 +56,7 @@ test("the screen also covers the site without JavaScript", async ({ browser }) =
 });
 
 test("contact and legal pages stay open, without the shop menus", async ({ page }) => {
-  for (const path of ["/contact/", "/en/privacy/", "/terms/", "/methodology/"]) {
+  for (const path of ["/contact/", "/en/privacy/", "/terms/", "/accessibility/", "/en/accessibility/", "/methodology/"]) {
     await page.goto(SITE + path);
     await expect(page.locator("#main h1")).toBeVisible();
     await expect(page.locator("#menu-open")).toBeHidden();
