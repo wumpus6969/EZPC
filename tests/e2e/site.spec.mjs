@@ -85,12 +85,16 @@ test("the language follows the visitor's choice", async ({ page }, info) => {
   await expect(page).toHaveURL(`/en/product/?id=${CPU}`);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator(".buy").first()).toContainText("Buy at");
+  await settled(page);
   await page.goto("/");
   await page.waitForURL("/en/");
+  await settled(page);
   await page.locator("a[hreflang=he]").first().click();
   await expect(page).toHaveURL("/");
+  await settled(page);
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "he");
+  await settled(page);
   // Safari reports the scripts of a page that the redirect left before they arrived.
   info.problems = info.problems.filter((problem) => !/Importing a module script failed/.test(problem));
 });
