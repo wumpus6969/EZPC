@@ -8,11 +8,11 @@ export const CATEGORIES = {
   cpu: { group: "parts", path: "/components/cpu/", icon: "cpu", key: ["socket", "cores", "basePowerW"], filters: [enumField("socket"), enumField("family"), rangeField("cores"), enumField("integratedGraphics")], sort: "cores" },
   gpu: { group: "parts", path: "/components/gpu/", icon: "gpu", key: ["chip", "vramGb", "lengthMm"], filters: [enumField("chip"), rangeField("vramGb"), { key: "lengthMm", type: "max" }, { key: "recommendedPsuW", type: "max" }], sort: "vramGb" },
   motherboard: { group: "parts", path: "/components/motherboard/", icon: "motherboard", key: ["socket", "memoryType", "formFactor"], filters: [enumField("socket"), enumField("chipset"), enumField("memoryType"), enumField("formFactor"), enumField("wifi")] },
-  memory: { group: "parts", path: "/components/memory/", icon: "memory", key: ["memoryType", "capacityGb", "speedMtps"], filters: [enumField("memoryType"), enumField("capacityGb"), rangeField("speedMtps")], sort: "capacityGb" },
-  storage: { group: "parts", path: "/components/storage/", icon: "storage", key: ["interface", "placement", "capacityGb"], filters: [enumField("placement"), enumField("interface"), enumField("capacityGb"), enumField("pcieGen")] },
+  memory: { group: "parts", path: "/components/memory/", icon: "memory", key: ["memoryType", "capacityGb", "speedMtps"], filters: [enumField("memoryType"), enumField("capacityGb"), rangeField("speedMtps"), enumField("modules")], sort: "capacityGb" },
+  storage: { group: "parts", path: "/components/storage/", icon: "storage", key: ["interface", "placement", "capacityGb"], filters: [enumField("capacityGb"), enumField("placement"), enumField("interface"), enumField("pcieGen")], derived: [enumField("driveKind")] },
   psu: { group: "parts", path: "/components/psu/", icon: "psu", key: ["wattageW", "efficiency", "formFactor"], filters: [rangeField("wattageW"), enumField("efficiency"), enumField("formFactor")], sort: "wattageW" },
   case: { group: "parts", path: "/components/case/", icon: "case", key: ["motherboardFormFactors", "maxGpuLengthMm", "maxCoolerHeightMm", "color"], filters: [enumField("color"), enumField("motherboardFormFactors"), rangeField("maxGpuLengthMm"), rangeField("maxCoolerHeightMm"), enumField("radiatorSizesMm")], sort: "maxGpuLengthMm" },
-  cooler: { group: "parts", path: "/components/cooler/", icon: "cooler", key: ["type", "ratedW", "heightMm", "radiatorMm"], filters: [enumField("type"), enumField("sockets"), rangeField("ratedW"), enumField("radiatorMm")] },
+  cooler: { group: "parts", path: "/components/cooler/", icon: "cooler", key: ["type", "ratedW", "heightMm", "radiatorMm"], filters: [enumField("type"), enumField("sockets"), rangeField("ratedW"), enumField("radiatorMm"), { key: "heightMm", type: "max" }] },
   phone: { group: "devices", path: "/phones/", icon: "phone", key: ["os", "sizeIn", "storageGb", "sim"], filters: [enumField("os"), enumField("modelName"), enumField("storageGb"), rangeField("sizeIn"), rangeField("videoHours"), rangeField("batteryMah"), enumField("sim"), enumField("foldable")], sort: "storageGb" },
   tablet: { group: "devices", path: "/tablets/", icon: "tablet", key: ["sizeIn", "chip", "storageGb"], filters: [enumField("modelName"), enumField("storageGb"), rangeField("sizeIn"), enumField("panel")], sort: "sizeIn" },
   laptop: { group: "devices", path: "/laptops/", icon: "laptop", key: ["sizeIn", "cpu", "cpuOptions", "gpuOptions", "ramGb", "ramOptionsGb"], filters: [enumField("os"), rangeField("sizeIn"), enumField("panel"), enumField("cpu"), enumField("cpuOptions"), enumField("gpuOptions"), rangeField("ramGb")], sort: "sizeIn" },
@@ -23,6 +23,10 @@ export const CATEGORIES = {
   networking: { group: "extras", path: "/networking/", icon: "networking", key: ["kind", "wifiVersion", "cellular"], filters: [enumField("kind"), enumField("wifiVersion"), enumField("cellular")] },
   accessories: { group: "extras", path: "/accessories/", icon: "fan", key: ["kind", "sizeMm", "color"], filters: [enumField("kind"), enumField("color")] },
 };
+
+// The category with everything a visitor can filter by. A derived filter is read from other facts (js/filters.js),
+// so it is not a specification of its own and the assistant does not get it.
+export const filtersOf = (category) => ({ ...CATEGORIES[category], filters: [...(CATEGORIES[category].derived ?? []), ...CATEGORIES[category].filters] });
 
 // Sub-pages: a category with a filter already applied.
 export const VIEWS = {

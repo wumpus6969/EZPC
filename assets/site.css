@@ -238,6 +238,17 @@ summary { cursor: pointer; }
 .picker-list { list-style: none; display: grid; gap: .45rem; }
 .pick { width: 100%; display: grid; grid-template-columns: 4.5rem 1fr auto; gap: .1rem 1rem; align-items: center; padding: .55rem .8rem .55rem .55rem; text-align: start; border: 1px solid transparent; border-radius: var(--radius); background: var(--surface); box-shadow: var(--lift); cursor: pointer; } .pick .slot-art { grid-row: span 3; } .pick .pick-price { grid-row: span 3; font-size: 1.15rem; font-weight: 600; } .pick > * { grid-column: 2; } .pick .slot-art { grid-column: 1; } .pick .pick-price { grid-column: 3; grid-row: 1 / span 3; }
 .pick:hover { border-color: var(--blue); }
+.picker .filter-open { margin-block-start: .6rem; } .picker-side .filters { display: grid; margin: 0; padding: 0; background: none; box-shadow: none; } .picker-main { min-width: 0; padding: 4px; margin: -4px; } .picker-main > [role="status"]:focus { outline: none; } .picker .active-filters { margin-block: .4rem .6rem; }
+@media (min-width: 62rem) {
+  .picker { width: min(66rem, 100vw - 2rem); } .picker-body { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: 1.6rem; margin-block-start: .8rem; align-items: start; } .picker-side { display: grid; gap: .9rem; } #picker-done { display: none; }
+}
+/* Enough room: the filters and the parts scroll apart, under a search that stays. */
+@media (min-width: 62rem) and (min-height: 36rem) {
+  .picker[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: calc(100dvh - 3rem); overflow: hidden; } .picker-body { min-height: 0; align-items: stretch; } .picker-side, .picker-main { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--control) transparent; align-content: start; } .picker-side { padding: 4px; margin: -4px; }
+}
+@media (max-width: 61.99rem) {
+  .picker { scroll-padding-block-end: 5rem; } .picker-side { display: none; gap: .9rem; margin-block: .6rem; padding: 1.1rem; background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--lift); } .picker-side.open { display: grid; } #picker-done { position: sticky; bottom: 0; }
+}
 .panel { display: grid; gap: .9rem; padding: 1.2rem; margin-block-end: 1rem; background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--lift); }
 .panel > .button { justify-self: start; }
 .answer { display: grid; gap: 1.2rem; align-content: start; } .answer:focus { outline: none; }

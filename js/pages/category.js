@@ -1,20 +1,16 @@
-import { CATEGORIES, VIEWS } from "../categories.js";
+import { filtersOf, VIEWS } from "../categories.js";
 import { h } from "../dom.js";
+import { cleared, filterChips, filterGroups, valueLabel, withLimit, withValue } from "../filter-panel.js";
 import { inStock, apply, facets, PAGE_SIZE, readState, sortProducts, writeState } from "../filters.js";
-import { formatOne } from "../format.js";
-import { formatDateTime, formatMoney, plural, t } from "../i18n.js";
+import { formatDateTime, plural, t } from "../i18n.js";
 import { bestOffer, seenOffer } from "../pricing.js";
 import { search } from "../search.js";
 import { loadCategories } from "../store.js";
 import { groupVersions, specValue, verifiedShare } from "../store-core.js";
-import { button, card, emptyState, field, link, select, storeName } from "../ui.js";
-
-const MAX_STEPS = 12;
-// A long list of near-equal numbers is hard to use, so only evenly spread steps are offered.
-const spread = (steps, chosen) => (steps.length <= MAX_STEPS ? steps : [...new Set([...Array.from({ length: MAX_STEPS }, (_, index) => steps[Math.round((index * (steps.length - 1)) / (MAX_STEPS - 1))]), ...(chosen ? [chosen] : [])])].sort((a, b) => a - b));
+import { button, card, emptyState, field, link, select } from "../ui.js";
 
 export default async function category(root, { category: name, view }) {
-  const definition = CATEGORIES[name];
+  const definition = filtersOf(name);
   const fixed = VIEWS[view]?.fixed ?? {};
   const { products: loaded, rules, retailers } = await loadCategories([name]);
   const inView = loaded.filter((product) => Object.entries(fixed).every(([key, value]) => specValue(product, key) === value));
@@ -45,32 +41,17 @@ export default async function category(root, { category: name, view }) {
     history[replace ? "replaceState" : "pushState"](null, "", query ? `?${query}` : location.pathname);
     paint();
   };
-  const choose = (key, value, on) => commit({ values: { ...state.values, [key]: on ? [...state.values[key], value] : state.values[key].filter((item) => item !== value) } });
-  const clear = () => commit({ q: "", verified: false, stock: false, min: null, max: null, values: Object.fromEntries(Object.keys(state.values).map((key) => [key, []])), limits: {} });
-
-  const label = (key, value) => {
-    if (key === "brand" || key === "modelName") return value;
-    if (key === "store") return storeName(retailers.find((item) => item.id === value) ?? { name: value });
-    return formatOne(key, value === "true" ? true : value === "false" ? false : value);
-  };
-  const groupName = (key) => (["brand", "store", "modelName"].includes(key) ? t(`filter.${key}`) : t(`spec.${key}`));
+  const onValue = (key, value, on) => commit(withValue(state, key, value, on));
+  const onLimit = (key, limit) => commit(withLimit(state, key, limit));
+  const clear = () => commit(cleared(state));
+  const label = valueLabel(retailers);
 
   // Rebuilding the panel must not lose the keyboard position.
   function paintFilters() {
     const focused = root.contains(document.activeElement) ? document.activeElement.id : null;
     const open = new Set([...panel.querySelectorAll("details[open]")].map((item) => item.dataset.key));
     const first = !panel.childElementCount;
-    const groups = facets(pool(), state, definition, find, priceOf).map((group, index) => {
-      if (group.type === "enum") {
-        const used = state.values[group.key].length > 0;
-        return h("details", { "data-key": group.key, open: first ? index < 2 || used : open.has(group.key) }, h("summary", {}, groupName(group.key)), h("fieldset", {}, h("legend", { class: "sr" }, groupName(group.key)), ...group.options.map(({ value, count }, option) => {
-          const id = `c-${group.key}-${option}`;
-          const checked = state.values[group.key].includes(value);
-          return h("div", { class: "check" }, h("input", { type: "checkbox", id, checked, disabled: !count && !checked, onchange: (event) => choose(group.key, value, event.target.checked) }), h("label", { for: id }, h("bdi", {}, label(group.key, value)), h("span", { class: "muted" }, ` (${count})`)));
-        })));
-      }
-      return field(t(`filter.${group.type}`, { label: groupName(group.key) }), select([["", t("filter.any")], ...spread(group.steps, state.limits[group.key]).map((step) => [step, formatOne(group.key, step)])], state.limits[group.key], { id: `r-${group.key}`, onchange: (event) => commit({ limits: { ...state.limits, [group.key]: Number(event.target.value) || null } }) }));
-    });
+    const groups = filterGroups(facets(pool(), state, definition, find, priceOf), state, { label, isOpen: (key, index, used) => (first ? index < 2 || used : open.has(key)), onValue, onLimit });
     const price = (key) => h("input", { type: "number", inputmode: "numeric", min: "1", max: "999999", id: `price-${key}`, value: state[key] ?? "", "aria-label": t(`filter.price.${key}`), placeholder: t(`filter.price.${key}`), onchange: (event) => { const amount = Math.round(Number(event.target.value)); commit({ [key]: amount > 0 && amount < 1_000_000 ? amount : null }); } });
     panel.replaceChildren(
       h("h2", { class: "sr" }, t("filter.title")),
@@ -85,15 +66,7 @@ export default async function category(root, { category: name, view }) {
   }
 
   function paintActive() {
-    const chip = (text, remove) => h("li", {}, h("button", { type: "button", class: "chip", "aria-label": t("filter.remove", { name: text }), onclick: () => { remove(); status.focus({ preventScroll: true }); } }, h("bdi", {}, text), h("span", { "aria-hidden": "true" }, "×")));
-    const chips = [
-      ...Object.entries(state.values).flatMap(([key, values]) => values.map((value) => chip(label(key, value), () => choose(key, value, false)))),
-      ...Object.entries(state.limits).filter(([, limit]) => limit).map(([key, limit]) => chip(`${t(`filter.${definition.filters.find((filter) => filter.key === key).type}`, { label: groupName(key) })}: ${formatOne(key, limit)}`, () => commit({ limits: { ...state.limits, [key]: null } }))),
-      ...(state.min ? [chip(`${t("filter.price.min")}: ${formatMoney(state.min, "ILS")}`, () => commit({ min: null }))] : []),
-      ...(state.max ? [chip(`${t("filter.price.max")}: ${formatMoney(state.max, "ILS")}`, () => commit({ max: null }))] : []),
-      ...(state.stock ? [chip(t("filter.stock"), () => commit({ stock: false }))] : []),
-      ...(state.verified ? [chip(t("filter.verified"), () => commit({ verified: false }))] : []),
-    ];
+    const chips = filterChips(state, definition, { label, focus: () => status.focus({ preventScroll: true }), onValue, onLimit, commit });
     opener.textContent = chips.length ? `${t("filter.title")} (${chips.length})` : t("filter.title");
     active.hidden = !chips.length;
     active.replaceChildren(...chips);
