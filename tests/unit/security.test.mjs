@@ -1,0 +1,137 @@
+// What must stay true for keys, private product files and the server's limits. Also run alone, by .github/workflows/security.yml.
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { once } from "node:events";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { connect } from "node:net";
+import { request } from "node:http";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, test } from "node:test";
+import { promisify } from "node:util";
+import { fileURLToPath } from "node:url";
+import { problem } from "../../scripts/lib/offers.mjs";
+import { redact, secretValues } from "../../scripts/lib/redact.mjs";
+import * as feed from "../../scripts/retailers/feed.mjs";
+import { createApp } from "../../server/index.mjs";
+import { createBudget, createRateLimit, visitorOf } from "../../server/limits.mjs";
+
+const root = fileURLToPath(new URL("../..", import.meta.url));
+const open = [];
+after(() => open.forEach((server) => server.close()));
+const listen = async (server) => { server.listen(0, "127.0.0.1"); await once(server, "listening"); open.push(server); return server.address().port; };
+// fetch() tidies an address before it sends it, so these are sent as they are.
+const raw = (port, path, headers = {}) => new Promise((resolve, reject) => request({ port, path, headers, host: "127.0.0.1" }, (response) => { response.resume(); response.on("end", () => resolve(response)); }).on("error", reject).end());
+
+// Made up, and put together here, so that the scan for keys does not report them.
+const KEY = ["Zz9%2F", "yX8wV7uT6s"].join("");
+const CLIENT = "abcd1234".repeat(2);
+const LINK = `https://shop.example/export/feed.php?type=products&${"key"}=${KEY}`;
+const env = { FEED_TEST: LINK, FEED_EMPTY: "", RAKUTEN_CLIENT_SECRET: CLIENT, PATH: "/usr/bin:/a/long/ordinary/path" };
+
+test("a key is hidden whole, in parts and in another spelling, and ordinary words are not", () => {
+  const secrets = secretValues(env);
+  for (const text of [LINK, encodeURIComponent(LINK), "Zz9%2FyX8wV7uT6s", "Zz9/yX8wV7uT6s", CLIENT]) assert.equal(redact(`HTTP 403 for ${text}!`, secrets), "HTTP 403 for ***!");
+  assert.equal(redact('{"products": "/usr/bin feed.php"}', secrets), '{"products": "/usr/bin feed.php"}');
+  assert.deepEqual(secretValues({ PATH: env.PATH, FEED_EMPTY: "" }), []);
+});
+test("a run with a key in its files stops, and says where without saying the key", async () => {
+  const folder = await mkdtemp(join(tmpdir(), "ezpc-"));
+  const run = (...args) => promisify(execFile)(process.execPath, [join(root, "scripts/check-leaks.mjs"), ...args], { env: { ...process.env, ...env } }).then((result) => ({ code: 0, ...result }), (error) => error);
+  await writeFile(join(folder, "good.json"), '{"products":[]}');
+  assert.equal((await run(folder)).code, 0);
+  await writeFile(join(folder, "bad.json"), JSON.stringify({ error: "Zz9/yX8wV7uT6s" }));
+  const result = await run(folder);
+  assert.equal(result.code, 1);
+  assert.match(result.stderr, /bad\.json/);
+  assert.doesNotMatch(result.stdout + result.stderr, /yX8wV7uT6s/);
+  assert.match((await run("--mask")).stdout, /^::add-mask::/m);
+  await rm(folder, { recursive: true });
+});
+test("a row of a product file is only short text, its link keeps only the product, and a broken file is not quoted", async () => {
+  assert.deepEqual(feed.plainRow({ name: "a", price: 5, more: { x: 1 }, list: [1], none: null }), { name: "a", price: "5" });
+  assert.deepEqual([feed.plainRow(null), feed.plainRow("x"), feed.plainRow([1])], [{}, {}, {}]);
+  assert.equal(Object.getPrototypeOf(feed.plainRow(JSON.parse('{"__proto__":{"admin":true}}'))), Object.prototype);
+  const item = feed.toItem({ url: "https://shop.example/product.php?key=private&id=7&to=https://evil.example", name: "x", price_ils_incl_vat: "5", in_stock: "yes" }, new Map());
+  assert.equal(item.url, "https://shop.example/product.php?id=7");
+  const startedAt = Date.now();
+  assert.deepEqual(feed.parseXml("<item>".repeat(100_000)), []);
+  assert.ok(Date.now() - startedAt < 5000, "unclosed tags do not take hours");
+  assert.deepEqual(feed.parseXml("<item><g:id>1</g:id></item><entry><id>2</id></entry>"), [{ id: "1" }, { id: "2" }]);
+});
+test("a name that turns the text around, or a very long warranty, is not published", () => {
+  const retailer = { hosts: ["shop.example"], currencies: ["ILS"] };
+  const record = { itemId: "1", name: "AMD Ryzen 7 9800X3D", category: "cpu", url: "https://shop.example/1", currency: "ILS", price: 1900, fetchedAt: new Date().toISOString(), availability: "in-stock", condition: "new" };
+  assert.equal(problem(record, retailer), null);
+  assert.equal(problem({ ...record, name: "AMD \u202eevil" }, retailer), "name");
+  assert.equal(problem({ ...record, warranty: "x".repeat(301) }, retailer), "name");
+  for (const url of ["http://shop.example/1", "https://evil.example/1", "https://shop.example@evil.example/", "javascript:alert(1)"]) assert.ok(problem({ ...record, url }, retailer), url);
+});
+
+const ORIGIN = "https://ezpc.test";
+const config = { port: 0, trustProxy: false, origin: ORIGIN, adminPassword: "correct horse battery", ai: { perHour: 1000 }, site: "https://ezpc.test", addressHeader: "x-real-ip" };
+const options = (more = {}) => ({ assistant: async () => ({}), advisor: async () => ({ answer: "a", products: [] }), budget: createBudget({ dailyUsd: 1, monthlyUsd: 10 }), log: () => {}, ...more });
+
+test("no spelling of an address reaches a file outside the public ones", async () => {
+  for (const site of [config.site, null]) {
+    const port = await listen(createApp({ ...config, site }, options()));
+    for (const path of ["/assets/%2e%2e%2fpackage.json", "/assets/..%2fPROJECT.txt", "/js/..%2fserver/package-lock.json", "/assets/..%2fdata/quality.json", "/assets/%2e%2e/%2e%2e/etc/passwd", "/%2fserver/package.json", "/js/%2f..%2f..%2fserver/package.json", "/assets/..%5cpackage.json", "/assets/%00.json", "/assets/.%2f..%2frailway.json"]) assert.equal((await raw(port, path)).statusCode, 404, path);
+    assert.equal((await raw(port, "/assets/site.css")).statusCode, 200);
+  }
+});
+test("every answer carries the security headers", async () => {
+  const port = await listen(createApp(config, options()));
+  for (const path of ["/healthz", "/", "/api/advise", "/api/none", "/admin/", "/assets/site.css", "/assets/none.css"]) {
+    const { headers } = await raw(port, path);
+    for (const name of ["strict-transport-security", "content-security-policy", "x-content-type-options", "x-frame-options", "referrer-policy"]) assert.ok(headers[name], `${path} ${name}`);
+  }
+});
+test("one IPv6 network is one visitor", () => {
+  assert.equal(visitorOf("2001:db8:1:2:3:4:5:6"), visitorOf("2001:0db8:1:2::9"));
+  assert.notEqual(visitorOf("2001:db8:1:2::1"), visitorOf("2001:db8:1:3::1"));
+  assert.equal(visitorOf("2001:db8::1"), "2001:db8:0:0");
+  assert.deepEqual([visitorOf("::ffff:1.2.3.4"), visitorOf("1.2.3.4"), visitorOf("1.2.3.5")], ["1.2.3.4", "1.2.3.4", "1.2.3.5"]);
+  const allow = createRateLimit({ limit: 1, windowMs: 1000 });
+  assert.deepEqual([allow("2001:db8::1"), allow("2001:db8::2"), allow("2001:db9::1")], [true, false, true]);
+});
+test("guesses of the password sent together count one by one, and the right one does not use up the limit", async () => {
+  const port = await listen(createApp(config, options()));
+  const sign = (password, ip) => raw(port, "/admin/", { "x-real-ip": ip, authorization: `Basic ${Buffer.from(`o:${password}`).toString("base64")}` }).then(({ statusCode }) => statusCode);
+  const codes = await Promise.all(Array.from({ length: 40 }, (_, index) => sign(`wrong ${index}`, "1.1.1.1")));
+  assert.ok(codes.filter((code) => code === 401).length <= 10, String(codes));
+  assert.ok(codes.every((code) => [401, 429, 503].includes(code)));
+  for (let index = 0; index < 12; index += 1) assert.equal(await sign("correct horse battery", "2.2.2.2"), 200);
+});
+test("questions that arrive slowly do not stop the assistant for others", async () => {
+  const port = await listen(createApp(config, options()));
+  const slow = Array.from({ length: 15 }, () => { const socket = connect(port, "127.0.0.1"); socket.on("error", () => {}); socket.write(`POST /api/advise HTTP/1.1\r\nhost: x\r\norigin: ${ORIGIN}\r\ncontent-type: application/json\r\ncontent-length: 50\r\n\r\n{`); return socket; });
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  const answer = await fetch(`http://127.0.0.1:${port}/api/advise`, { method: "POST", headers: { origin: ORIGIN, "content-type": "application/json" }, body: "{}" });
+  slow.forEach((socket) => socket.destroy());
+  assert.equal(answer.status, 200);
+});
+
+// What every visitor can read: no key, no source map, and no name of a secret's value.
+test("nothing that the browser gets holds a key", async () => {
+  const KEYS = /sk-ant-[\w-]{10}|gh[pousr]_\w{20}|github_pat_\w{20}|AKIA[0-9A-Z]{16}|AIza[\w-]{30}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[abp]-\w{10}|process\.env|[?&](?:key|token|api_?key|secret)=[\w%-]{8}|sourceMappingURL=/;
+  for (const folder of ["js", "data", "assets"]) for (const entry of await readdir(join(root, folder), { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || !/\.(js|json|css|svg)$/.test(entry.name)) continue;
+    const path = join(entry.parentPath, entry.name);
+    const found = KEYS.exec(await readFile(path, "utf8"));
+    assert.equal(found && `${path}: ${found[0].slice(0, 12)}`, null);
+  }
+});
+test("the jobs on GitHub keep their limits: fixed versions, no standing write access, and keys only where shops are read", async () => {
+  const folder = join(root, ".github/workflows");
+  for (const name of await readdir(folder)) {
+    const text = await readFile(join(folder, name), "utf8");
+    for (const [, action] of text.matchAll(/uses: (\S+)/g)) assert.match(action, /@[0-9a-f]{40}$/, `${name}: ${action}`);
+    assert.match(text, /^permissions:(?: \{\}|\n {2}contents: read)$/m, name);
+    assert.doesNotMatch(text, /pull_request_target|workflow_run|write-all/, name);
+    if (/^ {2}pull_request:/m.test(text)) assert.doesNotMatch(text, /secrets\./, name);
+    // Text of an event inside a script could run as a command.
+    for (const [, script] of text.matchAll(/run: \|?([\s\S]*?)(?=\n {6}- |\n {2}\w|$)/g)) assert.doesNotMatch(script, /\$\{\{\s*(?:github\.(?:event\.(?!repository)|head_ref)|inputs\.)/, name);
+  }
+  const [, publish] = (await readFile(join(folder, "update-data.yml"), "utf8")).split("\n  publish:");
+  assert.doesNotMatch(publish, /secrets\./, "the job that can write gets no key");
+});

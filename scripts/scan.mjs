@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { appendHistory, carryOver, createMatcher, mergePrice, nameKey, partNumber, problem, toPrice } from "./lib/offers.mjs";
 import { readCatalog, readJson, writeJson } from "./lib/catalog.mjs";
+import { redact, secretValues } from "./lib/redact.mjs";
 import { sellerById } from "../js/pricing.js";
 import { ADAPTERS } from "./retailers/index.mjs";
 
@@ -23,6 +24,7 @@ const policy = await readJson("update-policy", { popularCategories: [], popularP
 // Makers in the catalogue, by category. A shop's product by any other maker is not guessed.
 const brands = Object.fromEntries(Object.entries(files).map(([category, file]) => [category, [...new Set(file.products.map((model) => model.manufacturer))]]));
 
+const secrets = secretValues();
 const isNew = (record) => decided[nameKey(record)] === "new";
 
 async function savedPages(folder) {
@@ -115,11 +117,13 @@ async function run(retailer) {
       } else for (const offer of gone) offer.missingSince = startedAt;
     }
   } catch (error) {
-    report.error = error.message;
+    report.error = redact(error.message, secrets).slice(0, 300);
     report.result = error.name === "RefusedError" ? "refused" : "failed";
   }
   report.discovered = context.discovered || report.read;
   report.lastSuccess ??= status.retailers[retailer.id]?.lastSuccess ?? null;
+  // What a shop sent us privately and the site does not show stays out of the public report: the number says enough.
+  if (retailer.feed) for (const kind of ["held", "rejected"]) for (const item of report[kind]) delete item.name;
   status.retailers[retailer.id] = report;
   console.log(`${retailer.id}: ${report.result}; ${report.published} published, ${report.newProducts} new, ${report.matched} matched, ${report.held.length} held, ${report.rejected.length} rejected, ${report.failed.length} failed${report.error ? ` (${report.error})` : ""}`);
   return report;
@@ -172,7 +176,7 @@ function addNamed() {
     if (["laptop", "desktop"].includes(rows[0].record.category) && !rows.some(({ record }) => record.mpn || record.gtin)) continue;
     const several = (read) => new Set(rows.map(({ record }) => read(record)).filter(Boolean)).size > 1;
     if (new Set(rows.map((row) => seller(row.retailerId))).size < 2 || new Set(rows.map((row) => row.retailerId)).size < rows.length || Math.max(...amounts) > Math.min(...amounts) * 1.6) continue;
-    if (several((record) => record.mpn && partNumber(record.brand, record.mpn)) || several((record) => record.gtin) || several((record) => record.specs.color) || (!isNew(rows[0].record) && rows.some(({ record }) => !record.mpn && matcher.near(record).length))) { unsure.push(`${rows[0].record.category}: ${rows[0].record.fullName.trim()} (${rows.map((row) => `${row.retailerId} ${row.record.price}`).join(", ")})`); continue; }
+    if (several((record) => record.mpn && partNumber(record.brand, record.mpn)) || several((record) => record.gtin) || several((record) => record.specs.color) || (!isNew(rows[0].record) && rows.some(({ record }) => !record.mpn && matcher.near(record).length))) { unsure.push(`${rows[0].record.category}: ${rows[0].record.fullName.trim()} (${rows.map((row) => (retailers.find(({ id }) => id === row.retailerId).feed ? row.retailerId : `${row.retailerId} ${row.record.price}`)).join(", ")})`); continue; }
     rows.sort((a, b) => Boolean(b.record.mpn || b.record.gtin) - Boolean(a.record.mpn || a.record.gtin) || Object.keys(b.record.specs).length - Object.keys(a.record.specs).length);
     const id = rows[0].accept();
     if (!id) continue;

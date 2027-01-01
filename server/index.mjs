@@ -43,8 +43,9 @@ export function readConfig(env) {
 
 const salt = randomBytes(16);
 const digest = (text) => promisify(scrypt)(text, salt, 32); // Slow on purpose. Nothing is stored.
+const HSTS = { "strict-transport-security": "max-age=31536000" };
 const json = (response, status, body, headers = {}) => {
-  response.writeHead(status, { ...SECURITY_HEADERS, "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers });
+  response.writeHead(status, { ...SECURITY_HEADERS, ...HSTS, "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers });
   response.end(JSON.stringify(body));
 };
 async function readBody(request, limit = 4096) {
@@ -60,12 +61,14 @@ async function readBody(request, limit = 4096) {
 const STATUS = { off: 503, busy: 503, unverified: 502, "bad-request": 400, budget: 503, "provider-busy": 503, provider: 502, refused: 422, incomplete: 502 };
 
 const MAX_ACTIVE = 12;
+const MAX_SIGN_INS = 4; // Each one costs memory and time on purpose, so only a few run at once.
 
 export function createApp(config, { assistant = null, advisor = null, budget = null, scheduler = null, log = console.log } = {}) {
   const adminDigest = config.adminPassword && digest(config.adminPassword);
   const askLimit = createRateLimit({ limit: config.ai?.perHour ?? 1, windowMs: 3_600_000 });
   const pageLimit = createRateLimit({ limit: 600, windowMs: 3_600_000 });
   let active = 0;
+  let signIns = 0;
   let failures = 0;
   let pausedUntil = 0;
   const running = () => Boolean(assistant) && !budget?.stopped;
@@ -89,8 +92,16 @@ export function createApp(config, { assistant = null, advisor = null, budget = n
       if (loginLimit.reached(addressOf(request))) return json(response, 429, { error: "too-many" });
       // Without a password there is nothing to compare, and the slow digest is not spent on it.
       const given = request.headers.authorization && Buffer.from(request.headers.authorization.replace(/^Basic /, ""), "base64").toString("utf8").replace(/^[^:]*:/, "");
-      if (!given || !timingSafeEqual(await digest(given), await adminDigest)) {
-        if (given) loginLimit(addressOf(request));
+      let right = false;
+      if (given) {
+        if (signIns >= MAX_SIGN_INS) return json(response, 503, { error: "busy" }, { "retry-after": "2" });
+        // Counted before the slow part, so that many guesses sent together cannot all pass the check above.
+        if (!loginLimit(addressOf(request))) return json(response, 429, { error: "too-many" });
+        signIns += 1;
+        try { right = timingSafeEqual(await digest(given), await adminDigest); } finally { signIns -= 1; }
+        if (right) loginLimit.undo(addressOf(request));
+      }
+      if (!right) {
         return json(response, 401, { error: "sign-in" }, { "www-authenticate": 'Basic realm="EZPC", charset="UTF-8"' });
       }
       if (request.method === "POST") {
@@ -115,10 +126,14 @@ export function createApp(config, { assistant = null, advisor = null, budget = n
       if (!askLimit(addressOf(request))) return json(response, 429, { error: "too-many" }, { "retry-after": "3600", ...cors });
       // Many questions at once wait at the provider and hold memory. After repeated failures it gets a rest.
       if (active >= MAX_ACTIVE || Date.now() < pausedUntil) { budget?.note(pathname.slice(5), "busy"); return json(response, STATUS.busy, { error: "busy" }, { "retry-after": "60", ...cors }); }
+      // A body that arrives slowly holds no place: twelve of them would stop the assistant for everyone.
+      let body;
+      try { body = await readBody(request, pathname === "/api/advise" ? 40_000 : 4096); } catch { budget?.note(pathname.slice(5), "bad-request"); return json(response, STATUS["bad-request"], { error: "bad-request" }, { connection: "close", ...cors }); }
+      if (active >= MAX_ACTIVE) { budget?.note(pathname.slice(5), "busy"); return json(response, STATUS.busy, { error: "busy" }, { "retry-after": "60", ...cors }); }
       active += 1;
       const startedAt = Date.now();
       try {
-        const answer = await ask(await readBody(request, pathname === "/api/advise" ? 40_000 : 4096));
+        const answer = await ask(body);
         failures = 0;
         budget?.note(pathname.slice(5), "ok", Date.now() - startedAt);
         return json(response, 200, answer, cors);
@@ -134,7 +149,7 @@ export function createApp(config, { assistant = null, advisor = null, budget = n
     // Next to the site this server shows no pages of its own: only the look of the dashboard.
     if (config.site && !/^\/(assets|js)\//.test(pathname)) return json(response, 404, { error: "unknown" });
     if (config.site && !pageLimit(addressOf(request))) return json(response, 429, { error: "too-many" });
-    return serveFile(request, response, { "strict-transport-security": "max-age=31536000" });
+    return serveFile(request, response, HSTS);
   }
   const server = createServer((request, response) => route(request, response).catch((error) => {
     log(`server: ${error.name}`);
