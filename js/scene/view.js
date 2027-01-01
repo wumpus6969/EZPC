@@ -17,8 +17,7 @@ export function supported() {
   try { return Boolean(document.createElement("canvas").getContext("webgl2")); } catch { return false; }
 }
 
-// props: { price(slot), reason(slot): why the part does not fit, or null, change(slot), built(world): called after the parts were
-// placed and before they are drawn, for movement (js/build-motion.js). Nothing here depends on it. }
+// props: { price(slot), reason(slot): why the part does not fit, or null, change(slot) }
 export function mountScene(host, props) {
   const settings = { glow: "blue", color: "product", glass: true, spread: false, spin: false };
   const canvas = h("canvas", { class: "scene-canvas", role: "img" });
@@ -182,7 +181,6 @@ export function mountScene(host, props) {
     canvas.setAttribute("aria-label", t("scene.label", { list: ORDER.filter((slot) => parts[slot]).map((slot) => `${t(`cat.${slot}.one`)}: ${parts[slot].name}`).join(", ") || t("scene.empty") }));
     fit();
     focus(groups.has(chosen) ? chosen : null);
-    props.built?.({ scene, root, groups, parts, settings, aim, target, inner, draw, shadows: () => { renderer.shadowMap.needsUpdate = true; } });
   }
 
   const info = h("div", { class: "scene-info", role: "status" });
