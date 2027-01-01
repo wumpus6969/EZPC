@@ -88,19 +88,34 @@ const CASES = [
 //   edge     lettering on the long side: [text, middle, width, "dark" when it is pressed into the cover]
 //   back     "prime", "dual", "tuf" or "wave": the lines of the back plate
 //   vent     what crosses the opening at the end of the back plate: "open", "truss", "arrow" or the plain slats
-//   corners  bright plates at the corners of the face; face: "lines" are thin bright lines between the fans
+//   corners  bright plates at the corners of the face; face: "lines" are thin bright lines between the fans,
+//           "panels" bright plates between and beside them, "slash" bright slanted plates, "plain" nothing
 const PRIME = { windows: [[0.08, 0.43], [0.54, 0.93]], edge: [["chip", 0.22, 0.32], ["PRIME", 0.7, 0.46, "dark"]], back: "prime", vent: "open", face: "lines" };
-const DUAL = { windows: [[0.1, 0.48], [0.56, 0.86]], edge: [["chip", 0.22, 0.34], ["ASUS", 0.58, 0.17]], back: "dual", vent: "open", corners: true };
+const DUAL = { windows: [[0.1, 0.48], [0.56, 0.86]], edge: [["chip", 0.22, 0.34], ["ASUS", 0.58, 0.17]], back: "dual", vent: "open", face: "panels" };
 const TUF = { shell: 0x494b50, windows: [[0.1, 0.4], [0.46, 0.68], [0.76, 0.93]], edge: [["chip", 0.48, 0.3]], back: "tuf", vent: "truss", corners: true };
 const EPIC = { edge: [["chip", 0.3, 0.34], ["PNY", 0.76, 0.12]], back: "wave", vent: "arrow" };
 const ASUS = "https://www.asus.com/motherboards-components/graphics-cards/";
 const CARDS = [
-  [/ASUS PRIME.*RTX 5070(?! Ti)(?!.*WHITE)/i, { ...PRIME, seen: `${ASUS}prime/prime-rtx5070-o12g/` }],
+  [/ASUS PRIME.*RTX 5060(?! Ti)/i, { ...PRIME, face: "plain", seen: `${ASUS}prime/prime-rtx5060-o8g/` }],
+  [/ASUS PRIME.*RTX 5060 Ti/i, { ...PRIME, seen: `${ASUS}prime/prime-rtx5060ti-o16g/` }],
+  [/ASUS PRIME.*RTX 5070 Ti/i, { ...PRIME, seen: `${ASUS}prime/prime-rtx5070ti-o16g/` }],
+  [/ASUS PRIME.*RTX 5070/i, { ...PRIME, seen: `${ASUS}prime/prime-rtx5070-o12g/` }],
+  [/ASUS PRIME.*RTX 5080/i, { ...PRIME, seen: `${ASUS}prime/prime-rtx5080-o16g/` }],
+  [/ASUS PRIME.*9070 XT(?!.*WHITE)/i, { ...PRIME, seen: `${ASUS}prime/prime-rx9070xt-o16g/` }],
+  [/ASUS PRIME.*9070(?! (XT|EVO))/i, { ...PRIME, seen: `${ASUS}prime/prime-rx9070-o16g/` }],
+  [/ASUS PRIME.*9060/i, { ...PRIME, seen: `${ASUS}prime/prime-rx9060xt-o16g/` }],
   [/ASUS PRIME/i, PRIME],
-  [/ASUS DUAL.*RTX 5060(?! Ti)(?!.*WHITE)/i, { ...DUAL, seen: `${ASUS}dual/dual-rtx5060-o8g/` }],
-  [/ASUS DUAL.*(50[56]0|9060)/i, DUAL],
+  [/ASUS.*\bDUAL\b.*RTX 5060 Ti|ASUS.*RTX 5060 Ti DUAL/i, { ...DUAL, seen: `${ASUS}dual/dual-rtx5060ti-o8g/` }],
+  [/ASUS DUAL.*RTX 5060/i, { ...DUAL, seen: `${ASUS}dual/dual-rtx5060-o8g/` }],
+  [/ASUS DUAL.*RTX 5050/i, { ...DUAL, face: "plain", seen: `${ASUS}dual/dual-rtx5050-o8g/` }],
+  [/ASUS DUAL.*9060/i, { ...DUAL, face: "plain", edge: [["ASUS", 0.28, 0.17], ["chip", 0.74, 0.32]], seen: `${ASUS}dual/dual-rx9060xt-16g/` }],
+  [/ASUS DUAL.*RTX 3050/i, { face: "slash" }],
   [/TUF.*RTX 5070 Ti/i, { ...TUF, seen: `${ASUS}tuf-gaming/tuf-rtx5070ti-o16g-gaming/` }],
-  [/TUF.*(50[789]0|9070)/i, TUF],
+  [/TUF.*RTX 5070/i, { ...TUF, seen: `${ASUS}tuf-gaming/tuf-rtx5070-o12g-gaming/` }],
+  [/TUF.*RTX 5080/i, { ...TUF, seen: `${ASUS}tuf-gaming/tuf-rtx5080-o16g-gaming/` }],
+  [/TUF.*RTX 5090/i, { ...TUF, seen: `${ASUS}tuf-gaming/tuf-rtx5090-o32g-gaming/` }],
+  [/TUF.*9070 XT/i, { ...TUF, seen: `${ASUS}tuf-gaming/tuf-rx9070xt-o16g-gaming/` }],
+  [/TUF.*(50[6789]0|9070)/i, TUF],
   [/PNY.*RTX 5070(?! Ti).*EPIC-X/i, { ...EPIC, seen: "https://www.pny.com/geforce-rtx-5070-models" }],
 ];
 // Coolers. outer: an air cooler's height, depth (with its fans, along the air) and width; a radiator's length, width and thickness.

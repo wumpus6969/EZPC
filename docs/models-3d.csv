@@ -3,29 +3,29 @@ gpu,gigabyte-geforce-rtx-5080-windforce-oc-sff-16g-n5080wf3oc16gd,GV-N5080WF3OC-
 gpu,asus-tuf-gaming-geforce-rtx-5070-ti-oc-16gb-graphics-card,TUF-RTX5070TI-O16G-GAMING,ASUS TUF Gaming GeForce RTX 5070 Ti OC 16GB,gpu-sjqlk1rlkkhp,2,checked
 gpu,msi-geforce-rtx-5080-16g-gaming-trio-oc-graphics-card,,MSI GeForce RTX 5080 16G Gaming Trio OC,gpu-ld8gk1vfxqla,1,line
 gpu,asus-dual-geforce-rtx-4060-oc-8gb-graphics-card,DUAL-RTX4060-O8G,ASUS Dual GeForce RTX 4060 OC 8GB,gpu-0ern51w573c3,1,line
-gpu,asus-prime-geforce-rtx-5060-8gb-gddr7-oc-graphics-card,PRIME-RTX5060-O8G,ASUS Prime GeForce RTX 5060 8GB GDDR7 OC,gpu-us1w11iozwrn,1,line
-gpu,asus-dual-geforce-rtx-5060-8gb-gddr7-oc-graphics-card,DUAL-RTX5060-O8G,ASUS Dual GeForce RTX 5060 8GB GDDR7 OC,gpu-ww30b1v569r0,3,checked
-gpu,asus-dual-geforce-rtx-5060-8gb-gddr7-graphics-card,DUAL-RTX5060-8G,ASUS Dual GeForce RTX 5060 8GB GDDR7,gpu-ww30b1v569r0,3,checked
+gpu,asus-prime-geforce-rtx-5060-8gb-gddr7-oc-graphics-card,PRIME-RTX5060-O8G,ASUS Prime GeForce RTX 5060 8GB GDDR7 OC,gpu-ve56i14f9u3u,1,checked
+gpu,asus-dual-geforce-rtx-5060-8gb-gddr7-oc-graphics-card,DUAL-RTX5060-O8G,ASUS Dual GeForce RTX 5060 8GB GDDR7 OC,gpu-r5hmj08zlx96,3,checked
+gpu,asus-dual-geforce-rtx-5060-8gb-gddr7-graphics-card,DUAL-RTX5060-8G,ASUS Dual GeForce RTX 5060 8GB GDDR7,gpu-r5hmj08zlx96,3,checked
 gpu,gigabyte-geforce-rtx-5060-windforce-oc-8g-graphics-card,GV-N5060WF2OC-8GD,Gigabyte GeForce RTX 5060 WINDFORCE OC 8G,gpu-z77h01vqb2nk,2,line
 gpu,msi-geforce-rtx-5060-8g-ventus-2x-oc-graphics-card,,MSI GeForce RTX 5060 8G Ventus 2X OC,gpu-66aan13xq6b6,3,line
 gpu,gigabyte-geforce-rtx-5060-eagle-oc-8g-graphics-card,GV-N5060EAGLE-OC-8GD,Gigabyte GeForce RTX 5060 Eagle OC 8G,gpu-hhxsm05vcayg,1,line
 gpu,msi-geforce-rtx-5060-8g-gaming-oc-graphics-card,,MSI GeForce RTX 5060 8G Gaming OC,gpu-mxoec0qf75qm,1,line
-gpu,asus-tuf-gaming-geforce-rtx-5060-8gb-gddr7-oc-graphics-card,TUF-RTX5060-O8G-GAMING,ASUS TUF Gaming GeForce RTX 5060 8GB GDDR7 OC,gpu-ghj161be07rb,1,line
-gpu,asus-prime-geforce-rtx-5060-ti-8gb-gddr7-oc-graphics-card,PRIME-RTX5060TI-O8G,ASUS Prime GeForce RTX 5060 Ti 8GB GDDR7 OC,gpu-pgpnk093at35,2,line
+gpu,asus-tuf-gaming-geforce-rtx-5060-8gb-gddr7-oc-graphics-card,TUF-RTX5060-O8G-GAMING,ASUS TUF Gaming GeForce RTX 5060 8GB GDDR7 OC,gpu-fdtlx1hczfbr,1,line
+gpu,asus-prime-geforce-rtx-5060-ti-8gb-gddr7-oc-graphics-card,PRIME-RTX5060TI-O8G,ASUS Prime GeForce RTX 5060 Ti 8GB GDDR7 OC,gpu-pgpnk093at35,2,checked
 gpu,msi-geforce-rtx-5060-ti-16g-ventus-2x-oc-plus-graphics-card,,MSI GeForce RTX 5060 Ti 16G Ventus 2X OC Plus,gpu-qzsln1l392f9,2,line
 gpu,gigabyte-geforce-rtx-5060-ti-gaming-oc-16g-graphics-card,GV-N506TGAMING-OC-16GD,Gigabyte GeForce RTX 5060 Ti Gaming OC 16G,gpu-54spf02x0t6g,2,line
 gpu,pny-geforce-rtx-5060-ti-16gb-oc-dual-fan-graphics-card,,PNY GeForce RTX 5060 Ti 16GB OC Dual Fan,gpu-dbxwq1af7u6n,1,line
-gpu,asus-geforce-rtx-5060-ti-dual-oc-16gb-graphics-card,DUAL-RTX5060TI-O16G,ASUS GeForce RTX 5060 Ti Dual OC 16GB,gpu-sj4ch0w9vr7c,1,line
+gpu,asus-geforce-rtx-5060-ti-dual-oc-16gb-graphics-card,DUAL-RTX5060TI-O16G,ASUS GeForce RTX 5060 Ti Dual OC 16GB,gpu-nxf2q1pia52y,1,checked
 gpu,msi-geforce-rtx-5060-ti-16gb-ventus-2x-plus-graphics-card,,MSI GeForce RTX 5060 Ti 16GB Ventus 2X Plus,gpu-mkn771amxtsc,1,line
 gpu,pny-nvidia-geforce-rtx-5060-8gb-oc-dual-fan-graphics-card,VCG50608DFXPB1-O,PNY GeForce RTX 5060 8GB OC Dual Fan,gpu-vpe3s09uay0n,1,line
 gpu,msi-geforce-rtx-5060-shadow-2x-oc-8gb-graphics-card,,MSI GeForce RTX 5060 Shadow 2X OC 8GB,gpu-66aan13xq6b6,3,line
-gpu,asus-dual-geforce-rtx-5060-white-oc-8gb-graphics-card,DUAL-RTX5060-O8G-WHITE,ASUS Dual GeForce RTX 5060 White OC 8GB,gpu-ww30b1v569r0,3,line
+gpu,asus-dual-geforce-rtx-5060-white-oc-8gb-graphics-card,DUAL-RTX5060-O8G-WHITE,ASUS Dual GeForce RTX 5060 White OC 8GB,gpu-r5hmj08zlx96,3,checked
 gpu,gigabyte-geforce-rtx-5060-aero-oc-8gb-graphics-card,GV-N5060AERO-OC-8GD,Gigabyte GeForce RTX 5060 AERO OC 8GB,gpu-0m6pi0k793ql,2,line
 gpu,msi-geforce-rtx-5060-ventus-3x-oc-8gb-graphics-card,,MSI GeForce RTX 5060 Ventus 3X OC 8GB,gpu-oj8pp08p3y8c,1,line
 gpu,msi-geforce-rtx-5060-ventus-2x-oc-white-8gb-graphics-card,,MSI GeForce RTX 5060 Ventus 2X OC White 8GB,gpu-66aan13xq6b6,3,line
 gpu,pny-nvidia-geforce-rtx-5060-8gb-argb-epic-x-rgb-oc-graphics-card,VCG50608TFXXPB1-O,PNY GeForce RTX 5060 8GB ARGB EPIC-X RGB OC,gpu-jp1sm1m75p1c,1,plain
 gpu,gigabyte-geforce-rtx-5060-ti-windforce-oc-8g-n506twf2oc8gd,GV-N506TWF2OC-8GD,Gigabyte GeForce RTX 5060 Ti WINDFORCE OC 8GB N506TWF2OC8GD,gpu-o17p50ywpwew,2,line
-gpu,asus-prime-geforce-rtx-5060-ti-16gb-graphics-card,PRIME-RTX5060TI-16G,ASUS Prime GeForce RTX 5060 Ti 16GB,gpu-pgpnk093at35,2,line
+gpu,asus-prime-geforce-rtx-5060-ti-16gb-graphics-card,PRIME-RTX5060TI-16G,ASUS Prime GeForce RTX 5060 Ti 16GB,gpu-pgpnk093at35,2,checked
 gpu,pny-nvidia-geforce-rtx-5060-ti-8gb-oc-dual-fan-graphics-card,VCG5060T8DFXPB1-O,PNY GeForce RTX 5060 Ti 8GB OC Dual Fan,gpu-00ss116iwu9u,1,line
 gpu,msi-geforce-rtx-5060-ti-shadow-2x-oc-8gb-graphics-card,,MSI GeForce RTX 5060 Ti Shadow 2X OC 8GB,gpu-qh6im1bmceq7,1,approximate
 gpu,msi-geforce-rtx-5060-ti-ventus-2x-oc-plus-8gb-graphics-card,,MSI GeForce RTX 5060 Ti Ventus 2X OC Plus 8GB,gpu-qzsln1l392f9,2,line
@@ -35,12 +35,12 @@ gpu,msi-geforce-rtx-5060-ti-gaming-trio-oc-8gb-graphics-card,,MSI GeForce RTX 50
 gpu,gigabyte-geforce-rtx-5060-ti-aero-oc-8gb-graphics-card,GV-N506TAERO-OC-8GD,Gigabyte GeForce RTX 5060 Ti Aero OC 8GB,gpu-0m6pi0k793ql,2,line
 gpu,msi-geforce-rtx-5060-ti-gaming-oc-8gb-graphics-card,,MSI GeForce RTX 5060 Ti Gaming OC 8GB,gpu-2jstw00jp6eg,1,line
 gpu,msi-geforce-rtx-5060-ti-gaming-trio-oc-white-8gb-graphics-card,,MSI GeForce RTX 5060 Ti Gaming Trio OC White 8GB,gpu-3o11j0grga7z,2,line
-gpu,asus-dual-geforce-rtx-5060-ti-oc-8gb-graphics-card,DUAL-RTX5060TI-O8G,ASUS Dual GeForce RTX 5060 Ti OC 8GB,gpu-bxdt70bf8ayw,1,line
-gpu,asus-tuf-gaming-geforce-rtx-5070-oc-12gb-graphics-card,TUF-RTX5070-O12G-GAMING,ASUS TUF Gaming GeForce RTX 5070 OC 12GB,gpu-sjqlk1rlkkhp,2,line
+gpu,asus-dual-geforce-rtx-5060-ti-oc-8gb-graphics-card,DUAL-RTX5060TI-O8G,ASUS Dual GeForce RTX 5060 Ti OC 8GB,gpu-teqhu00twtbe,1,checked
+gpu,asus-tuf-gaming-geforce-rtx-5070-oc-12gb-graphics-card,TUF-RTX5070-O12G-GAMING,ASUS TUF Gaming GeForce RTX 5070 OC 12GB,gpu-sjqlk1rlkkhp,2,checked
 gpu,asus-prime-geforce-rtx-5070-12gb-graphics-card,PRIME-RTX5070-12G,ASUS Prime GeForce RTX 5070 12GB,gpu-rxvx30j2t8u6,5,checked
 gpu,pny-geforce-rtx-5070-argb-epic-x-rgb-oc-triple-fan-graphics-card,VCG507012TFXXPB1-O,PNY GeForce RTX 5070 ARGB EPIC-X RGB OC Triple Fan,gpu-321pc1h86jg6,1,checked
 gpu,asus-prime-geforce-rtx-5070-oc-12gb-graphics-card,PRIME-RTX5070-O12G,ASUS Prime GeForce RTX 5070 OC 12GB,gpu-rxvx30j2t8u6,5,checked
-gpu,asus-prime-geforce-rtx-5070-oc-white-12gb-graphics-card,PRIME-RTX5070-O12G-WHITE,ASUS Prime GeForce RTX 5070 OC White 12GB,gpu-rxvx30j2t8u6,5,line
+gpu,asus-prime-geforce-rtx-5070-oc-white-12gb-graphics-card,PRIME-RTX5070-O12G-WHITE,ASUS Prime GeForce RTX 5070 OC White 12GB,gpu-rxvx30j2t8u6,5,checked
 gpu,gigabyte-geforce-rtx-5070-windforce-sff-12gb-graphics-card,GV-N5070WF3-16GD,Gigabyte GeForce RTX 5070 WINDFORCE SFF 12GB,gpu-anq2d1mj4jdb,2,line
 gpu,msi-geforce-rtx-5070-shadow-2x-oc-12gb-graphics-card,,MSI GeForce RTX 5070 Shadow 2X OC 12GB,gpu-vam6j0ge2esi,1,line
 gpu,msi-geforce-rtx-5070-shadow-3x-oc-12gb-graphics-card,,MSI GeForce RTX 5070 Shadow 3X OC 12GB,gpu-ufifp0nxlau7,3,line
@@ -51,22 +51,22 @@ gpu,gigabyte-geforce-rtx-5070-windforce-oc-sff-12g-n5070wf3oc12gd,GV-N5070WF3OC-
 gpu,pny-geforce-rtx-5070-slim-oc-dual-fan-12gb-graphics-card,VCG507012DFSXPB1-O,PNY GeForce RTX 5070 Slim OC Dual Fan 12GB,gpu-u08ae1sw9xld,1,line
 gpu,gigabyte-rtx-5070-eagle-oc-ice-sff-12g-white,GV-N5070EAGLEOC-ICE-12GD,Gigabyte GeForce RTX 5070 Eagle OC ICE SFF 12GB White,gpu-fj7sz1e4s5aa,2,line
 gpu,gigabyte-rtx-5070-eagle-oc-sff-12g-n5070eagleoc12gd,GV-N5070EAGLE-OC-12GD,Gigabyte GeForce RTX 5070 Eagle OC SFF 12GB N5070EAGLEOC12GD,gpu-fj7sz1e4s5aa,2,line
-gpu,asus-prime-rtx5080-o16g,PRIME-RTX5080-O16G,ASUS Prime GeForce RTX 5080 OC 16GB,gpu-rxvx30j2t8u6,5,line
-gpu,asus-tuf-rtx5080-o16g-gaming,TUF-RTX5080-O16G-GAMING,ASUS TUF Gaming GeForce RTX 5080 OC 16GB,gpu-zau2h0wy2onw,1,line
-gpu,asus-prime-rtx5070ti-o16g,PRIME-RTX5070TI-O16G,ASUS Prime GeForce RTX 5070 Ti OC 16GB,gpu-rxvx30j2t8u6,5,line
-gpu,asus-prime-rx9070xt-o16g,PRIME-RX9070XT-O16G,ASUS Prime Radeon RX 9070 XT OC 16GB,gpu-ggf8412q8c4b,1,line
-gpu,asus-prime-rx9070-o16g,PRIME-RX9070-O16G,ASUS Prime Radeon RX 9070 OC 16GB,gpu-bsjve0ljdy5i,1,line
-gpu,asus-tuf-rx9070xt-o16g-gaming,TUF-RX9070XT-O16G-GAMING,ASUS TUF Gaming Radeon RX 9070 XT OC 16GB,gpu-n1k3v1eltt68,1,line
-gpu,asus-prime-rx9060xt-o16g,PRIME-RX9060XT-O16G,ASUS Prime Radeon RX 9060 XT OC 16GB,gpu-ts3i21537qxn,1,line
-gpu,asus-dual-rtx3050-o6g,DUAL-RTX3050-O6G,ASUS Dual GeForce RTX 3050 OC 6GB,gpu-vcpgr1bi8qog,2,line
-gpu,asus-dual-geforce-rtx-3050-oc-edition-6gb-90yv0k60-m0na00,90YV0K60-M0NA00,ASUS Dual GeForce RTX 3050 OC 6GB 90YV0K60-M0NA00,gpu-vcpgr1bi8qog,2,line
-gpu,asus-dual-rtx5050-o8g,DUAL-RTX5050-O8G,ASUS Dual GeForce RTX 5050 OC 8GB,gpu-fhfkx0uk340z,1,line
+gpu,asus-prime-rtx5080-o16g,PRIME-RTX5080-O16G,ASUS Prime GeForce RTX 5080 OC 16GB,gpu-rxvx30j2t8u6,5,checked
+gpu,asus-tuf-rtx5080-o16g-gaming,TUF-RTX5080-O16G-GAMING,ASUS TUF Gaming GeForce RTX 5080 OC 16GB,gpu-zau2h0wy2onw,1,checked
+gpu,asus-prime-rtx5070ti-o16g,PRIME-RTX5070TI-O16G,ASUS Prime GeForce RTX 5070 Ti OC 16GB,gpu-rxvx30j2t8u6,5,checked
+gpu,asus-prime-rx9070xt-o16g,PRIME-RX9070XT-O16G,ASUS Prime Radeon RX 9070 XT OC 16GB,gpu-ggf8412q8c4b,1,checked
+gpu,asus-prime-rx9070-o16g,PRIME-RX9070-O16G,ASUS Prime Radeon RX 9070 OC 16GB,gpu-bsjve0ljdy5i,1,checked
+gpu,asus-tuf-rx9070xt-o16g-gaming,TUF-RX9070XT-O16G-GAMING,ASUS TUF Gaming Radeon RX 9070 XT OC 16GB,gpu-n1k3v1eltt68,1,checked
+gpu,asus-prime-rx9060xt-o16g,PRIME-RX9060XT-O16G,ASUS Prime Radeon RX 9060 XT OC 16GB,gpu-ts3i21537qxn,1,checked
+gpu,asus-dual-rtx3050-o6g,DUAL-RTX3050-O6G,ASUS Dual GeForce RTX 3050 OC 6GB,gpu-z1u2n03smg36,2,line
+gpu,asus-dual-geforce-rtx-3050-oc-edition-6gb-90yv0k60-m0na00,90YV0K60-M0NA00,ASUS Dual GeForce RTX 3050 OC 6GB 90YV0K60-M0NA00,gpu-z1u2n03smg36,2,line
+gpu,asus-dual-rtx5050-o8g,DUAL-RTX5050-O8G,ASUS Dual GeForce RTX 5050 OC 8GB,gpu-aee170fldnu2,1,checked
 gpu,zotac-gaming-geforce-rtx-5060-ti-8gb-twin-edge-oc-edition-white,ZT-B50610Q-10M,ZOTAC GAMING GeForce RTX 5060 Ti 8GB Twin Edge OC Edition White,gpu-bav141sq9njl,3,line
 gpu,zotac-gaming-geforce-rtx-5060-ti-8gb-amp-black,ZT-B50610F-10M,ZOTAC GAMING GeForce RTX 5060 Ti 8GB AMP Black,gpu-bav141sq9njl,3,line
 gpu,zotac-gaming-geforce-rtx-5060-ti-twin-edge-oc-16gb-black,ZT-B50620H-10M,ZOTAC GAMING GeForce RTX 5060 Ti Twin Edge OC 16GB Black,gpu-bav141sq9njl,3,line
 gpu,palit-geforce-rtx-5060-infinity-2-oc-v1-8gb-black,NE75060V19P1-GB2051L,Palit GeForce RTX 5060 Infinity 2 OC V1 8GB Black,gpu-t1lfc16kphlb,1,approximate
 gpu,gigabyte-rtx-3060-n3060gamingoc8gd2-0,N3060GAMINGOC8GD2.0,Gigabyte RTX 3060 N3060GAMINGOC8GD2.0,gpu-ceh6t01ye4y0,1,approximate
-gpu,asus-dual-geforce-rtx-5060-8gb-gddr7-oc-edition-advanced-dual-rtx5060-o8g-a-black,90YV0PS0-M0NA00,"ASUS Dual GeForce RTX 5060 8GB GDDR7 OC Edition Advanced, DUAL-RTX5060-O8G-A Black",gpu-v7iwn03qggzu,2,approximate
+gpu,asus-dual-geforce-rtx-5060-8gb-gddr7-oc-edition-advanced-dual-rtx5060-o8g-a-black,90YV0PS0-M0NA00,"ASUS Dual GeForce RTX 5060 8GB GDDR7 OC Edition Advanced, DUAL-RTX5060-O8G-A Black",gpu-oygyd140btv0,2,approximate
 gpu,gigabyte-geforce-rtx-5080-windforce-oc-v2-sff-16g-black,GV-N5080WF3OCV2-16GD,Gigabyte GeForce RTX 5080 WINDFORCE OC V2 SFF 16G Black,gpu-hj5nx0w0ooec,2,approximate
 gpu,msi-geforce-rtx-5080-16g-ventus-3x-oc-gray,,MSI GeForce RTX 5080 16G VENTUS 3X OC Gray,gpu-ufifp0nxlau7,3,line
 gpu,gigabyte-gv-n506twf2max-oc-8gd-222805,GV-N506TWF2MAX OC-8GD,Gigabyte GV-N506TWF2MAX OC-8GD,gpu-o17p50ywpwew,2,line
@@ -97,11 +97,11 @@ gpu,gigabyte-aorus-rtx-5090-ai-box-n5090ixeb32gd,N5090IXEB32GD,Gigabyte AORUS RT
 gpu,gigabyte-radeon-rx-9070-xt-gaming-oc-ice-16g-white,R907XGAMINGOCICE16GD,Gigabyte Radeon RX 9070 XT GAMING OC ICE 16G White,gpu-uvr6x00r9i2k,1,line
 gpu,gigabyte-radeon-rx-9060-xt-gaming-oc-ice-16g-white,R906XGAMINGOCICE16GD,Gigabyte Radeon RX 9060 XT GAMING OC ICE 16G White,gpu-rtomj0jyxe9d,2,line
 gpu,nvidia-rtx-pro-2000-blackwell-16g-gddr7-900-5g195-2551-000,900-5G195-2551-000,Nvidia RTX PRO 2000 Blackwell 16G GDDR7 900-5G195-2551-000,gpu-bvpk70sebj9i,7,approximate
-gpu,asus-dual-radeon-rx9060xt-16g-gddr6-black,90YV0LG2-M0NA00,ASUS Dual Radeon RX9060XT 16G GDDR6 Black,gpu-uf4ia1sze0fu,2,line
-gpu,asus-dual-radeon-rx-9060-xt-16gb-gddr6-white,90YV0LG3-M0NA00,ASUS Dual Radeon RX 9060 XT 16GB GDDR6 White,gpu-uf4ia1sze0fu,2,line
+gpu,asus-dual-radeon-rx9060xt-16g-gddr6-black,90YV0LG2-M0NA00,ASUS Dual Radeon RX9060XT 16G GDDR6 Black,gpu-oznzh1f8ur8r,2,checked
+gpu,asus-dual-radeon-rx-9060-xt-16gb-gddr6-white,90YV0LG3-M0NA00,ASUS Dual Radeon RX 9060 XT 16GB GDDR6 White,gpu-oznzh1f8ur8r,2,checked
 gpu,gigabyte-geforce-rtx-5060-windforce-max-oc-8g-n5060wf2maxoc8gd,N5060WF2MAXOC8GD,Gigabyte GeForce RTX 5060 WINDFORCE MAX OC 8G N5060WF2MAXOC8GD,gpu-z77h01vqb2nk,2,line
 gpu,msi-rtx-5080-16g-gaming-trio-oc-rgb-black,,MSI RTX 5080 16G GAMING TRIO OC RGB Black,gpu-t4b8u041z0wn,1,line
-gpu,asus-prime-geforce-rtx-5070-oc-edition-12gb-gddr7-white,90YV0M19-M0NA00,ASUS PRIME GeForce RTX 5070 OC Edition 12GB GDDR7 White,gpu-bbd3a15vj0m1,1,line
+gpu,asus-prime-geforce-rtx-5070-oc-edition-12gb-gddr7-white,90YV0M19-M0NA00,ASUS PRIME GeForce RTX 5070 OC Edition 12GB GDDR7 White,gpu-bbd3a15vj0m1,1,checked
 gpu,gigabyte-aorus-geforce-rtx-5090-stealth-ice-32g-white,N5090AORUSSTICE32GD,Gigabyte AORUS GeForce RTX 5090 STEALTH ICE 32G White,gpu-fuu5y1nrzuoc,1,line
 gpu,powercolor-hellhound-rx-9060-xt-16gb-gddr6-blue,RX9060XT16G-LOC,PowerColor Hellhound RX 9060 XT 16GB GDDR6 Blue,gpu-im4y30sby0rk,1,line
 gpu,powercolor-reaper-rx-9060-xt-16gb-gddr6-rx9060xt16g-a,RX9060XT16G-A,PowerColor Reaper RX 9060 XT 16GB GDDR6 RX9060XT16G-A,gpu-295if1uiqbpg,1,line
@@ -113,11 +113,11 @@ gpu,msi-geforce-rtx-5060-8g-gaming-oc-rgb-black,,MSI GeForce RTX 5060 8G GAMING 
 gpu,gainward-rtx5060-ghost-8gb-gddr7-128bit-3-dp-hdmi-ne75060019p1-gb2063b,NE75060019P1-GB2063B,Gainward RTX5060 GHOST 8GB GDDR7 128bit 3-DP HDMI NE75060019P1-GB2063B,gpu-3jp7r0vu5bam,1,line
 gpu,gigabyte-radeon-rx-9060-xt-gaming-oc-16g-black,R9060XTGAMINGOC16GD,Gigabyte Radeon RX 9060 XT GAMING OC 16G Black,gpu-rtomj0jyxe9d,2,line
 gpu,gigabyte-geforce-rtx-3050-windforce-oc-v2-6g-n3050wf2ocv26gd,N3050WF2OCV26GD,Gigabyte GeForce RTX 3050 WINDFORCE OC V2 6G N3050WF2OCV26GD,gpu-zu70y1q00v1j,1,approximate
-gpu,asus-prime-radeon-rx-9070-oc-edition-16gb-gddr6-90yv0l71-m0na00,90YV0L71-M0NA00,ASUS Prime Radeon RX 9070 OC Edition 16GB GDDR6 90YV0L71-M0NA00,gpu-q8ncv04pw1jl,1,line
+gpu,asus-prime-radeon-rx-9070-oc-edition-16gb-gddr6-90yv0l71-m0na00,90YV0L71-M0NA00,ASUS Prime Radeon RX 9070 OC Edition 16GB GDDR6 90YV0L71-M0NA00,gpu-q8ncv04pw1jl,1,checked
 gpu,msi-rtx-5070-12g-trio-oc-rgb-black,,MSI RTX 5070 12G TRIO OC RGB Black,gpu-aofvp0bfc4bg,1,line
-gpu,asus-dual-geforce-rtx-5060-oc-8gb-gddr7-dual-rtx5060-o8g-90yv0n12-m0na00,90YV0N12-M0NA00,ASUS Dual GeForce RTX 5060 OC 8GB GDDR7 DUAL-RTX5060-O8G 90YV0N12-M0NA00,gpu-v7iwn03qggzu,2,checked
+gpu,asus-dual-geforce-rtx-5060-oc-8gb-gddr7-dual-rtx5060-o8g-90yv0n12-m0na00,90YV0N12-M0NA00,ASUS Dual GeForce RTX 5060 OC 8GB GDDR7 DUAL-RTX5060-O8G 90YV0N12-M0NA00,gpu-oygyd140btv0,2,checked
 gpu,gigabyte-geforce-rtx-5060-gaming-oc-8g-black,N5060GAMINGOC8GD,Gigabyte GeForce RTX 5060 GAMING OC 8G Black,gpu-746p01h5nnye,1,approximate
-gpu,asus-tuf-gaming-geforce-rtx-5090-32gb-gddr7-oc-edition-90yv0ly0-m0na00,90YV0LY0-M0NA00,ASUS TUF Gaming GeForce RTX 5090 32GB GDDR7 OC Edition 90YV0LY0-M0NA00,gpu-ugic81jtgbyn,1,line
+gpu,asus-tuf-gaming-geforce-rtx-5090-32gb-gddr7-oc-edition-90yv0ly0-m0na00,90YV0LY0-M0NA00,ASUS TUF Gaming GeForce RTX 5090 32GB GDDR7 OC Edition 90YV0LY0-M0NA00,gpu-ugic81jtgbyn,1,checked
 gpu,inno3d-rtx-5060-ti-16gb-twin-x2-n506t2-16d7-191073n,N506T2-16D7-191073N,Inno3D RTX 5060 Ti 16GB TWIN X2 N506T2-16D7-191073N,gpu-yymp91do0nyk,4,approximate
 gpu,inno3d-rtx-5060-ti-8gb-twin-x2-oc-n506t2-08d7x-193075n,N506T2-08D7X-193075N,Inno3D RTX 5060 Ti 8GB TWIN X2 OC N506T2-08D7X-193075N,gpu-yymp91do0nyk,4,approximate
 gpu,inno3d-rtx-5060-ti-8gb-twin-x2-n506t2-08d7-193075n,N506T2-08D7-193075N,Inno3D RTX 5060 Ti 8GB TWIN X2 N506T2-08D7-193075N,gpu-yymp91do0nyk,4,approximate
@@ -471,8 +471,8 @@ case,silverstone-kublai-07e-black,SST-KL07B-E,SilverStone Kublai 07E Black,case-
 case,silverstone-gd09-black,SST-GD09B,SilverStone GD09 Black,case-37k1a000z26o,1,approximate
 case,gigabyte-aorus-c400-glass-black,AC400G,Gigabyte AORUS C400 GLASS Black,case-lugbp1winq92,5,approximate
 case,gigabyte-c200-glass-mid-tower-rgb-black,GBC200G,Gigabyte C200 Glass Mid-tower RGB Black,case-iqc5w1gh0a6a,1,line
-case,lian-li-a3-wood-and-glass-edition-white,A3W-WDG,Lian Li A3 Wood and Glass Edition White,case-v0h3403llx9c,2,line
-case,lian-li-a3-wood-and-glass-edition-black,A3X-WDG,Lian Li A3 Wood and Glass Edition Black,case-v0h3403llx9c,2,line
+case,lian-li-a3-wood-and-glass-edition-white,A3W-WDG,Lian Li A3 Wood and Glass Edition White,case-yhoq90huapbb,2,line
+case,lian-li-a3-wood-and-glass-edition-black,A3X-WDG,Lian Li A3 Wood and Glass Edition Black,case-yhoq90huapbb,2,line
 case,lian-li-lancool-207-digital-black,LAN207DX,Lian Li Lancool 207 Digital Black,case-r92qb041v498,1,line
 case,lian-li-lancool-217x-black,LAN217X,Lian Li Lancool 217X Black,case-phgjf0z8hbbm,3,line
 case,msi-mpg-velox-300r-airflow-pz-black,,MSI MPG VELOX 300R AIRFLOW PZ Black,case-ihl1f08cn0da,1,plain
@@ -486,9 +486,9 @@ case,lian-li-sup01-white,SUP01W,Lian Li SUP01 White,case-cklak1bnc36m,2,line
 case,lian-li-sup01-black,SUP01X,Lian Li SUP01 Black,case-cklak1bnc36m,2,line
 case,lian-li-o11-vision-compact-white,O11VPW,Lian Li O11 VISION Compact White,case-br6e3064ubh0,1,line
 case,lian-li-o11-vision-compact-black,O11VPX,Lian Li O11 VISION Compact Black,case-re7l80arbwwl,1,line
-case,lian-li-a3-wood-white,A3W-WD,Lian Li A3 Wood White,case-1fmvw1tlz47a,3,checked
-case,lian-li-a3-wood-black,A3X-WD,Lian Li A3 Wood Black,case-1fmvw1tlz47a,3,checked
-case,lian-li-a3-a3w-white,A3W,Lian Li A3 A3W White,case-1fmvw1tlz47a,3,checked
+case,lian-li-a3-wood-white,A3W-WD,Lian Li A3 Wood White,case-rgps01pl65v5,3,checked
+case,lian-li-a3-wood-black,A3X-WD,Lian Li A3 Wood Black,case-rgps01pl65v5,3,checked
+case,lian-li-a3-a3w-white,A3W,Lian Li A3 A3W White,case-rgps01pl65v5,3,checked
 case,lian-li-a3-a3x-black,A3X,Lian Li A3 A3X Black,case-8zs3d0d2yls7,1,line
 case,msi-mag-pano-100r-pz-white,,MSI MAG PANO 100R PZ White,case-7zt9g1n84eh8,2,line
 case,msi-mag-pano-100r-pz-179941,,MSI MAG PANO 100R PZ,case-7zt9g1n84eh8,2,line
@@ -516,9 +516,9 @@ case,antec-c7-argb-black,C7ARGB,Antec C7 ARGB Black,case-vq6o307ine4e,2,line
 case,antec-c7-argb-white,C7ARGB-W,Antec C7 ARGB White,case-vq6o307ine4e,2,line
 case,antec-cx700-argb-black,CX700ARGB,Antec CX700 ARGB Black,case-czqmh1gwu5ol,2,approximate
 case,antec-cx700-argb-white,CX700ARGB-W,Antec CX700 ARGB White,case-czqmh1gwu5ol,2,approximate
-case,antec-flux-white,FLUX-W,Antec FLUX White,case-f4akp0bvsmje,1,checked
-case,antec-flux-pro-black,FLUX-PRO,Antec FLUX PRO Black,case-b5tv219a7ojl,2,checked
-case,antec-flux-pro-white,FLUX-PRO-W,Antec FLUX PRO White,case-b5tv219a7ojl,2,checked
+case,antec-flux-white,FLUX-W,Antec FLUX White,case-bby211axi4uz,1,checked
+case,antec-flux-pro-black,FLUX-PRO,Antec FLUX PRO Black,case-bs7qe0515by0,2,checked
+case,antec-flux-pro-white,FLUX-PRO-W,Antec FLUX PRO White,case-bs7qe0515by0,2,checked
 case,gamdias-aura-gc2-elite-wh-v2-atx-4-argb-white,,GAMDIAS AURA GC2 ELITE WH V2 ATX 4 ARGB White,case-kdi3a1c7ix6b,2,approximate
 case,gamdias-aura-gc2-v2-atx-4-argb-169955,,GAMDIAS AURA GC2 V2 ATX 4 ARGB,case-kdi3a1c7ix6b,2,approximate
 case,gamdias-talos-e3-mesh-wh-mid-tower-3-argb-white,,GAMDIAS TALOS E3 MESH WH Mid-Tower 3 ARGB White,case-gbmjv0ruw7dm,1,line
@@ -548,274 +548,274 @@ case,antec-ax61-elite-argb-mid-tower-5786,,Antec AX61 ELITE ARGB Mid-Tower,case-
 case,antec-p20ce-mid-tower-e-atx-gaming-casetype-c-3-2-gen-2-4758,,Antec P20CE Mid-Tower E-ATX Gaming CaseType-C 3.2 Gen 2,case-jskoy048037i,2,line
 case,corsair-3200d-rs-argb-mid-tower-atx-white,210-3200D345,Corsair 3200D RS ARGB Mid Tower ATX White,case-oiwir12wolre,2,line
 cooler,be-quiet-dark-rock-pro-6,BK048,be quiet! Dark Rock Pro 6,cooler-5xbfu1nfxllc,1,line
-cooler,be-quiet-pure-rock-3-black,,be quiet! Pure Rock 3 Black,cooler-moddq1yz91u3,1,line
-cooler,be-quiet-pure-rock-pro-3-black,,be quiet! Pure Rock Pro 3 Black,cooler-0jltf0v9b2hr,5,line
-cooler,be-quiet-pure-rock-slim-2,,be quiet! Pure Rock Slim 2,cooler-uore71c8om1u,1,line
-cooler,arctic-freezer-36,,ARCTIC Freezer 36,cooler-itm471pr9ui7,2,plain
-cooler,arctic-liquid-freezer-iii-360,,ARCTIC Liquid Freezer III 360,cooler-e6y5710xpqzv,27,plain
-cooler,asus-prime-lc-360-argb,,ASUS Prime LC 360 ARGB,cooler-yca9o155q76g,14,line
-cooler,asus-prime-lc-240-argb,,ASUS Prime LC 240 ARGB,cooler-qc5q415zlylj,12,line
-cooler,asus-tuf-gaming-lc-ii-240-argb,,ASUS TUF Gaming LC II 240 ARGB,cooler-qc5q415zlylj,12,line
-cooler,gigabyte-gp-aorus-elite-360-ice-white,GP-AORUS ELITE 360 ICE,Gigabyte GP-AORUS ELITE 360 ICE White,cooler-e6y5710xpqzv,27,plain
-cooler,gigabyte-aorus-elite-360-black,GP-AORUS ELITE 360,Gigabyte AORUS ELITE 360 Black,cooler-e6y5710xpqzv,27,plain
-cooler,cooler-master-v8-ace-3dhp-amd-black,MAM-T6HA-225PK-RB,Cooler Master V8 ACE 3DHP AMD Black,cooler-nggpg13nass5,2,line
-cooler,cooler-master-v8-ace-3dhp-intel-white,MAM-T6HP-225PK-RW,Cooler Master V8 ACE 3DHP AMD White,cooler-0jltf0v9b2hr,5,approximate
-cooler,cooler-master-v8-ace-3dhp-amd-white-mam-t6ha-225pk-rw,MAM-T6HA-225PK-RW,Cooler Master V8 ACE 3DHP AMD White MAM-T6HA-225PK-RW,cooler-nggpg13nass5,2,line
-cooler,cooler-master-v8-ace-3dhp-intel-black-mam-t6hp-225pk-rb,MAM-T6HP-225PK-RB,Cooler Master V8 ACE 3DHP AMD Black MAM-T6HP-225PK-RB,cooler-0jltf0v9b2hr,5,approximate
-cooler,cooler-master-masterliquid-core-lcd-360-4-inch-black,MLX-D36M-A18PA-RL,Cooler Master MasterLiquid Core LCD 360 4-inch Black,cooler-l7mpg0aoavvp,11,line
-cooler,deepcool-assassin-iv-vc-vision-black,R-ASN4-BKNVMD-G,DeepCool ASSASSIN IV VC VISION Black,cooler-szx2a06hgshk,1,line
-cooler,deepcool-ak700-digital-nyx-black,R-AK700-BKNNMN-GJD-1,DeepCool AK700 DIGITAL NYX Black,cooler-9mr030sl44q9,3,line
-cooler,cooler-master-masterliquid-core-lcd-6-inch-360-argb-white,MLW-D36M-A24PA-LW,Cooler Master MasterLiquid Core LCD 6-inch 360 ARGB White,cooler-0dft10992cyq,2,line
-cooler,cooler-master-masterliquid-core-lcd-6-inch-360-argb-black,MLW-D36M-A24PA-L1,Cooler Master MasterLiquid Core LCD 6-inch 360 ARGB Black,cooler-0dft10992cyq,2,line
-cooler,antec-omni-matrix-360-argb-black,,Antec OMNI MATRIX 360 ARGB Black,cooler-pd2ik1225qnm,2,line
-cooler,antec-omni-matrix-360-argb-white,,Antec OMNI MATRIX 360 ARGB White,cooler-pd2ik1225qnm,2,line
-cooler,deepcool-ak620-digital-se-black,R-AK620-BKADMN-GJD,DeepCool AK620 DIGITAL SE Black,cooler-0jltf0v9b2hr,5,approximate
-cooler,antec-f600-argb-white,,Antec F600 ARGB White,cooler-4atay1az2lce,4,approximate
-cooler,antec-f600-argb-black,,Antec F600 ARGB Black,cooler-ebn4q1c89hlh,2,line
-cooler,antec-f620-digital-pro-white,,Antec F620 Digital Pro White,cooler-9mr030sl44q9,3,line
-cooler,antec-f620-digital-pro-black,,Antec F620 Digital Pro Black,cooler-9mr030sl44q9,3,line
-cooler,antec-f400-argb-white,,Antec F400 ARGB White,cooler-da1221e2n1v8,2,line
-cooler,antec-f400-argb-black,,Antec F400 ARGB Black,cooler-da1221e2n1v8,2,line
-cooler,msi-mag-corefrozr-aa13-white,,MSI MAG COREFROZR AA13 White,cooler-jq3p31wkkonm,1,plain
+cooler,be-quiet-pure-rock-3-black,,be quiet! Pure Rock 3 Black,cooler-gg4bl0wgf951,1,line
+cooler,be-quiet-pure-rock-pro-3-black,,be quiet! Pure Rock Pro 3 Black,cooler-bvtkk12kz8di,1,line
+cooler,be-quiet-pure-rock-slim-2,,be quiet! Pure Rock Slim 2,cooler-99hp10m2csmx,1,line
+cooler,arctic-freezer-36,,ARCTIC Freezer 36,cooler-87fvk0ktux0p,1,checked
+cooler,arctic-liquid-freezer-iii-360,,ARCTIC Liquid Freezer III 360,cooler-icviv0jfwfcj,1,line
+cooler,asus-prime-lc-360-argb,,ASUS Prime LC 360 ARGB,cooler-yca9o155q76g,8,line
+cooler,asus-prime-lc-240-argb,,ASUS Prime LC 240 ARGB,cooler-qc5q415zlylj,7,line
+cooler,asus-tuf-gaming-lc-ii-240-argb,,ASUS TUF Gaming LC II 240 ARGB,cooler-qc5q415zlylj,7,line
+cooler,gigabyte-gp-aorus-elite-360-ice-white,GP-AORUS ELITE 360 ICE,Gigabyte GP-AORUS ELITE 360 ICE White,cooler-e6y5710xpqzv,31,plain
+cooler,gigabyte-aorus-elite-360-black,GP-AORUS ELITE 360,Gigabyte AORUS ELITE 360 Black,cooler-e6y5710xpqzv,31,plain
+cooler,cooler-master-v8-ace-3dhp-amd-black,MAM-T6HA-225PK-RB,Cooler Master V8 ACE 3DHP AMD Black,cooler-4cj3h0dwh6iw,4,checked
+cooler,cooler-master-v8-ace-3dhp-intel-white,MAM-T6HP-225PK-RW,Cooler Master V8 ACE 3DHP AMD White,cooler-4cj3h0dwh6iw,4,checked
+cooler,cooler-master-v8-ace-3dhp-amd-white-mam-t6ha-225pk-rw,MAM-T6HA-225PK-RW,Cooler Master V8 ACE 3DHP AMD White MAM-T6HA-225PK-RW,cooler-4cj3h0dwh6iw,4,checked
+cooler,cooler-master-v8-ace-3dhp-intel-black-mam-t6hp-225pk-rb,MAM-T6HP-225PK-RB,Cooler Master V8 ACE 3DHP AMD Black MAM-T6HP-225PK-RB,cooler-4cj3h0dwh6iw,4,checked
+cooler,cooler-master-masterliquid-core-lcd-360-4-inch-black,MLX-D36M-A18PA-RL,Cooler Master MasterLiquid Core LCD 360 4-inch Black,cooler-k4yb30h1gpm8,1,line
+cooler,deepcool-assassin-iv-vc-vision-black,R-ASN4-BKNVMD-G,DeepCool ASSASSIN IV VC VISION Black,cooler-wuvu30gcn8wu,1,line
+cooler,deepcool-ak700-digital-nyx-black,R-AK700-BKNNMN-GJD-1,DeepCool AK700 DIGITAL NYX Black,cooler-9mr030sl44q9,1,line
+cooler,cooler-master-masterliquid-core-lcd-6-inch-360-argb-white,MLW-D36M-A24PA-LW,Cooler Master MasterLiquid Core LCD 6-inch 360 ARGB White,cooler-ux0jr0m6b9gt,2,line
+cooler,cooler-master-masterliquid-core-lcd-6-inch-360-argb-black,MLW-D36M-A24PA-L1,Cooler Master MasterLiquid Core LCD 6-inch 360 ARGB Black,cooler-ux0jr0m6b9gt,2,line
+cooler,antec-omni-matrix-360-argb-black,,Antec OMNI MATRIX 360 ARGB Black,cooler-zxqem0l48lfa,2,checked
+cooler,antec-omni-matrix-360-argb-white,,Antec OMNI MATRIX 360 ARGB White,cooler-zxqem0l48lfa,2,checked
+cooler,deepcool-ak620-digital-se-black,R-AK620-BKADMN-GJD,DeepCool AK620 DIGITAL SE Black,cooler-0jltf0v9b2hr,2,approximate
+cooler,antec-f600-argb-white,,Antec F600 ARGB White,cooler-mp0nm1blazw2,2,checked
+cooler,antec-f600-argb-black,,Antec F600 ARGB Black,cooler-mp0nm1blazw2,2,checked
+cooler,antec-f620-digital-pro-white,,Antec F620 Digital Pro White,cooler-u7u1k1f5bnbz,2,checked
+cooler,antec-f620-digital-pro-black,,Antec F620 Digital Pro Black,cooler-u7u1k1f5bnbz,2,checked
+cooler,antec-f400-argb-white,,Antec F400 ARGB White,cooler-bbkac1xzwjpr,2,checked
+cooler,antec-f400-argb-black,,Antec F400 ARGB Black,cooler-bbkac1xzwjpr,2,checked
+cooler,msi-mag-corefrozr-aa13-white,,MSI MAG COREFROZR AA13 White,cooler-by4ic0dn45hs,1,plain
 cooler,deepcool-r-ak620-whadmn-g-222816,R-AK620-WHADMN-G,DeepCool R-AK620-WHADMN-G,cooler-x4w161wxu7ux,2,line
-cooler,cooler-master-mlw-d36m-a18pa-rw-222815,MLW-D36M-A18PA-RW,Cooler Master MLW-D36M-A18PA-RW,cooler-e6y5710xpqzv,27,plain
+cooler,cooler-master-mlw-d36m-a18pa-rw-222815,MLW-D36M-A18PA-RW,Cooler Master MLW-D36M-A18PA-RW,cooler-e6y5710xpqzv,31,plain
 cooler,deepcool-r-ak620-whadmn-gjd-222814,R-AK620-WHADMN-GJD,DeepCool R-AK620-WHADMN-GJD,cooler-x4w161wxu7ux,2,line
-cooler,arctic-cooling-freezer-34-amd-black,ACFRE00086A,Arctic Cooling Freezer 34 AMD Black,cooler-me8fl100jsx7,13,plain
-cooler,arctic-cooling-freezer-34-intel-black-acfre00087a,ACFRE00087A,Arctic Cooling Freezer 34 AMD Black ACFRE00087A,cooler-me8fl100jsx7,13,plain
-cooler,cooler-master-ml360p-silver,MLY-D36M-A18PA-R1,Cooler Master ML360P Silver,cooler-e6y5710xpqzv,27,plain
-cooler,cooler-master-hyper-212-rgb-black,RR-212A-18PC-A1,Cooler Master Hyper 212 RGB Black,cooler-u1oii0hnk7wf,2,line
-cooler,cooler-master-hyper-212-rgb-black-rr-212s-20pc-r1,RR-212S-20PC-R1,Cooler Master Hyper 212 RGB Black RR-212S-20PC-R1,cooler-tqa8q0auszyc,1,line
-cooler,cooler-master-ml240p-mirage-black,MLY-D24M-A20PA-R1,Cooler Master ML240P Mirage Black,cooler-qc5q415zlylj,12,line
-cooler,cooler-master-masterair-g200p-black,MAP-G2PN-126PC-R1,Cooler Master MasterAir G200P Black,cooler-cakw5053fnvs,4,line
+cooler,arctic-cooling-freezer-34-amd-black,ACFRE00086A,Arctic Cooling Freezer 34 AMD Black,cooler-me8fl100jsx7,8,plain
+cooler,arctic-cooling-freezer-34-intel-black-acfre00087a,ACFRE00087A,Arctic Cooling Freezer 34 AMD Black ACFRE00087A,cooler-me8fl100jsx7,8,plain
+cooler,cooler-master-ml360p-silver,MLY-D36M-A18PA-R1,Cooler Master ML360P Silver,cooler-e6y5710xpqzv,31,plain
+cooler,cooler-master-hyper-212-rgb-black,RR-212A-18PC-A1,Cooler Master Hyper 212 RGB Black,cooler-xr5td04d9hgm,1,line
+cooler,cooler-master-hyper-212-rgb-black-rr-212s-20pc-r1,RR-212S-20PC-R1,Cooler Master Hyper 212 RGB Black RR-212S-20PC-R1,cooler-bgs941rruknw,1,line
+cooler,cooler-master-ml240p-mirage-black,MLY-D24M-A20PA-R1,Cooler Master ML240P Mirage Black,cooler-qc5q415zlylj,7,line
+cooler,cooler-master-masterair-g200p-black,MAP-G2PN-126PC-R1,Cooler Master MasterAir G200P Black,cooler-yjaw912n2lsy,1,line
 cooler,amd-cpu-wraith-stealth-black,712-000046,AMD CPU Wraith Stealth Black,cooler-uzyik0gv2s11,1,approximate
-cooler,cooler-master-ml360l-argb-v2-black,MLW-D36M-A18PA-R2,Cooler Master ML360L ARGB V2 Black,cooler-yca9o155q76g,14,line
-cooler,cooler-master-masterair-ma410m-black,MAM-T4PN-218PC-R1,Cooler Master MasterAir MA410M Black,cooler-ntjo00pl89i9,2,line
-cooler,cooler-master-hyper-t200-black,RR-T200-22PK-R1,Cooler Master Hyper T200 Black,cooler-m68u80o3mrrp,4,plain
-cooler,cooler-master-masterliquid-ml240l-rgb-v2-black,MLW-D24M-A18PC-R2,Cooler Master MasterLiquid ML240L RGB V2 Black,cooler-qc5q415zlylj,12,line
-cooler,cooler-master-hyper-h410r-rgb-black,RR-H410-20PC-R1,Cooler Master Hyper H410R RGB Black,cooler-pfcgk0irbwsk,1,line
-cooler,antec-k240-rgb-k240rgb,K240RGB,Antec K240 RGB K240RGB,cooler-qc5q415zlylj,12,approximate
+cooler,cooler-master-ml360l-argb-v2-black,MLW-D36M-A18PA-R2,Cooler Master ML360L ARGB V2 Black,cooler-yca9o155q76g,8,line
+cooler,cooler-master-masterair-ma410m-black,MAM-T4PN-218PC-R1,Cooler Master MasterAir MA410M Black,cooler-2rqoy0wy76dx,1,line
+cooler,cooler-master-hyper-t200-black,RR-T200-22PK-R1,Cooler Master Hyper T200 Black,cooler-27yso1wlmmuf,1,plain
+cooler,cooler-master-masterliquid-ml240l-rgb-v2-black,MLW-D24M-A18PC-R2,Cooler Master MasterLiquid ML240L RGB V2 Black,cooler-qc5q415zlylj,7,line
+cooler,cooler-master-hyper-h410r-rgb-black,RR-H410-20PC-R1,Cooler Master Hyper H410R RGB Black,cooler-0mb6019bvmmw,1,line
+cooler,antec-k240-rgb-k240rgb,K240RGB,Antec K240 RGB K240RGB,cooler-qc5q415zlylj,7,approximate
 cooler,corsair-icue-h115i-rgb-pro-xt-black,CW-9060044-WW,Corsair iCUE H115i RGB PRO XT Black,cooler-bui5f0hcsffc,1,line
-cooler,noctua-cpu-nh-d15-chromax-black,NH-D15CH-BK,Noctua CPU NH-D15 chromax. Black,cooler-f0dz118vcmxv,4,line
+cooler,noctua-cpu-nh-d15-chromax-black,NH-D15CH-BK,Noctua CPU NH-D15 chromax. Black,cooler-ohzei02m7o80,1,line
 cooler,noctua-nh-d15-chromax-cpu-cooler-black-nh-ch-d15,NH-CH-D15,Noctua CPU NH-D15 chromax. Black NH-CH-D15,cooler-aaq441jatcxd,3,approximate
-cooler,noctua-nh-l9i-chromax-black,NH-L9ICH-BK,Noctua NH-L9I chromax. Black,cooler-cakw5053fnvs,4,line
+cooler,noctua-nh-l9i-chromax-black,NH-L9ICH-BK,Noctua NH-L9I chromax. Black,cooler-rr2sf16nyrei,1,line
 cooler,corsair-icue-h100i-rgb-pro-xt-black,CW-9060043-WW,Corsair iCUE H100i RGB PRO XT Black,cooler-qeidn12u0k16,13,line
-cooler,cooler-master-hyper-212-led-turbo-red,RR-212TR-16PR-R1,Cooler Master Hyper 212 LED Turbo Red,cooler-nyp1t0l9dpzu,1,line
-cooler,gigabyte-aorus-360-black,GPALQCO360,Gigabyte AORUS 360 Black,cooler-e6y5710xpqzv,27,plain
+cooler,cooler-master-hyper-212-led-turbo-red,RR-212TR-16PR-R1,Cooler Master Hyper 212 LED Turbo Red,cooler-j9fr81mcecpf,1,line
+cooler,gigabyte-aorus-360-black,GPALQCO360,Gigabyte AORUS 360 Black,cooler-e6y5710xpqzv,31,plain
 cooler,gigabyte-aorus-280-gpalqco280,GPALQCO280,Gigabyte AORUS 280 GPALQCO280,cooler-9qqag1uje6ba,1,plain
-cooler,gigabyte-aorus-liquid-cooler-240-black,GPALQCO240,Gigabyte AORUS LIQUID COOLER 240 Black,cooler-dq9gb0zwnm3g,15,plain
-cooler,noctua-nh-u12a-brown,NH-U12A,Noctua NH-U12A Brown,cooler-me8fl100jsx7,13,line
-cooler,antec-a40-pro-black,A40P,Antec A40 Pro Black,cooler-m68u80o3mrrp,4,plain
-cooler,cooler-master-air-ma410p-map-t4pn-220pc-r1,MAP-T4PN-220PC-R1,Cooler Master AIR MA410P MAP-T4PN-220PC-R1,cooler-gl22v0t6zazo,1,line
-cooler,antec-c400-black,C400,Antec C400 Black,cooler-me8fl100jsx7,13,plain
-cooler,antec-c40-black,C40,Antec C40 Black,cooler-m68u80o3mrrp,4,plain
-cooler,antec-a400-rgb-black,A400RGB,Antec A400 RGB Black,cooler-8bcua1xip3w2,4,line
-cooler,noctua-nh-u12s-dx-3647-brown,NH-U12SDX-3647,Noctua NH-U12S DX-3647 Brown,cooler-me8fl100jsx7,13,line
-cooler,noctua-cpu-nh-d15s-brown,NH-D15S,Noctua CPU NH-D15S Brown,cooler-dlbmg1k047kr,2,line
-cooler,arctic-alpine-11-passive-black,ACALP00011A,Arctic Alpine 11 Passive Black,cooler-1u27h15e361m,1,line
-cooler,noctua-nh-c14s-cpu-cooler-49991,NH-C14S,Noctua NH-C14S CPU Cooler,cooler-oapaz10zphjx,1,line
-cooler,noctua-cpu-nh-l9x65-brown,NH-L9X65,Noctua CPU NH-L9X65 Brown,cooler-ibo6t1faz0bt,2,line
-cooler,noctua-nh-l9a-am4-brown,NH-L9A-AM4,Noctua NH-L9A-AM4 Brown,cooler-cakw5053fnvs,4,line
+cooler,gigabyte-aorus-liquid-cooler-240-black,GPALQCO240,Gigabyte AORUS LIQUID COOLER 240 Black,cooler-dq9gb0zwnm3g,9,plain
+cooler,noctua-nh-u12a-brown,NH-U12A,Noctua NH-U12A Brown,cooler-sgqt618zyt1w,1,line
+cooler,antec-a40-pro-black,A40P,Antec A40 Pro Black,cooler-6zbu40b9bj6l,1,line
+cooler,cooler-master-air-ma410p-map-t4pn-220pc-r1,MAP-T4PN-220PC-R1,Cooler Master AIR MA410P MAP-T4PN-220PC-R1,cooler-rnjjc0zdec7y,1,line
+cooler,antec-c400-black,C400,Antec C400 Black,cooler-ic7zn0gaggyx,1,line
+cooler,antec-c40-black,C40,Antec C40 Black,cooler-emzi915515vj,1,line
+cooler,antec-a400-rgb-black,A400RGB,Antec A400 RGB Black,cooler-p9uyg05qmjxg,1,checked
+cooler,noctua-nh-u12s-dx-3647-brown,NH-U12SDX-3647,Noctua NH-U12S DX-3647 Brown,cooler-me8fl100jsx7,8,line
+cooler,noctua-cpu-nh-d15s-brown,NH-D15S,Noctua CPU NH-D15S Brown,cooler-7j3s30tawlmd,1,line
+cooler,arctic-alpine-11-passive-black,ACALP00011A,Arctic Alpine 11 Passive Black,cooler-z6vyi165c6fx,1,line
+cooler,noctua-nh-c14s-cpu-cooler-49991,NH-C14S,Noctua NH-C14S CPU Cooler,cooler-r69aj19unixz,1,line
+cooler,noctua-cpu-nh-l9x65-brown,NH-L9X65,Noctua CPU NH-L9X65 Brown,cooler-1tmr20c2xh2l,1,line
+cooler,noctua-nh-l9a-am4-brown,NH-L9A-AM4,Noctua NH-L9A-AM4 Brown,cooler-wxp980zlz1jk,1,line
 cooler,noctua-nh-d15-brown,NH-D15,Noctua NH-D15 Brown,cooler-aaq441jatcxd,3,approximate
-cooler,noctua-nh-l12s-cpu-cooler-33186,NH-L12S,Noctua NH-L12S CPU COOLER,cooler-1pxd81bw8wv5,2,line
+cooler,noctua-nh-l12s-cpu-cooler-33186,NH-L12S,Noctua NH-L12S CPU COOLER,cooler-c7nay1a9h2hi,1,line
 cooler,be-quiet-shadow-rock-tf-2-black,BK003,be quiet! SHADOW ROCK TF 2 Black,cooler-lphec0i7156s,1,line
 cooler,intel-65w-e41997-002-2836,E41997-002,Intel 65W E41997-002,cooler-pqrub0u61l41,1,approximate
-cooler,cooler-master-mlx-d36m-a18pa-rd-222813,MLX-D36M-A18PA-RD,Cooler Master MLX-D36M-A18PA-RD,cooler-e6y5710xpqzv,27,plain
-cooler,cooler-master-mlw-d36m-a18pa-r1-222812,MLW-D36M-A18PA-R1,Cooler Master MLW-D36M-A18PA-R1,cooler-e6y5710xpqzv,27,plain
-cooler,cooler-master-elw-d36m-a21da-r1-222811,ELW-D36M-A21DA-R1,Cooler Master ELW-D36M-A21DA-R1,cooler-e6y5710xpqzv,27,plain
-cooler,cooler-master-map-t6pn-225pk-r1-222810,MAP-T6PN-225PK-R1,Cooler Master MAP-T6PN-225PK-R1,cooler-itm471pr9ui7,2,plain
+cooler,cooler-master-mlx-d36m-a18pa-rd-222813,MLX-D36M-A18PA-RD,Cooler Master MLX-D36M-A18PA-RD,cooler-e6y5710xpqzv,31,plain
+cooler,cooler-master-mlw-d36m-a18pa-r1-222812,MLW-D36M-A18PA-R1,Cooler Master MLW-D36M-A18PA-R1,cooler-e6y5710xpqzv,31,plain
+cooler,cooler-master-elw-d36m-a21da-r1-222811,ELW-D36M-A21DA-R1,Cooler Master ELW-D36M-A21DA-R1,cooler-e6y5710xpqzv,31,plain
+cooler,cooler-master-map-t6pn-225pk-r1-222810,MAP-T6PN-225PK-R1,Cooler Master MAP-T6PN-225PK-R1,cooler-5ev8u0rlpvrx,1,checked
 cooler,deepcool-ag400-white,AG400 White,DeepCool AG400 White,cooler-omfgf04x271z,1,line
-cooler,cooler-master-maz-t2hp-217pk-r1-222807,MAZ-T2HP-217PK-R1,Cooler Master MAZ-T2HP-217PK-R1,cooler-me8fl100jsx7,13,plain
+cooler,cooler-master-maz-t2hp-217pk-r1-222807,MAZ-T2HP-217PK-R1,Cooler Master MAZ-T2HP-217PK-R1,cooler-me8fl100jsx7,8,plain
 cooler,corsair-icue-link-titan-rx-360-lcd-black,,Corsair iCUE LINK TITAN RX 360 LCD Black,cooler-lrvlo10hp8ko,5,line
-cooler,corsair-nautilus-360-rs-argb-black,,Corsair NAUTILUS 360 RS ARGB Black,cooler-pv6h714osynl,10,line
-cooler,corsair-nautilus-360-rs-argb-white,,Corsair NAUTILUS 360 RS ARGB White,cooler-pv6h714osynl,10,line
-cooler,corsair-nautilus-360-rs-argb-white-cw-9060095-ww,CW-9060095-WW,Corsair NAUTILUS 360 RS ARGB White CW-9060095-WW,cooler-pv6h714osynl,10,line
-cooler,corsair-icue-link-titan-360-rx-rgb-white,,Corsair iCUE LINK TITAN 360 RX RGB White,cooler-pv6h714osynl,10,line
-cooler,corsair-icue-link-titan-360-rx-rgb-black,,Corsair iCUE LINK TITAN 360 RX RGB Black,cooler-pv6h714osynl,10,line
+cooler,corsair-nautilus-360-rs-argb-black,,Corsair NAUTILUS 360 RS ARGB Black,cooler-pv6h714osynl,9,line
+cooler,corsair-nautilus-360-rs-argb-white,,Corsair NAUTILUS 360 RS ARGB White,cooler-pv6h714osynl,9,line
+cooler,corsair-nautilus-360-rs-argb-white-cw-9060095-ww,CW-9060095-WW,Corsair NAUTILUS 360 RS ARGB White CW-9060095-WW,cooler-pv6h714osynl,9,line
+cooler,corsair-icue-link-titan-360-rx-rgb-white,,Corsair iCUE LINK TITAN 360 RX RGB White,cooler-pv6h714osynl,9,line
+cooler,corsair-icue-link-titan-360-rx-rgb-black,,Corsair iCUE LINK TITAN 360 RX RGB Black,cooler-pv6h714osynl,9,line
 cooler,corsair-icue-link-titan-240-rx-rgb-white,,Corsair iCUE LINK TITAN 240 RX RGB White,cooler-qeidn12u0k16,13,line
 cooler,corsair-icue-link-titan-240-rx-rgb-black,,Corsair iCUE LINK TITAN 240 RX RGB Black,cooler-qeidn12u0k16,13,line
-cooler,antec-ultra360-argb-black,ULTRA360ARGB,Antec ULTRA360 ARGB Black,cooler-yca9o155q76g,14,line
+cooler,antec-ultra360-argb-black,ULTRA360ARGB,Antec ULTRA360 ARGB Black,cooler-nky6k03wm15z,2,checked
 cooler,corsair-nautilus-240-rs-argb-white,,Corsair NAUTILUS 240 RS ARGB White,cooler-qeidn12u0k16,13,line
 cooler,corsair-nautilus-240-rs-argb-black,,Corsair NAUTILUS 240 RS ARGB Black,cooler-qeidn12u0k16,13,line
 cooler,corsair-nautilus-240-rs-argb-white-cw-9060094-ww,CW-9060094-WW,Corsair NAUTILUS 240 RS ARGB White CW-9060094-WW,cooler-qeidn12u0k16,13,line
 cooler,corsair-nautilus-240-rs-argb-black-cw-9060092-ww,CW-9060092-WW,Corsair NAUTILUS 240 RS ARGB Black CW-9060092-WW,cooler-qeidn12u0k16,13,line
-cooler,corsair-icue-link-titan-ii-360-rx-rgb-aio-black,CW-9061037-WW,Corsair iCUE LINK TITAN II 360 RX RGB AIO Black,cooler-pv6h714osynl,10,line
-cooler,antec-ultra-360-argb-white,ULTRA360ARGB-W,Antec Ultra 360 ARGB White,cooler-yca9o155q76g,14,line
-cooler,noctua-nl-lc1-36-360mm-219545,NL-LC1-36,Noctua NL-LC1-36 360mm,cooler-e6y5710xpqzv,27,line
+cooler,corsair-icue-link-titan-ii-360-rx-rgb-aio-black,CW-9061037-WW,Corsair iCUE LINK TITAN II 360 RX RGB AIO Black,cooler-pv6h714osynl,9,line
+cooler,antec-ultra-360-argb-white,ULTRA360ARGB-W,Antec Ultra 360 ARGB White,cooler-nky6k03wm15z,2,checked
+cooler,noctua-nl-lc1-36-360mm-219545,NL-LC1-36,Noctua NL-LC1-36 360mm,cooler-e6y5710xpqzv,31,line
 cooler,noctua-nl-lc1-42-420mm-219544,NL-LC1-42,Noctua NL-LC1-42 420mm,cooler-2sj2w1ve5xod,3,line
-cooler,noctua-nl-lc1-24-240mm-219543,NL-LC1-24,Noctua NL-LC1-24 240mm,cooler-dq9gb0zwnm3g,15,line
-cooler,1stplayer-ft12dsl-6-white,FT12DSL-6-WH,1stPlayer FT12DSL-6 White,cooler-nvltd13yev7s,3,plain
-cooler,1stplayer-ft12dsl-6-black,FT12DSL-6-BK,1stPlayer FT12DSL-6 Black,cooler-nvltd13yev7s,3,plain
+cooler,noctua-nl-lc1-24-240mm-219543,NL-LC1-24,Noctua NL-LC1-24 240mm,cooler-dq9gb0zwnm3g,9,line
+cooler,1stplayer-ft12dsl-6-white,FT12DSL-6-WH,1stPlayer FT12DSL-6 White,cooler-nvltd13yev7s,2,plain
+cooler,1stplayer-ft12dsl-6-black,FT12DSL-6-BK,1stPlayer FT12DSL-6 Black,cooler-nvltd13yev7s,2,plain
 cooler,be-quiet-light-loop-io-lcd-360mm-bw032,BW032,be quiet! LIGHT LOOP IO LCD 360mm BW032,cooler-lrvlo10hp8ko,5,line
 cooler,be-quiet-light-loop-io-lcd-360mm-bw033,BW033,be quiet! LIGHT LOOP IO LCD 360mm BW033,cooler-lrvlo10hp8ko,5,line
 cooler,be-quiet-dark-rock-6-bk046,BK046,be quiet! Dark Rock 6 BK046,cooler-gxux30zzswv3,3,line
-cooler,lian-li-hydroshift-ii-oled-curved-360p28-white,GHS2OLDC36PW,Lian Li HydroShift II OLED Curved 360P28 White,cooler-jp0ok09mcr1a,8,approximate
-cooler,lian-li-hydroshift-ii-oled-curved-360p28-black,GHS2OLDC36PB,Lian Li HydroShift II OLED Curved 360P28 Black,cooler-jp0ok09mcr1a,8,approximate
-cooler,lian-li-hydroshift-ii-oled-curved-360tl-white,GHS2OLDC36TW,Lian Li HydroShift II OLED Curved 360TL White,cooler-jp0ok09mcr1a,8,approximate
-cooler,lian-li-hydroshift-ii-oled-curved-360tl-black,GHS2OLDC36TB,Lian Li HydroShift II OLED Curved 360TL Black,cooler-jp0ok09mcr1a,8,approximate
+cooler,lian-li-hydroshift-ii-oled-curved-360p28-white,GHS2OLDC36PW,Lian Li HydroShift II OLED Curved 360P28 White,cooler-l7mpg0aoavvp,10,approximate
+cooler,lian-li-hydroshift-ii-oled-curved-360p28-black,GHS2OLDC36PB,Lian Li HydroShift II OLED Curved 360P28 Black,cooler-l7mpg0aoavvp,10,approximate
+cooler,lian-li-hydroshift-ii-oled-curved-360tl-white,GHS2OLDC36TW,Lian Li HydroShift II OLED Curved 360TL White,cooler-jfiq711x5dtj,2,approximate
+cooler,lian-li-hydroshift-ii-oled-curved-360tl-black,GHS2OLDC36TB,Lian Li HydroShift II OLED Curved 360TL Black,cooler-jfiq711x5dtj,2,approximate
 cooler,1stplayer-fb12s-6-white,FB12S-6-WH,1stPlayer FB12S-6 White,cooler-kro6v1uq71p7,3,plain
 cooler,1stplayer-fb12s-6-black,FB12S-6-BK,1stPlayer FB12S-6 Black,cooler-kro6v1uq71p7,3,plain
-cooler,1stplayer-1stpalyer-lcd-3-95-ft-360-bk,FT-360-BK,"1stPlayer 1StPalyer LCD 3.95"" FT-360-BK",cooler-l7mpg0aoavvp,11,line
-cooler,1stplayer-1stpalyer-lcd-3-95-ft-360-wh,FT-360-WH,"1stPlayer 1StPalyer LCD 3.95"" FT-360-WH",cooler-l7mpg0aoavvp,11,line
-cooler,1stplayer-fb12ds-6-white,FB12DS-6-WH,1stPlayer FB12DS-6 White,cooler-me8fl100jsx7,13,plain
-cooler,1stplayer-fb12ds-6-black,FB12DS-6-BK,1stPlayer FB12DS-6 Black,cooler-me8fl100jsx7,13,plain
-cooler,1stplayer-cryo-pwm-white,CY12D-WH,1stPlayer CRYO PWM White,cooler-me8fl100jsx7,13,plain
-cooler,1stplayer-cryo-cy12ld-rgb-pwm-white,CY12LD-WH,1stPlayer CRYO CY12LD RGB PWM White,cooler-8bcua1xip3w2,4,line
-cooler,1stplayer-cryo-cy12ld-rgb-pwm-cy12ld-bk,CY12LD-BK,1stPlayer CRYO CY12LD RGB PWM CY12LD-BK,cooler-8bcua1xip3w2,4,line
-cooler,corsair-hydro-x-icue-link-xh505i-rx-360-rgb-black,CX-9070018-WW,Corsair Hydro X iCUE Link XH505i RX 360 RGB Black,cooler-yca9o155q76g,14,line
-cooler,antec-vortex-view-360-aio-vortexview360,VORTEXVIEW360,Antec Vortex View 360 AIO VORTEXVIEW360,cooler-e6y5710xpqzv,27,plain
-cooler,gamdias-boreas-e1-410-wh-argb-white,,GAMDIAS BOREAS E1-410 WH ARGB White,cooler-ebn4q1c89hlh,2,line
-cooler,noctua-nh-l12sx77-77-nh-l12sx77,NH-L12SX77,Noctua NH-L12Sx77 77 NH-L12SX77,cooler-1pxd81bw8wv5,2,line
-cooler,gigabyte-eagle-360-gp-gigabyteeagle360,GP-GIGABYTEEAGLE360,Gigabyte EAGLE 360 GP-GIGABYTEEAGLE360,cooler-e6y5710xpqzv,27,plain
-cooler,gigabyte-eagle-360-ice-white,GP-GIGABYTEEAGLE360I,Gigabyte EAGLE 360 ICE White,cooler-e6y5710xpqzv,27,plain
-cooler,nzxt-kraken-elite-360-rgb-360mm-white,RL-KR36E-W2,NZXT Kraken Elite 360 RGB 360mm White,cooler-785070oysblx,5,line
-cooler,nzxt-kraken-elite-360-rgb-360mm-rl-kr36e-b2,RL-KR36E-B2,NZXT Kraken Elite 360 RGB 360mm RL-KR36E-B2,cooler-785070oysblx,5,line
-cooler,antec-luna-360-argb-white,LUNA360ARGB-W,Antec Luna 360 ARGB White,cooler-yca9o155q76g,14,line
-cooler,antec-luna-360-argb-luna360argb,LUNA360ARGB,Antec Luna 360 ARGB LUNA360ARGB,cooler-yca9o155q76g,14,line
-cooler,antec-a35-frgb-a35frgb,A35FRGB,Antec A35 FRGB A35FRGB,cooler-chew11j8evnq,1,line
+cooler,1stplayer-1stpalyer-lcd-3-95-ft-360-bk,FT-360-BK,"1stPlayer 1StPalyer LCD 3.95"" FT-360-BK",cooler-l7mpg0aoavvp,10,line
+cooler,1stplayer-1stpalyer-lcd-3-95-ft-360-wh,FT-360-WH,"1stPlayer 1StPalyer LCD 3.95"" FT-360-WH",cooler-l7mpg0aoavvp,10,line
+cooler,1stplayer-fb12ds-6-white,FB12DS-6-WH,1stPlayer FB12DS-6 White,cooler-me8fl100jsx7,8,plain
+cooler,1stplayer-fb12ds-6-black,FB12DS-6-BK,1stPlayer FB12DS-6 Black,cooler-me8fl100jsx7,8,plain
+cooler,1stplayer-cryo-pwm-white,CY12D-WH,1stPlayer CRYO PWM White,cooler-me8fl100jsx7,8,plain
+cooler,1stplayer-cryo-cy12ld-rgb-pwm-white,CY12LD-WH,1stPlayer CRYO CY12LD RGB PWM White,cooler-8bcua1xip3w2,2,line
+cooler,1stplayer-cryo-cy12ld-rgb-pwm-cy12ld-bk,CY12LD-BK,1stPlayer CRYO CY12LD RGB PWM CY12LD-BK,cooler-8bcua1xip3w2,2,line
+cooler,corsair-hydro-x-icue-link-xh505i-rx-360-rgb-black,CX-9070018-WW,Corsair Hydro X iCUE Link XH505i RX 360 RGB Black,cooler-yca9o155q76g,8,line
+cooler,antec-vortex-view-360-aio-vortexview360,VORTEXVIEW360,Antec Vortex View 360 AIO VORTEXVIEW360,cooler-trizd1fd6k6y,1,checked
+cooler,gamdias-boreas-e1-410-wh-argb-white,,GAMDIAS BOREAS E1-410 WH ARGB White,cooler-186m21n55ws3,1,line
+cooler,noctua-nh-l12sx77-77-nh-l12sx77,NH-L12SX77,Noctua NH-L12Sx77 77 NH-L12SX77,cooler-adizv1qld6yx,1,line
+cooler,gigabyte-eagle-360-gp-gigabyteeagle360,GP-GIGABYTEEAGLE360,Gigabyte EAGLE 360 GP-GIGABYTEEAGLE360,cooler-e6y5710xpqzv,31,plain
+cooler,gigabyte-eagle-360-ice-white,GP-GIGABYTEEAGLE360I,Gigabyte EAGLE 360 ICE White,cooler-e6y5710xpqzv,31,plain
+cooler,nzxt-kraken-elite-360-rgb-360mm-white,RL-KR36E-W2,NZXT Kraken Elite 360 RGB 360mm White,cooler-ppdq509om9qj,2,checked
+cooler,nzxt-kraken-elite-360-rgb-360mm-rl-kr36e-b2,RL-KR36E-B2,NZXT Kraken Elite 360 RGB 360mm RL-KR36E-B2,cooler-ppdq509om9qj,2,checked
+cooler,antec-luna-360-argb-white,LUNA360ARGB-W,Antec Luna 360 ARGB White,cooler-1hy6s1h8aj7l,2,checked
+cooler,antec-luna-360-argb-luna360argb,LUNA360ARGB,Antec Luna 360 ARGB LUNA360ARGB,cooler-1hy6s1h8aj7l,2,checked
+cooler,antec-a35-frgb-a35frgb,A35FRGB,Antec A35 FRGB A35FRGB,cooler-x05es0287e33,1,checked
 cooler,noctua-nh-d15-g2-chromax-black,NH-D15G2CH.BK,Noctua NH-D15 G2 chromax. Black,cooler-aaq441jatcxd,3,line
 cooler,gamdias-aura-gl360-lite-212390,,GAMDIAS AURA GL360 LITE,cooler-erviz0y2a1tp,2,plain
 cooler,gamdias-aura-gl240-lite-212389,,GAMDIAS AURA GL240 LITE,cooler-erviz0y2a1tp,2,plain
-cooler,lian-li-hydroshift-ii-lcd-s-360tl-ghs2lcds36tb,GHS2LCDS36TB,Lian Li HydroShift II LCD-S 360TL GHS2LCDS36TB,cooler-jp0ok09mcr1a,8,approximate
+cooler,lian-li-hydroshift-ii-lcd-s-360tl-ghs2lcds36tb,GHS2LCDS36TB,Lian Li HydroShift II LCD-S 360TL GHS2LCDS36TB,cooler-j9p9o0zrz6aq,3,line
 cooler,antec-a450-frgb-a450frgb,A450FRGB,Antec A450 FRGB A450FRGB,cooler-iravo0tartjw,1,line
 cooler,coolleo-p60t-dig-bk-cl-p60t-dig-bk,CL-P60T-DIG-BK,Coolleo P60T DIG BK CL-P60T-DIG-BK,cooler-744dn006kcon,5,line
-cooler,coolleo-ice-core-360-wh-white,ICECORE360WH,Coolleo ICE CORE 360 WH White,cooler-e6y5710xpqzv,27,plain
-cooler,coolleo-ice-fairy-dig-360-bk-white,ICEFAIRYDIG360BK,Coolleo ICE FAIRY DIG 360 BK White,cooler-e6y5710xpqzv,27,plain
+cooler,coolleo-ice-core-360-wh-white,ICECORE360WH,Coolleo ICE CORE 360 WH White,cooler-e6y5710xpqzv,31,plain
+cooler,coolleo-ice-fairy-dig-360-bk-white,ICEFAIRYDIG360BK,Coolleo ICE FAIRY DIG 360 BK White,cooler-e6y5710xpqzv,31,plain
 cooler,coolleo-p60t-performance-bk-v2-275w-cl-p60tp-bk-v2,CL-P60TP-BK-V2,Coolleo P60T Performance BK V2 275W CL-P60TP-BK-V2,cooler-744dn006kcon,5,line
-cooler,lian-li-hydroshift-ii-lcd-s-360cl-black,GHS2LCDS36CB,Lian Li HydroShift II LCD-S 360CL Black,cooler-jp0ok09mcr1a,8,approximate
-cooler,lian-li-hydroshift-ii-lcd-s-360cl-white,GHS2LCDS36CW,Lian Li HydroShift II LCD-S 360CL White,cooler-l7mpg0aoavvp,11,line
-cooler,1stplayer-cryo-cy12d-pwm-cy12d-bk,CY12D-BK,1stPlayer CRYO CY12D PWM CY12D-BK,cooler-me8fl100jsx7,13,plain
-cooler,lian-li-hydroshift-ii-lcd-c-360tl-black,GHS2LCD36TB,Lian Li HydroShift II LCD-C 360TL Black,cooler-jp0ok09mcr1a,8,approximate
-cooler,lian-li-hydroshift-ii-lcd-c-360tl-white,GHS2LCD36TW,Lian Li HydroShift II LCD-C 360TL White,cooler-jp0ok09mcr1a,8,approximate
-cooler,nzxt-kraken-plus-360-rgb-360mm-black,RL-KR360-B2,NZXT Kraken Plus 360 RGB 360mm Black,cooler-785070oysblx,5,line
-cooler,nzxt-kraken-plus-360-rgb-360mm-white,RL-KR360-W2,NZXT Kraken Plus 360 RGB 360mm White,cooler-785070oysblx,5,line
-cooler,antec-skeleton-360-argb-white,0-761345-40067-1,Antec Skeleton 360 ARGB White,cooler-yca9o155q76g,14,line
-cooler,antec-skeleton-360-argb-black,0-761345-40066-4,Antec Skeleton 360 ARGB Black,cooler-yca9o155q76g,14,line
-cooler,coolleo-ice-apex-vision-360-bk-white,ICE-APEX-VIS-360-BK,Coolleo ICE Apex Vision 360 BK White,cooler-l7mpg0aoavvp,11,line
-cooler,coolleo-ice-apex-vision-360-wt-white,ICE-APEX-VIS-360-WT,Coolleo ICE Apex Vision 360 WT White,cooler-l7mpg0aoavvp,11,line
-cooler,be-quiet-pure-loop-3-lx-eu-360mm-black,BW031EU,be quiet! PURE LOOP 3 LX EU 360mm Black,cooler-pv6h714osynl,10,line
-cooler,be-quiet-pure-rock-pro-3-lx-black,BK043,be quiet! PURE ROCK PRO 3 LX Black,cooler-9h58s14qilby,2,line
-cooler,be-quiet-pure-rock-3-lx-black,BK040,be quiet! PURE ROCK 3 LX Black,cooler-il2sg1nphn7r,3,line
-cooler,be-quiet-pure-rock-3-black-207591,BK039,be quiet! PURE ROCK 3 Black,cooler-o9mm61x5cn5o,4,line
-cooler,corsair-icue-link-titan-360-rx-rgb-aio-white,CW-9061021-WW,Corsair iCUE LINK TITAN 360 RX RGB AIO White,cooler-pv6h714osynl,10,line
-cooler,corsair-icue-link-titan-360-rx-rgb-aio-black,CW-9061018-WW,Corsair iCUE LINK TITAN 360 RX RGB AIO Black,cooler-pv6h714osynl,10,line
-cooler,coolleo-ice-apex-vision-pro-360-wt-white,ICE-REALM-VIS-360-WT,Coolleo ICE Apex Vision PRO 360 WT White,cooler-l7mpg0aoavvp,11,line
-cooler,coolleo-ice-apex-vision-pro-360-bk-white,ICE-REALM-VIS-360-BK,Coolleo ICE Apex Vision PRO 360 BK White,cooler-l7mpg0aoavvp,11,line
-cooler,coolleo-ice-monarch-vision-360-wt-white,ICE-MON-VIS-360-WT,Coolleo ICE Monarch Vision 360 WT White,cooler-l7mpg0aoavvp,11,line
-cooler,coolleo-ice-monarch-vision-360-bk-white,ICE-MON-VIS-360-BK,Coolleo ICE Monarch Vision 360 BK White,cooler-l7mpg0aoavvp,11,line
-cooler,coolleo-b60-dig-bk-v2-argb-cl-b60-dig-bkv2-argb,CL-B60-DIG-BKV2-ARGB,Coolleo B60 DIG BK (V2) ARGB CL-B60-DIG-BKV2-ARGB,cooler-cdmt01ra53vm,4,line
-cooler,coolleo-etian-a60-h-argb-white,CL-A60-H-ARGB,Coolleo Etian A60 H ARGB White,cooler-4atay1az2lce,4,line
-cooler,coolleo-etian-a60-argb-cl-a60-argb,CL-A60-ARGB,Coolleo Etian A60 ARGB CL-A60-ARGB,cooler-4atay1az2lce,4,line
-cooler,1stplayer-x-360-wh-white,X-360-WH,1stPlayer X-360-WH White,cooler-e6y5710xpqzv,27,plain
-cooler,1stplayer-ts4-360-ts4-360-bk,TS4-360-BK,1stPlayer TS4 360 TS4-360-BK,cooler-e6y5710xpqzv,27,plain
+cooler,lian-li-hydroshift-ii-lcd-s-360cl-black,GHS2LCDS36CB,Lian Li HydroShift II LCD-S 360CL Black,cooler-j13fv0u6aifq,2,line
+cooler,lian-li-hydroshift-ii-lcd-s-360cl-white,GHS2LCDS36CW,Lian Li HydroShift II LCD-S 360CL White,cooler-j13fv0u6aifq,2,line
+cooler,1stplayer-cryo-cy12d-pwm-cy12d-bk,CY12D-BK,1stPlayer CRYO CY12D PWM CY12D-BK,cooler-me8fl100jsx7,8,plain
+cooler,lian-li-hydroshift-ii-lcd-c-360tl-black,GHS2LCD36TB,Lian Li HydroShift II LCD-C 360TL Black,cooler-j9p9o0zrz6aq,3,checked
+cooler,lian-li-hydroshift-ii-lcd-c-360tl-white,GHS2LCD36TW,Lian Li HydroShift II LCD-C 360TL White,cooler-j9p9o0zrz6aq,3,checked
+cooler,nzxt-kraken-plus-360-rgb-360mm-black,RL-KR360-B2,NZXT Kraken Plus 360 RGB 360mm Black,cooler-n35zp1as1wf0,2,checked
+cooler,nzxt-kraken-plus-360-rgb-360mm-white,RL-KR360-W2,NZXT Kraken Plus 360 RGB 360mm White,cooler-n35zp1as1wf0,2,checked
+cooler,antec-skeleton-360-argb-white,0-761345-40067-1,Antec Skeleton 360 ARGB White,cooler-v1ymq0xh5y93,2,checked
+cooler,antec-skeleton-360-argb-black,0-761345-40066-4,Antec Skeleton 360 ARGB Black,cooler-v1ymq0xh5y93,2,checked
+cooler,coolleo-ice-apex-vision-360-bk-white,ICE-APEX-VIS-360-BK,Coolleo ICE Apex Vision 360 BK White,cooler-l7mpg0aoavvp,10,line
+cooler,coolleo-ice-apex-vision-360-wt-white,ICE-APEX-VIS-360-WT,Coolleo ICE Apex Vision 360 WT White,cooler-l7mpg0aoavvp,10,line
+cooler,be-quiet-pure-loop-3-lx-eu-360mm-black,BW031EU,be quiet! PURE LOOP 3 LX EU 360mm Black,cooler-pv6h714osynl,9,line
+cooler,be-quiet-pure-rock-pro-3-lx-black,BK043,be quiet! PURE ROCK PRO 3 LX Black,cooler-kzm0c1l2b2c1,1,line
+cooler,be-quiet-pure-rock-3-lx-black,BK040,be quiet! PURE ROCK 3 LX Black,cooler-bfpu10uwyn3v,1,line
+cooler,be-quiet-pure-rock-3-black-207591,BK039,be quiet! PURE ROCK 3 Black,cooler-ue7fs1ftnk8w,1,line
+cooler,corsair-icue-link-titan-360-rx-rgb-aio-white,CW-9061021-WW,Corsair iCUE LINK TITAN 360 RX RGB AIO White,cooler-pv6h714osynl,9,line
+cooler,corsair-icue-link-titan-360-rx-rgb-aio-black,CW-9061018-WW,Corsair iCUE LINK TITAN 360 RX RGB AIO Black,cooler-pv6h714osynl,9,line
+cooler,coolleo-ice-apex-vision-pro-360-wt-white,ICE-REALM-VIS-360-WT,Coolleo ICE Apex Vision PRO 360 WT White,cooler-l7mpg0aoavvp,10,line
+cooler,coolleo-ice-apex-vision-pro-360-bk-white,ICE-REALM-VIS-360-BK,Coolleo ICE Apex Vision PRO 360 BK White,cooler-l7mpg0aoavvp,10,line
+cooler,coolleo-ice-monarch-vision-360-wt-white,ICE-MON-VIS-360-WT,Coolleo ICE Monarch Vision 360 WT White,cooler-l7mpg0aoavvp,10,line
+cooler,coolleo-ice-monarch-vision-360-bk-white,ICE-MON-VIS-360-BK,Coolleo ICE Monarch Vision 360 BK White,cooler-l7mpg0aoavvp,10,line
+cooler,coolleo-b60-dig-bk-v2-argb-cl-b60-dig-bkv2-argb,CL-B60-DIG-BKV2-ARGB,Coolleo B60 DIG BK (V2) ARGB CL-B60-DIG-BKV2-ARGB,cooler-cdmt01ra53vm,3,line
+cooler,coolleo-etian-a60-h-argb-white,CL-A60-H-ARGB,Coolleo Etian A60 H ARGB White,cooler-4atay1az2lce,3,line
+cooler,coolleo-etian-a60-argb-cl-a60-argb,CL-A60-ARGB,Coolleo Etian A60 ARGB CL-A60-ARGB,cooler-4atay1az2lce,3,line
+cooler,1stplayer-x-360-wh-white,X-360-WH,1stPlayer X-360-WH White,cooler-e6y5710xpqzv,31,plain
+cooler,1stplayer-ts4-360-ts4-360-bk,TS4-360-BK,1stPlayer TS4 360 TS4-360-BK,cooler-e6y5710xpqzv,31,plain
 cooler,intel-lga1700-100349-205348,100349,Intel LGA1700 100349,cooler-bfjgk1xbbcbh,1,approximate
-cooler,silverstone-frost-mage-620-argb-pwm-250w-sst-fm620b-argb,SST-FM620B-ARGB,SilverStone Frost Mage 620 ARGB PWM 250W SST-FM620B-ARGB,cooler-9h58s14qilby,2,line
-cooler,gigabyte-gaming-360-gp-gigabytegme360-black,GP-GIGABYTEGME360,Gigabyte GAMING 360 GP-GIGABYTEGME360 Black,cooler-e6y5710xpqzv,27,plain
-cooler,gigabyte-gaming-360-ice-white,GP-GIGABYTEGME360I,Gigabyte GAMING 360 ICE White,cooler-e6y5710xpqzv,27,plain
-cooler,gigabyte-gaming-240-ice-white,GP-GIGABYTEGME240I,Gigabyte GAMING 240 ICE White,cooler-dq9gb0zwnm3g,15,plain
-cooler,msi-mag-coreliquid-a13-360-white,,MSI MAG CORELIQUID A13 360 White,cooler-e6y5710xpqzv,27,plain
-cooler,msi-mag-coreliquid-a13-360-argb-192580,,MSI MAG CORELIQUID A13 360 ARGB,cooler-yca9o155q76g,14,line
-cooler,msi-mag-coreliquid-a13-240-white,,MSI MAG CORELIQUID A13 240 White,cooler-dq9gb0zwnm3g,15,plain
+cooler,silverstone-frost-mage-620-argb-pwm-250w-sst-fm620b-argb,SST-FM620B-ARGB,SilverStone Frost Mage 620 ARGB PWM 250W SST-FM620B-ARGB,cooler-9h58s14qilby,1,line
+cooler,gigabyte-gaming-360-gp-gigabytegme360-black,GP-GIGABYTEGME360,Gigabyte GAMING 360 GP-GIGABYTEGME360 Black,cooler-e6y5710xpqzv,31,plain
+cooler,gigabyte-gaming-360-ice-white,GP-GIGABYTEGME360I,Gigabyte GAMING 360 ICE White,cooler-e6y5710xpqzv,31,plain
+cooler,gigabyte-gaming-240-ice-white,GP-GIGABYTEGME240I,Gigabyte GAMING 240 ICE White,cooler-dq9gb0zwnm3g,9,plain
+cooler,msi-mag-coreliquid-a13-360-white,,MSI MAG CORELIQUID A13 360 White,cooler-e6y5710xpqzv,31,plain
+cooler,msi-mag-coreliquid-a13-360-argb-192580,,MSI MAG CORELIQUID A13 360 ARGB,cooler-yca9o155q76g,8,line
+cooler,msi-mag-coreliquid-a13-240-white,,MSI MAG CORELIQUID A13 240 White,cooler-dq9gb0zwnm3g,9,plain
 cooler,gamdias-chione-e4-420-white,,GAMDIAS CHIONE E4-420 White,cooler-2sj2w1ve5xod,3,plain
 cooler,gamdias-chione-e4-420-black,,GAMDIAS CHIONE E4-420 Black,cooler-2sj2w1ve5xod,3,plain
-cooler,msi-mag-coreliquid-i360-argb-white,,MSI MAG CORELIQUID I360 ARGB White,cooler-qc5q415zlylj,12,approximate
+cooler,msi-mag-coreliquid-i360-argb-white,,MSI MAG CORELIQUID I360 ARGB White,cooler-yca9o155q76g,8,approximate
 cooler,coolleo-p70-lcd-bk-black,CL-P70-LCD-BK,Coolleo P70 LCD BK Black,cooler-744dn006kcon,5,line
-cooler,coolleo-b60-dig-argb-v2-black,CL-B60-DIG-ARGB,Coolleo B60 DIG ARGB V2 Black,cooler-cdmt01ra53vm,4,line
+cooler,coolleo-b60-dig-argb-v2-black,CL-B60-DIG-ARGB,Coolleo B60 DIG ARGB V2 Black,cooler-cdmt01ra53vm,3,line
 cooler,corsair-nautilus-240-rs-240mm-cw-9060088-ww,CW-9060088-WW,Corsair NAUTILUS 240 RS 240mm CW-9060088-WW,cooler-hbj4k0klfx2z,5,line
 cooler,corsair-icue-link-titan-360-rx-lcd-aio-cw-9061023-ww,CW-9061023-WW,Corsair iCUE LINK TITAN 360 RX LCD AIO CW-9061023-WW,cooler-lrvlo10hp8ko,5,line
 cooler,corsair-icue-link-titan-360-rx-lcd-aio-white,CW-9061026-WW,Corsair iCUE LINK TITAN 360 RX LCD AIO White,cooler-lrvlo10hp8ko,5,line
 cooler,corsair-icue-link-titan-240-rx-lcd-aio-cw-9061022-ww,CW-9061022-WW,Corsair iCUE LINK TITAN 240 RX LCD AIO CW-9061022-WW,cooler-k6md812bln93,5,line
 cooler,corsair-icue-link-titan-240-rx-rgb-aio-black,CW-9061016-WW,Corsair iCUE LINK TITAN 240 RX RGB AIO Black,cooler-qeidn12u0k16,13,line
 cooler,corsair-icue-link-titan-240-rx-rgb-aio-white,CW-9061020-WW,Corsair iCUE LINK TITAN 240 RX RGB AIO White,cooler-qeidn12u0k16,13,line
-cooler,noctua-nh-d12l-chromax-black,NH-D12LCH.BK,Noctua NH-D12L Chromax Black,cooler-l9qrq11c5atv,2,line
-cooler,noctua-nh-d15-g2-nh-d15g2,NH-D15G2,Noctua NH-D15 G2 NH-D15G2,cooler-f0dz118vcmxv,4,line
-cooler,noctua-nh-d15-g2-hbc-nh-d15g2hbc,NH-D15G2HBC,Noctua NH-D15 G2 HBC NH-D15G2HBC,cooler-f0dz118vcmxv,4,line
-cooler,noctua-nh-d15-g2-lbc-nh-d15g2lbc,NH-D15G2LBC,Noctua NH-D15 G2 LBC NH-D15G2LBC,cooler-f0dz118vcmxv,4,line
-cooler,noctua-nh-l9x65-chromax-black,NH-L9X65CH.BK,Noctua NH-L9x65 Chromax Black,cooler-ibo6t1faz0bt,2,line
+cooler,noctua-nh-d12l-chromax-black,NH-D12LCH.BK,Noctua NH-D12L Chromax Black,cooler-x9auy0ydoh2i,1,line
+cooler,noctua-nh-d15-g2-nh-d15g2,NH-D15G2,Noctua NH-D15 G2 NH-D15G2,cooler-mjmbd1k0u4ul,1,line
+cooler,noctua-nh-d15-g2-hbc-nh-d15g2hbc,NH-D15G2HBC,Noctua NH-D15 G2 HBC NH-D15G2HBC,cooler-fnxvw0je0fuf,1,line
+cooler,noctua-nh-d15-g2-lbc-nh-d15g2lbc,NH-D15G2LBC,Noctua NH-D15 G2 LBC NH-D15G2LBC,cooler-6f1x70umhfbf,1,line
+cooler,noctua-nh-l9x65-chromax-black,NH-L9X65CH.BK,Noctua NH-L9x65 Chromax Black,cooler-ibo6t1faz0bt,1,line
 cooler,coolleo-b60-dig-bk-v2-black,CL-B60-DIG-BK,Coolleo B60 DIG BK (V2) Black,cooler-744dn006kcon,5,line
 cooler,be-quiet-light-loop-240mm-black,BW020,be quiet! LIGHT LOOP 240mm Black,cooler-hbj4k0klfx2z,5,line
 cooler,be-quiet-light-loop-240mm-white,BW021,be quiet! LIGHT LOOP 240mm White,cooler-hbj4k0klfx2z,5,line
-cooler,gamdias-chione-e4-360-171361,,GAMDIAS CHIONE E4-360,cooler-e6y5710xpqzv,27,plain
-cooler,gamdias-chione-e4-360-wh-white,,GAMDIAS CHIONE E4-360 WH White,cooler-e6y5710xpqzv,27,plain
-cooler,gamdias-aura-gl360-v2-wh-white,,GAMDIAS AURA GL360 V2 WH White,cooler-e6y5710xpqzv,27,plain
-cooler,gamdias-boreas-e1-410-argb-black,,GAMDIAS BOREAS E1-410 ARGB Black,cooler-4atay1az2lce,4,approximate
+cooler,gamdias-chione-e4-360-171361,,GAMDIAS CHIONE E4-360,cooler-e6y5710xpqzv,31,plain
+cooler,gamdias-chione-e4-360-wh-white,,GAMDIAS CHIONE E4-360 WH White,cooler-e6y5710xpqzv,31,plain
+cooler,gamdias-aura-gl360-v2-wh-white,,GAMDIAS AURA GL360 V2 WH White,cooler-e6y5710xpqzv,31,plain
+cooler,gamdias-boreas-e1-410-argb-black,,GAMDIAS BOREAS E1-410 ARGB Black,cooler-4atay1az2lce,3,approximate
 cooler,corsair-icue-h100i-elite-lcd-xt-display-240mm-cw-9060074-ww,CW-9060074-WW,Corsair iCUE H100i ELITE LCD XT Display 240mm CW-9060074-WW,cooler-k6md812bln93,5,line
 cooler,corsair-icue-h100i-rgb-elite-240mm-white,CW-9060078-WW,Corsair iCUE H100i RGB ELITE 240mm White,cooler-qeidn12u0k16,13,line
 cooler,corsair-icue-link-h100i-rgb-aio-240mm-white,CW-9061005-WW,Corsair iCUE LINK H100i RGB AIO 240mm White,cooler-qeidn12u0k16,13,line
-cooler,gamdias-chione-e4-240-169967,,GAMDIAS CHIONE E4-240,cooler-dq9gb0zwnm3g,15,plain
-cooler,msi-mag-coreliquid-e240-white,,MSI MAG CORELIQUID E240 White,cooler-dq9gb0zwnm3g,15,plain
-cooler,coolleo-etian-p60t-symphony-v2-argb-cpu-cooler-white,ETIANP60TSV2-W,Coolleo Etian P60T Symphony V2 ARGB CPU Cooler White,cooler-cdmt01ra53vm,4,line
+cooler,gamdias-chione-e4-240-169967,,GAMDIAS CHIONE E4-240,cooler-dq9gb0zwnm3g,9,plain
+cooler,msi-mag-coreliquid-e240-white,,MSI MAG CORELIQUID E240 White,cooler-dq9gb0zwnm3g,9,plain
+cooler,coolleo-etian-p60t-symphony-v2-argb-cpu-cooler-white,ETIANP60TSV2-W,Coolleo Etian P60T Symphony V2 ARGB CPU Cooler White,cooler-cdmt01ra53vm,3,line
 cooler,nzxt-kraken-240-rgb-aio-with-lcd-display-rl-kr240-b1,RL-KR240-B1,NZXT Kraken 240 RGB AIO with LCD Display RL-KR240-B1,cooler-6tkyf0nwu6ri,1,line
 cooler,nzxt-kraken-240-aio-with-lcd-display-rl-kn240-b1,RL-KN240-B1,NZXT Kraken 240 AIO with LCD Display RL-KN240-B1,cooler-k6md812bln93,5,line
 cooler,coolleo-etian-p60t-performance-edition-etianp60tsv2,ETIANP60TSV2,Coolleo Etian P60T Performance Edition ETIANP60TSV2,cooler-744dn006kcon,5,line
 cooler,coolleo-etian-ff135-cpu-cooler-black,ETIANFF135-PB,Coolleo Etian FF135 CPU Cooler Black,cooler-u8zr41l7wigx,1,line
-cooler,coolleo-etian-p60t-performance-edition-v2-cpu-cooler-white,ETIANP60TPERFV2-W,Coolleo Etian P60T Performance Edition V2 CPU Cooler White,cooler-0jltf0v9b2hr,5,line
-cooler,coolleo-tulong-warrior-w360-water-cooler-black,TULONGW360-B,Coolleo Tulong Warrior W360 Water Cooler Black,cooler-dq9gb0zwnm3g,15,plain
-cooler,coolleo-tulong-warrior-w360-water-cooler-white,TULONGW360-W,Coolleo Tulong Warrior W360 Water Cooler White,cooler-dq9gb0zwnm3g,15,plain
-cooler,cooler-master-240-atmos-argb-liquid-cooler-mlx-d24m-a25pz-r1,MLX-D24M-A25PZ-R1,Cooler Master 240 ATMOS ARGB Liquid Cooler MLX-D24M-A25PZ-R1,cooler-qc5q415zlylj,12,line
-cooler,cooler-master-masterair-ma612-stealth-argb-map-t6ps-218pa-r1,MAP-T6PS-218PA-R1,Cooler Master MasterAir MA612 Stealth ARGB MAP-T6PS-218PA-R1,cooler-jvpkg14liwhi,1,line
-cooler,cooler-master-hyper-212-halo-black,RR-S4KK-20PA-R1,Cooler Master Hyper 212 Halo Black,cooler-il2sg1nphn7r,3,line
-cooler,msi-mag-coreliquid-e360-white,,MSI MAG CORELIQUID E360 White,cooler-dq9gb0zwnm3g,15,plain
-cooler,msi-mag-coreliquid-e360-151938,,MSI MAG CORELIQUID E360,cooler-dq9gb0zwnm3g,15,plain
-cooler,lian-li-galahad-ii-trinity-performance-360-white,GA2P36W,Lian Li Galahad II Trinity Performance 360 White,cooler-yca9o155q76g,14,line
-cooler,lian-li-galahad-ii-trinity-performance-360-black,GA2P36B,Lian Li Galahad II Trinity Performance 360 Black,cooler-yca9o155q76g,14,line
-cooler,nzxt-t120-rgb-cpu-cooler-black,RC-TR120-B1,NZXT T120 RGB CPU Cooler Black,cooler-u1oii0hnk7wf,2,line
-cooler,corsair-a115-twin-tower-cpu-cooler-ct-9010011-ww,CT-9010011-WW,Corsair A115 Twin Tower CPU Cooler CT-9010011-WW,cooler-0zqci03sbguq,1,line
-cooler,gigabyte-gp-aorus-waterforce-ii-360-ice-liquid-cooler-white,GP-AORUSWII360I,Gigabyte GP-AORUS WATERFORCE II 360 ICE Liquid Cooler White,cooler-e6y5710xpqzv,27,plain
-cooler,gigabyte-gp-aorus-waterforce-ii-240-liquid-cooler-gp-aoruswii240,GP-AORUSWII240,Gigabyte GP-AORUS WATERFORCE II 240 Liquid Cooler GP-AORUSWII240,cooler-dq9gb0zwnm3g,15,plain
-cooler,cooler-master-hyper-622-halo-black,RR-D6BB-20PA-R1,Cooler Master Hyper 622 Halo Black,cooler-cdmt01ra53vm,4,line
+cooler,coolleo-etian-p60t-performance-edition-v2-cpu-cooler-white,ETIANP60TPERFV2-W,Coolleo Etian P60T Performance Edition V2 CPU Cooler White,cooler-0jltf0v9b2hr,2,line
+cooler,coolleo-tulong-warrior-w360-water-cooler-black,TULONGW360-B,Coolleo Tulong Warrior W360 Water Cooler Black,cooler-e6y5710xpqzv,31,plain
+cooler,coolleo-tulong-warrior-w360-water-cooler-white,TULONGW360-W,Coolleo Tulong Warrior W360 Water Cooler White,cooler-e6y5710xpqzv,31,plain
+cooler,cooler-master-240-atmos-argb-liquid-cooler-mlx-d24m-a25pz-r1,MLX-D24M-A25PZ-R1,Cooler Master 240 ATMOS ARGB Liquid Cooler MLX-D24M-A25PZ-R1,cooler-lmcwm0vz1l18,1,line
+cooler,cooler-master-masterair-ma612-stealth-argb-map-t6ps-218pa-r1,MAP-T6PS-218PA-R1,Cooler Master MasterAir MA612 Stealth ARGB MAP-T6PS-218PA-R1,cooler-2d3ha00hi45g,1,line
+cooler,cooler-master-hyper-212-halo-black,RR-S4KK-20PA-R1,Cooler Master Hyper 212 Halo Black,cooler-36chb19jyg9n,1,line
+cooler,msi-mag-coreliquid-e360-white,,MSI MAG CORELIQUID E360 White,cooler-e6y5710xpqzv,31,plain
+cooler,msi-mag-coreliquid-e360-151938,,MSI MAG CORELIQUID E360,cooler-e6y5710xpqzv,31,plain
+cooler,lian-li-galahad-ii-trinity-performance-360-white,GA2P36W,Lian Li Galahad II Trinity Performance 360 White,cooler-9gjue0ksn0xn,2,line
+cooler,lian-li-galahad-ii-trinity-performance-360-black,GA2P36B,Lian Li Galahad II Trinity Performance 360 Black,cooler-9gjue0ksn0xn,2,line
+cooler,nzxt-t120-rgb-cpu-cooler-black,RC-TR120-B1,NZXT T120 RGB CPU Cooler Black,cooler-7ezg30xlxnys,1,line
+cooler,corsair-a115-twin-tower-cpu-cooler-ct-9010011-ww,CT-9010011-WW,Corsair A115 Twin Tower CPU Cooler CT-9010011-WW,cooler-ber7m1b968rn,1,line
+cooler,gigabyte-gp-aorus-waterforce-ii-360-ice-liquid-cooler-white,GP-AORUSWII360I,Gigabyte GP-AORUS WATERFORCE II 360 ICE Liquid Cooler White,cooler-e6y5710xpqzv,31,plain
+cooler,gigabyte-gp-aorus-waterforce-ii-240-liquid-cooler-gp-aoruswii240,GP-AORUSWII240,Gigabyte GP-AORUS WATERFORCE II 240 Liquid Cooler GP-AORUSWII240,cooler-dq9gb0zwnm3g,9,plain
+cooler,cooler-master-hyper-622-halo-black,RR-D6BB-20PA-R1,Cooler Master Hyper 622 Halo Black,cooler-gxr6n0fhsxqr,1,checked
 cooler,corsair-icue-link-h100i-rgb-aio-liquid-cpu-cooler-cw-9061001-ww,CW-9061001-WW,Corsair iCUE LINK H100i RGB AIO Liquid CPU Cooler CW-9061001-WW,cooler-qeidn12u0k16,13,line
-cooler,gigabyte-gp-aorus-waterforce-x-ii-360-ice-liquid-cooler-white,GP-AORUSWXII360I,Gigabyte GP-AORUS WATERFORCE X II 360 ICE Liquid Cooler White,cooler-e6y5710xpqzv,27,plain
+cooler,gigabyte-gp-aorus-waterforce-x-ii-360-ice-liquid-cooler-white,GP-AORUSWXII360I,Gigabyte GP-AORUS WATERFORCE X II 360 ICE Liquid Cooler White,cooler-e6y5710xpqzv,31,plain
 cooler,be-quiet-dark-rock-elite-black,BK037,be quiet! Dark Rock Elite Black,cooler-7vdii1seussc,1,line
 cooler,corsair-icue-link-h170i-rgb-aio-420mm-liquid-cpu-cooler-cw-9061004-ww,CW-9061004-WW,Corsair iCUE LINK H170i RGB AIO 420mm Liquid CPU Cooler CW-9061004-WW,cooler-1sfoj0izigmf,1,line
-cooler,corsair-cooler-icue-h150i-rgb-elite-liquid-cpu-cooler-white,CW-9060079-WW,Corsair Cooler iCUE H150i RGB ELITE Liquid CPU Cooler White,cooler-pv6h714osynl,10,line
-cooler,antec-a30-pro-cpu-cooler-a30-pro,A30-PRO,Antec A30 Pro CPU Cooler A30-PRO,cooler-jw6900v3myb0,1,approximate
+cooler,corsair-cooler-icue-h150i-rgb-elite-liquid-cpu-cooler-white,CW-9060079-WW,Corsair Cooler iCUE H150i RGB ELITE Liquid CPU Cooler White,cooler-egrn70xi2lpr,1,line
+cooler,antec-a30-pro-cpu-cooler-a30-pro,A30-PRO,Antec A30 Pro CPU Cooler A30-PRO,cooler-pgbw319760he,1,approximate
 cooler,corsair-icue-h170i-elite-capellix-xt-black,CW-9060071-WW,Corsair iCUE H170i ELITE CAPELLIX XT Black,cooler-9yxyj1lr3lr6,1,line
 cooler,be-quiet-pure-loop-2-fx-240mm-black,BW013,be quiet! Pure Loop 2 FX 240mm Black,cooler-qeidn12u0k16,13,line
 cooler,corsair-icue-h115i-elite-capellix-xt-black,CW-9060069-WW,Corsair iCUE H115i ELITE CAPELLIX XT Black,cooler-biyjv1mt44ix,2,line
 cooler,corsair-icue-h100i-elite-capellix-xt-white,CW-9060072-WW,Corsair iCUE H100i ELITE CAPELLIX XT White,cooler-hbj4k0klfx2z,5,line
-cooler,nzxt-kraken-360-rgb-black,RL-KR360-B1,NZXT Kraken 360 RGB Black,cooler-785070oysblx,5,line
-cooler,cooler-master-pl360-flux-white,MLY-D36M-A23PZ-RW,Cooler Master PL360 Flux White,cooler-dq9gb0zwnm3g,15,plain
-cooler,cooler-master-pl360-flux-black,MLY-D36M-A23PZ-R1,Cooler Master PL360 Flux Black,cooler-e6y5710xpqzv,27,plain
-cooler,cooler-master-pl360-flux-30-black,MLY-D36M-A23PZ-30,Cooler Master PL360 Flux 30 Black,cooler-dq9gb0zwnm3g,15,plain
-cooler,antec-chromatic-cpu-air-cooler-t120,T120,Antec Chromatic CPU Air Cooler T120,cooler-o9mm61x5cn5o,4,approximate
-cooler,antec-frigusair-400-argb-black,0-761345-74007-4,Antec FRIGUSAIR 400 ARGB Black,cooler-8bcua1xip3w2,4,line
-cooler,corsair-a500-black,CT-9010003-WW,Corsair A500 Black,cooler-ntjo00pl89i9,2,line
-cooler,noctua-intel-amd-am4-am5-nh-u14s,NH-U14S,Noctua Intel AMD (AM4/AM5) NH-U14S,cooler-nvltd13yev7s,3,line
-cooler,noctua-nh-d12l-black,NH-D12L,Noctua NH-D12L Black,cooler-l9qrq11c5atv,2,line
-cooler,noctua-nh-u12s-brown,NH-U12S,Noctua NH-U12S Brown,cooler-me8fl100jsx7,13,line
+cooler,nzxt-kraken-360-rgb-black,RL-KR360-B1,NZXT Kraken 360 RGB Black,cooler-785070oysblx,1,line
+cooler,cooler-master-pl360-flux-white,MLY-D36M-A23PZ-RW,Cooler Master PL360 Flux White,cooler-e6y5710xpqzv,31,plain
+cooler,cooler-master-pl360-flux-black,MLY-D36M-A23PZ-R1,Cooler Master PL360 Flux Black,cooler-e6y5710xpqzv,31,plain
+cooler,cooler-master-pl360-flux-30-black,MLY-D36M-A23PZ-30,Cooler Master PL360 Flux 30 Black,cooler-e6y5710xpqzv,31,plain
+cooler,antec-chromatic-cpu-air-cooler-t120,T120,Antec Chromatic CPU Air Cooler T120,cooler-53uct13be7b7,1,checked
+cooler,antec-frigusair-400-argb-black,0-761345-74007-4,Antec FRIGUSAIR 400 ARGB Black,cooler-qsx790qx3xlr,1,checked
+cooler,corsair-a500-black,CT-9010003-WW,Corsair A500 Black,cooler-08c4g0onb5mq,1,line
+cooler,noctua-intel-amd-am4-am5-nh-u14s,NH-U14S,Noctua Intel AMD (AM4/AM5) NH-U14S,cooler-abth10suwqnp,1,line
+cooler,noctua-nh-d12l-black,NH-D12L,Noctua NH-D12L Black,cooler-1raj808x33cd,1,line
+cooler,noctua-nh-u12s-brown,NH-U12S,Noctua NH-U12S Brown,cooler-6gqal1rx0h77,1,line
 cooler,be-quiet-shadow-rock-3-bk004,BK004,be quiet! Shadow Rock 3 BK004,cooler-gxux30zzswv3,3,line
 cooler,be-quiet-shadow-rock-3-white,BK005,be quiet! Shadow Rock 3 White,cooler-gxux30zzswv3,3,line
-cooler,cooler-master-ml360-sub-zero-black,MLZ-D36M-A19PK-12,Cooler Master ML360 SUB-ZERO Black,cooler-e6y5710xpqzv,27,plain
-cooler,cooler-master-pl240-flux-black,MLY-D24M-A23PZ-R1,Cooler Master PL240 Flux Black,cooler-dq9gb0zwnm3g,15,plain
+cooler,cooler-master-ml360-sub-zero-black,MLZ-D36M-A19PK-12,Cooler Master ML360 SUB-ZERO Black,cooler-e6y5710xpqzv,31,plain
+cooler,cooler-master-pl240-flux-black,MLY-D24M-A23PZ-R1,Cooler Master PL240 Flux Black,cooler-dq9gb0zwnm3g,9,plain
 cooler,corsair-icue-h100i-elite-lcd-black,CW-9060061-WW,Corsair iCUE H100i ELITE LCD Black,cooler-k6md812bln93,5,line
-cooler,noctua-cpu-nh-u12s-chromax-black,NH-U12SCH.BK,Noctua CPU NH-U12S chromax. Black,cooler-me8fl100jsx7,13,line
-cooler,noctua-nh-u12a-chromax-black,NH-U12ACH.BK,Noctua NH-U12A chromax. Black,cooler-me8fl100jsx7,13,line
-cooler,noctua-nh-l9i-17xx-cpu-cooler-110915,NH-L9I-17XX,Noctua NH-L9I-17XX CPU Cooler,cooler-cakw5053fnvs,4,line
-cooler,antec-a30-1700-a30-1700,A30-1700,Antec A30 1700 A30-1700,cooler-svma405ccplf,1,line
-cooler,cooler-master-ml360-vivid-pink,MLY-L36M-A18PK-R1,Cooler Master ML360 Vivid Pink,cooler-qc5q415zlylj,12,approximate
-cooler,cooler-master-ml240-vivid-black,MLY-L24M-A18PK-R1,Cooler Master ML240 Vivid Black,cooler-qc5q415zlylj,12,approximate
-cooler,gigabyte-gp-aorus-waterforce-240-black,GP-AORUSW240,Gigabyte GP-AORUS WATERFORCE 240 Black,cooler-dq9gb0zwnm3g,15,plain
+cooler,noctua-cpu-nh-u12s-chromax-black,NH-U12SCH.BK,Noctua CPU NH-U12S chromax. Black,cooler-smsxn09cm7r8,1,line
+cooler,noctua-nh-u12a-chromax-black,NH-U12ACH.BK,Noctua NH-U12A chromax. Black,cooler-ow36o08z7v7q,1,line
+cooler,noctua-nh-l9i-17xx-cpu-cooler-110915,NH-L9I-17XX,Noctua NH-L9I-17XX CPU Cooler,cooler-12x970ctemvd,1,line
+cooler,antec-a30-1700-a30-1700,A30-1700,Antec A30 1700 A30-1700,cooler-xdl4s0wy7q65,1,line
+cooler,cooler-master-ml360-vivid-pink,MLY-L36M-A18PK-R1,Cooler Master ML360 Vivid Pink,cooler-yca9o155q76g,8,approximate
+cooler,cooler-master-ml240-vivid-black,MLY-L24M-A18PK-R1,Cooler Master ML240 Vivid Black,cooler-qc5q415zlylj,7,approximate
+cooler,gigabyte-gp-aorus-waterforce-240-black,GP-AORUSW240,Gigabyte GP-AORUS WATERFORCE 240 Black,cooler-dq9gb0zwnm3g,9,plain
 cooler,noctua-nh-p1-black,NH-P1,Noctua NH-P1 Black,cooler-avfvl1y1f8py,1,line
-cooler,antec-symphony-240-argb-black,0-761345-74043-2,Antec Symphony 240 ARGB Black,cooler-qc5q415zlylj,12,line
+cooler,antec-symphony-240-argb-black,0-761345-74043-2,Antec Symphony 240 ARGB Black,cooler-deoq10x1q5ot,1,checked
 cooler,gigabyte-aorus-waterforce-x-240-lcd-gp-aoruswx240,GP-AORUSWX240,Gigabyte AORUS WATERFORCE X 240 LCD GP-AORUSWX240,cooler-k6md812bln93,5,line
-cooler,cooler-master-ml360-illusion-black,MLX-D36M-A18P2-R1,Cooler Master ML360 ILLUSION Black,cooler-qc5q415zlylj,12,approximate
-cooler,cooler-master-ml240-illusion-black,MLX-D24M-A18P2-R1,Cooler Master ML240 ILLUSION Black,cooler-qc5q415zlylj,12,line
+cooler,cooler-master-ml360-illusion-black,MLX-D36M-A18P2-R1,Cooler Master ML360 ILLUSION Black,cooler-yca9o155q76g,8,approximate
+cooler,cooler-master-ml240-illusion-black,MLX-D24M-A18P2-R1,Cooler Master ML240 ILLUSION Black,cooler-qc5q415zlylj,7,line
 cooler,be-quiet-silent-loop-2-280mm-black,BW011,be quiet! Silent Loop 2 280mm Black,cooler-biyjv1mt44ix,2,line
 cooler,be-quiet-silent-loop-2-240mm-black,BW010,be quiet! Silent Loop 2 240mm Black,cooler-hbj4k0klfx2z,5,line
-cooler,noctua-nh-u9s-chromax-cpu-cooler-black,NH-U9SCH-BK,Noctua NH-U9S chromax. CPU Cooler Black,cooler-q4f2q09vl0k4,1,line
-cooler,noctua-nh-d15s-chromax-cpu-cooler-black,NH-D15SCH-BK,Noctua NH-D15S chromax. CPU Cooler Black,cooler-dlbmg1k047kr,2,line
-cooler,cooler-master-masterair-ma610p-argb-black,MAP-T6PN-218PA-R1,Cooler Master MasterAir MA610P ARGB Black,cooler-1601n0rhq0zr,3,line
-cooler,arctic-freezer-xtreme-black,UCACO-P0900-CSB01,Arctic Freezer Xtreme Black,cooler-m68u80o3mrrp,4,plain
-cooler,cooler-master-masterair-ma620p-rgb-black,MAP-D6PN-218PC-R1,Cooler Master MasterAir MA620P RGB Black,cooler-1601n0rhq0zr,3,line
-cooler,cooler-master-masterair-ma610p-rgb-map-t6pn-218pc-r1,MAP-T6PN-218PC-R1,Cooler Master MasterAir MA610P RGB MAP-T6PN-218PC-R1,cooler-1601n0rhq0zr,3,line
-cooler,deepcool-ag400-g2-argb-230w-tdp-152mm-black,R-AG400-BKAMMG2-G,DeepCool AG400 G2 ARGB 230W TDP 152mm Black,cooler-il2sg1nphn7r,3,approximate
-cooler,gigabyte-aio-argb-rev2-white,AORUS WATERFORCE II 360 ICE,Gigabyte AIO ARGB REV2 White,cooler-yca9o155q76g,14,line
-cooler,cooler-master-hyper-212-spectrum-v3-rgb-rr-s4na-17pa-r1,RR-S4NA-17PA-R1,Cooler Master Hyper 212 Spectrum V3 RGB RR-S4NA-17PA-R1,cooler-8cktc1em08iu,1,line
-cooler,cooler-master-hyper-612-apex-pro-280w-tdp-120mm-maz-t6pn-227pk-r1,MAZ-T6PN-227PK-R1,Cooler Master Hyper 612 APEX PRO 280W TDP 120mm MAZ-T6PN-227PK-R1,cooler-o9mm61x5cn5o,4,approximate
-cooler,cooler-master-elite-liquid-360-argb-black,CLM-LE36,Cooler Master Elite Liquid 360 ARGB Black,cooler-yca9o155q76g,14,line
-cooler,cooler-master-masterliquid-core-nex-digital-360-black,CLM-L3660,Cooler Master MasterLiquid Core Nex DIGITAL 360 Black,cooler-l7mpg0aoavvp,11,line
+cooler,noctua-nh-u9s-chromax-cpu-cooler-black,NH-U9SCH-BK,Noctua NH-U9S chromax. CPU Cooler Black,cooler-ho6ck19j1n8o,1,line
+cooler,noctua-nh-d15s-chromax-cpu-cooler-black,NH-D15SCH-BK,Noctua NH-D15S chromax. CPU Cooler Black,cooler-19kur0pkz8ba,1,line
+cooler,cooler-master-masterair-ma610p-argb-black,MAP-T6PN-218PA-R1,Cooler Master MasterAir MA610P ARGB Black,cooler-z9q0x06o1u9v,1,line
+cooler,arctic-freezer-xtreme-black,UCACO-P0900-CSB01,Arctic Freezer Xtreme Black,cooler-yh76i17nav93,1,plain
+cooler,cooler-master-masterair-ma620p-rgb-black,MAP-D6PN-218PC-R1,Cooler Master MasterAir MA620P RGB Black,cooler-q32ex1dfyu6b,1,line
+cooler,cooler-master-masterair-ma610p-rgb-map-t6pn-218pc-r1,MAP-T6PN-218PC-R1,Cooler Master MasterAir MA610P RGB MAP-T6PN-218PC-R1,cooler-1601n0rhq0zr,1,line
+cooler,deepcool-ag400-g2-argb-230w-tdp-152mm-black,R-AG400-BKAMMG2-G,DeepCool AG400 G2 ARGB 230W TDP 152mm Black,cooler-il2sg1nphn7r,1,approximate
+cooler,gigabyte-aio-argb-rev2-white,AORUS WATERFORCE II 360 ICE,Gigabyte AIO ARGB REV2 White,cooler-yca9o155q76g,8,line
+cooler,cooler-master-hyper-212-spectrum-v3-rgb-rr-s4na-17pa-r1,RR-S4NA-17PA-R1,Cooler Master Hyper 212 Spectrum V3 RGB RR-S4NA-17PA-R1,cooler-8ap1y1knqkzb,1,checked
+cooler,cooler-master-hyper-612-apex-pro-280w-tdp-120mm-maz-t6pn-227pk-r1,MAZ-T6PN-227PK-R1,Cooler Master Hyper 612 APEX PRO 280W TDP 120mm MAZ-T6PN-227PK-R1,cooler-ktx5s0ryoo8o,1,line
+cooler,cooler-master-elite-liquid-360-argb-black,CLM-LE36,Cooler Master Elite Liquid 360 ARGB Black,cooler-olpp00653iiu,1,line
+cooler,cooler-master-masterliquid-core-nex-digital-360-black,CLM-L3660,Cooler Master MasterLiquid Core Nex DIGITAL 360 Black,cooler-suprk18fb4dq,1,line
 cooler,cooler-master-v4-alpha-3dhp-240w-tdp-air-cooler-black,CLM-FV4,Cooler Master V4 ALPHA 3DHP 240W TDP Air Cooler Black,cooler-kro6v1uq71p7,3,plain
-cooler,cooler-master-hyper-612-apex-260w-tdp-air-cooler-mor-22639,CLM-F61266,Cooler Master Hyper 612 Apex 260W TDP Air Cooler,cooler-o9mm61x5cn5o,4,approximate
+cooler,cooler-master-hyper-612-apex-260w-tdp-air-cooler-mor-22639,CLM-F61266,Cooler Master Hyper 612 Apex 260W TDP Air Cooler,cooler-vo1vk1qllrj2,1,checked
 memory,corsair-vengeance-rgb-64gb-ddr5-6400-cl32-kit,,Corsair Vengeance RGB 64GB DDR5-6400 CL32 Kit,memory-ajphd0zzh181,28,approximate
 memory,silicon-power-zenith-rgb-32gb-ddr5-6000-cl30-kit,,Silicon Power Zenith RGB 32GB DDR5-6000 CL30 Kit,memory-59yak0m9iya0,9,approximate
 memory,g-skill-trident-z5-rgb-48gb-ddr5-7200-cl36-kit,,G.Skill Trident Z5 RGB 48GB DDR5-7200 CL36 Kit,memory-3kqyx16w38lg,26,approximate
@@ -886,7 +886,7 @@ memory,corsair-ddr4-16gb-2x8gb-rgb-black,CMW16GX4M2E3200C16,Corsair DDR4 16GB (2
 memory,patriot-signature-line-ddr5-32gb-psd532g56002,PSD532G56002,Patriot Signature Line DDR5 32GB PSD532G56002,memory-qgert140zqdg,42,plain
 memory,integral-ddr5-32gb-5600mt-s-cl46-k4rah086vr-u32gb56,K4RAH086VR-U32GB56,Integral DDR5 32GB 5600MT/s CL46 K4RAH086VR-U32GB56,memory-qgert140zqdg,42,plain
 memory,geil-orion-amd-edition-ddr4-32gb-2x16gb-3200-cl16-gray,GAOG432GB3200C16BDC,GeIL ORION AMD Edition DDR4 32GB (2x16GB) 3200 CL16 Gray,memory-u1xgg046tm61,5,approximate
-memory,patriot-viper-venom-rgb-32gb-2x16gb-ddr5-6400-cl32-pvvr532g640c32k,PVVR532G640C32K,Patriot Viper Venom RGB 32GB (2x16GB) DDR5-6400 CL32 PVVR532G640C32K,memory-d9rks0jkdmn6,3,approximate
+memory,patriot-viper-venom-rgb-32gb-2x16gb-ddr5-6400-cl32-pvvr532g640c32k,PVVR532G640C32K,Patriot Viper Venom RGB 32GB (2x16GB) DDR5-6400 CL32 PVVR532G640C32K,memory-ttul10dvzk3p,1,approximate
 memory,corsair-ram-vengeance-rgb-rs-16gb-ddr4-3200mhz-c16-222368,,Corsair RAM VENGEANCE RGB RS 16GB DDR4 3200MHz C16,memory-ajphd0zzh181,28,approximate
 memory,synology-ram-ram-ddr4-8gb-d4es03-8g-222274,,Synology RAM RAM DDR4 8GB D4ES03-8G,memory-qgert140zqdg,42,plain
 memory,geil-orion-rgb-ddr4-32gb-2x16gb-3200-cl16-gray,GAOSG432GB3200C16BDC,GeIL ORION RGB DDR4 32GB (2x16GB) 3200 CL16 Gray,memory-59yak0m9iya0,9,approximate
@@ -896,13 +896,13 @@ memory,geil-pristine-ddr4-16gb-1x16gb-3200-cl22-black,GAP416GB3200C22SC,GeIL Pri
 memory,geil-orion-v-rgb-ddr5-32gb-2x16gb-6000-cl36-gray,GAVSG532GB6000C36CDC,GeIL ORION V RGB DDR5 32GB (2x16GB) 6000 CL36 Gray,memory-59yak0m9iya0,9,approximate
 memory,geil-orion-v-ddr5-32gb-2x16gb-6000-cl36-gray,GAVG532GB6000C36CDC,GeIL ORION V DDR5 32GB (2x16GB) 6000 CL36 Gray,memory-u1xgg046tm61,5,approximate
 memory,geil-orion-v-ddr5-16gb-1x16gb-5600-cl38-black,GAVG516GB5600C38ASC,GeIL ORION V DDR5 16GB (1x16GB) 5600 CL38 Black,memory-u1xgg046tm61,5,approximate
-memory,klevv-ddr5-64gb-2x32gb-6400-cl32-cras-v-rgb-black,KD5BGUA80-64A320G,Klevv DDR5 64GB (2x32GB) 6400 CL32 CRAS V RGB Black,memory-b31dt0y4omlm,4,line
-memory,klevv-ddr5-32gb-2x16gb-6000-cl30-fit-v-white,KD5AGU880-60A300F,Klevv DDR5 32GB (2x16GB) 6000 CL30 FIT V White,memory-wscx10xl461g,1,approximate
-memory,klevv-ddr5-64gb-2x32gb-6000-cl30-cras-v-rgb-black,KD5BGUA80-60A300G,Klevv DDR5 64GB (2x32GB) 6000 CL30 CRAS V RGB Black,memory-b31dt0y4omlm,4,line
-memory,klevv-ddr5-32gb-2x16gb-6000-cl30-cras-v-rgb-white,KD5AGUA80-60A300J,Klevv DDR5 32GB (2x16GB) 6000 CL30 CRAS V RGB White,memory-b31dt0y4omlm,4,line
-memory,klevv-ddr5-32gb-2x16gb-6000-cl30-bolt-v-gray,KD5AGUA80-60A300H,Klevv DDR5 32GB (2x16GB) 6000 CL30 BOLT V Gray,memory-6zgit1eaqons,1,line
-memory,klevv-ddr5-32gb-2x16gb-6000-cl28-urban-v-rgb-black,KD5AGUA80-60B280V,Klevv DDR5 32GB (2x16GB) 6000 CL28 Urban V RGB Black,memory-wwxrx0ak5zjd,2,approximate
-memory,klevv-ddr5-32gb-2x16gb-6000-cl28-urban-v-rgb-white,KD5AGUA80-60B280M,Klevv DDR5 32GB (2x16GB) 6000 CL28 Urban V RGB White,memory-wwxrx0ak5zjd,2,approximate
+memory,klevv-ddr5-64gb-2x32gb-6400-cl32-cras-v-rgb-black,KD5BGUA80-64A320G,Klevv DDR5 64GB (2x32GB) 6400 CL32 CRAS V RGB Black,memory-6htnh0vn2rfq,3,checked
+memory,klevv-ddr5-32gb-2x16gb-6000-cl30-fit-v-white,KD5AGU880-60A300F,Klevv DDR5 32GB (2x16GB) 6000 CL30 FIT V White,memory-78d390yqe65i,1,checked
+memory,klevv-ddr5-64gb-2x32gb-6000-cl30-cras-v-rgb-black,KD5BGUA80-60A300G,Klevv DDR5 64GB (2x32GB) 6000 CL30 CRAS V RGB Black,memory-6htnh0vn2rfq,3,checked
+memory,klevv-ddr5-32gb-2x16gb-6000-cl30-cras-v-rgb-white,KD5AGUA80-60A300J,Klevv DDR5 32GB (2x16GB) 6000 CL30 CRAS V RGB White,memory-6htnh0vn2rfq,3,checked
+memory,klevv-ddr5-32gb-2x16gb-6000-cl30-bolt-v-gray,KD5AGUA80-60A300H,Klevv DDR5 32GB (2x16GB) 6000 CL30 BOLT V Gray,memory-9muw417ufay0,1,checked
+memory,klevv-ddr5-32gb-2x16gb-6000-cl28-urban-v-rgb-black,KD5AGUA80-60B280V,Klevv DDR5 32GB (2x16GB) 6000 CL28 Urban V RGB Black,memory-58wms0g2bmmg,2,checked
+memory,klevv-ddr5-32gb-2x16gb-6000-cl28-urban-v-rgb-white,KD5AGUA80-60B280M,Klevv DDR5 32GB (2x16GB) 6000 CL28 Urban V RGB White,memory-58wms0g2bmmg,2,checked
 memory,samsung-ddr5-32gb-6400-cl52-cudimm-m333r4ga3eb1-ccp,M333R4GA3EB1-CCP,Samsung DDR5 32GB 6400 CL52 CUDIMM M333R4GA3EB1-CCP,memory-qgert140zqdg,42,plain
 memory,geil-ddr5-32gb-2x16gb-5600-cl38-gemini-rgb-amd-edition-gray,GAMSG532GB5600C38ADC,GeIL DDR5 32GB (2x16GB) 5600 CL38 GEMINI RGB AMD Edition Gray,memory-59yak0m9iya0,9,approximate
 memory,geil-ddr5-32gb-2x16gb-5600-cl38-orion-v-rgb-amd-edition-gray,GAVSG532GB5600C38ADC,GeIL DDR5 32GB (2x16GB) 5600 CL38 ORION V RGB AMD Edition Gray,memory-59yak0m9iya0,9,approximate
@@ -952,7 +952,7 @@ memory,g-skill-trident-z5-rgb-ddr5-32gb-2x16gb-6000-cl30-black,6000J3040F16GX2-T
 memory,g-skill-trident-z5-rgb-ddr5-32gb-2x16gb-6000-cl30-silver,6000J3040F16GX2-TZ5RS,G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 Silver,memory-3kqyx16w38lg,26,approximate
 memory,g-skill-trident-z5-rgb-ddr5-32gb-2x16gb-6400-cl30-white,6400J3039G16GX2-TZ5RW,G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6400 CL30 White,memory-3kqyx16w38lg,26,approximate
 memory,g-skill-trident-z5-rgb-ddr5-32gb-2x16gb-6400-cl30-black,6400J3039G16GX2-TZ5RK,G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6400 CL30 Black,memory-3kqyx16w38lg,26,approximate
-memory,patriot-ram-viper-elite-5-rgb-ddr5-16gb-pver516g60c42w-200409,,Patriot RAM Viper Elite 5 RGB DDR5 16GB PVER516G60C42W,memory-d9rks0jkdmn6,3,approximate
+memory,patriot-ram-viper-elite-5-rgb-ddr5-16gb-pver516g60c42w-200409,,Patriot RAM Viper Elite 5 RGB DDR5 16GB PVER516G60C42W,memory-gnt110l4v36i,1,approximate
 memory,g-skill-trident-z5-royal-neo-ddr5-32gb-2x16gb-6400-cl30-gold,6400J3039G16GX2-TR5NG,G.Skill Trident Z5 Royal Neo DDR5 32GB (2x16GB) 6400 CL30 Gold,memory-bphyc1c43yoa,4,approximate
 memory,g-skill-trident-z5-royal-neo-ddr5-32gb-2x16gb-6000-cl28-silver,6000J2836G16GX2-TR5NS,G.Skill Trident Z5 Royal Neo DDR5 32GB (2x16GB) 6000 CL28 Silver,memory-bphyc1c43yoa,4,approximate
 memory,g-skill-trident-z5-neo-rgb-ddr5-32gb-2x16gb-6000-cl30-white,6000J3036F16GX2-TZ5NRW,G.Skill Trident Z5 Neo RGB DDR5 32GB (2x16GB) 6000 CL30 White,memory-3kqyx16w38lg,26,approximate
@@ -1035,7 +1035,7 @@ memory,corsair-ddr5-64g-16x4-5600-platinum-rgb-gray,CMT64GX5M4B5600Z36,Corsair D
 memory,corsair-vengeance-rgb-ddr5-64g-16gx4-5600-cl36-black,CMH64GX5M4B5600Z36,Corsair Vengeance RGB DDR5 64G (16Gx4) 5600 CL36 Black,memory-ajphd0zzh181,28,approximate
 memory,corsair-vengeance-ddr5-32g-16x2-6400-cl32-rgb-black,CMK32GX5M2B6400C32,Corsair Vengeance DDR5 32G (16x2) 6400 CL32 RGB Black,memory-ajphd0zzh181,28,approximate
 memory,corsair-vengeance-rgb-ddr5-32g-16gx2-6400-cl32-cmh32gx5m2b6400c32,CMH32GX5M2B6400C32,Corsair Vengeance RGB DDR5 32G (16Gx2) 6400 CL32 CMH32GX5M2B6400C32,memory-ajphd0zzh181,28,approximate
-memory,corsair-vengeance-rgb-ddr5-32g-16gx2-6000-cl30-black,CMH32GX5M2B6000Z30K,Corsair Vengeance RGB DDR5 32G (16Gx2) 6000 CL30 Black,memory-b31dt0y4omlm,4,line
+memory,corsair-vengeance-rgb-ddr5-32g-16gx2-6000-cl30-black,CMH32GX5M2B6000Z30K,Corsair Vengeance RGB DDR5 32G (16Gx2) 6000 CL30 Black,memory-b31dt0y4omlm,1,line
 memory,adata-ddr5-u-dimm-32gb-4800mhz-ad5u480032g-s,AD5U480032G-S,ADATA DDR5 U-DIMM 32GB 4800MHz AD5U480032G-S,memory-qgert140zqdg,42,plain
 memory,crucial-classic-ddr5-32gb-6400mhz-c52-cudimm-ct32g64c52cu5,CT32G64C52CU5,Crucial Classic DDR5 32GB 6400Mhz C52 CUDIMM CT32G64C52CU5,memory-qgert140zqdg,42,plain
 memory,corsair-vengeance-16gb-ddr5-6000mhz-c38-expo-cmk16gx5m1d6000z38,CMK16GX5M1D6000Z38,Corsair Vengeance 16GB DDR5 6000MHz C38 EXPO CMK16GX5M1D6000Z38,memory-kixmo0kf5izc,19,approximate
@@ -1048,7 +1048,7 @@ memory,corsair-vengeance-64gb-2x32gb-ddr5-5600-cl40-amd-expo-intel-xmp-gray,CMK6
 memory,netac-shadow-ii-32gb-2x16gb-ddr5-6000-cl38-white,NTSWD5P60DP-32W,Netac Shadow II 32GB (2x16GB) DDR5 6000 CL38 White,memory-812lh1cgd4e1,5,approximate
 memory,kingston-fury-beast-16gb-1x16gb-ddr5-6000-cl30-black,KF560C30BBE-16,Kingston FURY Beast 16GB (1x16GB) DDR5 6000 CL30 Black,memory-x93tm0tsa6l6,3,approximate
 memory,crucial-pro-16gb-1x16gb-ddr5-5600-cl46-black,CP16G56C46U5T,Crucial Pro 16GB (1x16GB) DDR5 5600 CL46 Black,memory-64f3917hib4d,24,approximate
-memory,kingston-fury-beast-rgb-32gb-2x16gb-ddr5-6000-cl36-white,KF560C36BWE2AK2-32,Kingston FURY Beast RGB 32GB (2x16GB) DDR5 6000 CL36 White,memory-d9rks0jkdmn6,3,approximate
+memory,kingston-fury-beast-rgb-32gb-2x16gb-ddr5-6000-cl36-white,KF560C36BWE2AK2-32,Kingston FURY Beast RGB 32GB (2x16GB) DDR5 6000 CL36 White,memory-d9rks0jkdmn6,1,approximate
 memory,kingston-fury-beast-32gb-2x16gb-ddr5-6000-cl36-white,KF560C36BWE2K2-32,Kingston FURY Beast 32GB (2x16GB) DDR5 6000 CL36 White,memory-x93tm0tsa6l6,3,approximate
 memory,crucial-ram-ddr5-pro-16gb-6400mhz-cl38-white,CP16G64C38U5W,Crucial RAM DDR5 Pro 16GB 6400Mhz CL38 White,memory-64f3917hib4d,24,approximate
 memory,transcend-ddr4-udimm-8gb-jm3200hlg-8g,JM3200HLG-8G,Transcend DDR4 UDIMM 8GB JM3200HLG-8G,memory-qgert140zqdg,42,plain

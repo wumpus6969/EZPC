@@ -14,7 +14,7 @@ const BLACK = 0x17191e;
 const WHITE = TONE.white;
 const stated = (part) => TONE[part?.specs?.color?.value] ?? null;
 // The colour of a case: the stated one, or the only one that its name gives.
-const finish = (part) => { const named = new Set((part?.name ?? "").toLowerCase().match(/\b(black|white|silver|gray|beige)\b/g)); return stated(part) ?? (named.size === 1 ? TONE[[...named][0]] : BLACK); };
+const finish = (part, none = BLACK) => { const named = new Set((part?.name ?? "").toLowerCase().match(/\b(black|white|silver|gray|beige)\b/g)); return stated(part) ?? (named.size === 1 ? TONE[[...named][0]] : none); };
 const pale = (color) => ((color >> 16) & 255) + ((color >> 8) & 255) + (color & 255) > 480;
 const ink = (color) => (pale(color) ? "#2a2e36" : "#e4e7ec");
 const range = (count) => Array.from({ length: count }, (_, index) => index);
@@ -419,7 +419,7 @@ export function library({ glow = 0x2f7bff } = {}) {
 
     gpu({ size: [length, thick, height], fans, connectors }, part) {
       const style = { ...look("gpu", part), ...detail("gpu", part) };
-      const own = stated(part);
+      const own = finish(part, null);
       const shell = own !== null && pale(own) !== pale(style.shell) ? (pale(own) ? 0xe2e5ea : 0x202227) : style.shell;
       const white = pale(shell);
       const tinted = own !== null && ![TONE.black, TONE.white, TONE.gray, TONE.silver].includes(own);
@@ -467,6 +467,16 @@ export function library({ glow = 0x2f7bff } = {}) {
       // A frame up to the back plate, with openings through which the fins and the board are seen.
       if (style.windows) b.plate(cover, "z", rect(2, wall - 1, L - 4, thick - wall - 2, 3), H - 3.2, 2.6, { holes: style.windows.map(([from, to]) => rect(L * from, wall + 3, L * (to - from), thick - wall - 10, 3)), soft: 0.5 });
       if (style.corners) for (const [x, way] of [[3, 1], [L - 2, -1]]) for (const [z, up] of [[2, 1], [H - 1, -1]]) { b.plate(metal(0xbfc4cc, 0.34), "y", [[x, z], [x + 30 * way, z], [x + 20 * way, z + 7 * up], [x + 8 * way, z + 20 * up], [x, z + 26 * up]], 0.9, 1, { soft: 0.3 }); b.screw("y", x + 7 * way, 0.8, z + 7 * up, 1.9); }
+      if (style.face === "panels" || style.face === "slash") { // Bright plates between and beside the fans.
+        const tone = white ? plastic(0xc9cdd3) : metal(0xd3d7dd, 0.3);
+        const lay = (points) => b.plate(tone, "y", points, 0.9, 1, { soft: 0.3 });
+        const mid = 8 + span;
+        if (style.face === "panels") {
+          lay([[mid - 15, H * 0.24], [mid + 15, H * 0.24], [mid + 5, H * 0.5], [mid + 15, H * 0.76], [mid - 15, H * 0.76], [mid - 5, H * 0.5]]);
+          lay([[3, H * 0.3], [16, H * 0.3], [9, H * 0.5], [24, H * 0.9], [14, H * 0.9], [3, H * 0.74]]);
+          lay([[L - 3, H * 0.7], [L - 16, H * 0.7], [L - 9, H * 0.5], [L - 24, H * 0.1], [L - 14, H * 0.1], [L - 3, H * 0.26]]);
+        } else for (const points of [[[mid - 30, 4], [mid - 16, 4], [mid + 10, H * 0.24], [mid - 2, H * 0.24]], [[mid - 10, H * 0.76], [mid + 2, H * 0.76], [mid + 28, H - 4], [mid + 14, H - 4]], [[10, 4], [24, 4], [14, H * 0.14], [4, H * 0.14]], [[4, H * 0.84], [12, H * 0.84], [26, H - 4], [14, H - 4]], [[L - 16, H * 0.38], [L - 3, H * 0.41], [L - 3, H * 0.44], [L - 16, H * 0.41]], [[L - 16, H * 0.57], [L - 3, H * 0.54], [L - 3, H * 0.57], [L - 16, H * 0.6]]]) lay(points);
+      }
       if (style.face === "lines") for (const index of range(count - 1)) b.box(nickel, 8 + span * (index + 1) - 0.5, 1.1, 2, 1, 0.7, H - 4);
       if (style.form === "sharp") {
         for (const [x, w, way] of [[L * 0.06, 34, 1], [L * 0.77, 34, -1]]) b.plate(trim, "z", [[x, 8], [x + w, 8], [x + w + 9 * way, wall + 4], [x + 9 * way, wall + 4]], H - 0.6, 0.9, { soft: 0.25 });
