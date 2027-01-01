@@ -60,9 +60,12 @@ if (page) {
       root.removeAttribute("aria-busy");
     } catch (error) {
       console.error(error);
+      // theme.js can itself be an older file, without this function.
+      if (await globalThis.freshScripts?.()) return;
       root.removeAttribute("aria-busy");
-      failure(root, () => location.reload());
+      failure(root, async () => { if (!await globalThis.freshScripts?.(true)) location.reload(); });
     }
   };
   start();
 }
+removeEventListener("error", globalThis.onScriptFailure, true);

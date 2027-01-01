@@ -1,0 +1,58 @@
+// After a release a browser can hold old script files next to new ones. The page has to repair itself.
+import { readFileSync } from "node:fs";
+import { createServer } from "node:http";
+import { expect, test } from "@playwright/test";
+import { serveFile } from "../../server/static.mjs";
+
+// Like GitHub Pages: script files stay in the browser for ten minutes. page.route() would turn that cache off.
+const OLD = {
+  "/js/strings.he.js": (text) => text.replace('"assist.note.ai"', '"assist.note.gone"'), // A text that a new file asks for.
+  "/js/ui.js": (text) => text.replace("export function failure", "function failure"), // A function that a new file imports.
+};
+let server, origin, old, asked;
+test.beforeEach(async () => {
+  [old, asked] = [null, []];
+  server = createServer((request, response) => {
+    const { pathname } = new URL(request.url, "http://localhost");
+    asked.push(pathname);
+    const send = (type, body) => response.writeHead(200, { "content-type": type, "cache-control": pathname.startsWith("/js/") ? "max-age=600" : "no-store" }).end(body);
+    if (pathname === "/start") return send("text/html", "<!doctype html><title>start</title>");
+    if (pathname === "/data/features.json") return send("application/json", '{"assistant":true}');
+    if (!/^\/js\/[\w./-]+\.js$/.test(pathname)) return serveFile(request, response);
+    const text = readFileSync(new URL(`../..${pathname}`, import.meta.url), "utf8");
+    return send("text/javascript", pathname === old ? OLD[pathname](text) : text);
+  });
+  await new Promise((done) => server.listen(0, "127.0.0.1", done));
+  origin = `http://127.0.0.1:${server.address().port}`;
+});
+test.afterEach(() => { server.closeAllConnections(); server.close(); });
+
+const visits = () => asked.filter((path) => path === "/assistant/").length;
+// The browser keeps the file as it was before the release, and then the release happens.
+const keepOld = async (page, file) => {
+  old = file;
+  await page.goto(`${origin}/start`);
+  await page.evaluate((url) => fetch(url).then((response) => response.text()), file);
+  old = null;
+};
+
+for (const file of Object.keys(OLD)) test(`an old ${file} in the browser is replaced and the page works`, async ({ page }) => {
+  await keepOld(page, file);
+  await page.goto(`${origin}/assistant/`).catch(() => {}); // The repair can interrupt the first load.
+  await expect(page.locator("#ask")).toBeVisible();
+  await expect(page.locator("#app[aria-busy], #app [role=alert]")).toHaveCount(0);
+  expect(visits()).toBe(2);
+});
+
+test("a page that stays broken is loaded again once, and its button gets new files", async ({ page }) => {
+  old = "/js/strings.he.js";
+  await page.goto(`${origin}/assistant/`).catch(() => {});
+  const again = page.locator("#app [role=alert] button");
+  await expect(again).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  expect(visits()).toBe(2);
+  old = null;
+  await again.click();
+  await expect(page.locator("#ask")).toBeVisible();
+  expect(visits()).toBe(3);
+});
