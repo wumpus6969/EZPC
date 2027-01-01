@@ -12,7 +12,7 @@ const CPU2 = first((product) => product.category === "cpu" && /i5-14400\b/.test(
 const SHARED = first((product) => bestOffer(product, store.rules).retailers > 1, "product in two shops");
 const UNPRICED = store.products.find((product) => product.category === "monitor" && !product.offers.length)?.id;
 const PHONES = selling.filter((product) => product.modelName.endsWith("iPhone 18 Pro")).slice(0, 2).map((product) => product.id);
-const PAGES = ["/", "/components/", "/monitors/", "/components/cpu/", "/components/cpu/?brand=AMD&max=1500&sort=price-asc", "/phones/iphone/", `/product/?id=${CPU}`, `/product/?id=${SHARED}`, `/product/?id=${UNPRICED}`, "/product/?id=missing", `/compare/?ids=${CPU},${CPU2}`, "/saved/", "/assistant/", "/search/?q=9800x3d", "/search/?q=zzzz", `/builder/?cpu=${CPU}&budget=5000`, "/recommend/?type=pc&use=gaming&resolution=1440p&budget=8000", "/recommend/?type=phone&budget=3000", "/upgrade/?part=cpu&socket=AM4", "/guides/", "/guides/power-supply/", "/methodology/", "/contact/", "/privacy/", "/terms/"];
+const PAGES = ["/", "/components/", "/monitors/", "/components/cpu/", "/components/cpu/?brand=AMD&max=1500&sort=price-asc", "/phones/iphone/", `/product/?id=${CPU}`, `/product/?id=${SHARED}`, `/product/?id=${UNPRICED}`, "/product/?id=missing", `/compare/?ids=${CPU},${CPU2}`, "/saved/", "/assistant/", "/search/?q=9800x3d", "/search/?q=zzzz", `/builder/?cpu=${CPU}&budget=5000`, "/recommend/?type=pc&use=gaming&resolution=1440p&budget=8000", "/recommend/?type=phone&budget=3000", "/upgrade/?part=cpu&socket=AM4", "/guides/", "/guides/power-supply/", "/methodology/", "/contact/", "/privacy/", "/terms/", "/accessibility/"];
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const ready = async (page, url) => {
   await page.goto(url);
@@ -566,9 +566,9 @@ test("contact with a sending address: sent only when confirmed, and a message th
 });
 
 test("nothing on the site says that it is a draft", async ({ page }) => {
-  for (const url of ["/", "/contact/", "/privacy/", "/terms/", "/guides/", "/methodology/"]) for (const base of ["", "/en"]) {
+  for (const url of ["/", "/contact/", "/privacy/", "/terms/", "/accessibility/", "/guides/", "/methodology/"]) for (const base of ["", "/en"]) {
     await ready(page, base + url);
-    expect(await page.locator("body").innerText()).not.toMatch(/טיוטה|לפני ההשקה|אינה סופית|הצהרת נגישות|\bdraft\b|before launch|accessibility statement/i);
+    expect(await page.locator("body").innerText()).not.toMatch(/טיוטה|לפני ההשקה|אינה סופית|\bdraft\b|before launch/i);
     await settled(page);
   }
 });
@@ -587,5 +587,36 @@ test("text pages sit in the middle, and a 4K television gets larger text", async
       expect(seen.drag, `${path} ${width}`).toBe(0);
       expect(Math.floor(seen.size), `${path} ${width}`).toBe(size);
     }
+  }
+});
+
+// The public statement (content/legal.mjs) names these adjustments. When one of them fails, the statement is not true any more.
+test("the site does what the accessibility statement says", async ({ page, isMobile }) => {
+  test.slow();
+  for (const url of ["/", "/components/gpu/", `/product/?id=${SHARED}`, "/builder/", "/recommend/", "/contact/", "/en/accessibility/"]) {
+    await ready(page, url);
+    const english = url.startsWith("/en/");
+    const seen = await page.evaluate(() => {
+      const levels = [...document.querySelectorAll("h1, h2, h3, h4")].filter((node) => node.checkVisibility()).map((node) => Number(node.tagName[1]));
+      const root = document.documentElement;
+      return { first: levels.filter((level) => level === 1).length, skipped: levels.some((level, at) => at > 0 && level > levels[at - 1] + 1), direction: `${root.lang} ${root.dir}`, tables: [...document.querySelectorAll("table")].filter((table) => !table.querySelector("th[scope]")).length };
+    });
+    expect(seen, url).toEqual({ first: 1, skipped: false, direction: english ? "en ltr" : "he rtl", tables: 0 });
+    await expect(page.locator(`.foot a[href="${english ? "/en" : ""}/accessibility/"]`)).toHaveCount(1);
+    if (isMobile) continue;
+    for (let step = 0; step < 25; step += 1) {
+      await page.keyboard.press("Tab");
+      const focus = await page.evaluate(() => {
+        const marked = (node) => { const style = getComputedStyle(node); return (style.outlineStyle !== "none" && Number.parseFloat(style.outlineWidth) > 0) || style.boxShadow !== "none"; };
+        const node = document.activeElement;
+        return { name: `${node.tagName} ${node.textContent.trim().slice(0, 30)}`, skip: node.matches(".skip"), body: node === document.body, marked: marked(node) || marked(node.parentElement) };
+      });
+      if (focus.body) break;
+      if (step === 0) expect(focus.skip, url).toBe(true);
+      expect(focus.marked, `${url}: ${focus.name}`).toBe(true);
+    }
+    await page.setViewportSize({ width: 320, height: 640 }); // The same as 400% zoom on a computer.
+    expect(await overflow(page), url).toEqual([]);
+    await page.setViewportSize({ width: 1280, height: 900 });
   }
 });
