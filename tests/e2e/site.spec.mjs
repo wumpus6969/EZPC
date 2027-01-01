@@ -26,7 +26,9 @@ const atTop = async (page) => {
   await expect(page.locator("html.find-off")).toHaveCount(0);
   await page.locator(".top .find").evaluate((find) => Promise.all(find.getAnimations().map((animation) => animation.finished)));
 };
-const axe = async (page, off = []) => (await new AxeBuilder({ page }).withTags(TAGS).disableRules(off).analyze()).violations.map(({ id, nodes }) => ({ id, target: nodes.slice(0, 3).map((node) => `${node.target} ${node.any[0]?.message ?? ""}`) }));
+// Colours are measured when a short movement is over, as a reader sees them. A movement without an end is not waited for.
+const calm = (page) => page.evaluate(async () => { const short = () => document.getAnimations().filter((one) => one.playState === "running" && one.timeline === document.timeline && one.effect?.getComputedTiming().endTime < 3000); for (let i = 0; i < 5 && short().length; i += 1) await Promise.allSettled(short().map((one) => one.finished)); });
+const axe = async (page, off = []) => (await calm(page), await new AxeBuilder({ page }).withTags(TAGS).disableRules(off).analyze()).violations.map(({ id, nodes }) => ({ id, target: nodes.slice(0, 3).map((node) => `${node.target} ${node.any[0]?.message ?? ""}`) }));
 // Empty when the page fits its width. Otherwise the kinds of element without which it would fit, outermost first.
 const overflow = (page) => page.evaluate(() => {
   const root = document.documentElement;

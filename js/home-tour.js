@@ -120,7 +120,7 @@ export function initTour(section, { tour, rules }) {
       canvas = document.createElement("canvas"); canvas.setAttribute("aria-hidden", "true"); view.append(canvas);
       canvas.addEventListener("webglcontextlost", () => { if (stage) { failed = true; calm(); } });
       let level = mode() === "cinematic" || (mode() === "auto" && root.dataset.level === "cinematic" && !narrow.matches) ? 2 : 1;
-      stage = createTour(canvas, { level, pale: root.dataset.theme !== "dark", onframe: label, onslow: () => { if (mode() !== "auto") return; if (level > 1) stage.level(level = 1); else { slow = true; calm(); } } });
+      stage = createTour(canvas, { level, side, pale: root.dataset.theme !== "dark", onframe: label, onslow: () => { if (mode() !== "auto") return; if (level > 1) stage.level(level = 1); else { slow = true; calm(); } } });
       beat = -1; stage.load(shown); on3d = shown; await stage.warm();
       if (mine !== turn) return;
       aim(true); section.classList.add("lit");

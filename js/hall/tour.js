@@ -15,7 +15,7 @@ const OUT = { psu: [-470, 40, 210, .25, -.5, .1], storage: [330, -60, 470, .5, .
 const WHEN = { motherboard: .04, psu: .12, storage: .22, gpu: .3, cpu: .42, memory: .5, cooler: .58, glass: .7 };
 
 // level 2: cinematic, 1: balanced. still: no movement at all, for the pictures of assets/hall.
-export function createTour(canvas, { level = 1, pale = false, still = false, onframe, onslow } = {}) {
+export function createTour(canvas, { level = 1, pale = false, still = false, side = -1, onframe, onslow } = {}) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.06; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, 60, 16000), world = new T.Group(), hall = new T.Group(); scene.add(world, hall);
@@ -84,7 +84,7 @@ export function createTour(canvas, { level = 1, pale = false, still = false, onf
   function place() {
     const open = now.open.x;
     for (const [slot, p] of Object.entries(pivots)) {
-      const o = OUT[slot];
+      const o = side > 0 && slot === "psu" ? [-250, -40, 420, -.3, .5, .1] : OUT[slot]; // In English the words stand on that side.
       if (!o) { p.position.copy(p.home); if (slot === "cables") p.visible = open < .05 && !pops.size; continue; }
       const k = ease((open - (.7 - WHEN[slot])) / .3), q = pops.get(slot)?.x ?? 0, float = k * (still ? 0 : sin(clock * .8 + p.home.x) * 7);
       p.position.set(p.home.x + o[0] * k + q * 20, p.home.y + o[1] * k + sin(PI * k) * 60 + float, p.home.z + o[2] * (k + q * .62 * (1 - k))); p.rotation.set(o[3] * k, o[4] * k, o[5] * k);

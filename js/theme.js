@@ -53,7 +53,7 @@ globalThis.soften = (on, after = 0) => {
 };
 // A browser may drop the effect, for example in a tab that is not seen. The page is there all the same, so that is no error.
 for (const name of ["pageswap", "pagereveal"]) addEventListener(name, ({ viewTransition: way }) => { for (const step of [way?.ready, way?.finished, way?.updateCallbackDone]) step?.catch(() => {}); });
-if (document.referrer.startsWith(location.origin) && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+if (document.referrer.startsWith(location.origin) && (performance.getEntriesByType("navigation")[0]?.type ?? "navigate") === "navigate") {
   globalThis.soften(true);
   addEventListener("load", () => globalThis.soften(false, 800), { once: true }); // The change itself can begin after this event, and it ends when the rule goes.
 }
