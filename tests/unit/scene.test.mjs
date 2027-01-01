@@ -133,3 +133,22 @@ test("an air cooler and a memory kit that were compared with pictures are drawn 
     kit.dispose();
   }
 });
+
+test("a power supply that was compared with pictures is drawn in the maker's size, upright and on its side", () => {
+  const supplies = flatten(JSON.parse(readFileSync(new URL("../../data/catalog/psu.json", import.meta.url)))).map((item) => withShape("psu", item, {})).filter((item) => item.outer && detail("psu", item).seen);
+  assert.ok(supplies.length > 20, `${supplies.length} power supplies`);
+  for (const item of supplies) {
+    const kit = library();
+    const place = layout({ psu: item }).at.psu;
+    assert.deepEqual(place.size, item.outer);
+    const [long, high, wide] = item.outer;
+    const loose = ["loose", "half"].includes(detail("psu", item).sockets) ? 30 : 5; // Cables that cannot be taken off stick out at the end.
+    for (const [sizes, dual] of [[[long, high, wide], false], [[long, wide, high], false], [[long, wide, high], true]]) {
+      const box = new Box3().setFromObject(kit.psu({ ...place, size: sizes }, item, { dual }));
+      const drawn = box.getSize(new Vector3());
+      for (const [index, axis] of ["x", "y", "z"].entries()) assert.ok(Math.abs(drawn[axis] - sizes[index]) <= (index ? 4 : loose), `${item.name}: ${axis} is ${drawn[axis].toFixed(1)} mm and should be ${sizes[index]} mm`);
+      assert.ok(box.min.y > -3 && box.min.z > -4, `${item.name} leaves its place`);
+    }
+    kit.dispose();
+  }
+});
