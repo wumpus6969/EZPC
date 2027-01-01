@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { CATEGORIES } from "../../js/categories.js";
-import { apply, facets, readState, sortProducts, writeState } from "../../js/filters.js";
+import { BUILD_SLOTS, CATEGORIES, filtersOf } from "../../js/categories.js";
+import { apply, driveKind, facets, readState, sortProducts, writeState } from "../../js/filters.js";
 import { formatSpec } from "../../js/format.js";
 import { indexEntries, search } from "../../js/search.js";
-import { store } from "./helpers.mjs";
+import { priceOf, store } from "./helpers.mjs";
 
 const index = indexEntries(JSON.parse(await readFile(new URL("../../data/search-index.json", import.meta.url), "utf8")));
 for (const [query, pattern, category] of [
@@ -37,6 +37,31 @@ test("filters: state survives the address, counts match results, bad values are 
   assert.ok(apply(products, readState(new URLSearchParams("brand=ASUS"), definition), definition, { searchFn: find }).every((product) => product.manufacturer === "ASUS"));
   const brands = facets(products, readState(new URLSearchParams(), definition), definition, find).find((group) => group.key === "brand");
   for (const { value, count } of brands.options) assert.equal(count, products.filter((product) => product.manufacturer === value).length);
+});
+test("every part of a build can be filtered by facts of its own, and a chosen option stays when the list gets shorter", () => {
+  for (const slot of BUILD_SLOTS) {
+    const definition = filtersOf(slot);
+    const own = store.products.filter((product) => product.category === slot && priceOf(product) !== null);
+    const groups = facets(own, readState(new URLSearchParams(), definition), definition, null, priceOf);
+    assert.ok(groups.filter(({ key }) => !["brand", "store"].includes(key)).length >= 3, slot);
+    for (const { key, options = [] } of groups) for (const { value, count } of options) {
+      const state = readState(new URLSearchParams([[key, value]]), definition);
+      assert.equal(apply(own, state, definition, { priceOf }).length, count, `${slot} ${key} ${value}`);
+    }
+  }
+  const definition = filtersOf("storage");
+  const drives = store.products.filter((product) => product.category === "storage");
+  const state = readState(new URLSearchParams("driveKind=HDD"), definition);
+  const group = facets(drives.filter((drive) => driveKind(drive) === "SSD"), state, definition, null, priceOf, drives).find(({ key }) => key === "driveKind");
+  assert.equal(group.options.find(({ value }) => value === "HDD").count, 0);
+});
+test("the kind of a drive is known only from its facts or its name", () => {
+  const drive = (name, specs = {}) => driveKind({ name, specs: Object.fromEntries(Object.entries(specs).map(([key, value]) => [key, { value }])) });
+  assert.equal(drive("Kingston A400", { placement: '2.5"', interface: "SATA" }), undefined);
+  assert.equal(drive("Lexar SSD NQ100", { placement: '2.5"', interface: "SATA" }), "SSD");
+  assert.equal(drive("Samsung 990 PRO", { placement: "M.2" }), "SSD");
+  assert.equal(drive("Toshiba N300", { placement: '3.5"' }), "HDD");
+  assert.equal(drive("Seagate Skyhawk 7200rpm"), "HDD");
 });
 test("products without a price come last when sorting by price", () => {
   const list = [{ id: "a", name: "a" }, { id: "b", name: "b" }, { id: "c", name: "c" }];
