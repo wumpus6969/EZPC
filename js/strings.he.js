@@ -2,6 +2,8 @@
 export default {
   "site.name": "EZPC",
   "site.tagline": "מחירי חומרה, השוואה והרכבת מחשב",
+  "bar.label": "ניווט מהיר", "bar.home": "בית", "bar.builder": "הרכבה", "bar.assistant": "עוזר", "bar.compare": "השוואה", "bar.saved": "שמורים",
+  "home.categories.more": "עוד קטגוריות", "rail.back": "מוצרים קודמים", "rail.on": "מוצרים נוספים", "filter.done": "הצגת התוצאות", "filter.done.count": "הצגת {results}",
   "nav.skip": "דילוג לתוכן",
   "nav.main": "ניווט ראשי",
   "nav.menu": "תפריט", "nav.menu.close": "סגירת התפריט", "nav.components.all": "כל הרכיבים",
@@ -81,7 +83,6 @@ export default {
   "lead.android": "Samsung, Xiaomi, Google ועוד, לפי נפח אחסון.",
   "components.lead": "שמונה סוגי רכיבים שמשתתפים בבדיקת ההתאמה.",
   "filter.title": "סינון",
-  "filter.show": "סינון ומיון",
   "filter.search": "חיפוש בקטגוריה",
   "filter.brand": "יצרן",
   "filter.store": "חנות",

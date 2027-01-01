@@ -656,3 +656,47 @@ test("the site does what the accessibility statement says", async ({ page, isMob
     await page.setViewportSize({ width: 1280, height: 900 });
   }
 });
+
+test("phone: the bottom bar, the first categories and the price strip", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "only a phone shows them");
+  await page.setViewportSize({ width: 320, height: 568 }); // The price box starts below the screen.
+  await ready(page, "/");
+  const bar = page.locator(".bar");
+  await expect(bar.locator("a[aria-current]")).toHaveAttribute("href", "/");
+  await expect(page.locator(".tiles > li:visible")).toHaveCount(6);
+  await page.locator("#more-tiles").click();
+  await expect(page.locator(".tiles > li:visible")).toHaveCount(await page.locator(".tiles > li").count());
+  await expect(page.locator(".tiles > li:nth-child(7) a")).toBeFocused();
+  await settled(page);
+  await ready(page, `/product/?id=${SHARED}`);
+  await expect(page.locator(".buy-strip")).toBeHidden();
+  await page.locator(".product .toggle").first().click(); // Saved, so the bar counts one.
+  await expect(bar.locator('[data-count="saved"]')).toHaveText("1");
+  await page.locator("#specs-title").scrollIntoViewIfNeeded();
+  await page.evaluate(() => scrollTo({ top: 1600, behavior: "instant" }));
+  await expect(page.locator(".buy-strip .buy")).toBeInViewport();
+  await expect(bar.locator("a").first()).toBeHidden();
+  expect(await axe(page, ["target-size"])).toEqual([]);
+  // The end of the page is never under the bar.
+  await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  const [end, strip] = await page.evaluate(() => [document.querySelector(".foot").getBoundingClientRect().bottom, document.querySelector(".buy-strip").getBoundingClientRect().top]);
+  expect(end).toBeLessThanOrEqual(strip + 1);
+});
+test("an old price is not shown as in stock", async ({ page }) => {
+  await ready(page, `/product/?id=${SHARED}`);
+  const later = new Date(Date.now() + 40 * 86_400_000);
+  await settled(page);
+  await page.clock.setFixedTime(later);
+  await ready(page, `/product/?id=${SHARED}`);
+  await expect(page.locator(".offer").first()).toBeVisible();
+  await expect(page.locator(".stock-in-stock")).toHaveCount(0);
+});
+test("comparison: the names of the rows stay in place", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "a wide screen has room for all the columns");
+  await ready(page, `/compare/?ids=${selling.filter((product) => product.category === "cpu").slice(0, 4).map((product) => product.id).join(",")}`);
+  const place = () => page.locator(".compare tbody th").first().evaluate((node) => Math.round(node.getBoundingClientRect().right));
+  const before = await place();
+  await page.locator(".scroll").evaluate((node) => { node.scrollLeft = -150; });
+  expect(await page.locator(".scroll").evaluate((node) => node.scrollLeft)).toBe(-150);
+  expect(await place()).toBe(before);
+});

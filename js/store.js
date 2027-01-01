@@ -9,7 +9,7 @@ function load(path) {
     cache.set(path, fetch(`/data/${path}.json`, { cache: "no-cache" }).then((response) => {
       if (!response.ok) throw new Error(`${path}: ${response.status}`);
       return response.json();
-    }));
+    }).catch((error) => { throw Object.assign(error, { connection: true }); }));
   }
   return cache.get(path);
 }
