@@ -524,7 +524,7 @@
     "ILS"
    ],
    "marketplace": false,
-   "enabled": true,
+   "enabled": false,
    "adapter": "bug",
    "source": {
     "adds": [
@@ -535,14 +535,14 @@
     ]
    },
    "access": {
-    "status": "open",
+    "status": "blocked",
     "checkedOn": "2027-01-01",
-    "summary": "עמודי הקטגוריה והמוצר נפתחים לסורק של EZPC בקצב נמוך. ב-30.12.2026 חומת האתר עצרה אותו",
+    "summary": "ב-1.1.2027 האתר החזיר שגיאה 403 לקריאת המחירים. הקריאה הופסקה",
     "robots": "מתיר עמודי קטגוריה ומוצר",
     "terms": "אין בתקנון איסור על קריאה אוטומטית. קובץ llms.txt מתיר להציג מפרט, מחיר, זמינות ואחריות עם קישור לעמוד המוצר",
     "evidence": "https://www.bug.co.il/llms.txt",
-    "needs": "מומלץ: אישור בכתב לסורק EZPCBot, כדי שהחסימה לא תחזור, או קובץ מוצרים",
-    "needsEn": "Recommended: written consent for the EZPCBot scanner, so that the block does not return, or a product file"
+    "needs": "אישור לגישה של EZPCBot או קובץ מוצרים",
+    "needsEn": "Access for EZPCBot or a product file"
    }
   },
   {
