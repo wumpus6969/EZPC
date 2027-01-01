@@ -1013,7 +1013,7 @@ export function library({ glow = 0x2f7bff } = {}) {
           if (style.edge) { const strip = wood(style.trim); for (const z of [z0 + 0.6, W - 6]) b.block(strip, front - 2, 2, z, 3.4, H - 4, 6, { axis: "y", r: 1.5, soft: 0.5 }); b.block(strip, front - 2, H - 6, z0 + 1, 3.4, 7, faceW - 2, { axis: "x", r: 2 }); }
         } else if (style.relief) b.add(style.relief === "gem" ? shell : mesh(shade, "fine"), relief(style.relief, hole.w, hole.h), new T.Matrix4().makeRotationY(PI / 2).setPosition(front - 3, cy, cz));
         else if (style.form === "mesh") {
-          b.sheet(mesh(shade, style.pattern === "facets" ? "fine" : style.pattern), "+x", front - 3, cy, cz, hole.w, hole.h, { round: 12, fine: 30, facets: 30, triangle: 20, hex: 14, dash: 22 }[style.pattern] ?? 10);
+          b.sheet(mesh(shade, style.pattern === "facets" ? "fine" : style.pattern), "+x", front - 3, cy, cz, hole.w, hole.h, { round: 12, fine: 30, facets: 30, triangle: 20, hex: 14, dash: 22, open: 72 }[style.pattern] ?? 10);
           if (style.pattern === "facets") for (const index of range(5)) b.tilted(shell, front - 2.5, 30 + index * ((H - 60) / 4), midZ, 1.6, 2, faceW * 1.02, "X", index % 2 ? 0.36 : -0.36);
         }
         // Lines over the mesh or the closed front, from edge to edge: [z, y] as parts of the open part, from the window side.
