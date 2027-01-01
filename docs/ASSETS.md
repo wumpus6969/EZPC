@@ -6,7 +6,7 @@
 | Product drawings (`js/art.js`) and hero drawing (`content/hero.mjs`) | Drawn for EZPC, December 2026. They show the kind of product, not the exact model | Original work | Replace with licensed photos when available |
 | Specifications of components | [BuildCores OpenDB](https://github.com/buildcores/buildcores-open-db), commit `2ec94628fa91bcd175742da900b89d56ddcb810d` only | ODC-By 1.0. "Contains information from BuildCores OpenDB, which is made available under the ODC Attribution License." Later versions have another licence | Keep the credit on `/methodology/`. Do not update the import. Lawyer to confirm |
 | 3D parts (`js/scene/models.js`) | Drawn for EZPC in code, December 2026. Sizes come from the product's known facts or a common size, and the page says which. They are not maker models | Original work | Add licensed maker files through `data/models-3d.json` |
-| `js/vendor/three*.js`, `gltf.js` | [three.js](https://github.com/mrdoob/three.js) 0.188.0, bundled without changes, only the parts in use | MIT, `js/vendor/three-LICENSE.txt` | Keep the licence file |
+| `js/vendor/three*.js`, `gltf.js` | [three.js](https://github.com/mrdoob/three.js) 0.188.0, only the parts in use. One change, made while bundling: `Math.random` is replaced by the secure random generator of the browser | MIT, `js/vendor/three-LICENSE.txt` | Keep the licence file |
 | "EZPC" wordmark | Styled text. No logo file was supplied | See trademark note | Professional search |
 | `assets/fonts/*.woff2` | IBM Plex Sans Hebrew and IBM Plex Mono | SIL Open Font License, `assets/fonts/OFL.txt` | Keep the licence file |
 | Product names | Manufacturers' names, used to identify products | Not affiliated | Lawyer to review |
