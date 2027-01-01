@@ -26,6 +26,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 -----------------------------
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
 T-34 | Session B | IN PROGRESS | claude/project-thread-lglart | 01.01 19:40 | סינון לפי מפרט ומחיר בבחירת רכיב בהרכבת מחשב
+T-31 | Session B | IN PROGRESS | claude/project-thread-p0vpfp | 01.01 19:21 | חנויות מוכרות נוספות שמתירות קריאה: בדיקת robots.txt ותקנון, וחיבור המתאימות
 
 
 3. SHARED TO DO LIST
@@ -59,6 +60,7 @@ T-26 | P1 | Session B | DEPLOYED | טופס הפנייה שולח ישירות �
 T-23 | P1 | Session B | DEPLOYED | דף "בקרוב" בעברית ובאנגלית, ובדיקה מה נפגע כשהאתר מוסתר (בקשת wumpus6969) | תלוי: אין | עודכן 1.1 | הבא: כיבוי ביום ההשקה, בהחלטת בעלים. הצעדים ב-docs/OPERATIONS.md
 T-24 | P2 | Session A | DEPLOYED | עמוד יצירת הקשר באמצע המסך, assets/site.css | תלוי: אין | עודכן 1.1 | הבא: אין
 T-25 | P2 | Session A | DEPLOYED | עמודי טקסט באמצע המסך וגודל קריא בטלוויזיית 4K, assets/site.css | תלוי: אין | עודכן 1.1 | הבא: אין
+T-31 | P1 | Session B | IN PROGRESS | הוספת חנויות מוכרות וגדולות (בקשת wumpus6969), data/retailers.json, scripts/retailers, docs/RETAILERS.md | תלוי: אין | עודכן 1.1 | הבא: בדיקת חנויות שעוד לא נבדקו. KSP, Ivory, TMS ו-BUG דורשות אישור שלהן
 T-29 | P0 | Session A | TESTING | נוסח פרטיות לעוזר ה-AI והחיבור שלו מאחורי מסך Coming soon | תלוי: אין | עודכן 1.1 | הבא: בדיקה באתר החי. פתיחה לציבור תלויה ב-docs/launch-gates.json
 T-34 | P1 | Session B | IN PROGRESS | סינון לפי מפרט ומחיר בתוך כל קטגוריה בהרכבת מחשב (בקשת wumpus6969), js/pages/builder.js, js/pages/category.js, assets/site.css | תלוי: PR 95 ו-96 נוגעים באותם קבצים | עודכן 1.1 | הבא: בנייה ובדיקות
 T-27 | P1 | Session A | DEPLOYED | הצהרת נגישות, עברית ואנגלית (בקשת haviv6969) | תלוי: אין | עודכן 1.1 | הבא: בדיקה עם קורא מסך אמיתי ואיש מקצוע (T-12)
