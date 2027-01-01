@@ -217,7 +217,7 @@ summary { cursor: pointer; }
 .slot-price { text-align: end; } .slot-price .price { justify-items: end; }
 .scene-panel { margin: 0; min-width: 0; } .scene-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem 1.5rem; }
 .scene { display: grid; gap: .8rem; min-width: 0; } .scene > * { min-width: 0; }
-.scene-stage { border-radius: var(--radius); overflow: hidden; background: radial-gradient(circle at 50% 38%, #33478c, #131f4d 58%, #0a1230); }
+.scene-stage { border-radius: var(--radius); overflow: hidden; background: radial-gradient(ellipse at 50% 46%, #8290b4, #46557f 42%, #1c2748 78%, #111a36); }
 .scene-canvas { display: block; width: 100%; height: clamp(19rem, 62vh, 36rem); touch-action: pan-y; cursor: grab; } .scene-canvas:active { cursor: grabbing; }
 .scene-parts, .scene-views, .scene-looks, .scene-move { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; } .scene-looks .field { margin: 0; } .chip.vacant { background: none; box-shadow: inset 0 0 0 1px var(--control); color: var(--muted); }
 .scene-info { min-height: 3.2rem; display: grid; gap: .3rem; align-content: start; } .scene-price { margin-inline-start: .8rem; font-weight: 600; }

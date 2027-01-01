@@ -101,7 +101,7 @@ export default {
   "scene.typical": "a common size, not stated for this model", "scene.typical.size": "A common size, not stated for this model", "scene.standard": "The size that this model's standard sets",
   "scene.move": "Turn and zoom", "scene.left": "Turn left", "scene.right": "Turn right", "scene.up": "Look from higher", "scene.down": "Look from lower", "scene.in": "Zoom in", "scene.out": "Zoom out",
   "scene.views": "Angles", "scene.view.angle": "Angled", "scene.view.side": "Side", "scene.view.front": "Front", "scene.view.top": "From above",
-  "scene.glass": "Glass panel", "scene.spread": "Take apart", "scene.spin": "Turn by itself", "scene.color": "Case color", "scene.color.product": "As the product", "scene.glow": "Lighting", "scene.glow.off": "Off",
+  "scene.glass": "Glass panel", "scene.spread": "Take apart", "scene.spin": "Turn by itself", "scene.color": "Case color", "scene.color.product": "As the product", "scene.glow": "Lighting", "scene.glow.rainbow": "Rainbow", "scene.glow.off": "Off",
   "compat.platform.ready": "The {chipset} chipset came out with support for {family}. We did not check this board's own list.",
   "compat.platform.update": "The {chipset} chipset came out before {family}, so the board may need a BIOS update before you build.",
   "compat.platform.never": "The socket is the same, but the {chipset} chipset does not support {family}.",
