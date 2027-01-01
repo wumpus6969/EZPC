@@ -299,10 +299,55 @@ const SUPPLIES = [
   [/ASUS ROG STRIX 1200W PLATINUM/i, { outer: ATX160 }],
   [/ASUS (TUF GAMING (550|650|750|850|1000|1200)W|AP-\d+G)/i, { outer: ATX150 }],
 ];
-const LISTS = { psu: SUPPLIES, case: CASES, gpu: CARDS, cooler: COOLERS, memory: STICKS, motherboard: BOARDS };
+// Drives after the pictures of their makers. The label is a finish, so all drives of one size keep one body.
+//   label   how the label is laid out: wd, arc (Seagate), data (Ultrastar), and for M.2: wedge, black, rays, samsung, lexar
+//   tint    the colours of the label, name and sub the words on it; the capacity comes from the product
+// A part number is listed with "seen" only when the maker's page names it next to the picture.
+const WD = "https://www.westerndigital.com/products/internal-drives/";
+const SANDISK = "https://www.sandisk.com/products/ssd/internal-ssd/";
+const SEAGATE = "https://www.seagate.com/products/";
+const SAMSUNG = "https://www.samsung.com/uk/memory-storage/nvme-ssd/";
+const LEXAR = "https://americas.lexar.com/product/";
+const DISK = [147, 101.6, 26.1];
+const M2 = [80, 22, 2.3];
+const line = (found, seen, url, outer, style) => [[seen, { ...style, outer, seen: url }], [found, style]];
+const wd = (name, sub, ...tint) => ({ label: "wd", name, sub, tint });
+const arc = (name, ...tint) => ({ label: "arc", name, tint });
+const DRIVES = [
+  [/PORTABLE|\bT7\b|CREATOR PRO|PROFESSIONAL GO|2230/i, {}],
+  ...line(/PURPLE PRO|WD\d+PURP/i, /WD(102|122)PURP/i, `${WD}wd-purple-pro-sata-hdd`, DISK, wd("WD Purple Pro", "3.5\" Surveillance HDD", "#5b2a9d", "#3f1c78", "#4c2289")),
+  ...line(/WD.*PURPLE|DIGITAL.*PURPLE/i, /WD(23|43|44|64|85)PURZ/i, `${WD}wd-purple-sata-hdd`, DISK, wd("WD Purple", "3.5\" Surveillance HDD", "#5b2a9d", "#3f1c78", "#4c2289")),
+  ...line(/WD RED PRO|WD\d+FFBX/i, /WD(4006|8006)FFBX/i, `${WD}wd-red-pro-sata-hdd`, DISK, wd("WD Red Pro", "3.5\" NAS HDD", "#d3102c", "#8a0d20", "#b30e26")),
+  ...line(/RED PLUS/i, /WD80EFPX/i, `${WD}wd-red-plus-sata-3-5-hdd`, DISK, wd("WD Red Plus", "3.5\" NAS HDD", "#d3102c", "#8a0d20", "#b30e26")),
+  [/WD RED/i, wd("WD Red", "3.5\" NAS HDD", "#d3102c", "#8a0d20", "#b30e26")],
+  ...line(/WD GOLD/i, /WD8005FRYZ/i, `${WD}wd-gold-sata-hdd`, DISK, wd("WD Gold", "Enterprise Class SATA HDD", "#b39a1c", "#84700f", "#a08813")),
+  ...line(/WD GREEN SN3000/i, /WDS200T4G0E/i, `${SANDISK}wd-green-sn3000-nvme-ssd`, M2, { label: "wedge", name: "WD Green SN3000", sub: "NVMe SSD PCIe 4.0", tint: ["#3fb453", "#257a37"] }),
+  [/WD BLUE SN5100/i, { label: "wedge", name: "WD Blue SN5100", sub: "NVMe SSD PCIe 4.0", tint: ["#1c66b4", "#143f78"] }],
+  [/WD BLUE.*2\.5"/i, wd("WD Blue", "2.5\" PC HDD", "#1565b8", "#0e437f", "#1157a2")],
+  ...line(/WD BLUE(?!.*(SN\d|SA\d|SSD))/i, /WD(20EZBX|40EZAX|40EZZX|60EZAX|80EAAZ)/i, `${WD}wd-blue-desktop-sata-hdd`, DISK, wd("WD Blue", "3.5\" PC HDD", "#1565b8", "#0e437f", "#1157a2")),
+  [/HC550.*WUH721816ALE6L4/i, { label: "data", name: "DC HC550", outer: DISK, seen: `${WD}data-center-drives/ultrastar-dc-hc550-hdd` }],
+  [/HC580.*WUH722424ALE604/i, { label: "data", name: "DC HC580", outer: DISK, seen: `${WD}data-center-drives/ultrastar-dc-hc580-hdd` }],
+  ...["HC320", "HC695", "HC550", "HC580"].map((name) => [new RegExp(name, "i"), { label: "data", name: `DC ${name}` }]),
+  [/WD.?BLACK SN850X(?!.*HEATSINK)/i, { label: "black", name: "SN850X", outer: M2, seen: `${SANDISK}wd-black-sn850x-nvme-ssd` }],
+  ...line(/OPTIMUS 5100/i, /SDSP5\d+G?T?AN/i, `${SANDISK}sandisk-optimus-5100-internal-nvme-ssd`, M2, { label: "rays", name: "OPTIMUS", sub: "5100", tint: ["#35373d", "#101114"] }),
+  [/OPTIMUS 5110/i, { label: "rays", name: "OPTIMUS", sub: "5110", tint: ["#35373d", "#101114"] }],
+  [/OPTIMUS GX 7100(?!M)/i, { label: "rays", name: "OPTIMUS GX", sub: "7100", tint: ["#0c0c0e", "#e0202a"], outer: M2, seen: `${SANDISK}sandisk-optimus-gx-7100-internal-nvme-ssd` }],
+  [/OPTIMUS GX PRO 8100/i, { label: "rays", name: "OPTIMUS GX PRO", sub: "8100", tint: ["#0c0c0e", "#5c5f66"], outer: M2, seen: `${SANDISK}sandisk-optimus-gx-pro-8100-internal-nvme-ssd` }],
+  ...line(/SEAGATE.*(BARRACUDA|ST\d+DM\d)/i, /ST(4000DM004|8000DM004|16000DM001|20000DM001|24000DM001)/i, `${SEAGATE}hard-drives/barracuda-hard-drive/`, DISK, arc("BARRACUDA", "#6cc04a", "#6cc04a", "#6cc04a")),
+  ...line(/SEAGATE.*(IRONWOLF|ST\d+(VN|NT)\d)/i, /ST4000VN006/i, `${SEAGATE}nas-drives/ironwolf-hard-drive/`, DISK, arc("IRONWOLF", "#6cc04a", "#da2030", "#da2030")),
+  ...line(/SEAGATE.*(SKYHAWK|ST\d+V[XE]\d)/i, /ST(4000VX016|6000VX009|8000VX010)/i, `${SEAGATE}video-analytics/skyhawk-hard-drive/`, DISK, arc("SKYHAWK", "#6cb33f", "#0a9bd8", "#0a9bd8")),
+  ...line(/SEAGATE.*(EXOS|ST\d+NM\d)/i, /EXOS M .*ST(28000NM003K|30000NM004K)/i, `${SEAGATE}enterprise-drives/exos/exos-m/`, DISK, arc("EXOS", "#08090a", "#6cc04a", "#ffffff")),
+  [/SAMSUNG.*(HEATSINK|MZ-VAP\dT0CW|MZ-V9P\dT0CW)/i, {}],
+  ...line(/SAMSUNG.*9100 PRO/i, /MZ-VAP[124]T0B/i, `${SAMSUNG}9100-pro-2tb-nvme-pcie-gen-5-mz-vap2t0bw/`, M2, { label: "samsung", name: "9100", sub: "PRO", tint: ["#e5342b", "#a9adb3"] }),
+  ...line(/SAMSUNG.*990 PRO/i, /MZ-V9P[124]T0B/i, `${SAMSUNG}990-pro-2tb-nvme-pcie-gen-4-mz-v9p2t0bw/`, M2, { label: "samsung", name: "990 PRO", sub: "", tint: ["#e5342b", "#15161a"] }),
+  ...line(/SAMSUNG.*990 EVO PLUS/i, /MZ-V9S[124]T0B/i, `${SAMSUNG}990-evo-plus-2tb-nvme-pcie-gen-4-mz-v9s2t0bw/`, M2, { label: "samsung", name: "990", sub: "EVO Plus", tint: ["#9fc4ee", "#8d9096"] }),
+  ...line(/LEXAR.*(LNM|NM)-?790/i, /LNM-?790X00[12]T/i, `${LEXAR}lexar-nm790-m-2-2280-pcie-gen-4x4-nvme-ssd/`, M2, { label: "lexar", name: "NM790", sub: "M.2 2280 PCIe Gen4x4 NVMe SSD", tint: ["#8b8e92"] }),
+  [/LEXAR.*NM620/i, { label: "lexar", name: "NM620", sub: "M.2 2280 PCIe Gen3x4 NVMe SSD", tint: ["#3b3d41"], outer: M2, seen: `${LEXAR}lexar-nm620-m-2-2280-nvme-ssd/` }],
+];
+const LISTS = { storage: DRIVES, psu: SUPPLIES, case: CASES, gpu: CARDS, cooler: COOLERS, memory: STICKS, motherboard: BOARDS };
 
 export function detail(slot, part) {
-  const name = `${part?.manufacturer ?? ""} ${part?.name ?? ""}`.replace(/^(\S+) \1 /i, "$1 ");
+  const name = `${part?.manufacturer ?? ""} ${part?.name ?? ""}`.replace(/^(\S+) \1 /i, "$1 ") + (slot === "storage" ? ` ${part?.mpn ?? ""}` : "");
   if (slot === "case" && /FRAME 4000D/i.test(name)) return {};
   return LISTS[slot]?.find(([line]) => line.test(name))?.[1] ?? {};
 }

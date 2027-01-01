@@ -1742,26 +1742,26 @@ motherboard,maxsun-b550m-gaming-wifi-ms-b550mgamingwifi,MS-B550MGAMINGWIFI,MAXSU
 motherboard,gigabyte-b550m-aorus-elite-gb550maoruse,GB550MAORUSE,Gigabyte B550M AORUS ELITE GB550MAORUSE,motherboard-zqf4m0qa9ons,14,line
 motherboard,gigabyte-b760m-gaming-plus-wifi-ddr4-gb760mgpwifiddr4,GB760MGPWIFIDDR4,Gigabyte B760M GAMING PLUS WiFi DDR4 GB760MGPWIFIDDR4,motherboard-vhgsz18bqoxa,11,line
 motherboard,gigabyte-b660m-ds3h-ax-ddr4-rev1-3-wifi6-2-5gb-l-95b66009r,95B66009R,Gigabyte B660M DS3H AX DDR4 rev1.3 WIFI6 2.5GB L 95B66009R,motherboard-izxy01p0143b,11,approximate
-storage,samsung-990-pro-2tb-pcie-4-0-nvme-m-2-ssd,MZ-V9P2T0B/AM,Samsung 990 PRO 2TB PCIe 4.0 NVMe M.2,storage-6bdv81tmm64x,123,line
+storage,samsung-990-pro-2tb-pcie-4-0-nvme-m-2-ssd,MZ-V9P2T0B/AM,Samsung 990 PRO 2TB PCIe 4.0 NVMe M.2,storage-6bdv81tmm64x,123,checked
 storage,samsung-990-evo-plus-2tb-pcie-5-0-x2-nvme-m-2-ssd,,Samsung 990 EVO Plus 2TB PCIe 5.0 x2 NVMe M.2,storage-6bdv81tmm64x,123,line
-storage,wd-black-sn850x-2tb-pcie-4-0-nvme-m-2-ssd,,WD Black SN850X 2TB PCIe 4.0 NVMe M.2,storage-6bdv81tmm64x,123,plain
+storage,wd-black-sn850x-2tb-pcie-4-0-nvme-m-2-ssd,,WD Black SN850X 2TB PCIe 4.0 NVMe M.2,storage-6bdv81tmm64x,123,checked
 storage,crucial-t705-2tb-pcie-5-0-nvme-m-2-ssd,,Crucial T705 2TB PCIe 5.0 NVMe M.2,storage-6bdv81tmm64x,123,line
 storage,crucial-t500-2tb-pcie-4-0-nvme-m-2-ssd,,Crucial T500 2TB PCIe 4.0 NVMe M.2,storage-6bdv81tmm64x,123,line
 storage,seagate-firecuda-540-2tb-pcie-5-0-nvme-m-2-ssd,,Seagate FireCuda 540 2TB PCIe 5.0 NVMe M.2,storage-6bdv81tmm64x,123,line
 storage,kingston-fury-renegade-2tb-pcie-4-0-nvme-m-2-ssd,,Kingston Fury Renegade 2TB PCIe 4.0 NVMe M.2,storage-8bc8z186o4n0,12,line
 storage,solidigm-p44-pro-2tb-pcie-4-0-nvme-m-2-ssd,,Solidigm P44 Pro 2TB PCIe 4.0 NVMe M.2,storage-6bdv81tmm64x,123,plain
-storage,samsung-1tb-9100-pro-pcie-5-0-nvme-m-2-ssd,MZ-VAP1T0B/AM,Samsung 1TB 9100 PRO PCIe 5.0 NVMe M.2,storage-6bdv81tmm64x,123,line
+storage,samsung-1tb-9100-pro-pcie-5-0-nvme-m-2-ssd,MZ-VAP1T0B/AM,Samsung 1TB 9100 PRO PCIe 5.0 NVMe M.2,storage-6bdv81tmm64x,123,checked
 storage,samsung-ssd-9100-pro-1tb-pcie-5-0-nvme-m-2-mz-vap1t0cw,MZ-VAP1T0CW,Samsung 1TB 9100 PRO PCIe 5.0 NVMe M.2 MZ-VAP1T0CW,storage-6bdv81tmm64x,123,line
-storage,samsung-ssd-9100-pro-1tb-pcie-5-0-nvme-m-2-mz-vap1t0bw,MZ-VAP1T0BW,Samsung 1TB 9100 PRO PCIe 5.0 NVMe M.2 MZ-VAP1T0BW,storage-6bdv81tmm64x,123,line
-storage,samsung-1tb-990-pro-pcie-4-0-nvme-m-2-ssd,MZ-V9P1T0B/AM,Samsung 1TB 990 PRO PCIe 4.0 NVMe M.2,storage-6bdv81tmm64x,123,line
-storage,samsung-ssd-1tb-990-pro-nvme-m-2-mz-v9p1t0bw,MZ-V9P1T0BW,Samsung 1TB 990 PRO PCIe 4.0 NVMe M.2 MZ-V9P1T0BW,storage-6bdv81tmm64x,123,line
-storage,samsung-2tb-9100-pro-pcie-5-0-nvme-m-2-ssd,MZ-VAP2T0B/AM,Samsung 2TB 9100 PRO PCIe 5.0 NVMe M.2,storage-6bdv81tmm64x,123,line
+storage,samsung-ssd-9100-pro-1tb-pcie-5-0-nvme-m-2-mz-vap1t0bw,MZ-VAP1T0BW,Samsung 1TB 9100 PRO PCIe 5.0 NVMe M.2 MZ-VAP1T0BW,storage-6bdv81tmm64x,123,checked
+storage,samsung-1tb-990-pro-pcie-4-0-nvme-m-2-ssd,MZ-V9P1T0B/AM,Samsung 1TB 990 PRO PCIe 4.0 NVMe M.2,storage-6bdv81tmm64x,123,checked
+storage,samsung-ssd-1tb-990-pro-nvme-m-2-mz-v9p1t0bw,MZ-V9P1T0BW,Samsung 1TB 990 PRO PCIe 4.0 NVMe M.2 MZ-V9P1T0BW,storage-6bdv81tmm64x,123,checked
+storage,samsung-2tb-9100-pro-pcie-5-0-nvme-m-2-ssd,MZ-VAP2T0B/AM,Samsung 2TB 9100 PRO PCIe 5.0 NVMe M.2,storage-6bdv81tmm64x,123,checked
 storage,samsung-ssd-9100-pro-2tb-pcie-5-0-nvme-m-2-mz-vap2t0cw,MZ-VAP2T0CW,Samsung 2TB 9100 PRO PCIe 5.0 NVMe M.2 MZ-VAP2T0CW,storage-6bdv81tmm64x,123,line
-storage,samsung-ssd-2tb-9100-pro-pcie-5-0-nvme-m-2-mz-vap2t0bw,MZ-VAP2T0BW,Samsung 2TB 9100 PRO PCIe 5.0 NVMe M.2 MZ-VAP2T0BW,storage-6bdv81tmm64x,123,line
-storage,lexar-1tb-nm620-pcie-3-0-nvme-m-2-ssd,,Lexar 1TB NM620 PCIe 3.0 NVMe M.2,storage-6bdv81tmm64x,123,plain
+storage,samsung-ssd-2tb-9100-pro-pcie-5-0-nvme-m-2-mz-vap2t0bw,MZ-VAP2T0BW,Samsung 2TB 9100 PRO PCIe 5.0 NVMe M.2 MZ-VAP2T0BW,storage-6bdv81tmm64x,123,checked
+storage,lexar-1tb-nm620-pcie-3-0-nvme-m-2-ssd,,Lexar 1TB NM620 PCIe 3.0 NVMe M.2,storage-6bdv81tmm64x,123,checked
 storage,wd-blue-sn5100-1tb-pcie-4-0-nvme-m-2-ssd,,WD Blue SN5100 1TB PCIe 4.0 NVMe M.2,storage-6bdv81tmm64x,123,line
 storage,crucial-p310-1tb-gen4-m-2-2230-nvme-ssd,CT1000P310SSD2,Crucial P310 1TB Gen4 M.2 2230 NVMe,storage-6bdv81tmm64x,123,line
-storage,samsung-4tb-990-pro-pcie-4-0-nvme-m-2-ssd,MZ-V9P4T0B/AM,Samsung 4TB 990 PRO PCIe 4.0 NVMe M.2,storage-6bdv81tmm64x,123,line
+storage,samsung-4tb-990-pro-pcie-4-0-nvme-m-2-ssd,MZ-V9P4T0B/AM,Samsung 4TB 990 PRO PCIe 4.0 NVMe M.2,storage-6bdv81tmm64x,123,checked
 storage,crucial-bx500-2tb-sata-iii-2-5-inch-ssd,CT2000BX500SSD1,Crucial BX500 2TB SATA III 2.5-Inch,storage-uw6hr1j286af,31,line
 storage,crucial-p310-2tb-pcie-4-0-nvme-m-2-ssd-with-heatsink,CT2000P310SSD5,Crucial P310 2TB PCIe 4.0 NVMe M.2 SSD with Heatsink,storage-8bc8z186o4n0,12,line
 storage,crucial-p310-2tb-pcie-4-0-nvme-m-2-ssd,CT2000P310SSD8,Crucial P310 2TB PCIe 4.0 NVMe M.2,storage-6bdv81tmm64x,123,line
@@ -1788,57 +1788,57 @@ storage,kingston-sa400s37-240g,SA400S37/240G,Kingston A400 240GB,storage-uw6hr1j
 storage,kingston-sa400s37-480g,SA400S37/480G,Kingston A400 480GB,storage-uw6hr1j286af,31,line
 storage,kingston-sa400s37-960g,SA400S37/960G,Kingston A400 960GB,storage-uw6hr1j286af,31,line
 storage,western-digital-purple-4tb-222343,,Western Digital Purple 4TB,storage-njeb80ggi0t6,62,approximate
-storage,seagate-exos-m-28tb-st28000nm003k,ST28000NM003K,Seagate Exos M 28TB ST28000NM003K,storage-njeb80ggi0t6,62,line
+storage,seagate-exos-m-28tb-st28000nm003k,ST28000NM003K,Seagate Exos M 28TB ST28000NM003K,storage-njeb80ggi0t6,62,checked
 storage,seagate-exos-enterprise-24tb-st24000nm002h,ST24000NM002H,Seagate Exos Enterprise 24TB ST24000NM002H,storage-njeb80ggi0t6,62,line
 storage,toshiba-n300-20tb-sata-iii-512mb-cache-hdwg82axzsta,HDWG82AXZSTA,Toshiba N300 20TB SATA III 512MB Cache HDWG82AXZSTA,storage-njeb80ggi0t6,62,approximate
 storage,toshiba-n300-pro-16tb-sata-iii-512mb-cache-hdwg51gxzstb,HDWG51GXZSTB,Toshiba N300 PRO 16TB SATA III 512MB Cache HDWG51GXZSTB,storage-njeb80ggi0t6,62,line
 storage,seagate-skyhawk-2tb-3-5-sata-iii-5400rpm-256mb-cache-st2000vx017,ST2000VX017,"Seagate SkyHawk 2TB 3.5"" SATA III 5400RPM 256MB Cache ST2000VX017",storage-njeb80ggi0t6,62,line
 storage,western-digital-wd-red-pro-8tb-sata-iii-256mb-cache-wd8005ffbx,WD8005FFBX,Western Digital WD Red Pro 8TB SATA III 256MB Cache WD8005FFBX,storage-njeb80ggi0t6,62,line
-storage,western-digital-wd-purple-4tb-sata-iii-5400rpm-wd44purz,WD44PURZ,Western Digital WD Purple 4TB SATA III 5400RPM WD44PURZ,storage-njeb80ggi0t6,62,approximate
+storage,western-digital-wd-purple-4tb-sata-iii-5400rpm-wd44purz,WD44PURZ,Western Digital WD Purple 4TB SATA III 5400RPM WD44PURZ,storage-njeb80ggi0t6,62,checked
 storage,seagate-skyhawk-1tb-sata-iii-256mb-cache-st1000vx013,ST1000VX013,Seagate SkyHawk 1TB SATA III 256MB Cache ST1000VX013,storage-njeb80ggi0t6,62,approximate
 storage,toshiba-n300-12tb-3-5-sata-iii-512mb-cache-hdwg51cxzsta,HDWG51CXZSTA,"Toshiba N300 12TB 3.5"" SATA III 512MB Cache HDWG51CXZSTA",storage-njeb80ggi0t6,62,line
-storage,western-digital-wd-blue-4tb-sata-iii-wd40ezzx,WD40EZZX,Western Digital WD Blue 4TB SATA III WD40EZZX,storage-njeb80ggi0t6,62,approximate
-storage,western-digital-wd-purple-pro-10tb-sata-iii-512mb-cache-wd102purp,WD102PURP,Western Digital WD Purple Pro 10TB SATA III 512MB Cache WD102PURP,storage-njeb80ggi0t6,62,approximate
-storage,western-digital-wd-purple-8tb-3-5-5640rpm-256mb-cache-wd85purz,WD85PURZ,"Western Digital WD Purple 8TB 3.5"" 5640RPM 256MB Cache WD85PURZ",storage-njeb80ggi0t6,62,approximate
+storage,western-digital-wd-blue-4tb-sata-iii-wd40ezzx,WD40EZZX,Western Digital WD Blue 4TB SATA III WD40EZZX,storage-njeb80ggi0t6,62,checked
+storage,western-digital-wd-purple-pro-10tb-sata-iii-512mb-cache-wd102purp,WD102PURP,Western Digital WD Purple Pro 10TB SATA III 512MB Cache WD102PURP,storage-njeb80ggi0t6,62,checked
+storage,western-digital-wd-purple-8tb-3-5-5640rpm-256mb-cache-wd85purz,WD85PURZ,"Western Digital WD Purple 8TB 3.5"" 5640RPM 256MB Cache WD85PURZ",storage-njeb80ggi0t6,62,checked
 storage,toshiba-8tb-3-5-sata-iii-512mb-cache-hdwr780xzsta,HDWR780XZSTA,"Toshiba 8TB 3.5"" SATA III 512MB Cache HDWR780XZSTA",storage-njeb80ggi0t6,62,approximate
 storage,toshiba-n300-pro-18tb-3-5-sata-iii-512mb-cache-hdwg51jxzstb,HDWG51JXZSTB,"Toshiba N300 PRO 18TB 3.5"" SATA III 512MB Cache HDWG51JXZSTB",storage-njeb80ggi0t6,62,line
 storage,seagate-skyhawk-20tb-3-5-7200rpm-512mb-cache-st20000ve003,ST20000VE003,"Seagate Skyhawk 20TB 3.5"" 7200RPM 512MB Cache ST20000VE003",storage-njeb80ggi0t6,62,approximate
-storage,western-digital-wd-purple-pro-12tb-sata-iii-512mb-cache-wd122purp,WD122PURP,Western Digital WD Purple Pro 12TB SATA III 512MB Cache WD122PURP,storage-njeb80ggi0t6,62,approximate
+storage,western-digital-wd-purple-pro-12tb-sata-iii-512mb-cache-wd122purp,WD122PURP,Western Digital WD Purple Pro 12TB SATA III 512MB Cache WD122PURP,storage-njeb80ggi0t6,62,checked
 storage,seagate-skyhawk-12tb-sata-iii-7200rpm-512mb-cache-st12000ve003,ST12000VE003,Seagate Skyhawk 12TB SATA III 7200RPM 512MB Cache ST12000VE003,storage-njeb80ggi0t6,62,approximate
 storage,western-digital-ultrastar-dc-hc320-8tb-7200rpm-256mb-cache-0b36404,0B36404,Western Digital Ultrastar DC HC320 8TB 7200RPM 256MB Cache 0B36404,storage-njeb80ggi0t6,62,line
 storage,seagate-16tb-sata-iii-7200rpm-512mb-cache-st16000nm002h,ST16000NM002H,Seagate 16TB SATA III 7200RPM 512MB Cache ST16000NM002H,storage-njeb80ggi0t6,62,line
 storage,western-digital-ultrastar-dc-hc695-26tb-3-5-0f63126,0F63126,"Western Digital Ultrastar DC HC695 26TB 3.5"" 0F63126",storage-njeb80ggi0t6,62,approximate
-storage,western-digital-wd-blue-4tb-3-5-sata-iii-256mb-cache-wd40ezax,WD40EZAX,"Western Digital WD Blue 4TB 3.5"" SATA III 256MB Cache WD40EZAX",storage-njeb80ggi0t6,62,line
-storage,western-digital-wd-gold-8tb-3-5-sata-iii-7200rpm-256mb-cache-wd8005fryz,WD8005FRYZ,"Western Digital WD Gold 8TB 3.5"" SATA III 7200RPM 256MB Cache WD8005FRYZ",storage-njeb80ggi0t6,62,approximate
-storage,western-digital-wd-blue-6tb-sata-iii-5400rpm-256mb-cache-wd60ezax,WD60EZAX,Western Digital WD Blue 6TB SATA III 5400RPM 256MB Cache WD60EZAX,storage-njeb80ggi0t6,62,line
-storage,western-digital-wd-blue-8tb-sata-iii-256mb-cache-wd80eaaz,WD80EAAZ,Western Digital WD Blue 8TB SATA III 256MB Cache WD80EAAZ,storage-njeb80ggi0t6,62,line
-storage,seagate-16tb-3-5-sata-iii-512mb-cache-st16000dm001,ST16000DM001,"Seagate 16TB 3.5"" SATA III 512MB Cache ST16000DM001",storage-njeb80ggi0t6,62,approximate
+storage,western-digital-wd-blue-4tb-3-5-sata-iii-256mb-cache-wd40ezax,WD40EZAX,"Western Digital WD Blue 4TB 3.5"" SATA III 256MB Cache WD40EZAX",storage-njeb80ggi0t6,62,checked
+storage,western-digital-wd-gold-8tb-3-5-sata-iii-7200rpm-256mb-cache-wd8005fryz,WD8005FRYZ,"Western Digital WD Gold 8TB 3.5"" SATA III 7200RPM 256MB Cache WD8005FRYZ",storage-njeb80ggi0t6,62,checked
+storage,western-digital-wd-blue-6tb-sata-iii-5400rpm-256mb-cache-wd60ezax,WD60EZAX,Western Digital WD Blue 6TB SATA III 5400RPM 256MB Cache WD60EZAX,storage-njeb80ggi0t6,62,checked
+storage,western-digital-wd-blue-8tb-sata-iii-256mb-cache-wd80eaaz,WD80EAAZ,Western Digital WD Blue 8TB SATA III 256MB Cache WD80EAAZ,storage-njeb80ggi0t6,62,checked
+storage,seagate-16tb-3-5-sata-iii-512mb-cache-st16000dm001,ST16000DM001,"Seagate 16TB 3.5"" SATA III 512MB Cache ST16000DM001",storage-njeb80ggi0t6,62,checked
 storage,seagate-skyhawk-20tb-7200rpm-256mb-cache-st20000ve002,ST20000VE002,Seagate Skyhawk 20TB 7200RPM 256MB Cache ST20000VE002,storage-njeb80ggi0t6,62,line
-storage,western-digital-ultrastar-dc-hc580-24tb-7200rpm-wuh722424ale604,WUH722424ALE604,Western Digital Ultrastar DC HC580 24TB 7200RPM WUH722424ALE604,storage-njeb80ggi0t6,62,approximate
+storage,western-digital-ultrastar-dc-hc580-24tb-7200rpm-wuh722424ale604,WUH722424ALE604,Western Digital Ultrastar DC HC580 24TB 7200RPM WUH722424ALE604,storage-njeb80ggi0t6,62,checked
 storage,seagate-22tb-sata-iii-st22000nm001e-216232,ST22000NM001E,Seagate 22TB SATA III ST22000NM001E,storage-njeb80ggi0t6,62,line
-storage,seagate-skyhawk-6tb-sata-iii-256mb-cache-st6000vx009,ST6000VX009,Seagate Skyhawk 6TB SATA III 256MB Cache ST6000VX009,storage-njeb80ggi0t6,62,line
+storage,seagate-skyhawk-6tb-sata-iii-256mb-cache-st6000vx009,ST6000VX009,Seagate Skyhawk 6TB SATA III 256MB Cache ST6000VX009,storage-njeb80ggi0t6,62,checked
 storage,seagate-12tb-sata-iii-7200rpm-st12000nt001-216229,ST12000NT001,Seagate 12TB SATA III 7200RPM ST12000NT001,storage-njeb80ggi0t6,62,line
 storage,seagate-10tb-sata-iii-st10000nm017b-216227,ST10000NM017B,Seagate 10TB SATA III ST10000NM017B,storage-njeb80ggi0t6,62,line
-storage,western-digital-wd-purple-6tb-sata-iii-5400rpm-256mb-cache-wd64purz,WD64PURZ,Western Digital WD Purple 6TB SATA III 5400RPM 256MB Cache WD64PURZ,storage-njeb80ggi0t6,62,line
-storage,seagate-skyhawk-4tb-sata-iii-5400rpm-256mb-cache-st4000vx016,ST4000VX016,Seagate SkyHawk 4TB SATA III 5400RPM 256MB Cache ST4000VX016,storage-njeb80ggi0t6,62,line
-storage,western-digital-wd-purple-4tb-sata-iii-256mb-cache-wd43purz,WD43PURZ,Western Digital WD Purple 4TB SATA III 256MB Cache WD43PURZ,storage-njeb80ggi0t6,62,line
+storage,western-digital-wd-purple-6tb-sata-iii-5400rpm-256mb-cache-wd64purz,WD64PURZ,Western Digital WD Purple 6TB SATA III 5400RPM 256MB Cache WD64PURZ,storage-njeb80ggi0t6,62,checked
+storage,seagate-skyhawk-4tb-sata-iii-5400rpm-256mb-cache-st4000vx016,ST4000VX016,Seagate SkyHawk 4TB SATA III 5400RPM 256MB Cache ST4000VX016,storage-njeb80ggi0t6,62,checked
+storage,western-digital-wd-purple-4tb-sata-iii-256mb-cache-wd43purz,WD43PURZ,Western Digital WD Purple 4TB SATA III 256MB Cache WD43PURZ,storage-njeb80ggi0t6,62,checked
 storage,seagate-8tb-sata-iii-st8000nm017b-216222,ST8000NM017B,Seagate 8TB SATA III ST8000NM017B,storage-njeb80ggi0t6,62,line
 storage,seagate-20tb-sata-iii-st20000nm007d-216221,ST20000NM007D,Seagate 20TB SATA III ST20000NM007D,storage-njeb80ggi0t6,62,line
 storage,seagate-16tb-sata-iii-7200rpm-256mb-cache-st16000nm000j,ST16000NM000J,Seagate 16TB SATA III 7200RPM 256MB Cache ST16000NM000J,storage-njeb80ggi0t6,62,approximate
-storage,seagate-8tb-sata-iii-256mb-cache-st8000dm004,ST8000DM004,Seagate 8TB SATA III 256MB Cache ST8000DM004,storage-njeb80ggi0t6,62,approximate
-storage,western-digital-wd-blue-2tb-sata-iii-7200rpm-256mb-cache-wd20ezbx,WD20EZBX,Western Digital WD Blue 2TB SATA III 7200RPM 256MB Cache WD20EZBX,storage-njeb80ggi0t6,62,line
+storage,seagate-8tb-sata-iii-256mb-cache-st8000dm004,ST8000DM004,Seagate 8TB SATA III 256MB Cache ST8000DM004,storage-njeb80ggi0t6,62,checked
+storage,western-digital-wd-blue-2tb-sata-iii-7200rpm-256mb-cache-wd20ezbx,WD20EZBX,Western Digital WD Blue 2TB SATA III 7200RPM 256MB Cache WD20EZBX,storage-njeb80ggi0t6,62,checked
 storage,seagate-18tb-sata-iii-7200rpm-256mb-cache-st18000nm000j,ST18000NM000J,Seagate 18TB SATA III 7200RPM 256MB Cache ST18000NM000J,storage-njeb80ggi0t6,62,line
 storage,seagate-skyhawk-8tb-3-5-7200rpm-256mb-cache-st8000ve001,ST8000VE001,"Seagate SkyHawk 8TB 3.5"" 7200RPM 256MB Cache ST8000VE001",storage-njeb80ggi0t6,62,line
-storage,western-digital-ultrastar-dc-hc550-16tb-7200rpm-wuh721816ale6l4,WUH721816ALE6L4,Western Digital Ultrastar DC HC550 16TB 7200RPM WUH721816ALE6L4,storage-njeb80ggi0t6,62,approximate
+storage,western-digital-ultrastar-dc-hc550-16tb-7200rpm-wuh721816ale6l4,WUH721816ALE6L4,Western Digital Ultrastar DC HC550 16TB 7200RPM WUH721816ALE6L4,storage-njeb80ggi0t6,62,checked
 storage,western-digital-wd-red-4tb-sata-iii-256mb-cache-wd40efax,WD40EFAX,Western Digital WD Red 4TB SATA III 256MB Cache WD40EFAX,storage-njeb80ggi0t6,62,line
 storage,western-digital-wd-blue-2tb-2-5-sata-iii-5400rpm-256mb-cache-wd20spzx,WD20SPZX,"Western Digital WD Blue 2TB 2.5"" SATA III 5400RPM 256MB Cache WD20SPZX",storage-uw6hr1j286af,31,line
 storage,seagate-2tb-sata-iii-st2000dm008-216211,ST2000DM008,Seagate 2TB SATA III ST2000DM008,storage-njeb80ggi0t6,62,approximate
-storage,seagate-4tb-sata-iii-256mb-cache-st4000dm004,ST4000DM004,Seagate 4TB SATA III 256MB Cache ST4000DM004,storage-njeb80ggi0t6,62,approximate
+storage,seagate-4tb-sata-iii-256mb-cache-st4000dm004,ST4000DM004,Seagate 4TB SATA III 256MB Cache ST4000DM004,storage-njeb80ggi0t6,62,checked
 storage,seagate-2-5-16mb-cache-st9900805ss,ST9900805SS,"Seagate 2.5"" 16MB Cache ST9900805SS",storage-uw6hr1j286af,31,line
 storage,seagate-st3400820ace-216208,ST3400820ACE,Seagate ST3400820ACE,storage-njeb80ggi0t6,62,approximate
-storage,western-digital-wd-purple-pro-10tb-wd102purp-200417,,Western Digital WD Purple Pro 10TB WD102PURP,storage-njeb80ggi0t6,62,approximate
-storage,western-digital-wd-purple-pro-12tb-wd122purp-198620,,Western Digital WD Purple Pro 12TB WD122PURP,storage-njeb80ggi0t6,62,approximate
-storage,western-digital-red-plus-nas-3-5-wd80efpx-8tb-196683,WD80EFPX,"Western Digital Red Plus NAS 3.5"" WD80EFPX 8TB",storage-njeb80ggi0t6,62,line
+storage,western-digital-wd-purple-pro-10tb-wd102purp-200417,,Western Digital WD Purple Pro 10TB WD102PURP,storage-njeb80ggi0t6,62,checked
+storage,western-digital-wd-purple-pro-12tb-wd122purp-198620,,Western Digital WD Purple Pro 12TB WD122PURP,storage-njeb80ggi0t6,62,checked
+storage,western-digital-red-plus-nas-3-5-wd80efpx-8tb-196683,WD80EFPX,"Western Digital Red Plus NAS 3.5"" WD80EFPX 8TB",storage-njeb80ggi0t6,62,checked
 storage,western-digital-wd-purple-pro-smart-video-8tb-196670,,Western Digital WD Purple Pro Smart Video 8TB,storage-njeb80ggi0t6,62,approximate
 storage,adata-ssd-legend-900-pro-1tb-pcie-4-0-m-2-2280-sleg-900p-1tcs,SLEG-900P-1TCS,ADATA SSD LEGEND 900 PRO 1TB PCIe 4.0 M.2 2280 SLEG-900P-1TCS,storage-8bc8z186o4n0,12,line
 storage,afox-ssd-sd250-1tb-sata-iii-2-5-sd250-1000gqn,SD250-1000GQN,"AFOX SSD SD250 1TB SATA III 2.5"" SD250-1000GQN",storage-uw6hr1j286af,31,plain
@@ -1852,15 +1852,15 @@ storage,adata-ssd-xpg-mars-980-pro-2tb-smar-980p-2tci,SMAR-980P-2TCI,ADATA SSD X
 storage,msi-ssd-spatium-m450-1tb-v1-223009,,MSI SSD SPATIUM M450 1TB V1,storage-6bdv81tmm64x,123,plain
 storage,samsung-ssd-990-1tb-m-2-2280-mz-v9v1t0bw-222849,MZ-V9V1T0BW,Samsung SSD 990 1TB M.2 2280 MZ-V9V1T0BW,storage-6bdv81tmm64x,123,line
 storage,klevv-ssd-k01tbm2sp0-c7t-222848,K01TBM2SP0-C7T,Klevv SSD K01TBM2SP0-C7T,storage-6bdv81tmm64x,123,plain
-storage,sandisk-ssd-optimus-5100-500gb-m-2-nvme-sdsp51500gan-000e0,SDSP51500GAN-000E0,SanDisk SSD Optimus 5100 500GB M.2 NVMe SDSP51500GAN-000E0,storage-6bdv81tmm64x,123,plain
-storage,sandisk-ssd-optimus-5100-nvme-500gb,,SanDisk SSD Optimus 5100 500GB M.2 NVMe,storage-6bdv81tmm64x,123,plain
+storage,sandisk-ssd-optimus-5100-500gb-m-2-nvme-sdsp51500gan-000e0,SDSP51500GAN-000E0,SanDisk SSD Optimus 5100 500GB M.2 NVMe SDSP51500GAN-000E0,storage-6bdv81tmm64x,123,checked
+storage,sandisk-ssd-optimus-5100-nvme-500gb,,SanDisk SSD Optimus 5100 500GB M.2 NVMe,storage-6bdv81tmm64x,123,approximate
 storage,msi-ssd-spatium-m461-1tb-222535,,MSI SSD SPATIUM M461 1TB,storage-6bdv81tmm64x,123,plain
-storage,western-digital-wd-green-sn3000-m-2-nvme-ssd-2tb-wds200t4g0e-00cps0,WDS200T4G0E-00CPS0,Western Digital WD Green SN3000 M.2 NVMe SSD 2TB WDS200T4G0E-00CPS0,storage-6bdv81tmm64x,123,line
-storage,sandisk-ssd-optimus-5100-nvme-2tb-222328,,SanDisk SSD Optimus 5100 NVMe 2TB,storage-6bdv81tmm64x,123,plain
+storage,western-digital-wd-green-sn3000-m-2-nvme-ssd-2tb-wds200t4g0e-00cps0,WDS200T4G0E-00CPS0,Western Digital WD Green SN3000 M.2 NVMe SSD 2TB WDS200T4G0E-00CPS0,storage-6bdv81tmm64x,123,checked
+storage,sandisk-ssd-optimus-5100-nvme-2tb-222328,,SanDisk SSD Optimus 5100 NVMe 2TB,storage-6bdv81tmm64x,123,approximate
 storage,sandisk-ssd-nvme-optimus-gx-7100m-1tb-222327,,SanDisk SSD NVMe Optimus GX 7100M 1TB,storage-6bdv81tmm64x,123,plain
-storage,sandisk-ssd-optimus-gx-7100-nvme-1tb-222326,,SanDisk SSD Optimus GX 7100 NVMe 1TB,storage-6bdv81tmm64x,123,plain
-storage,sandisk-ssd-optimus-gx-7100-nvme-2tb-222325,,SanDisk SSD Optimus GX 7100 NVMe 2TB,storage-6bdv81tmm64x,123,plain
-storage,sandisk-ssd-nvme-optimus-gx-pro-8100-4tb-222324,,SanDisk SSD NVMe Optimus GX PRO 8100 4TB,storage-6bdv81tmm64x,123,plain
+storage,sandisk-ssd-optimus-gx-7100-nvme-1tb-222326,,SanDisk SSD Optimus GX 7100 NVMe 1TB,storage-6bdv81tmm64x,123,checked
+storage,sandisk-ssd-optimus-gx-7100-nvme-2tb-222325,,SanDisk SSD Optimus GX 7100 NVMe 2TB,storage-6bdv81tmm64x,123,checked
+storage,sandisk-ssd-nvme-optimus-gx-pro-8100-4tb-222324,,SanDisk SSD NVMe Optimus GX PRO 8100 4TB,storage-6bdv81tmm64x,123,checked
 storage,samsung-pm883-2-5-sata3-ssd-960gb-mz7lh960hajr-00005,MZ7LH960HAJR-00005,"Samsung PM883 2.5"" SATA3 SSD 960GB MZ7LH960HAJR-00005",storage-uw6hr1j286af,31,line
 storage,crucial-1tb-e100-pcie-4-0-gen4-2280-m-2-nvme-ssd-bulk-ct1000e100ssd8-t,CT1000E100SSD8-T,Crucial 1TB E100 PCIe 4.0 Gen4 2280 M.2 NVMe SSD Bulk CT1000E100SSD8-T,storage-6bdv81tmm64x,123,line
 storage,adata-ssd-su680-512gb-ault-su680-512gr,AULT-SU680-512GR,ADATA SSD SU680 512GB AULT-SU680-512GR,storage-uw6hr1j286af,31,plain
@@ -1899,7 +1899,7 @@ storage,kingston-ssd-nv3-2tb-2230-m-2-nvme-pcie-4-0-snv3sm3-2t0,SNV3SM3-2T0,King
 storage,crucial-ssd-p510-2tb-pcie-gen5-nvme-m-2-2280-ct2000p510ssd8,CT2000P510SSD8,Crucial SSD P510 2TB PCIe Gen5 NVMe M.2 2280 CT2000P510SSD8,storage-6bdv81tmm64x,123,line
 storage,kingston-ssd-fury-renegade-g5-1tb-sfyr2s-1t0,SFYR2S/1T0,Kingston SSD FURY Renegade G5 1TB SFYR2S/1T0,storage-8bc8z186o4n0,12,line
 storage,samsung-ssd-9100-pro-4tb-pcie-5-0-nvme-m-2-mz-vap4t0cw,MZ-VAP4T0CW,Samsung SSD 9100 PRO 4TB PCIe 5.0 NVMe M.2 MZ-VAP4T0CW,storage-6bdv81tmm64x,123,line
-storage,samsung-ssd-4tb-9100-pro-pcie-5-0-nvme-m-2-mz-vap4t0bw,MZ-VAP4T0BW,Samsung SSD 9100 PRO 4TB PCIe 5.0 NVMe M.2 MZ-VAP4T0BW,storage-6bdv81tmm64x,123,line
+storage,samsung-ssd-4tb-9100-pro-pcie-5-0-nvme-m-2-mz-vap4t0bw,MZ-VAP4T0BW,Samsung SSD 9100 PRO 4TB PCIe 5.0 NVMe M.2 MZ-VAP4T0BW,storage-6bdv81tmm64x,123,checked
 storage,apacer-ssd-2tb-m-2-pcie-gen3-x4-ap2tbas2280p4u,AP2TBAS2280P4U,Apacer SSD 2TB M.2 PCIe Gen3 x4 AP2TBAS2280P4U,storage-6bdv81tmm64x,123,plain
 storage,corsair-ssd-mp700-pro-se-hydro-x-series-4-0tb-cssd-f4000gbmp700phxs,CSSD-F4000GBMP700PHXS,Corsair SSD MP700 PRO SE Hydro X Series 4.0TB CSSD-F4000GBMP700PHXS,storage-6bdv81tmm64x,123,line
 storage,corsair-ssd-4-0tb-mp700-pro-se-nvme-gen5x4-m-2-cssd-f4000gbmp700pros,CSSD-F4000GBMP700PROS,Corsair SSD 4.0TB MP700 PRO SE NVMe Gen5x4 M.2 CSSD-F4000GBMP700PROS,storage-6bdv81tmm64x,123,line
@@ -1913,9 +1913,9 @@ storage,xpg-ssd-gammix-s60-2tb-agammixs60-2t-cs,AGAMMIXS60-2T-CS,XPG SSD GAMMIX 
 storage,adata-ssd-su680-1tb-ault-su680-1tr,AULT-SU680-1TR,ADATA SSD SU680 1TB AULT-SU680-1TR,storage-uw6hr1j286af,31,plain
 storage,adata-ssd-legend-860-1tb-sleg-860-1000gcs,SLEG-860-1000GCS,ADATA SSD LEGEND 860 1TB SLEG-860-1000GCS,storage-6bdv81tmm64x,123,plain
 storage,adata-ssd-legend-860-2tb-sleg-860-2000gcs,SLEG-860-2000GCS,ADATA SSD LEGEND 860 2TB SLEG-860-2000GCS,storage-6bdv81tmm64x,123,plain
-storage,samsung-ssd-990-evo-plus-4tb-nvme-m-2-mz-v9s4t0bw,MZ-V9S4T0BW,Samsung SSD 990 EVO Plus 4TB NVMe M.2 MZ-V9S4T0BW,storage-6bdv81tmm64x,123,line
-storage,samsung-ssd-990-evo-plus-2tb-nvme-m-2-mz-v9s2t0bw,MZ-V9S2T0BW,Samsung SSD 990 EVO Plus 2TB NVMe M.2 MZ-V9S2T0BW,storage-6bdv81tmm64x,123,line
-storage,samsung-ssd-990-evo-plus-1tb-nvme-m-2-mz-v9s1t0bw,MZ-V9S1T0BW,Samsung SSD 990 EVO Plus 1TB NVMe M.2 MZ-V9S1T0BW,storage-6bdv81tmm64x,123,line
+storage,samsung-ssd-990-evo-plus-4tb-nvme-m-2-mz-v9s4t0bw,MZ-V9S4T0BW,Samsung SSD 990 EVO Plus 4TB NVMe M.2 MZ-V9S4T0BW,storage-6bdv81tmm64x,123,checked
+storage,samsung-ssd-990-evo-plus-2tb-nvme-m-2-mz-v9s2t0bw,MZ-V9S2T0BW,Samsung SSD 990 EVO Plus 2TB NVMe M.2 MZ-V9S2T0BW,storage-6bdv81tmm64x,123,checked
+storage,samsung-ssd-990-evo-plus-1tb-nvme-m-2-mz-v9s1t0bw,MZ-V9S1T0BW,Samsung SSD 990 EVO Plus 1TB NVMe M.2 MZ-V9S1T0BW,storage-6bdv81tmm64x,123,checked
 storage,kingston-ssd-nv3-m-2-2280-pcie-4-0-nvme-1tb-snv3s-1000g-b,SNV3S-1000G-B,Kingston SSD NV3 M.2 2280 PCIe 4.0 NVMe 1TB SNV3S-1000G-B,storage-6bdv81tmm64x,123,line
 storage,corsair-ssd-4tb-mp700-pro-pcie-gen5-x4-nvme-2-0-m-2-cssd-f4000gbmp700pnh,CSSD-F4000GBMP700PNH,Corsair SSD 4TB MP700 PRO PCIe Gen5 x4 NVMe 2.0 M.2 CSSD-F4000GBMP700PNH,storage-6bdv81tmm64x,123,line
 storage,crucial-ssd-t705-4tb-pcie-gen5-nvme-m-2-ct4000t705ssd3,CT4000T705SSD3,Crucial SSD T705 4TB PCIe Gen5 NVMe M.2 CT4000T705SSD3,storage-6bdv81tmm64x,123,line
@@ -1926,10 +1926,10 @@ storage,corsair-ssd-4-0tb-mp700-pro-nvme-pcie5x4-m-2-cssd-f4000gbmp700pro,CSSD-F
 storage,verbatim-vi3000-pcie-nvme-m-2-ssd-512gb-49374,49374,Verbatim Vi3000 PCIe NVMe M.2 SSD 512GB 49374,storage-6bdv81tmm64x,123,plain
 storage,samsung-ssd-4-0tb-990-pro-nvme-m-2-with-heatsink-mz-v9p4t0cw,MZ-V9P4T0CW,Samsung SSD 4.0TB 990 PRO NVMe M.2 with Heatsink MZ-V9P4T0CW,storage-8bc8z186o4n0,12,line
 storage,verbatim-ssd-vi5000-pcie4-nvme-m-2-512gb-31825,31825,Verbatim SSD VI5000 PCIe4 NVMe M.2 512GB 31825,storage-6bdv81tmm64x,123,plain
-storage,lexar-ssd-lnm-790-1tb-m-2-nvme-high-speed-pcie-gen4x4-lnm790x001t-rnnng,LNM790X001T-RNNNG,Lexar SSD LNM-790 1TB M.2 NVMe High Speed PCIe Gen4X4 LNM790X001T-RNNNG,storage-6bdv81tmm64x,123,plain
-storage,lexar-ssd-lnm-790-2tb-m-2-nvme-lnm790x002t-rnnng,LNM790X002T-RNNNG,Lexar SSD LNM-790 2TB M.2 NVMe LNM790X002T-RNNNG,storage-6bdv81tmm64x,123,plain
+storage,lexar-ssd-lnm-790-1tb-m-2-nvme-high-speed-pcie-gen4x4-lnm790x001t-rnnng,LNM790X001T-RNNNG,Lexar SSD LNM-790 1TB M.2 NVMe High Speed PCIe Gen4X4 LNM790X001T-RNNNG,storage-6bdv81tmm64x,123,checked
+storage,lexar-ssd-lnm-790-2tb-m-2-nvme-lnm790x002t-rnnng,LNM790X002T-RNNNG,Lexar SSD LNM-790 2TB M.2 NVMe LNM790X002T-RNNNG,storage-6bdv81tmm64x,123,checked
 storage,silicon-power-ssd-ace-a58-1tb-sata-iii-2-5-sp001tbss3a58a25,SP001TBSS3A58A25,"Silicon Power SSD Ace A58 1TB, SATA III 2.5"" SP001TBSS3A58A25",storage-uw6hr1j286af,31,plain
-storage,samsung-ssd-4-0tb-990-pro-nvme-m-2-mz-v9p4t0bw,MZ-V9P4T0BW,Samsung SSD 4.0TB 990 PRO NVMe M.2 MZ-V9P4T0BW,storage-6bdv81tmm64x,123,line
+storage,samsung-ssd-4-0tb-990-pro-nvme-m-2-mz-v9p4t0bw,MZ-V9P4T0BW,Samsung SSD 4.0TB 990 PRO NVMe M.2 MZ-V9P4T0BW,storage-6bdv81tmm64x,123,checked
 storage,samsung-ssd-1-0tb-990-pro-nvme-m-2-with-heatsink-mz-v9p1t0cw,MZ-V9P1T0CW,Samsung SSD 1.0TB 990 PRO NVMe M.2 with Heatsink MZ-V9P1T0CW,storage-8bc8z186o4n0,12,line
 storage,corsair-ssd-2-0tb-mp700-pro-nvme-pcie5x4-m-2-cssd-f2000gbmp700pro,CSSD-F2000GBMP700PRO,Corsair SSD 2.0TB MP700 PRO NVMe PCIE5x4 M.2 CSSD-F2000GBMP700PRO,storage-6bdv81tmm64x,123,line
 storage,corsair-ssd-2-0tb-mp700-pnh-nvme-pcie5x4-m-2-cssd-f2000gbmp700pnh,CSSD-F2000GBMP700PNH,Corsair SSD 2.0TB MP700 PNH NVMe PCIE5x4 M.2 CSSD-F2000GBMP700PNH,storage-6bdv81tmm64x,123,line
@@ -1953,23 +1953,23 @@ storage,lexar-ssd-lns100-512gb-2-5-sata-lns100-512rb,LNS100-512RB,"Lexar SSD LNS
 storage,intel-ssd-750-series-400gb-ssdpedmw400g4x1,SSDPEDMW400G4X1,Intel SSD 750 series 400GB SSDPEDMW400G4X1,storage-6bdv81tmm64x,123,plain
 storage,adata-ssd-su630-1-92tb-asu630ss-1t92q-r,ASU630SS-1T92Q-R,ADATA SSD SU630 1.92TB ASU630SS-1T92Q-R,storage-uw6hr1j286af,31,plain
 storage,gigabyte-ssd-480gb-2-5-sata3-gpgstfs31480gntd,GPGSTFS31480GNTD,"Gigabyte SSD 480GB 2.5"" SATA3 GPGSTFS31480GNTD",storage-uw6hr1j286af,31,plain
-storage,sandisk-optimus-5110-500gb-m-2-nvme-gen4-sdsp52500gcn-001g0,SDSP52500GCN-001G0,SanDisk Optimus 5110 500GB M.2 NVMe Gen4 SDSP52500GCN-001G0,storage-6bdv81tmm64x,123,plain
-storage,sandisk-optimus-5110-1tb-m-2-nvme-gen4-sdsp52100tcn-001g0,SDSP52100TCN-001G0,SanDisk Optimus 5110 1TB M.2 NVMe Gen4 SDSP52100TCN-001G0,storage-6bdv81tmm64x,123,plain
-storage,sandisk-optimus-5100-1t-nvme-gen4-sdsp51100tan-000e0,SDSP51100TAN-000E0,SanDisk Optimus 5100 1T NVMe Gen4 SDSP51100TAN-000E0,storage-6bdv81tmm64x,123,plain
-storage,lexar-ssd-nm620-512gb-m-2-nvme-3500-2400mb-s-lnm620x512g-rnnng,LNM620X512G-RNNNG,Lexar SSD NM620 512GB M.2 NVMe 3500/2400MB/s LNM620X512G-RNNNG,storage-6bdv81tmm64x,123,plain
-storage,western-digital-wd-red-pro-8tb-nas-sata-7200rpm-256mb-wd8006ffbx,WD8006FFBX,Western Digital WD Red Pro 8TB NAS SATA 7200RPM 256MB WD8006FFBX,storage-njeb80ggi0t6,62,approximate
-storage,western-digital-wd-red-pro-4tb-nas-sata-7200rpm-256mb-wd4006ffbx,WD4006FFBX,Western Digital WD Red Pro 4TB NAS SATA 7200RPM 256MB WD4006FFBX,storage-njeb80ggi0t6,62,approximate
+storage,sandisk-optimus-5110-500gb-m-2-nvme-gen4-sdsp52500gcn-001g0,SDSP52500GCN-001G0,SanDisk Optimus 5110 500GB M.2 NVMe Gen4 SDSP52500GCN-001G0,storage-6bdv81tmm64x,123,line
+storage,sandisk-optimus-5110-1tb-m-2-nvme-gen4-sdsp52100tcn-001g0,SDSP52100TCN-001G0,SanDisk Optimus 5110 1TB M.2 NVMe Gen4 SDSP52100TCN-001G0,storage-6bdv81tmm64x,123,line
+storage,sandisk-optimus-5100-1t-nvme-gen4-sdsp51100tan-000e0,SDSP51100TAN-000E0,SanDisk Optimus 5100 1T NVMe Gen4 SDSP51100TAN-000E0,storage-6bdv81tmm64x,123,checked
+storage,lexar-ssd-nm620-512gb-m-2-nvme-3500-2400mb-s-lnm620x512g-rnnng,LNM620X512G-RNNNG,Lexar SSD NM620 512GB M.2 NVMe 3500/2400MB/s LNM620X512G-RNNNG,storage-6bdv81tmm64x,123,checked
+storage,western-digital-wd-red-pro-8tb-nas-sata-7200rpm-256mb-wd8006ffbx,WD8006FFBX,Western Digital WD Red Pro 8TB NAS SATA 7200RPM 256MB WD8006FFBX,storage-njeb80ggi0t6,62,checked
+storage,western-digital-wd-red-pro-4tb-nas-sata-7200rpm-256mb-wd4006ffbx,WD4006FFBX,Western Digital WD Red Pro 4TB NAS SATA 7200RPM 256MB WD4006FFBX,storage-njeb80ggi0t6,62,checked
 storage,western-digital-3-5-8tb-purple-pro-7200rpm-256mb-cache-wd8002purp,WD8002PURP,Western Digital 3.5 8TB Purple PRO 7200RPM 256MB Cache WD8002PURP,storage-njeb80ggi0t6,62,approximate
-storage,western-digital-wd-2tb-purple-5400rpm-64mb-3-5-sata-iii-wd23purz,WD23PURZ,Western Digital WD 2TB Purple 5400rpm 64MB 3.5 SATA III WD23PURZ,storage-njeb80ggi0t6,62,approximate
-storage,samsung-990-pro-2tb-gen4-up-to-7450-read-6900-write-mz-v9p2t0bw,MZ-V9P2T0BW,Samsung 990 PRO 2TB GEN4 up to 7450 read 6900 Write MZ-V9P2T0BW,storage-6bdv81tmm64x,123,line
+storage,western-digital-wd-2tb-purple-5400rpm-64mb-3-5-sata-iii-wd23purz,WD23PURZ,Western Digital WD 2TB Purple 5400rpm 64MB 3.5 SATA III WD23PURZ,storage-njeb80ggi0t6,62,checked
+storage,samsung-990-pro-2tb-gen4-up-to-7450-read-6900-write-mz-v9p2t0bw,MZ-V9P2T0BW,Samsung 990 PRO 2TB GEN4 up to 7450 read 6900 Write MZ-V9P2T0BW,storage-6bdv81tmm64x,123,checked
 storage,samsung-990-1tb-nvme-pcie-4-0-m-2-2280-ssd-mor-24821,,Samsung 990 1TB NVMe PCIe 4.0 M.2 2280 SSD,storage-6bdv81tmm64x,123,line
 storage,toshiba-s300-4tb-sata-5400rpm-256mb-hdwt840uzsva,HDWT840UZSVA,Toshiba S300 4TB SATA 5400RPM 256MB HDWT840UZSVA,storage-njeb80ggi0t6,62,approximate
-storage,seagate-ironwolf-4tb-nas-hdd-3-5-5400rpm-256mb-cache-st4000vn006,ST4000VN006,Seagate IronWolf 4TB NAS HDD 3.5 5400RPM 256MB Cache ST4000VN006,storage-njeb80ggi0t6,62,approximate
-storage,seagate-skyhawk-8tb-3-5-5400rpm-256mb-cache-st8000vx010,ST8000VX010,Seagate SKYHAWK 8TB 3.5 5400RPM 256MB Cache ST8000VX010,storage-njeb80ggi0t6,62,approximate
+storage,seagate-ironwolf-4tb-nas-hdd-3-5-5400rpm-256mb-cache-st4000vn006,ST4000VN006,Seagate IronWolf 4TB NAS HDD 3.5 5400RPM 256MB Cache ST4000VN006,storage-njeb80ggi0t6,62,checked
+storage,seagate-skyhawk-8tb-3-5-5400rpm-256mb-cache-st8000vx010,ST8000VX010,Seagate SKYHAWK 8TB 3.5 5400RPM 256MB Cache ST8000VX010,storage-njeb80ggi0t6,62,checked
 storage,seagate-skyhawk-ai-surveilance-10tb-3-5-7200rpm-256mb-cache-st10000ve001,ST10000VE001,Seagate Skyhawk AI Surveilance 10TB 3.5 7200rpm 256MB Cache ST10000VE001,storage-njeb80ggi0t6,62,approximate
-storage,seagate-barracuda-20tb-sataiii-7200rpm-3-5-st20000dm001,ST20000DM001,Seagate Barracuda 20TB SATAIII 7200Rpm 3.5 ST20000DM001,storage-njeb80ggi0t6,62,approximate
-storage,seagate-barracuda-24b-3-5-7200rpm-512mb-cache-st24000dm001,ST24000DM001,Seagate Barracuda 24TB 3.5 7200RPM 512MB Cache ST24000DM001,storage-njeb80ggi0t6,62,approximate
-storage,seagate-exos-m-30tb-enterprise-7200rpm-sataiii-3-5-st30000nm004k,ST30000NM004K,Seagate Exos M 30TB Enterprise 7200RPM SATAIII 3.5 ST30000NM004K,storage-njeb80ggi0t6,62,approximate
+storage,seagate-barracuda-20tb-sataiii-7200rpm-3-5-st20000dm001,ST20000DM001,Seagate Barracuda 20TB SATAIII 7200Rpm 3.5 ST20000DM001,storage-njeb80ggi0t6,62,checked
+storage,seagate-barracuda-24b-3-5-7200rpm-512mb-cache-st24000dm001,ST24000DM001,Seagate Barracuda 24TB 3.5 7200RPM 512MB Cache ST24000DM001,storage-njeb80ggi0t6,62,checked
+storage,seagate-exos-m-30tb-enterprise-7200rpm-sataiii-3-5-st30000nm004k,ST30000NM004K,Seagate Exos M 30TB Enterprise 7200RPM SATAIII 3.5 ST30000NM004K,storage-njeb80ggi0t6,62,checked
 cpu,amd-ryzen-7-9800x3d-8-core-am5-processor,100-100001084WOF,AMD Ryzen 7 9800X3D,cpu-mkxoy1bgu5zz,25,line
 cpu,amd-ryzen-9-9950x-16-core-am5-processor,100-100001277WOF,AMD Ryzen 9 9950X,cpu-mkxoy1bgu5zz,25,line
 cpu,intel-core-ultra-9-285k-lga1851-processor,BX80768285K,Intel Core Ultra 9 285K,cpu-qrfuq1u1dupm,67,line
