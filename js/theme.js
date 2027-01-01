@@ -1,3 +1,5 @@
+// A link to "Upgrade" that already names the part opens wide, so the page does not jump when the options come.
+document.documentElement.toggleAttribute("data-options", new URLSearchParams(location.search).has("part"));
 // Runs before first paint so the saved theme does not flash.
 (() => {
   let theme = "light";

@@ -40,9 +40,10 @@ initMenu();
 const paintCounts = () => {
   for (const name of ["compare", "saved"]) {
     const count = readList(name).length;
-    const badge = $(`#count-${name}`);
-    badge.textContent = count || "";
-    badge.hidden = !count;
+    for (const badge of document.querySelectorAll(`[data-count="${name}"]`)) {
+      badge.textContent = count || "";
+      badge.hidden = !count;
+    }
   }
 };
 onListChange(paintCounts);
