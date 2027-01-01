@@ -9,19 +9,20 @@ const OLD = {
   "/js/strings.he.js": (text) => text.replace('"assist.note.ai"', '"assist.note.gone"'), // A text that a new file asks for.
   "/js/ui.js": (text) => text.replace("export function failure", "function failure"), // A function that a new file imports.
 };
-let server, origin, old, asked, broken;
+let server, origin, old, once, asked, broken;
 test.beforeEach(async () => {
-  [old, asked, broken] = [null, [], null];
+  [old, once, asked, broken] = [null, false, [], null];
   server = createServer((request, response) => {
     const { pathname } = new URL(request.url, "http://localhost");
     asked.push(pathname);
     const send = (type, body) => response.writeHead(200, { "content-type": type, "cache-control": pathname.startsWith("/js/") ? "max-age=600" : "no-store" }).end(body);
-    if (pathname === "/start") return send("text/html", "<!doctype html><title>start</title>");
     if (pathname === "/data/features.json") return send("application/json", '{"assistant":true}');
     if (pathname === broken) return response.destroy();
     if (!/^\/js\/[\w./-]+\.js$/.test(pathname)) return serveFile(request, response);
     const text = readFileSync(new URL(`../..${pathname}`, import.meta.url), "utf8");
-    return send("text/javascript", pathname === old ? OLD[pathname](text) : text);
+    const body = pathname === old ? OLD[pathname](text) : text;
+    if (pathname === old && once) old = null;
+    return send("text/javascript", body);
   });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
   origin = `http://127.0.0.1:${server.address().port}`;
@@ -29,16 +30,8 @@ test.beforeEach(async () => {
 test.afterEach(() => { server.closeAllConnections(); server.close(); });
 
 const visits = () => asked.filter((path) => path === "/assistant/").length;
-// The browser keeps the file as it was before the release, and then the release happens.
-const keepOld = async (page, file) => {
-  old = file;
-  await page.goto(`${origin}/start`);
-  await page.evaluate((url) => fetch(url).then((response) => response.text()), file);
-  old = null;
-};
-
 for (const file of Object.keys(OLD)) test(`an old ${file} in the browser is replaced and the page works`, async ({ page }) => {
-  await keepOld(page, file);
+  [old, once] = [file, true]; // The release happens right after: the old file is now in the browser for ten minutes.
   await page.goto(`${origin}/assistant/`).catch(() => {}); // The repair can interrupt the first load.
   await expect(page.locator("#ask")).toBeVisible();
   await expect(page.locator("#app[aria-busy], #app [role=alert]")).toHaveCount(0);
