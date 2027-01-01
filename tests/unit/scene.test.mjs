@@ -6,6 +6,7 @@ import { layout } from "../../js/scene/layout.js";
 import { look } from "../../js/scene/looks.js";
 import { library } from "../../js/scene/models.js";
 import { flatten } from "../../js/store-core.js";
+import { detail } from "../../js/scene/details.js";
 import { withShape } from "../../js/scene/shape.js";
 import { Box3, Vector3 } from "../../js/vendor/three.js";
 
@@ -98,6 +99,17 @@ test("in builds from the real catalogue no part runs through another one or out 
     const names = `${Object.values(parts).map((item) => item.name).join(" | ")}`;
     for (const [one, { points }] of Object.entries(drawn)) for (const [other, { box }] of Object.entries(drawn)) if (one !== other && other !== "cooler") assert.ok(depth(points, box) <= 6, `${one} runs into ${other}: ${names}`);
     for (const [slot, { box }] of Object.entries(drawn)) if (slot !== "cooler") assert.ok(box.max.z <= inside.width + 6 && box.min.y >= -4 && box.max.y <= inside.height + 4, `${slot} leaves the case: ${names}`);
+    kit.dispose();
+  }
+});
+test("a case that was compared with its maker's pictures is drawn in its own outer size", () => {
+  const shapes = JSON.parse(readFileSync(new URL("../../data/shapes.json", import.meta.url)));
+  const cases = flatten(JSON.parse(readFileSync(new URL("../../data/catalog/case.json", import.meta.url)))).map((item) => withShape("case", item, shapes)).filter((item) => item.outer && detail("case", item).seen);
+  assert.ok(cases.length > 20, `${cases.length} cases`);
+  for (const item of cases) {
+    const kit = library();
+    const drawn = size(kit.case(null, item, layout({ case: item })));
+    for (const [index, axis] of ["x", "y", "z"].entries()) assert.ok(Math.abs(drawn[axis] - item.outer[index]) <= 15, `${item.name}: ${axis} is ${Math.round(drawn[axis])} mm and should be ${item.outer[index]} mm`);
     kit.dispose();
   }
 });

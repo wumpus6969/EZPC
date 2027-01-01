@@ -79,6 +79,8 @@ export function workshop(glow) {
       if (pattern === "fine") for (let x = 8; x < 128; x += 16) for (let y = 8; y < 128; y += 16) pen.fillRect(x - 4, y - 4, 8, 8);
       if (pattern === "hex") for (const [x, y] of [[32, 32], [96, 32], [0, 96], [64, 96], [128, 96]]) dot(x, y, 29, 6);
       if (pattern === "triangle") for (const [x, y] of [[32, 30], [96, 30], [0, 94], [64, 94], [128, 94]]) { pen.beginPath(); pen.moveTo(x - 25, y + 22); pen.lineTo(x + 25, y + 22); pen.lineTo(x, y - 24); pen.fill(); }
+      if (pattern === "open") for (let x = 8; x < 128; x += 16) for (let y = 8; y < 128; y += 16) pen.fillRect(x - 6.2, y - 6.2, 12.4, 12.4);
+      if (pattern === "dash") for (const [x, y] of [[16, 32], [48, 96], [80, 32], [112, 96]]) { pen.beginPath(); pen.roundRect(x - 9, y - 27, 18, 54, 8); pen.fill(); }
       if (pattern === "slot") for (const y of [32, 96]) { pen.beginPath(); pen.roundRect(y === 32 ? 8 : 72, y - 22, 48, 44, 12); pen.fill(); pen.beginPath(); pen.roundRect(y === 32 ? 72 : 8, y - 22, 48, 44, 12); pen.fill(); }
     }, { color: false, repeat: true });
     return keep(`mesh${color}${pattern}`, () => new T.MeshStandardMaterial({ color: calm(color), roughness: 0.5, metalness: 0.4, side: T.DoubleSide, ...(alpha ? { alphaMap: alpha, transparent: true, depthWrite: false } : {}) }));

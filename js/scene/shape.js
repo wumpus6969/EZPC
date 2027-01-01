@@ -10,7 +10,7 @@ import { layout } from "./layout.js";
 import { look } from "./looks.js";
 
 // What details.js adds to the body. Where it was seen changes nothing in the drawing.
-const drawn = (slot, part) => Object.fromEntries(Object.entries(detail(slot, part)).filter(([name]) => name !== "seen"));
+const drawn = (slot, part) => Object.fromEntries(Object.entries(detail(slot, part)).filter(([name]) => name !== "seen" && name !== "outer"));
 const fact = (part, name) => part?.specs?.[name]?.value ?? null;
 // The fields of a look that are geometry. Everything else in it is a finish.
 const BODY = {
@@ -33,7 +33,11 @@ const room = (slot, place, plan) => {
 };
 
 // The outer sizes in data/shapes.json belong to the drawing alone: the product keeps its own facts.
-export const withShape = (slot, part, shapes) => (part && shapes?.[slot]?.[part.id] ? { ...part, outer: shapes[slot][part.id] } : part);
+// A size that details.js took from the maker's own page comes first.
+export const withShape = (slot, part, shapes) => {
+  const outer = part && (detail(slot, part).outer ?? shapes?.[slot]?.[part.id]);
+  return outer ? { ...part, outer } : part;
+};
 
 export const SLOTS = Object.keys(BODY);
 export function shape(slot, part) {
@@ -74,6 +78,7 @@ export function level(slot, part, registry = {}) {
 // Whether a rule of looks.js knows this line: its look differs from that of the same product without its name.
 function known(slot, part) {
   if (slot === "cpu") return true; // Every processor of a socket has the same lid.
+  if (Object.keys(drawn(slot, part)).length) return true; // details.js describes it.
   const plain = look(slot, { ...part, name: "", manufacturer: "" });
   const own = look(slot, part);
   const lettering = new Set(["text", "maker", "chip", "series", "watt", "lines", "size"]);

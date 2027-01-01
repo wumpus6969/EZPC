@@ -3,6 +3,7 @@
 // x runs from the back of the case to its front, y up, z from the motherboard tray towards the open side.
 // A size comes from the product's own facts when they are known. The rest is the size its standard sets (ATX, DIMM,
 // M.2) or a common size, and is reported as "typical". A drawing never decides whether parts fit: js/compat.js does.
+import { detail } from "./details.js";
 import { look } from "./looks.js";
 
 const BOARD = { "Mini-ITX": [170, 170], "Micro-ATX": [244, 244], ATX: [244, 305], "E-ATX": [305, 305] }; // width, height
@@ -35,7 +36,7 @@ export function layout(parts) {
   const compact = room === "Mini-ITX";
   // A case with a glass front keeps the power supply in a second chamber behind the board, and fans on its floor.
   // A narrow one has no second chamber: its supply lies under a cover as in any tower.
-  const corner = !compact && Boolean(chassis) && look("case", chassis).dual;
+  const corner = !compact && Boolean(chassis) && ((chassis.outer && detail("case", chassis).dual) ?? look("case", chassis).dual);
   const dual = corner && !(outer(chassis, 2) < 262 && outer(chassis, 2));
   const drive = storage && (DRIVE[fact(storage, "placement")] ? fact(storage, "placement") : look("storage", storage).kind);
   const behind = dual ? 110 : compact && drive === '3.5"' ? 34 : 24; // A small case keeps a large drive behind the board.
@@ -51,10 +52,13 @@ export function layout(parts) {
   // With its outer size known, the case is drawn in that size, and grows only where a part would not fit inside.
   const [deep, tall, wide] = [outer(chassis, 0) - (corner ? 8 : 26), outer(chassis, 1) - 19, outer(chassis, 2) - 6 - behind];
   const real = chassis?.outer && !(fact(chassis, "maxGpuLengthMm") > deep + 30);
-  if (real && !compact && !dual) floor = Math.min(floor, Math.max(92, tall - roomHeight - 72));
+  // A low case for small boards has no room under the board: its supply stands in front of it, over the end of the card.
+  const short = Boolean(real) && !compact && !dual && !corner && roomHeight <= 244 && tall < 92 + roomHeight + 36;
+  if (short) floor = 10;
+  else if (real && !compact && !dual) floor = Math.min(floor, Math.max(92, tall - roomHeight - 72));
   const inside = real ? {
     depth: Math.max(deep, roomWidth + 42, radiator + 42, compact ? 300 : 0),
-    height: Math.max(tall, floor + roomHeight + (compact && radiator ? 64 : 44)),
+    height: Math.max(tall, floor + roomHeight + (radiator ? (short ? 92 : compact ? 64 : 44) : compact ? 44 : 16)),
     width: Math.max(wide, roomy.width - (chassis && coolerRoom + 28 === roomy.width ? 18 : 0)),
   } : roomy;
   const margin = Math.min(72, inside.height - floor - roomHeight);
@@ -109,13 +113,13 @@ export function layout(parts) {
     const kind = drive;
     const [x, y, z] = DRIVE[kind];
     measure("storage", "size", DRIVE[stated] ? x : null, x);
-    at.storage = kind === '2.5"' || kind === '3.5"' ? compact ? { x: inside.depth - x - 40, y: 24, z: 4 - behind, size: [x, z, y], kind } : { x: Math.min(inside.depth - x - 28, Math.max(inside.depth - x - (dual ? 150 : 60), supply ? supply[2] + 36 : 0)), y: 8, z: dual ? 3 - behind : 26, size: [x, y, z], kind } : { x: socket.x - 36, y: socket.y - 74, z: surface + 2, size: [x, y, z], kind: "M.2" };
+    at.storage = kind === '2.5"' || kind === '3.5"' ? compact || short ? { x: inside.depth - x - 40, y: 24, z: 4 - behind, size: [x, z, y], kind } : { x: Math.min(inside.depth - x - 28, Math.max(inside.depth - x - (dual ? 150 : 60), supply ? supply[2] + 36 : 0)), y: 8, z: dual ? 3 - behind : 26, size: [x, y, z], kind } : { x: socket.x - 36, y: socket.y - 74, z: surface + 2, size: [x, y, z], kind: "M.2" };
   }
   if (psu) {
     const form = fact(psu, "formFactor");
     const [z, y, x] = supply;
     measure("psu", "size", PSU[form] ? z : null, z);
-    at.psu = compact ? { x: inside.depth - x - 32, y: slotY + 12, z: 16, size: [x, z, y] } : dual ? { x: 6, y: 20, z: 6 - behind, size: [x, z, Math.min(y, behind - 10)] } : { x: 6, y: 5, z: inside.width - z - 8, size: [x, y, z] };
+    at.psu = compact || short ? { x: inside.depth - x - (short ? 25 : 32), y: slotY + 12, z: 16, size: [x, z, y] } : dual ? { x: 6, y: 20, z: 6 - behind, size: [x, z, Math.min(y, behind - 10)] } : { x: 6, y: 5, z: inside.width - z - 8, size: [x, y, z] };
   }
-  return { inside, floor, top, compact, dual, behind, slotY, room, at: Object.fromEntries(Object.entries(at).filter(([, place]) => place)), sizes };
+  return { inside, floor, top, compact, short, dual, behind, slotY, room, at: Object.fromEntries(Object.entries(at).filter(([, place]) => place)), sizes };
 }
