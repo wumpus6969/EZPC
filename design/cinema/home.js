@@ -1,0 +1,82 @@
+// The home page: the exhibition, the rooms, the gaps between shops, and the tour of one computer.
+import { $, $$, B, CATS, cat, COUNT, changed, esc, find, ils, INDEX, L, LANG, load, ltr, num, one, pic, plan, ROWS, shopsText, short, TOTAL, total, USES, verdict } from "./data.js";
+import { card, count, frame, go, HUE, icon, LOW, pictures, seen, slide, spin } from "./ui.js";
+import { ask } from "./finder.js";
+
+const SHOWCASE = [["cpu", /Ryzen 7 9800X3D/], ["gpu", /AORUS Radeon RX 9070 XT/], ["motherboard", /B850 GAMING X/], ["memory", /Corsair.*32GB.*RGB/i], ["storage", /990 PRO.*1TB/], ["psu", /RM1000e/], ["case", /C5 CURVE.*Black/i], ["cooler", /Skeleton 360.*Black/i]];
+const ROOM = { home: { wx: -640, wz: -150, wr: -.12, expo: 1 }, studio: { wx: 0, wz: 0, wr: 0, expo: 0 } };
+let hall = null, job = null, showcase = null;
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches, narrow = () => innerWidth < 821;
+export const stageOf = () => hall;
+async function open() {
+  if (hall || job) return job; const box = $("#stage");
+  return (job = (async () => {
+    showcase = Object.fromEntries(await Promise.all(SHOWCASE.map(async ([s, re]) => [s, (await load(s)).find((p) => re.test(p.name)) ?? (await load(s))[0]])));
+    if (navigator.connection?.saveData) throw new Error("light");
+    const { createStage, supported } = await import("./stage.js"); if (!supported()) throw new Error("no 3d");
+    const weak = (navigator.deviceMemory ?? 8) <= 4 || (navigator.hardwareConcurrency ?? 8) <= 4; hall = createStage($("#hall"), { tier: narrow() || weak ? 1 : 2, pale: "pale" in document.documentElement.dataset, onframe: () => tick?.() });
+    hall.set("home"); hall.load(showcase); hall.shown(false); await hall.exhibit(true);
+  })().catch((e) => { box.dataset.still = ""; hall = null; if (!/light|no 3d/.test(e.message)) console.warn(e); }));
+}
+let tick = null;
+
+const room = (c, k) => `<a class="room ${k}" style="--h:${HUE[c]}" href="${go(c)}" data-room="${c}">${spin(c, 7)}<h3>${cat(c)}<small class="num">${L(`${num(COUNT[c])} מוצרים, מ־${ils(LOW[c])}`, `${num(COUNT[c])} products, from ${ils(LOW[c])}`)}</small></h3></a>`;
+const WALL = [["laptop", "r-a"], ["monitor", "r-b"], ["phone", "r-d"], ["headphones", "r-d"], ["gpu", "r-c"], ["keyboards", "r-c"], ["desktop", "r-c"], ["cpu", "r-d"], ["motherboard", "r-d"], ["memory", "r-d"], ["storage", "r-d"], ["case", "r-b"], ["cooler", "r-d"], ["psu", "r-d"], ["tablet", "r-b"], ["networking", "r-d"], ["accessories", "r-d"]];
+// The same model in at least four shops. A gap above half of the price is more likely a listing mistake than a deal, so it stays out.
+const gaps = () => { const used = {}; return ROWS.filter((r) => r.shops >= 4 && r.price >= 300 && r.high / r.price < 1.5).sort((a, b) => (b.high - b.price) / b.high - (a.high - a.price) / a.high).filter((r) => (used[r.category] = (used[r.category] ?? 0) + 1) <= 1).slice(0, 5); };
+
+export async function home(root) {
+  const deals = gaps(), most = Math.max(...deals.map((r) => (r.high - r.price) / r.price)), wide = [...new Set(["gpu", "cpu", "monitor", "storage", "phone", "laptop", "keyboards", "headphones"])].map((c) => ROWS.filter((r) => r.category === c).sort((a, b) => b.shops - a.shops || b.price - a.price)[0]);
+  const list = ["desktop", "laptop", "monitor", "phone", "gpu", "keyboards", "tablet", "headphones", "networking"];
+  root.innerHTML = `<section class="hero" data-hero><div class="hero-in"><div class="hero-text"><h1>${L("כל הטכנולוגיה, במחיר הנכון", "All of tech, at the right price")}</h1><p>${L(`${num(TOTAL)} מוצרים מ־${INDEX.shops.length} חנויות בישראל, זה מול זה`, `${num(TOTAL)} products from ${INDEX.shops.length} Israeli shops, side by side`)}</p><div data-ask></div></div>
+    <nav class="spots" aria-label="${L("מוצגים באולם", "In the hall")}">${list.map((c) => `<a href="${go(c)}" data-spot="${c}">${cat(c)}<small>${L(`${num(COUNT[c])} מוצרים`, `${num(COUNT[c])} products`)}</small></a>`).join("")}</nav>
+    <nav class="rail" aria-label="${L("מוצגים באולם", "In the hall")}">${list.map((c) => `<a href="${go(c)}" data-stop="${c}">${cat(c)}<small>${L(`${num(COUNT[c])} מוצרים`, `${num(COUNT[c])} products`)}</small></a>`).join("")}</nav>
+    <button type="button" class="still" data-still>${icon("pause")}<span>${L("עצירת התנועה", "Pause motion")}</span></button></div></section>
+  <section class="solid-bg" aria-labelledby="rooms"><div class="wrap sec-head" style="padding-top:clamp(3.500rem,7vw,6rem)"><h2 class="big" id="rooms">${L("לאן נכנסים?", "Where to first?")}</h2><p>${L("סובבו את המוצרים עם העכבר או עם הגלילה", "Turn the products with the mouse or as you scroll")}</p></div><div class="rooms">${WALL.map(([c, k]) => room(c, k)).join("")}</div></section>
+  <section class="solid-bg sec wrap" aria-labelledby="gaps"><div class="sec-head"><h2 class="big" id="gaps">${L("אותו מוצר, מחיר אחר", "Same product, different price")}</h2><p>${L("הפערים הגדולים ביותר כרגע בין חנויות שמוכרות בדיוק את אותו דגם", "The widest gaps right now between shops that sell the very same model")}</p></div>
+    <ul class="gaps">${deals.map((r) => `<li data-seen><a class="gap" href="${go(`p-${r.id}`)}">${pic(r.category, r.pic)}<div><h3>${ltr(short(r.name, 60))}</h3><small>${one(r.category)}, ${shopsText(r.shops)}</small></div><div class="beam num" style="--w:${((r.high - r.price) / r.price / most).toFixed(3)}"><i></i><span>${ils(r.price)}</span><span>${ils(r.high)}</span></div><p class="save num"><small>${L("הפרש של", "A gap of")}</small>${ils(r.high - r.price)}</p></a></li>`).join("")}</ul></section>
+  <section class="tour" data-tour aria-label="${L("הרכבת מחשב", "Building a PC")}"><div class="tour-in">
+    <div class="beat on" data-beat="0"><h2>${L("המחשב שלך, מבפנים", "Your PC, from the inside")}</h2><p>${L("ממשיכים לגלול, והוא נפתח לשמונה חלקים", "Keep scrolling and it opens into eight parts")}</p></div>
+    <div class="beat" data-beat="1"><h2>${L("לכל חלק יש מחיר אמיתי", "Every part has a real price")}</h2><p data-sumline></p></div>
+    <div class="beat" data-beat="2"><h2>${L("קובעים תקציב, והוא נבנה", "Set a budget and it builds itself")}</h2><div class="budget"><label for="tour-b">${L("תקציב", "Budget")}<output class="num" for="tour-b">${ils(B.budget)}</output></label><input id="tour-b" type="range" min="3000" max="20000" step="250" value="${B.budget}"></div><p role="status" data-fit></p><div class="row"><a class="btn main" href="${go("studio")}">${L("פתיחה בסטודיו", "Open in the studio")}</a></div></div>
+    <ul class="tags num" aria-hidden="true"></ul></div></section>
+  <section class="solid-bg sec" aria-labelledby="wide"><div class="wrap sec-head"><h2 class="big" id="wide">${L("נמכרים בהכי הרבה חנויות", "Sold by the most shops")}</h2></div><ul class="shelf" data-shelf tabindex="0" aria-labelledby="wide"></ul></section>
+  <section class="solid-bg sec wrap talk" aria-labelledby="talk"><div><h2 class="big" id="talk">${L("לא יודעים מה לבחור?", "Not sure what to pick?")}</h2><p class="soft" style="font-size:1.2rem;margin-top:1rem;max-width:28rem">${L("כותבים במילים שלכם מה צריך וכמה רוצים לשלם", "Say what you need and what you want to pay, in your own words")}</p></div><div class="lines">${[L("מחשב ל־1440p עד 9,000 ₪", "A 1440p PC under ₪9,000"), L("לפטופ קל ללימודים עד 3,500 ₪", "A light laptop for study under ₪3,500"), L("מסך 27 אינץ' 144Hz עד 900 ₪", "A 27 inch 144Hz monitor under ₪900")].map((s) => `<button type="button" data-say="${esc(s)}">${s}${icon("talk")}</button>`).join("")}</div></section>`;
+  ask($("[data-ask]", root), { tries: true }); pictures(root); $$("[data-seen]", root).forEach((n) => seen.observe(n));
+  Promise.all(wide.map((r) => find(r.id))).then((all) => { const s = $("[data-shelf]", root); if (s) { s.innerHTML = all.map((p) => card(p, "h3")).join(""); pictures(s); } });
+  // Products turn under the pointer, and on a phone they turn as the page moves.
+  const rooms = $$(".room", root); for (const r of rooms) { const s = $(".spin", r); r.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const b = r.getBoundingClientRect(), k = (e.clientX - b.left) / b.width, j = (e.clientY - b.top) / b.height; frame(s, k * 11); r.style.setProperty("--x", `${k * 100}%`); r.style.setProperty("--y", `${j * 100}%`); if (!calm()) { s.style.setProperty("--px", `${(k - .5) * 14}px`); s.style.setProperty("--py", `${(j - .5) * 10}px`); } }); }
+  const stop = live(root, list, rooms); return stop;
+}
+
+function live(root, list, rooms) {
+  const hero = $("[data-hero]", root), tour = $("[data-tour]", root), box = $("#stage"), spots = $$("[data-spot]", root), rail = $(".rail", root), stops = $$("[data-stop]", root), beats = $$("[data-beat]", root), tags = $(".tags", root), slider = $("#tour-b"), still = $("[data-still]", root);
+  let gone = false, where = "", beat = -1, px = 0, py = 0, at = null, wasBudget = false, shown = showcase, paused = false, scrolling = 0;
+  const X = LANG === "en" ? 1 : -1;
+  const aim = (jump) => { if (!hall || gone) return; const t = tour.getBoundingClientRect(), h = innerHeight, onTour = t.top < h && t.bottom > 0, top = -hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - h), onHero = hero.getBoundingClientRect().bottom > 0; box.classList.toggle("on", onHero || onTour); hall.shown(onHero || onTour); if (!onHero && !onTour) return;
+    const next = onTour ? "studio" : "home"; if (next !== where) { where = next; jump = true; if (next === "home" && hall.parts !== showcase) { hall.load(showcase); } hall.set(next); if (next === "studio") hall.over(null); }
+    if (!onTour) { const p = Math.max(0, Math.min(1, top)); if (narrow()) { const i = at ?? "desktop", o = hall.items[i], x = o ? o.position.x : -640; hall.over(i); hall.go({ turn: 0, tilt: 1.45, far: 1.28 - p * .4, tx: x, ty: 150 - p * 50, tz: o ? o.position.z * .5 : 0, x: 0, y: .17, open: 0, ring: 0, power: 1, ...ROOM.home }, jump); } else hall.go({ turn: px * .09 + p * .1, tilt: 1.49 - py * .03 - p * .03, far: 2.5 - p * 1.15, tx: 190 + px * 40, ty: 260 - p * 130, tz: 0, x: 0, y: .05 + p * .05, open: 0, ring: 0, power: 1, ...ROOM.home }, jump); hero.style.setProperty("--p", p); const text = $(".hero-text", hero); text.style.opacity = narrow() ? 1 : Math.max(0, 1 - Math.max(0, p - .25) * 2.2); text.style.visibility = text.style.opacity === "0" ? "hidden" : ""; return; }
+    const p = Math.max(0, Math.min(1, -t.top / (t.height - h))), b = p < .24 ? 0 : p < .66 ? 1 : 2, open = Math.max(0, Math.min(1, (p - .2) / .24)) * (1 - Math.max(0, Math.min(1, (p - .6) / .14))); const ph = narrow();
+    hall.go({ turn: (.95 - p * .75) * (X < 0 ? 1 : -1) + px * .05, tilt: 1.32 + (b === 1 ? -.06 : 0), far: ph ? (1.1 + open * .1) : 1.04 - open * .1, tx: 0, ty: 0, tz: 0, x: ph ? 0 : X * .17, y: ph ? .15 : 0, open, ring: open > .5 ? 1.1 : 0, power: 1, ...ROOM.studio }, jump);
+    if (b !== beat) { beat = b; beats.forEach((n, i) => { n.classList.toggle("on", i === b); }); tags.classList.toggle("on", b === 1); if (b === 2 && shown !== B.parts) { shown = B.parts; hall.load(shown); wasBudget = true; paint(); } if (b < 2 && wasBudget) { wasBudget = false; shown = showcase; hall.load(showcase); } tagged(); } };
+  const tagged = () => { const parts = showcase; tags.innerHTML = Object.entries(parts).filter(([s]) => s !== "case").map(([s, p]) => `<li data-tag="${s}">${one(s)}<b>${ils(p.price)}</b></li>`).join(""); $("[data-sumline]", root).textContent = L(`שמונת החלקים כאן עולים ביחד ${ils(Object.values(parts).reduce((a, p) => a + p.price, 0))}, כל אחד בחנות הזולה ביותר`, `These eight parts cost ${ils(Object.values(parts).reduce((a, p) => a + p.price, 0))} together, each at its lowest price`); };
+  const paint = () => { const v = verdict(), sum = total(); $("[data-fit]", root).textContent = B.short ? L(`ההרכבה הזולה ביותר לשימוש הזה עולה ${ils(sum)}`, `The cheapest build for this use costs ${ils(sum)}`) : L(`${ils(sum)}. ${v.head}`, `${ils(sum)}. ${v.head}`); };
+  const label = () => { if (gone || !hall) return; if (where === "home" && !narrow()) { const p = Number(hero.style.getPropertyValue("--p") || 0); for (const n of spots) { const c = n.dataset.spot, q = hall.spot(c, 1); const ok = q && q[0] > 60 && q[0] < innerWidth - 60 && q[1] > innerHeight * .34; n.style.visibility = ok ? "" : "hidden"; n.style.transform = `translate(${q[0]}px,${q[1] - 46}px) translateX(-50%)`; } void p; }
+    if (where === "studio" && beat === 1) { const w = innerWidth; const used = []; for (const n of tags.children) { const q = hall.at(n.dataset.tag, 1); if (!q) { n.hidden = true; continue; } let x = Math.max(70, Math.min(w - 70, q[0])), y = q[1] - 34; for (const u of used) if (Math.abs(u[0] - x) < 130 && Math.abs(u[1] - y) < 34) y = u[1] - 36; used.push([x, y]); n.style.transform = `translate(${x}px,${y}px) translateX(-50%)`; } } };
+  const over = (c) => { if (at === c) return; at = c; spots.forEach((n) => n.classList.toggle("at", n.dataset.spot === c)); stops.forEach((n) => n.classList.toggle("at", n.dataset.stop === c)); hall?.over(c); if (narrow()) aim(); };
+  const move = (e) => { if (e.pointerType !== "mouse" || !hall) return; px = calm() || paused ? 0 : e.clientX / innerWidth * 2 - 1; py = calm() || paused ? 0 : e.clientY / innerHeight * 2 - 1; if (where === "home" && hero.contains(e.target)) { const c = e.target.closest("[data-spot]")?.dataset.spot ?? (e.target.closest(".hero-text") ? null : hall.touch(e.clientX, e.clientY)); over(c); hero.style.cursor = c ? "pointer" : ""; } aim(); };
+  hero.addEventListener("click", (e) => { if (e.target.closest("a,button,input,.hero-text") || !hall) return; const c = hall.touch(e.clientX, e.clientY); if (c && list.includes(c)) enter(c); });
+  const enter = (c) => { const o = hall?.items[c]; if (hall && !calm() && !narrow()) hall.go({ tx: o ? o.position.x : -640, ty: 90, far: .8 }); setTimeout(() => { location.hash = go(c).slice(1); }, calm() || narrow() ? 0 : 260); };
+  spots.forEach((n) => { n.addEventListener("focus", () => over(n.dataset.spot)); n.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || !hall) return; e.preventDefault(); enter(n.dataset.spot); }); });
+  const snap = () => { const mid = innerWidth / 2; let best = null, d = 1e9; for (const n of stops) { const b = n.getBoundingClientRect(), k = Math.abs(b.left + b.width / 2 - mid); if (k < d) { d = k; best = n; } } if (best) over(best.dataset.stop); };
+  rail.addEventListener("scroll", snap, { passive: true });
+  const scroll = () => { if (scrolling) return; scrolling = requestAnimationFrame(() => { scrolling = 0; aim(); const h = innerHeight; if (narrow()) for (const r of rooms) { const b = r.getBoundingClientRect(); if (b.bottom > 0 && b.top < h) frame($(".spin", r), (1 - (b.top + b.height / 2) / h) * 11); } }); };
+  still.addEventListener("click", () => { paused = !paused; hall?.look({ alive: !paused }); still.innerHTML = `${icon(paused ? "play" : "pause")}<span>${paused ? L("הפעלת התנועה", "Play motion") : L("עצירת התנועה", "Pause motion")}</span>`; });
+  slide(slider); slider.addEventListener("input", () => { slide(slider); $("output", root).textContent = ils(Number(slider.value)); clearTimeout(slider.job); slider.job = setTimeout(async () => { if (await plan(Number(slider.value)) && !gone) paint(); }, 120); });
+  const onBuild = () => { if (beat === 2 && hall) { const old = shown; shown = B.parts; const diff = Object.keys(shown).find((s) => old[s]?.id !== shown[s].id); hall.load(shown, diff); } };
+  B.listeners.add(onBuild); addEventListener("pointermove", move); addEventListener("scroll", scroll, { passive: true }); addEventListener("resize", scroll); tick = label;
+  const start = () => { if (gone) return; const b = stops[0]; if (narrow() && b) { b.scrollIntoView({ inline: "center", block: "nearest" }); snap(); } shown = showcase; tagged(); aim(true); if (hall) { box.classList.add("lit"); $("#stage").classList.add("on"); } else { box.classList.add("on"); still.hidden = true; $$("[data-spot]", root).forEach((n) => { n.hidden = true; }); } };
+  open()?.then(start); if (hall) start(); if (!Object.keys(B.parts).length) plan();
+  return () => { gone = true; tick = null; B.listeners.delete(onBuild); removeEventListener("pointermove", move); removeEventListener("scroll", scroll); removeEventListener("resize", scroll); box.classList.remove("on"); hall?.shown(false); hall?.over(null); };
+}
+export const light = (pale) => hall?.look({ pale }); void CATS; void USES; void changed;

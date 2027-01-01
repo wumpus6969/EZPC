@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>EZPC, אב־טיפוס לעיצוב החדש</title>
+<meta name="claude:search" content="Interactive prototype of the new EZPC design: a cinematic 3D technology exhibition as the home page, a real catalogue of 4,745 products from 10 Israeli shops, sentence search, price comparison, the existing 3D PC builder inside a new studio, an assistant, and a phone view, in Hebrew and English.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080c12">
+<script src="boot.js"></script>
+<link rel="preload" href="fonts/google-sans-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-skip></a>
+<div id="stage" aria-hidden="true"><canvas id="hall"></canvas></div>
+<header id="top"></header>
+<main id="main" tabindex="-1"><div class="boot" role="status"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="3" y="3" width="114" height="74" rx="18"/><rect x="23" y="17" width="74" height="50" rx="13"/><rect x="40" y="29" width="40" height="28" rx="8"/></svg><p data-boot></p></div></main>
+<footer id="foot"></footer>
+<nav id="dock"></nav>
+<dialog id="finder"></dialog><dialog id="sheet"></dialog><dialog id="item"></dialog><section id="helper" hidden></section>
+<p id="say" class="sr" role="status"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>

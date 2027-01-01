@@ -1,0 +1,1 @@
+An exact copy of the site's own `js/` folder, including the 3D builder (`js/scene`), which stays as it is. Do not edit here. `node design/cinema/check-core.mjs` proves that every file is identical to the site's.
