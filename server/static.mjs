@@ -15,7 +15,7 @@ export const SECURITY_HEADERS = {
   "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()", "cross-origin-opener-policy": "same-origin",
 };
 // The data files that the pages read. The others, such as scan reports, are for the owner.
-const PUBLIC_DATA = /^\/data\/(?:(?:shop|catalog)\/[a-z]+|home|search-index|models-3d|retailers|cost-rules|features)\.json$/;
+const PUBLIC_DATA = /^\/data\/(?:(?:shop|catalog)\/[a-z]+|home|search-index|models-3d|shapes|retailers|cost-rules|features)\.json$/;
 const cache = new Map();
 export const clearCache = () => cache.clear();
 
