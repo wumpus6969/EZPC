@@ -16,10 +16,30 @@ const CASES = [
   [/H6 FLOW/i, { ports: "front" }], // Its front corner is cut at an angle (https://nzxt.com/products/h6-flow), which is not drawn yet.
   [/\b3500X/i, { seen: "https://www.corsair.com/us/en/explorer/diy-builder/cases/corsair-3500-series-cases-everything-you-need-to-know/" }],
 ];
-const LISTS = { case: CASES };
+// Graphics cards. Lengths are parts of the card's length, counted from the bracket.
+//   windows  openings in the long side, above the cover: the fins and the board are seen through them
+//   edge     lettering on the long side: [text, middle, width, "dark" when it is pressed into the cover]
+//   back     "prime", "dual", "tuf" or "wave": the lines of the back plate
+//   vent     what crosses the opening at the end of the back plate: "open", "truss", "arrow" or the plain slats
+//   corners  bright plates at the corners of the face; face: "lines" are thin bright lines between the fans
+const PRIME = { windows: [[0.08, 0.43], [0.54, 0.93]], edge: [["chip", 0.22, 0.32], ["PRIME", 0.7, 0.46, "dark"]], back: "prime", vent: "open", face: "lines" };
+const DUAL = { windows: [[0.1, 0.48], [0.56, 0.86]], edge: [["chip", 0.22, 0.34], ["ASUS", 0.58, 0.17]], back: "dual", vent: "open", corners: true };
+const TUF = { shell: 0x494b50, windows: [[0.1, 0.4], [0.46, 0.68], [0.76, 0.93]], edge: [["chip", 0.48, 0.3]], back: "tuf", vent: "truss", corners: true };
+const EPIC = { edge: [["chip", 0.3, 0.34], ["PNY", 0.76, 0.12]], back: "wave", vent: "arrow" };
+const ASUS = "https://www.asus.com/motherboards-components/graphics-cards/";
+const CARDS = [
+  [/ASUS PRIME.*RTX 5070(?! Ti)(?!.*WHITE)/i, { ...PRIME, seen: `${ASUS}prime/prime-rtx5070-o12g/` }],
+  [/ASUS PRIME/i, PRIME],
+  [/ASUS DUAL.*RTX 5060(?! Ti)(?!.*WHITE)/i, { ...DUAL, seen: `${ASUS}dual/dual-rtx5060-o8g/` }],
+  [/ASUS DUAL.*(50[56]0|9060)/i, DUAL],
+  [/TUF.*RTX 5070 Ti/i, { ...TUF, seen: `${ASUS}tuf-gaming/tuf-rtx5070ti-o16g-gaming/` }],
+  [/TUF.*(50[789]0|9070)/i, TUF],
+  [/PNY.*RTX 5070(?! Ti).*EPIC-X/i, { ...EPIC, seen: "https://www.pny.com/geforce-rtx-5070-models" }],
+];
+const LISTS = { case: CASES, gpu: CARDS };
 
 export function detail(slot, part) {
-  const name = `${part?.manufacturer ?? ""} ${part?.name ?? ""}`;
+  const name = `${part?.manufacturer ?? ""} ${part?.name ?? ""}`.replace(/^(\S+) \1 /i, "$1 ");
   if (slot === "case" && /FRAME 4000D/i.test(name)) return {};
   return LISTS[slot]?.find(([line]) => line.test(name))?.[1] ?? {};
 }
