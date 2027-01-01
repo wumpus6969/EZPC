@@ -482,6 +482,38 @@
    }
   },
   {
+   "id": "dotpc",
+   "name": "DotPC",
+   "nameEn": "DotPC",
+   "region": "IL",
+   "hosts": [
+    "dotpc.co.il"
+   ],
+   "currencies": [
+    "ILS"
+   ],
+   "marketplace": false,
+   "enabled": true,
+   "adapter": "jsonld",
+   "source": {
+    "sitemap": "/sitemap.xml",
+    "path": "^/product/",
+    "idFrom": "sku",
+    "cardFee": 0.025,
+    "adds": []
+   },
+   "access": {
+    "status": "open",
+    "checkedOn": "2027-01-01",
+    "summary": "נתונים מובנים בדפי המוצר, לפי מפת האתר. המחיר בחנות הוא למזומן או להעברה, ומוצג כאן המחיר בכרטיס אשראי (2.5% יותר)",
+    "robots": "מתיר הכול",
+    "terms": "לא מצאנו תקנון באתר, ולכן גם לא הגבלה על קריאה או על ציטוט מחיר עם קישור",
+    "evidence": "https://dotpc.co.il/robots.txt",
+    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
+    "needsEn": "Recommended: written consent, a product file and permission to use photos"
+   }
+  },
+  {
    "id": "bug",
    "name": "BUG",
    "region": "IL",
@@ -492,17 +524,25 @@
     "ILS"
    ],
    "marketplace": false,
-   "enabled": false,
+   "enabled": true,
    "adapter": "bug",
+   "source": {
+    "adds": [
+     "phone",
+     "tablet",
+     "laptop",
+     "monitor"
+    ]
+   },
    "access": {
-    "status": "challenge",
-    "checkedOn": "2026-12-30",
-    "summary": "התוכן מותר לשימוש, אבל חומת האתר עוצרת את הסורק של EZPC באתגר דפדפן",
+    "status": "open",
+    "checkedOn": "2027-01-01",
+    "summary": "עמודי הקטגוריה והמוצר נפתחים לסורק של EZPC בקצב נמוך. ב-30.12.2026 חומת האתר עצרה אותו",
     "robots": "מתיר עמודי קטגוריה ומוצר",
     "terms": "אין בתקנון איסור על קריאה אוטומטית. קובץ llms.txt מתיר להציג מפרט, מחיר, זמינות ואחריות עם קישור לעמוד המוצר",
     "evidence": "https://www.bug.co.il/llms.txt",
-    "needs": "אישור של BUG לסורק EZPCBot (User-Agent או כתובת IP), או קובץ מוצרים",
-    "needsEn": "BUG's approval for the EZPCBot scanner (User-Agent or IP address), or a product file"
+    "needs": "מומלץ: אישור בכתב לסורק EZPCBot, כדי שהחסימה לא תחזור, או קובץ מוצרים",
+    "needsEn": "Recommended: written consent for the EZPCBot scanner, so that the block does not return, or a product file"
    }
   },
   {

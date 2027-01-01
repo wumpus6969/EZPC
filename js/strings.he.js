@@ -195,7 +195,7 @@ export default {
   "scene.typical": "מידה מקובלת, לא נתון של הדגם", "scene.typical.size": "המידה מקובלת, לא נתון של הדגם", "scene.standard": "המידה לפי התקן של הדגם",
   "scene.move": "סיבוב וקירוב", "scene.left": "סיבוב שמאלה", "scene.right": "סיבוב ימינה", "scene.up": "מבט מלמעלה יותר", "scene.down": "מבט מלמטה יותר", "scene.in": "קירוב", "scene.out": "הרחקה",
   "scene.views": "זוויות", "scene.view.angle": "זווית", "scene.view.side": "צד", "scene.view.front": "חזית", "scene.view.top": "מלמעלה",
-  "scene.glass": "דופן זכוכית", "scene.spread": "פירוק לחלקים", "scene.spin": "סיבוב אוטומטי", "scene.color": "צבע המארז", "scene.color.product": "לפי המוצר", "scene.glow": "תאורה", "scene.glow.off": "כבויה",
+  "scene.glass": "דופן זכוכית", "scene.spread": "פירוק לחלקים", "scene.spin": "סיבוב אוטומטי", "scene.color": "צבע המארז", "scene.color.product": "לפי המוצר", "scene.glow": "תאורה", "scene.glow.rainbow": "צבעונית", "scene.glow.off": "כבויה",
   "builder.title": "הרכבת מחשב",
   "builder.lead": "בוחרים רכיבים. הבדיקה מתעדכנת אחרי כל בחירה.",
   "builder.parts": "רכיבים",
