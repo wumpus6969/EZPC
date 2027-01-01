@@ -120,17 +120,23 @@ test("pictures mode: every part of the opened computer has its full name and pri
 });
 
 test("the logo: its gates open at a press, the home page goes to the top, and nothing moves for visitors who want less movement", async ({ page }) => {
+  // Without the 3D room: a test computer draws it so slowly that no other movement can end. Leaving waits for the data of the page.
+  await choose(page, "performance");
+  const ready = () => expect(page.locator("#tour .tags li")).toHaveCount(8, { timeout: 15000 });
   await page.goto("/");
+  await ready();
   const logo = page.locator(".top .brand");
   await logo.click();
   await expect(page.locator(".wave").first()).toBeAttached();
   await expect(page.locator(".wave")).toHaveCount(0);
-  await page.goto("/contact/");
+  await page.goto("/contact/", { waitUntil: "networkidle" });
   await logo.click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator(".hero")).toBeVisible();
+  await ready();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await ready();
   await logo.click();
   await expect(page.locator(".wave")).toHaveCount(0);
 });
