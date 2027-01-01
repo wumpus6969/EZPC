@@ -100,7 +100,7 @@ const site = (answers) => {
   return { calls, fetchFn: async (url, options) => { calls.push([url, options.headers["user-agent"]]); const [status, body] = answers[new URL(url).pathname]; return new Response(body, { status }); }, sleep: async () => {} };
 };
 test("a refusal stops the scan at once, with no second try and the same name", async () => {
-  for (const answer of [[403, ""], [429, ""], [200, "<html>cf-challenge</html>"], [200, "<title>רק רגע, בבקשה…</title>"]]) {
+  for (const answer of [[403, ""], [429, ""], [200, "<html>cf-challenge</html>"], [200, "<title>רק רגע, בבקשה…</title>"], [200, "<html><!-- Bot Gate Check --></html>"]]) {
     const fake = site({ "/robots.txt": [200, "User-agent: *\nAllow: /"], "/a": answer });
     const shop = await openRetailer("one.test", fake);
     await assert.rejects(shop.page("/a"), { name: "RefusedError" });
@@ -124,6 +124,36 @@ test("BUG: a category card gives price and address, and leaves the rest unknown"
   assert.deepEqual([made.availability, made.condition, made.warranty, made.category], ["unknown", "unknown", null, "monitor"]);
 });
 test("BUG: a product page without product data is an error", () => assert.throws(() => bug.parse("<html></html>", "/x"), /no product data/));
+const bugPage = ({ heading = "", price = 799, currency = "ILS" } = {}) => `<script type="application/ld+json">${JSON.stringify({ "@type": "Product", name: "מסך מחשב AOC 24G2 24", brand: { name: "AOC" }, offers: { price, priceCurrency: currency, availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition" } })}</script><div class='p-manufacturer'>AOC</div><div>${heading || "מסך מחשב AOC 24G2 24"}</div><span id="barcode-container">4006381333931</span><div id="warranty-container">אחריות: שנה ע"י היבואן הרשמי</div>`;
+test("BUG: the product page gives the price, and the card gives the name that the page leaves out", () => {
+  const [card] = bug.discover(listing);
+  const options = { brands: { monitor: ["AOC"] }, adds: ["monitor"] };
+  const read = (page) => bug.fromPage(card, bug.parse(bugPage(page), card.path), hoursAgo(0), options);
+  assert.partialDeepStrictEqual(read({ price: 750 }), { itemId: "555", category: "monitor", price: 750, currency: "ILS", gtin: "4006381333931", availability: "in-stock", method: "product-page", url: "https://www.bug.co.il/brand/aoc/24g2" });
+  assert.match(read({ heading: "מסך" }).name, /24G2/);
+  assert.throws(() => read({ currency: "USD" }), /no price in shekels/);
+  assert.throws(() => read({ price: 0 }), /no price in shekels/);
+});
+test("BUG: all pages of a category are read, each product once, and a page that fails is reported", async () => {
+  const calls = [];
+  const other = listing.replaceAll("555", "556").replace("/brand/aoc/24g2", "/brand/aoc/broken");
+  const fetchFn = async (address) => {
+    const { pathname, search } = new URL(address);
+    calls.push(pathname + search);
+    if (pathname === "/robots.txt") return new Response("User-agent: *\nAllow: /");
+    if (pathname === "/computerscreens/") return new Response(search === "?page=2" ? listing + other : `${listing}<a href="?page=2">2</a>`);
+    if (pathname === "/brand/aoc/24g2") return new Response(bugPage());
+    return new Response("<html></html>");
+  };
+  const context = { retailer: { source: { adds: ["monitor"] } }, brands: { monitor: ["AOC"] }, fetchOptions: { fetchFn, sleep: async () => {} }, discovered: 0, failed: [] };
+  const made = [];
+  for await (const record of bug.records(context)) made.push(record);
+  assert.deepEqual(made.map((record) => record.itemId), ["555"]);
+  assert.equal(calls.filter((path) => path === "/brand/aoc/24g2").length, 1);
+  assert.ok(calls.includes("/computerscreens/?page=2"));
+  assert.ok(context.failed.some(({ itemId }) => itemId === "556"));
+  assert.ok(context.failed.some(({ itemId }) => itemId === "page /laptops/ 1"));
+});
 test("a barcode needs a valid check digit", () => {
   assert.ok(bug.validGtin("4006381333931"));
   assert.ok(!bug.validGtin("4006381333932"));
