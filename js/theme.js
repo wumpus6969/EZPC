@@ -35,5 +35,6 @@ globalThis.freshScripts = async (asked = false) => {
 };
 // When main.js or a file that it imports cannot start, main.js cannot react. It takes this away once it runs.
 // A file that did not arrive does not come here: that is an event of the script element, not of the window.
-globalThis.onScriptFailure = ({ filename }) => { if (filename?.startsWith(`${location.origin}/js/`)) globalThis.freshScripts(); };
+// Safari names no file when an import is missing. A browser extension names its own file.
+globalThis.onScriptFailure = ({ filename }) => { if (!filename || filename.startsWith(`${location.origin}/js/`)) globalThis.freshScripts(); };
 addEventListener("error", globalThis.onScriptFailure);
