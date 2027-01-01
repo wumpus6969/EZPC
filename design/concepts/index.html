@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>EZPC, שלושה קונספטים לעיצוב</title>
+<meta name="claude:search" content="Three working design concepts for a Hebrew PC-parts price comparison and computer builder site, side by side: a blue workbench with the parts laid out in 3D, a yellow price tag with a price ruler, and a dark showroom with a turning computer. Each has colours, fonts, buttons and phone pictures, and opens as a live prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-wght-normal.woff2) format("woff2");font-weight:300 900;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-wght-normal.woff2) format("woff2");font-weight:300 900;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Noto;src:url(fonts/noto-sans-hebrew-hebrew-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62.5% 100%;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA}
+@font-face{font-family:Noto;src:url(fonts/noto-sans-hebrew-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62.5% 100%;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Assistant;src:url(fonts/assistant-hebrew-wght-normal.woff2) format("woff2");font-weight:200 800;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA}
+@font-face{font-family:Assistant;src:url(fonts/assistant-latin-wght-normal.woff2) format("woff2");font-weight:200 800;unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:#0b1736;font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}h1,h2,h3,p,ul,figure{margin:0;padding:0}img{display:block;width:100%;height:auto}
+.w{width:min(77rem,100% - 2.4rem);margin-inline:auto}header{padding:3rem 0 2.5rem}h1{font-size:clamp(2.1rem,1.5rem + 2.4vw,3.2rem);line-height:1.08;font-weight:600}header p{max-width:44rem;margin-top:.9rem}
+.c{padding:3.2rem 0 3.6rem}.c h2{font-size:clamp(2.2rem,1.5rem + 3vw,4rem);line-height:1.02}.c .lead{font-size:1.2rem;max-width:40rem;margin:.6rem 0 1.6rem}
+.shots{display:grid;grid-template-columns:3.62fr 1fr;gap:1.3rem;align-items:start}.shots img{border-radius:8px;box-shadow:0 10px 34px rgb(5 12 45/.34)}
+.kit{display:grid;grid-template-columns:1.1fr 1.2fr 1fr;gap:2.2rem;margin-top:2.2rem;align-items:start}.sw{display:flex;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px rgb(120 130 160/.5)}.sw i{flex:1;height:4.6rem;font:500 .8rem/1 Rubik;display:flex;align-items:end;justify-content:center;padding-bottom:.5rem;direction:ltr}.kit h3{font-size:1rem;font-weight:600;margin-bottom:.6rem}.kit .he{font-size:2.3rem;line-height:1.1}.kit .en{font-size:1.5rem;direction:ltr;text-align:right;line-height:1.3}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:0 1.4rem;text-decoration:none;font-weight:600;border:0}.kit input{font:inherit;color:inherit;min-height:3rem;width:100%;margin-top:.7rem;padding-inline:1rem}
+.open{margin-top:1.8rem;font-size:1.15rem;min-height:3.5rem;padding:0 1.9rem}:focus-visible{outline:3px solid #ffb800;outline-offset:3px}
+.a{background:#1647c9;color:#fff;font-family:Rubik}.a h2{font-weight:600}.a .b{background:#fff;color:#1647c9;border-radius:8px}.a .l{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.a input{background:#fff;color:#0b1736;border:2px solid #0b1736;border-radius:8px}
+.t{background:#ffd51f;color:#11131a;font-family:Noto}.t h2,.t .he,.t .en{font-weight:800;font-stretch:75%}.t .b{background:#1d4ed8;color:#fff;border-radius:5px}.t .l{background:none;color:#11131a;box-shadow:inset 0 0 0 2px #11131a}.t input{background:none;border:0;border-bottom:3px solid #11131a}.t input::placeholder{color:#3d3a1c}
+.h{background:#16235c;color:#f3f6ff;font-family:Assistant}.h h2,.h .he,.h .en{font-weight:300}.h .b{background:#fff;color:#0c1538;border-radius:2rem}.h .l{background:rgb(255 255 255/.16);color:#fff}.h input{background:rgb(255 255 255/.14);border:0;border-radius:2rem;color:#fff}.h input::placeholder{color:#dbe4ff}
+section.p{padding:3.4rem 0}section.p h2{font-size:clamp(1.7rem,1.3rem + 1.4vw,2.4rem);line-height:1.12;font-weight:600;margin-bottom:1.2rem}table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:.75rem .9rem .75rem 0;border-bottom:1px solid #c9d4ea;vertical-align:top}thead th{font-weight:600;border-bottom:2px solid #0b1736}tbody th{font-weight:500}
+.rec{background:#0b1736;color:#fff}.rec p{max-width:48rem;font-size:1.15rem}.rec p+p{margin-top:.8rem}
+.au{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:start}.au ul{list-style:none}.au li{padding:.75rem 0;border-bottom:1px solid #c9d4ea}.au b{display:block;font-weight:600}.au .pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.au img{border-radius:6px;box-shadow:0 0 0 1px #c9d4ea}figcaption{font-size:.95rem;color:#4a5878;margin-top:.5rem}
+.small{font-size:.95rem;color:#4a5878}
+@media(max-width:800px){.kit,.au{grid-template-columns:1fr}.shots{grid-template-columns:1fr}.shots img:last-child{width:58%;margin-inline:auto}table{font-size:15px}th,td{padding-inline-end:.5rem}tbody th{width:22%}}
+</style>
+</head>
+<body>
+<header class="w"><h1>שלושה כיוונים לעיצוב של EZPC</h1><p>כל קונספט הוא עמוד עובד: המחירים, החנויות ובדיקת ההתאמה אמיתיים ונלקחו מהקטלוג שלנו ב־1.1.2027. האתר עצמו לא השתנה. פתחו כל אחד גם בטלפון, ובחרו.</p></header>
+<section class="c a"><div class="w"><h2>א. שולחן ההרכבה</h2><p class="lead">החלקים מונחים על משטח עבודה, כל אחד עם המחיר שלו. מזיזים את התקציב והחלקים מתחלפים. לחיצה אחת, והם נכנסים למארז.</p>
+<div class="shots"><img src="shots/table-d.webp" width="1800" height="1125" alt="קונספט א במחשב: חלקי מחשב על משטח כחול עם תגי מחיר"><img src="shots/table-m.webp" width="520" height="1125" alt="קונספט א בטלפון"></div>
+<div class="kit"><div><h3>צבעים</h3><div class="sw"><i style="background:#1647c9">1647C9</i><i style="background:#0b1736">0B1736</i><i style="background:#e9eef8;color:#0b1736">E9EEF8</i><i style="background:#0b6b49">0B6B49</i></div></div><div><h3>גופן: Rubik</h3><p class="he" style="font-weight:600">מרכיבים מחשב</p><p class="en" style="font-weight:600">Build your PC 5,200 ₪</p></div><div><h3>כפתורים וחיפוש</h3><span class="b">לשולחן</span> <span class="b l">השוואה</span><input placeholder="דגם, יצרן או מק״ט" aria-label="דוגמה לשדה חיפוש"></div></div>
+<a class="b open" href="table.html">פתיחת קונספט א</a></div></section>
+<section class="c t"><div class="w"><h2>ב. תג המחיר</h2><p class="lead">המחיר הוא הכוכב. סרגל אחד מראה כמה כל חנות מבקשת על אותו מוצר, וכל רשימה נקראת כמו מדף עם תגים.</p>
+<div class="shots"><img src="shots/tag-d.webp" width="1800" height="1125" alt="קונספט ב במחשב: כותרת על רקע צהוב וסרגל מחירים של שש חנויות"><img src="shots/tag-m.webp" width="520" height="1125" alt="קונספט ב בטלפון"></div>
+<div class="kit"><div><h3>צבעים</h3><div class="sw"><i style="background:#ffd51f">FFD51F</i><i style="background:#11131a;color:#fff">11131A</i><i style="background:#1d4ed8;color:#fff">1D4ED8</i><i style="background:#fff">FFFFFF</i></div></div><div><h3>גופן: Noto Sans Hebrew, צר</h3><p class="he">אותו כרטיס, 6 חנויות</p><p class="en">Same card, 6 shops 5,200 ₪</p></div><div><h3>כפתורים וחיפוש</h3><span class="b">להרכבה</span> <span class="b l">השוואה</span><input placeholder="מה מחפשים?" aria-label="דוגמה לשדה חיפוש"></div></div>
+<a class="b open" href="tag.html">פתיחת קונספט ב</a></div></section>
+<section class="c h"><div class="w"><h2>ג. אולם התצוגה</h2><p class="lead">המחשב עומד במרכז ומסתובב ביד. בוחרים תאורה וגם האתר נצבע בה. המוצרים עומדים על מדפים מוארים.</p>
+<div class="shots"><img src="shots/hall-d.webp" width="1800" height="1125" alt="קונספט ג במחשב: מחשב תלת־ממדי באולם כחול כהה"><img src="shots/hall-m.webp" width="520" height="1125" alt="קונספט ג בטלפון"></div>
+<div class="kit"><div><h3>צבעים</h3><div class="sw"><i style="background:#16235c">16235C</i><i style="background:#0c1538">0C1538</i><i style="background:#8fc0ff;color:#0c1538">8FC0FF</i><i style="background:#f3f6ff;color:#0c1538">F3F6FF</i></div></div><div><h3>גופן: Assistant, דק</h3><p class="he">המחשב שלכם</p><p class="en">Your PC, before you buy</p></div><div><h3>כפתורים וחיפוש</h3><span class="b">להרכבה</span> <span class="b l">השוואה</span><input placeholder="דגם, יצרן או מק״ט" aria-label="דוגמה לשדה חיפוש"></div></div>
+<a class="b open" href="hall.html">פתיחת קונספט ג</a></div></section>
+<section class="p"><div class="w"><h2>במה כל אחד חזק, ומה המחיר שלו</h2><table><thead><tr><th scope="col"></th><th scope="col">א. שולחן</th><th scope="col">ב. תג</th><th scope="col">ג. אולם</th></tr></thead><tbody>
+<tr><th scope="row">מי ירגיש בבית</th><td>מי שבונה מחשב, גם בפעם הראשונה</td><td>מי שיודע מה הוא רוצה ומחפש מחיר</td><td>גיימרים, ומי שבא להתרשם</td></tr>
+<tr><th scope="row">החוזק</th><td>רואים מיד מה זה EZPC, והצבע נשאר כחול</td><td>הקריא ביותר, והתלת־ממד בו רק תוספת</td><td>הכי מרשים במבט ראשון</td></tr>
+<tr><th scope="row">החיסרון</th><td>התלת־ממד צריך להיטען כבר בפתיחה</td><td>הצהוב מתרחק מהכחול של EZPC</td><td>פחות מוצרים על המסך, ועמודים ארוכים כהים מעייפים</td></tr></tbody></table></div></section>
+<section class="p rec"><div class="w"><h2>ההמלצה שלי: א, עם סרגל המחירים של ב</h2><p>שולחן ההרכבה אומר בשנייה אחת מה האתר עושה, שומר על הכחול ועל הלוגו, והתלת־ממד בו עובד ולא רק מקשט.</p><p>הסרגל מקונספט ב הוא הדרך הטובה ביותר להראות הבדלי מחיר, ומתאים לדפי המוצרים וההשוואה גם בעיצוב של א.</p></div></section>
+<section class="p"><div class="w"><h2>מה מצאתי באתר הקיים</h2><div class="au"><ul>
+<li><b>התלת־ממד מוסתר</b>בעמוד ההרכבה הוא נפתח רק בלחיצה, ואז הוא דוחף את רשימת הרכיבים אל מתחת למסך.</li>
+<li><b>כל המחשבים נראים אותו דבר</b>501 דגמי מחשבים ניידים חולקים כמה איורים שטוחים וקטנים.</li>
+<li><b>בטלפון המוצרים מתחילים נמוך</b>המוצר הראשון מופיע רק באמצע המסך, וההצעה לעבור לאנגלית מסתירה חלק ממנו.</li>
+<li><b>המחיר לא מסביר את עצמו</b>ברשימות רואים את הנמוך, אבל לא כמה החנויות האחרות מבקשות.</li>
+<li><b>אין השוואה בין מוכן להרכבה</b>זו שאלה נפוצה, והנתונים כבר אצלנו.</li>
+<li><b>התחתית חסרה</b>אין בה מי אנחנו, שאלות נפוצות, מילון, גילוי נאות, דיווח על טעות והצטרפות חנויות.</li>
+<li><b>נתון שצריך בדיקה</b>בשני מחשבי מיני של Minisforum רשום כרטיס מסך גדול שספק אם נמצא בתוך המחשב.</li></ul>
+<div><div class="pair"><figure><img src="shots/before-scene.webp" width="720" height="450" alt="עמוד ההרכבה היום"><figcaption>ההרכבה היום, אחרי פתיחת התלת־ממד</figcaption></figure><figure><img src="shots/before-home.webp" width="720" height="450" alt="עמוד הבית היום"><figcaption>עמוד הבית היום</figcaption></figure></div><div class="pair" style="margin-top:1rem"><figure><img src="shots/before-m-home.webp" width="390" height="844" alt="עמוד הבית היום בטלפון"><figcaption>בית, בטלפון</figcaption></figure><figure><img src="shots/before-m-laptops.webp" width="390" height="844" alt="מחשבים ניידים היום בטלפון"><figcaption>ניידים, בטלפון</figcaption></figure></div></div></div>
+<p class="small" style="margin-top:2rem">באבות־הטיפוס מופיע חלק קטן מהקטלוג. התלת־ממד הוא איור של EZPC ולא דגם של היצרנים. העוזר, הקישורים בתחתית והאנגלית עוד לא מחוברים בהם, והם יחוברו בקונספט שתבחרו.</p></div></section>
+</body>
+</html>

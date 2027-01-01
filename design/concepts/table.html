@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>EZPC, שולחן ההרכבה</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="base.css">
+<style>
+@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-wght-normal.woff2) format("woff2");font-weight:300 900;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-wght-normal.woff2) format("woff2");font-weight:300 900;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+:root{color-scheme:light;--mat:#1647c9;--mat-2:#0f37a3;--line:#4a74e6;--paper:#fff;--bench:#e9eef8;--ink:#0b1736;--soft:#4a5878;--rule:#c9d4ea;--fit:#0b6b49;--miss:#a81f2d;--fill:#1647c9;--rail:#c3cfe8}
+body{background:var(--paper);color:var(--ink);font:400 1rem/1.55 Rubik,Arial,sans-serif}
+h1,h2,h3{font-weight:600;line-height:1.12}h2{font-size:clamp(1.8rem,1.3rem + 1.8vw,2.7rem)}small{color:var(--soft);font-size:.9rem}
+:focus-visible{outline:3px solid #ffb800;outline-offset:2px}
+.concept{background:var(--ink);color:#dbe5ff}
+header.top{background:var(--paper);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:1.6rem;min-height:4.4rem}
+.logo{font-size:1.75rem;font-weight:700;text-decoration:none;color:var(--ink)}.logo b{color:var(--mat);font-weight:inherit}
+.top nav{display:flex;gap:1.5rem}.top nav a{text-decoration:none;font-weight:500;padding:.7rem 0;border-bottom:3px solid transparent}.top nav a:hover{border-color:var(--mat)}
+.top .find{flex:1;max-width:24rem;margin-inline-start:auto}.find input{border:2px solid var(--ink);border-radius:8px;padding-inline:1rem;background:#fff}.find ul{background:#fff;border:2px solid var(--ink);border-radius:8px}.find a:hover{background:var(--bench)}
+#menu-open{display:none;border:0;background:none;width:2.75rem;height:2.75rem}
+#studio{position:relative;background:var(--mat);color:#fff;overflow:hidden;height:min(52rem,100svh - 4.4rem);min-height:40rem}
+#studio canvas{position:absolute;inset:0;width:100%;height:100%}
+.job{position:absolute;inset-block:0;inset-inline-start:max(1.25rem,50% - 39rem);width:23rem;display:flex;flex-direction:column;justify-content:center;gap:1.2rem;z-index:3}
+.job h1{font-size:clamp(2.4rem,1.6rem + 2.6vw,3.5rem);letter-spacing:-.01em}
+.sheet{background:#fff;color:var(--ink);border-radius:10px;padding:1.2rem 1.3rem 1.3rem;display:grid;gap:.9rem;box-shadow:0 14px 30px rgb(4 16 70/.35)}
+.sheet label{font-weight:500;display:flex;justify-content:space-between;align-items:baseline}.sheet label output{font-size:1.35rem;font-weight:600}.sheet select{width:100%;border:2px solid var(--rule);border-radius:8px;background-color:#fff}
+.sheet .sum{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--rule);padding-top:.8rem}.sum b{font-size:2rem;font-weight:700}
+.go{min-height:3.25rem;padding:0 1.5rem;border:0;border-radius:8px;background:var(--mat);color:#fff;font-weight:600;font-size:1.08rem;transition:background .15s,transform .12s}.go:hover{background:var(--mat-2)}.go:active{transform:scale(.98)}
+.tags{position:absolute;inset:0;pointer-events:none;z-index:2}.tags button{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:#fff;color:var(--ink);border-radius:5px;padding:.3rem .65rem .35rem;text-align:center;font-size:.9rem;line-height:1.3;box-shadow:0 3px 8px rgb(4 16 70/.3);transition:opacity .2s,background .15s;max-width:11rem;min-height:2.75rem}.tags b{display:block;font-weight:600}.tags button:hover{background:#dfe8ff}.tags.away button{opacity:0;pointer-events:none}
+.hint{position:absolute;inset-inline-end:max(1.25rem,50% - 39rem);bottom:1rem;color:#dbe5ff;font-size:.9rem;z-index:3}
+section.part{padding-block:4.5rem}
+.list{background:var(--bench)}.list .wrap{display:grid;grid-template-columns:1fr 21rem;gap:2.5rem;align-items:start}
+#parts{margin-top:1.4rem;background:#fff;border-radius:10px}.row{display:grid;grid-template-columns:5.5rem 7rem 1fr auto auto;gap:1.1rem;align-items:center;padding:.55rem 1.1rem}.row+.row{border-top:1px solid var(--rule)}.row b{font-weight:500}.row small{display:block}.row .cost{font-weight:600;font-size:1.1rem;text-align:end}
+.line{border:2px solid var(--mat);background:none;color:var(--mat);border-radius:8px;min-height:2.75rem;padding:0 1rem;font-weight:500}.line:hover{background:#e3ebff}
+.side{display:grid;gap:1.3rem;position:sticky;top:6rem}.verdict b{display:block;font-size:1.3rem;font-weight:600}.verdict.good b,.verdict.open b{color:var(--fit)}.verdict.bad b,.bad{color:var(--miss)!important}
+#verdict li{padding:.45rem 0;border-top:1px solid var(--rule);font-size:.94rem}#verdict li.incompatible{color:var(--miss);font-weight:600}
+#shops{display:grid;gap:.5rem}#shops div{display:flex;justify-content:space-between;gap:1rem;border-top:2px solid var(--ink);padding-top:.5rem}#shops b{font-weight:600}
+#steps{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#steps button{border:2px solid var(--rule);background:#fff;border-radius:8px;text-align:start;padding:.7rem .8rem}#steps button:hover{border-color:var(--mat)}#steps span,#steps b,#steps small{display:block}#steps b{font-size:1.15rem;font-weight:600}
+.ways .wrap{display:grid;grid-template-columns:repeat(3,1fr);border:0}.ways a{display:block;padding:1.5rem 1.6rem 1.7rem;text-decoration:none;color:#fff;background:var(--mat-2);transition:background .15s}.ways a:hover{background:var(--ink)}.ways a+a{border-inline-start:1px solid var(--line)}.ways{background:var(--mat-2)}.ways b{display:block;font-size:1.3rem;font-weight:600}
+#cats{display:flex;gap:.4rem;margin:1.5rem 0;overflow-x:auto;padding:3px}#cats button{flex:1 0 auto;border:0;border-bottom:4px solid var(--rule);background:none;padding:.5rem .6rem;min-height:3.4rem;font-weight:500}#cats small{display:block}#cats [aria-pressed=true]{border-color:var(--mat);color:var(--mat)}
+.drawers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.drawer{background:var(--bench);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}.drawer .pic{background:radial-gradient(circle,#5f86ea 1px,transparent 1.4px) 0 0/16px 16px,var(--mat);padding:1rem;transition:transform .25s}.drawer .in{padding:1rem 1.15rem 1.15rem;display:grid;gap:.5rem;flex:1;align-content:start}.drawer h3{font-size:1.1rem;font-weight:600}.drawer .cost{font-size:1.75rem;font-weight:700;line-height:1}.drawer .acts{display:flex;gap:.6rem;margin-top:.5rem}.drawer .acts .go{flex:1;min-height:2.9rem;font-size:1rem;padding:0 .6rem}.drawer .acts .line[aria-pressed=true]{background:var(--mat);color:#fff}
+.cmp{background:var(--ink);color:#eaf0ff}.cmp small,.cmp .none{color:#a9b9df}.cmp h2{margin-bottom:1.5rem}#cmp td,#cmp th{border-top:1px solid #2b3c6e}#cmp thead th{border:0;vertical-align:bottom;width:28%}#cmp thead th:first-child{width:16%}#cmp thead .pic{background:var(--mat);border-radius:8px;padding:.6rem;margin-bottom:.7rem}#cmp tbody th{font-weight:400;color:#a9b9df}#cmp td{font-weight:500;font-size:1.08rem}#cmp .win{color:#8ff0c6}#cmp .win small{display:inline;margin-inline-start:.5rem;color:#8ff0c6}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1.6rem;align-items:end;margin:1.4rem 0 1.8rem}.filters label{display:flex;justify-content:space-between;font-weight:500}.filters select{width:100%;border:2px solid var(--rule);border-radius:8px;background-color:#fff}
+#laps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}#laps .drawer .pic{background:#cddafb}.pm li{padding-inline-start:1.5rem;position:relative;font-size:.95rem}.pm li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--fit);font-weight:700}.pm .mind::before{content:"!";color:#8a4b00}
+#ready-list{display:grid;gap:1rem;margin-top:1.5rem}.pc{display:grid;grid-template-columns:12rem 1.3fr 1fr 15rem;gap:1.6rem;align-items:center;background:#fff;border-radius:10px;padding:1rem 1.4rem}.pc .cost{font-size:1.8rem;font-weight:700;line-height:1.1}.pc h3{font-size:1.15rem;font-weight:600}.pc .self{background:#dfe8ff;border-radius:8px;padding:.6rem .8rem;margin-top:.7rem;font-size:.95rem}.pc .self b{display:block;font-weight:600}
+.ask{background:var(--mat);color:#fff}.ask .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:center}.ask p{margin-top:.7rem;color:#e3ebff;max-width:32rem}.talk{background:#fff;color:var(--ink);border-radius:10px;padding:1.2rem;display:grid;gap:.8rem}.talk div{background:var(--bench);border-radius:8px;padding:.7rem 1rem}.talk span{display:flex;gap:.5rem;flex-wrap:wrap}
+footer{background:var(--ink);color:#dbe5ff;padding:3.5rem 0 6rem}#foot-links{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:2rem}footer h3{font-size:1.05rem;margin-bottom:.5rem;color:#fff}footer li a{display:inline-flex;min-height:2.5rem;align-items:center;text-decoration:none}footer li a:hover{text-decoration:underline}footer .logo{color:#fff}footer .logo b{color:#7fb8ff}footer .end{border-top:1px solid #2b3c6e;margin-top:2rem;padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+.picker{background:#fff;border-radius:12px;color:var(--ink)}.picker-head{background:#fff;border-bottom:1px solid var(--rule)}.picker h2{font-size:1.4rem}.opt:hover{background:var(--bench)}.opt .pic{background:var(--mat);border-radius:6px}.opt[aria-pressed=true]{background:#dfe8ff}
+#menu{background:#fff;color:var(--ink)}#tray{display:none}
+@media(max-width:1180px){.top nav{display:none}#menu-open{display:block}#laps{grid-template-columns:1fr 1fr}.pc{grid-template-columns:9rem 1fr 1fr}.pc .buy{grid-column:1/-1}}
+@media(max-width:960px){.list .wrap,.ask .wrap{grid-template-columns:1fr}.drawers{grid-template-columns:1fr 1fr}.side{position:static}}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 2rem)}.top .wrap{gap:.8rem;min-height:3.6rem}.top .find{max-width:none}.logo{font-size:1.5rem}section.part{padding-block:3rem}
+ #studio{height:auto;min-height:0;padding-bottom:1.2rem}#studio canvas{position:relative;display:block;height:118vw;max-height:36rem}.job{position:static;width:auto;padding:1.5rem 1rem 0}.job h1{font-size:2.2rem}.tags{height:118vw;max-height:36rem;inset:0 0 auto;top:0}.tags button{font-size:.8rem;padding:.2rem .45rem;max-width:7.4rem}.hint{display:none}
+ #studio{display:flex;flex-direction:column}.scene{order:-1;position:relative}.ways .wrap{grid-template-columns:1fr;width:100%}.ways a{padding:1rem}.ways a+a{border:0;border-top:1px solid var(--line)}
+ .row{grid-template-columns:4rem 1fr auto;gap:.2rem .8rem;padding:.7rem .8rem}.row .pic{grid-row:1/4}.row .kind{grid-column:2}.row .what{grid-column:2}.row .cost{grid-column:2;text-align:start}.row .line{grid-column:3;grid-row:1/4}
+ .drawers,#laps{grid-template-columns:1fr}.drawer{display:grid;grid-template-columns:8.5rem 1fr}.drawer .pic{height:100%;padding:.5rem}.filters{grid-template-columns:1fr 1fr}.filters>div:first-child{grid-column:1/-1}
+ .pc{grid-template-columns:6rem 1fr;padding:1rem;gap:.8rem 1rem}.pc .pm,.pc .buy{grid-column:1/-1}#foot-links{grid-template-columns:1fr 1fr}#cmp thead .pic{padding:.2rem}
+ #tray{position:fixed;inset:auto 0 0;z-index:25;display:flex;align-items:center;gap:1rem;background:#fff;border-top:2px solid var(--ink);padding:.55rem 1rem calc(.55rem + env(safe-area-inset-bottom))}#tray span{flex:1;line-height:1.2}#tray b{display:block;font-size:1.3rem}#tray .go{min-height:2.9rem;text-decoration:none;display:flex;align-items:center}
+}
+</style>
+</head>
+<body id="top">
+<div class="concept"><a href="index.html">להשוואה</a><span>א. שולחן ההרכבה</span><a href="tag.html">ב. תג המחיר</a><a href="hall.html">ג. אולם התצוגה</a></div>
+<header class="top"><div class="wrap"><button id="menu-open" type="button" aria-label="תפריט"></button><a class="logo" href="#top"><bdi>EZ<b>PC</b></bdi></a>
+<nav aria-label="ראשי"><a href="#studio">הרכבה</a><a href="#products">רכיבים</a><a href="#laptops">ניידים</a><a href="#ready">מחשבים מוכנים</a><a href="#assistant">עוזר</a><a href="#top">מדריכים</a></nav>
+<form class="find" role="search"><label class="sr" for="q">חיפוש</label><input id="q" type="search" autocomplete="off" placeholder="דגם, יצרן או מק״ט"><ul id="hits" hidden></ul></form></div></header>
+<main>
+<section id="studio" aria-label="הרכבת מחשב">
+<div class="scene"><canvas id="view" role="img" aria-label="איור תלת־ממדי של חלקי ההרכבה על שולחן עבודה"></canvas><div class="tags" id="tags"></div></div>
+<div class="job"><h1>בוחרים תקציב, מקבלים מחשב</h1>
+<div class="sheet"><div><label for="use">למה המחשב מיועד</label><select id="use"></select></div><div><label for="budget">תקציב <output id="budget-out"></output></label><input id="budget" type="range"></div><p id="over" class="bad" hidden></p><div class="sum"><span>סכום ההרכבה</span><b data-total></b></div><button type="button" class="go" id="build">הרכיבו את המחשב</button></div></div>
+<p class="hint">איור להמחשה. גוררים כדי להזיז, לוחצים על תג כדי להחליף.</p>
+</section>
+<div class="ways"><div class="wrap"><a href="#studio"><b>לפי תקציב</b>אנחנו מציעים, אתם מחליפים מה שרוצים</a><a href="#list"><b>רכיב אחרי רכיב</b>בוחרים לבד, וההתאמה נבדקת כל הזמן</a><a href="#ready"><b>מחשב מוכן</b>משווים מול הרכבה באותו מחיר</a></div></div>
+<section class="part list" id="list"><div class="wrap"><div><h2>רשימת הרכיבים</h2><div id="parts"></div></div>
+<aside class="side" aria-label="סיכום ההרכבה"><div id="verdict"></div><div id="shops"></div><div id="steps"></div><button type="button" class="line" id="share">העתקת הרשימה</button></aside></div></section>
+<section class="part" id="products"><div class="wrap"><h2>מגירת הרכיבים</h2><div id="cats" role="group" aria-label="סוג רכיב"></div><div id="goods" class="drawers"></div></div></section>
+<section class="part cmp" id="compare"><div class="wrap"><h2>זה מול זה</h2><div id="cmp"></div></div></section>
+<section class="part" id="laptops"><div class="wrap"><h2>מחשבים ניידים</h2><div class="filters"><div><label for="l-budget">עד <output id="l-budget-out"></output></label><input id="l-budget" type="range" min="2000" max="14000" step="250" value="5750"></div><div><label for="l-use">שימוש</label><select id="l-use"><option value="any">הכול</option><option value="study">לימודים, קל לנשיאה</option><option value="game">משחקים</option><option value="work">עבודה, 16GB ומעלה</option></select></div><div><label for="l-size">מסך</label><select id="l-size"><option value="any">כל גודל</option><option value="s">עד 14 אינץ׳</option><option value="l">15 אינץ׳ ומעלה</option></select></div></div><p id="l-count" class="sr" role="status"></p><div id="laps"></div></div></section>
+<section class="part list" id="ready"><div class="wrap" style="display:block"><h2>מחשב מוכן, או הרכבה באותו מחיר?</h2><div id="ready-list"></div></div></section>
+<section class="part ask" id="assistant"><div class="wrap"><div><h2>לא בטוחים? שואלים</h2><p>העוזר מכיר את הקטלוג ואת בדיקת ההתאמה, ומעביר את ההצעה שלו ישר לשולחן ההרכבה.</p></div><div class="talk"><label for="ask">מה תרצו לדעת?</label><input id="ask" style="min-height:3rem;border:2px solid var(--rule);border-radius:8px;padding-inline:1rem" placeholder="יש לי 6,000 ₪ ואני משחק ב־1440p"><span><button class="line" type="button">מה כדאי לשדרג?</button><button class="line" type="button">למה הרכיבים לא מתאימים?</button></span></div></div></section>
+</main>
+<footer id="foot"><div class="wrap"><a class="logo" href="#top"><bdi>EZ<b>PC</b></bdi></a><div id="foot-links"></div><div class="end"><span>© <span id="year"></span> EZPC, כל הזכויות שמורות</span><span>הקנייה נעשית בחנות עצמה. מחירים ומלאי יכולים להשתנות. בדיקה אחרונה: <span id="checked"></span></span></div></div></footer>
+<div id="tray"><span>סכום ההרכבה<b data-total></b></span><a class="go" href="#list">לרשימה</a></div>
+<dialog id="menu" aria-label="תפריט"><button class="x" data-close type="button" aria-label="סגירה">✕</button><a href="#studio">הרכבת מחשב</a><a href="#products">רכיבים</a><a href="#laptops">מחשבים ניידים</a><a href="#ready">מחשבים מוכנים</a><a href="#compare">השוואה</a><a href="#assistant">עוזר EZPC</a><a href="#top">מדריכים</a></dialog>
+<p id="say" class="sr" role="status"></p>
+<script type="module">
+import { stage } from "./stage.js";
+import { $, NAME, esc, facts, gpuOf, ils, ltr, osOf, pic, short, when } from "./lib.js";
+import { icon, mount, shopsOf } from "./page.js";
+$("#menu-open").innerHTML = icon("open");
+// The mat: a cutting mat with a real centimetre grid, so a part's size can be read from it.
+const mat = (T) => { const c = document.createElement("canvas"); c.width = c.height = 2048; const x = c.getContext("2d"); x.fillStyle = "#1462dc"; x.fillRect(0, 0, 2048, 2048);
+  for (let i = 0; i <= 64; i++) { const big = i % 4 === 0; x.strokeStyle = big ? "rgba(190,210,255,.42)" : "rgba(190,210,255,.15)"; x.lineWidth = big ? 2.2 : 1.2; x.beginPath(); x.moveTo(i * 32, 0); x.lineTo(i * 32, 2048); x.moveTo(0, i * 32); x.lineTo(2048, i * 32); x.stroke(); }
+  const map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; return new T.Mesh(new T.PlaneGeometry(5120, 5120), new T.MeshStandardMaterial({ map, color: 0x7486b8, roughness: 1, metalness: 0 })); };
+const phone = matchMedia("(max-width:760px)");
+let apart = 1;
+const tags = $("#tags");
+const view = stage($("#view"), { mode: "table", floor: mat, view: [0, .3], apart: 1, shift: phone.matches ? 0 : -.31, tint: 0x3a4568, onpick: (s) => $(`#tag-${s}`)?.click(),
+  onframe: (v) => { tags.classList.toggle("away", v.state.apart < .98); for (const b of tags.children) { const at = v.at(b.dataset.pick, -1); if (at) b.style.transform = `translate(${Math.round(at[0] - b.offsetWidth / 2)}px,${Math.round(at[1] + 4)}px)`; } } });
+phone.addEventListener("change", () => view.set({ shift: phone.matches ? 0 : -.31 }));
+const list = (p) => `<div class="in"><h3>${ltr(short(p))}</h3><small>${esc(facts(p).join(", "))}</small>`;
+mount({ view,
+  part: (s, p) => `<div class="row">${pic(p)}<small class="kind">${NAME[s]}</small><span class="what"><b>${ltr(short(p))}</b><small>${esc(facts(p).join(", "))}</small></span><span class="cost">${ils(p.price)}<small>${ltr(p.offers[0].shop)}</small></span><button type="button" class="line" id="pick-${s}" data-pick="${s}" aria-label="החלפת ${NAME[s]}">החלפה</button></div>`,
+  card: (p, on) => `<article class="drawer">${pic(p)}${list(p)}<span class="cost">${ils(p.price)}</span><small>הנמוך מבין ${shopsOf(p)}, נבדק ${when(p.offers[0].at)}</small><div class="acts"><button type="button" class="go" data-use="${p.id}">לשולחן</button><button type="button" class="line" data-cmp="${p.id}" aria-pressed="${on}">השוואה</button></div></div></article>`,
+  laptop: (p, n) => `<article class="drawer">${pic(p)}${list(p)}<ul class="pm">${n.good.map((x) => `<li>${esc(x)}</li>`).join("")}${n.mind.map((x) => `<li class="mind">${esc(x)}</li>`).join("")}</ul><span class="cost">${ils(p.price)}</span><small>${shopsOf(p)}, נבדק ${when(p.offers[0].at)}</small></div></article>`,
+  ready: (p, n, same) => `<article class="pc">${pic(p)}<div><h3>${ltr(short(p))}</h3><small>${esc([...facts(p), gpuOf(p)].join(", "))}</small>${same ? `<p class="self"><span>בהרכבה עצמית, ${ils(same.total)}</span><b>${ltr(same.name)}</b></p>` : ""}</div><ul class="pm">${n.good.map((x) => `<li>${esc(x)}</li>`).join("")}${n.mind.map((x) => `<li class="mind">${esc(x)}</li>`).join("")}</ul><div class="buy"><span class="cost">${ils(p.price)}</span><p><small>${ltr(p.offers[0].shop)}, אחריות ${p.offers[0].warranty ? `${p.offers[0].warranty} חודשים` : "לא צוינה"}</small></p><p><small>מערכת הפעלה: ${esc(osOf(p))}</small></p><a class="go" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:.6rem" href="${esc(p.offers[0].url)}" rel="noopener">לחנות</a></div></article>`,
+  cmpHead: (p) => `${pic(p)}${ltr(short(p))}`,
+  onbuild: (own) => { tags.innerHTML = Object.entries(own).map(([s, p]) => `<button type="button" id="tag-${s}" data-pick="${s}" aria-label="${NAME[s]}, ${ils(p.price)}. החלפה">${NAME[s]}<b>${ils(p.price)}</b></button>`).join(""); view.draw(); } });
+const go = $("#build"); go.addEventListener("click", () => { apart = 1 - apart; view.set({ apart }); go.textContent = apart ? "הרכיבו את המחשב" : "פרקו לחלקים"; });
+window.view = view;
+</script>
+</body>
+</html>
