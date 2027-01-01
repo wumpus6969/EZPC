@@ -88,22 +88,125 @@ const CASES = [
 //   edge     lettering on the long side: [text, middle, width, "dark" when it is pressed into the cover]
 //   back     "prime", "dual", "tuf" or "wave": the lines of the back plate
 //   vent     what crosses the opening at the end of the back plate: "open", "truss", "arrow" or the plain slats
-//   corners  bright plates at the corners of the face; face: "lines" are thin bright lines between the fans
+//   corners  bright plates at the corners of the face; face: "lines" are thin bright lines between the fans,
+//           "panels" bright plates between and beside them, "slash" bright slanted plates, "plain" nothing
 const PRIME = { windows: [[0.08, 0.43], [0.54, 0.93]], edge: [["chip", 0.22, 0.32], ["PRIME", 0.7, 0.46, "dark"]], back: "prime", vent: "open", face: "lines" };
-const DUAL = { windows: [[0.1, 0.48], [0.56, 0.86]], edge: [["chip", 0.22, 0.34], ["ASUS", 0.58, 0.17]], back: "dual", vent: "open", corners: true };
+const DUAL = { windows: [[0.1, 0.48], [0.56, 0.86]], edge: [["chip", 0.22, 0.34], ["ASUS", 0.58, 0.17]], back: "dual", vent: "open", face: "panels" };
 const TUF = { shell: 0x494b50, windows: [[0.1, 0.4], [0.46, 0.68], [0.76, 0.93]], edge: [["chip", 0.48, 0.3]], back: "tuf", vent: "truss", corners: true };
 const EPIC = { edge: [["chip", 0.3, 0.34], ["PNY", 0.76, 0.12]], back: "wave", vent: "arrow" };
 const ASUS = "https://www.asus.com/motherboards-components/graphics-cards/";
 const CARDS = [
-  [/ASUS PRIME.*RTX 5070(?! Ti)(?!.*WHITE)/i, { ...PRIME, seen: `${ASUS}prime/prime-rtx5070-o12g/` }],
+  [/ASUS PRIME.*RTX 5060(?! Ti)/i, { ...PRIME, face: "plain", seen: `${ASUS}prime/prime-rtx5060-o8g/` }],
+  [/ASUS PRIME.*RTX 5060 Ti/i, { ...PRIME, seen: `${ASUS}prime/prime-rtx5060ti-o16g/` }],
+  [/ASUS PRIME.*RTX 5070 Ti/i, { ...PRIME, seen: `${ASUS}prime/prime-rtx5070ti-o16g/` }],
+  [/ASUS PRIME.*RTX 5070/i, { ...PRIME, seen: `${ASUS}prime/prime-rtx5070-o12g/` }],
+  [/ASUS PRIME.*RTX 5080/i, { ...PRIME, seen: `${ASUS}prime/prime-rtx5080-o16g/` }],
+  [/ASUS PRIME.*9070 XT(?!.*WHITE)/i, { ...PRIME, seen: `${ASUS}prime/prime-rx9070xt-o16g/` }],
+  [/ASUS PRIME.*9070(?! (XT|EVO))/i, { ...PRIME, seen: `${ASUS}prime/prime-rx9070-o16g/` }],
+  [/ASUS PRIME.*9060/i, { ...PRIME, seen: `${ASUS}prime/prime-rx9060xt-o16g/` }],
   [/ASUS PRIME/i, PRIME],
-  [/ASUS DUAL.*RTX 5060(?! Ti)(?!.*WHITE)/i, { ...DUAL, seen: `${ASUS}dual/dual-rtx5060-o8g/` }],
-  [/ASUS DUAL.*(50[56]0|9060)/i, DUAL],
+  [/ASUS.*\bDUAL\b.*RTX 5060 Ti|ASUS.*RTX 5060 Ti DUAL/i, { ...DUAL, seen: `${ASUS}dual/dual-rtx5060ti-o8g/` }],
+  [/ASUS DUAL.*RTX 5060/i, { ...DUAL, seen: `${ASUS}dual/dual-rtx5060-o8g/` }],
+  [/ASUS DUAL.*RTX 5050/i, { ...DUAL, face: "plain", seen: `${ASUS}dual/dual-rtx5050-o8g/` }],
+  [/ASUS DUAL.*9060/i, { ...DUAL, face: "plain", edge: [["ASUS", 0.28, 0.17], ["chip", 0.74, 0.32]], seen: `${ASUS}dual/dual-rx9060xt-16g/` }],
+  [/ASUS DUAL.*RTX 3050/i, { face: "slash" }],
   [/TUF.*RTX 5070 Ti/i, { ...TUF, seen: `${ASUS}tuf-gaming/tuf-rtx5070ti-o16g-gaming/` }],
-  [/TUF.*(50[789]0|9070)/i, TUF],
+  [/TUF.*RTX 5070/i, { ...TUF, seen: `${ASUS}tuf-gaming/tuf-rtx5070-o12g-gaming/` }],
+  [/TUF.*RTX 5080/i, { ...TUF, seen: `${ASUS}tuf-gaming/tuf-rtx5080-o16g-gaming/` }],
+  [/TUF.*RTX 5090/i, { ...TUF, seen: `${ASUS}tuf-gaming/tuf-rtx5090-o32g-gaming/` }],
+  [/TUF.*9070 XT/i, { ...TUF, seen: `${ASUS}tuf-gaming/tuf-rx9070xt-o16g-gaming/` }],
+  [/TUF.*(50[6789]0|9070)/i, TUF],
   [/PNY.*RTX 5070(?! Ti).*EPIC-X/i, { ...EPIC, seen: "https://www.pny.com/geforce-rtx-5070-models" }],
 ];
-const LISTS = { case: CASES, gpu: CARDS };
+// Coolers. outer: an air cooler's height, depth (with its fans, along the air) and width; a radiator's length, width and thickness.
+//   body    depth and width for the drawing, from the pictures, where the maker gives no size
+//   fan     size of the fan; thick: its depth; round: no square frame; blade: its colour; glow: "blades", "ring" or null
+//   set     "single", "pull" (a second fan behind) or "twin" (two blocks with a fan between them)
+//   fins, pipes, pipe   colours of the fins and the pipes, and how many pipes; tips: their ends stand out of the top
+//   roof    "plain", "grooves", "trace", "mirror", "slash", "hive", "ribs" or "bare" (only fins)
+//   mark    the six-sided mark of Cooler Master on the roof
+//   house   the front fan stands in a housing as high as the block; face: the colour of its front
+//   dome    a round cooler that blows down
+// Liquid:  head [form, width, height above the board]: "round", "cube", "square", "hex" or "panel" (then also its height)
+//   art     "mirror", "arc", "rim", "full", "vrm", "stripes", "screen", "digits" or "text"
+//   edge    lights of the fans: "strip" along their sides, "corner" across their corners
+const COOL = "https://www.antec.com/product/cooling/";
+const CM = "https://www.coolermaster.com/en-global/products/";
+const COPPER = 0xb9714a;
+const ALUMINIUM = 0xc3c8cf;
+const SMOKE = 0x3b3f48;
+const APEX = { mark: true, set: "pull", roof: "plain", house: true, blade: 0x26282c, pipes: 6, outer: [159, 114, 127] };
+const V8 = { set: "twin", roof: "ribs", thick: 30, blade: 0x3a3c40, pipes: 6, outer: [167.3, 138.95, 136.47] };
+const HYPER = { mark: true, roof: "bare", tips: true, pipes: 4 };
+const KRAKEN = { head: ["round", 80, 60], art: "screen", rim: true };
+const HYDRO = { head: ["round", 91, 62], art: "screen", rim: true, outer: [400, 122, 24] };
+const CORE = { art: "screen" };
+const COOLERS = [
+  [/ANTEC A30\b/i, { fan: 92, round: true, blade: SMOKE, fins: ALUMINIUM, pipe: COPPER, pipes: 2, tips: true, roof: "bare", body: [66, 92] }],
+  [/ANTEC A35/i, { fan: 92, glow: "blades", fins: 0xe2e5e9, pipe: COPPER, pipes: 2, tips: true, roof: "bare", outer: [128, 61, 90], seen: `${COOL}a35-frgb.php` }],
+  [/ANTEC A40\b/i, { fan: 92, blade: SMOKE, smoke: true, fins: 0x8d939c, pipe: 0x9aa0a8, pipes: 4, tips: true, roof: "bare", cap: 0x565c66, body: [76, 100] }],
+  [/ANTEC C40\b/i, { fan: 92, blade: SMOKE, smoke: true, fins: 0x9a9fa7, pipe: 0x9aa0a8, pipes: 4, tips: true, roof: "bare", cap: 0x24262a, body: [76, 100] }],
+  [/ANTEC C400/i, { fan: 120, blade: SMOKE, smoke: true, fins: 0xa9aeb6, pipe: COPPER, pipes: 4, tips: true, roof: "bare", cap: 0x24262a, body: [76, 123] }],
+  [/ANTEC A400/i, { fan: 120, glow: "ring", blade: 0x1d1f23, fins: ALUMINIUM, pipe: COPPER, pipes: 4, tips: true, roof: "grooves", outer: [155, 76, 125], seen: `${COOL}a400-rgb` }],
+  [/ANTEC F400/i, { glow: "blades", fins: ALUMINIUM, pipe: COPPER, pipes: 4, roof: "trace", house: true, outer: [157, 90, 120], seen: `${COOL}f400-argb.php` }],
+  [/ANTEC F600/i, { glow: "blades", pipes: 6, roof: "mirror", house: true, outer: [154, 95, 120], seen: `${COOL}f600-argb.php` }],
+  [/ANTEC F620/i, { set: "twin", glow: null, blade: 0x1d1f23, pipes: 6, roof: "slash", house: true, outer: [157, 136, 120], seen: `${COOL}f620-digital-pro.php` }],
+  [/FRIGUSAIR 400/i, { glow: "blades", pipes: 4, roof: "hive", outer: [158, 75, 125], seen: `${COOL}frigusair-400-argb` }],
+  [/ANTEC.*\bT120$/i, { dome: true, glow: "blades", outer: [82, 130, 130], seen: `${COOL}t120` }],
+  [/ARCTIC Freezer 36/i, { set: "pull", fins: 0x8d929a, pipe: COPPER, pipes: 4, roof: "plain", blade: 0x1a1b1e, outer: [159, 104, 126], seen: "https://www.arctic.de/en/Freezer-36/ACFRE00121A" }],
+  [/V8 ACE/i, { ...V8, seen: `${CM}v8-ace-3dhp.html` }],
+  [/HYPER 612 APEX(?! PRO)|MAP-T6PN-225PK/i, { ...APEX, face: 0x8f949b, seen: `${CM}hyper-612-apex.html` }],
+  [/HYPER 612 APEX/i, { ...APEX, face: 0xb9bdc3 }],
+  [/HYPER 622 HALO/i, { mark: true, set: "twin", glow: "blades", roof: "plain", pipes: 6, outer: [157, 137, 125], seen: `${CM}hyper-622-halo-black.html` }],
+  [/HYPER 212 HALO/i, { glow: "blades", ...HYPER, roof: "plain", tips: false, outer: [154, 73, 124] }],
+  [/HYPER 212 SPECTRUM/i, { ...HYPER, glow: "blades", fins: ALUMINIUM, pipe: ALUMINIUM, outer: [152, 73, 124], seen: `${CM}hyper-212-spectrum-v3.html` }],
+  [/LIQUID FREEZER III/i, { head: ["round", 91, 68.5], art: "vrm", glow: null, blade: 0x1a1b1e, outer: [398, 120, 38] }],
+  [/ANTEC SKELETON/i, { head: ["cube", 67.5, 66], art: "arc", glow: "blades", outer: [397, 120, 27], seen: `${COOL}skeleton360-argb.php` }],
+  [/ANTEC LUNA/i, { head: ["round", 74.5, 60], art: "mirror", glow: "blades", outer: [397, 120, 27], seen: `${COOL}luna360-argb.php` }],
+  [/ANTEC ULTRA ?360/i, { head: ["square", 73, 58], art: "text", rim: true, glow: "blades", outer: [397, 120, 27], seen: `${COOL}ultra360-argb.php` }],
+  [/VORTEX VIEW/i, { head: ["panel", 70, 84, 126], art: "screen", glow: null, blade: 0x1d1f23, outer: [394, 120, 27], seen: `${COOL}vortex-view-360.php` }],
+  [/OMNI MATRIX/i, { head: ["round", 69, 59], art: "full", glow: null, blade: 0x1d1f23, edge: "strip", outer: [395, 120, 27], seen: `${COOL}omni-matrix-360-argb.php` }],
+  [/ANTEC SYMPHONY/i, { head: ["square", 67, 64], art: "stripes", glow: "blades", outer: [277, 120, 27], seen: `${COOL}symphony-240-argb` }],
+  [/KRAKEN ELITE 360 RGB/i, { ...KRAKEN, glow: "blades", outer: [401, 120, 27], seen: "https://nzxt.com/products/kraken-360-elite-rgb-1" }],
+  [/KRAKEN PLUS 360 RGB/i, { head: ["soft", 76, 60], art: "screen", glow: "blades", outer: [394, 120, 27], seen: "https://nzxt.com/products/kraken-plus-360-rgb" }],
+  [/HYDROSHIFT II LCD-C.*360TL/i, { ...HYDRO, glow: null, blade: 0x1a1b1e, edge: "corner", seen: "https://lian-li.com/product/hydroshift-ii/" }],
+  [/HYDROSHIFT II LCD.*360TL/i, { ...HYDRO, glow: null, blade: 0x1a1b1e, edge: "corner" }],
+  [/HYDROSHIFT II LCD/i, { ...HYDRO, glow: "blades" }],
+  [/HYDROSHIFT II OLED.*360TL/i, { edge: "corner", glow: null, blade: 0x1a1b1e }],
+  [/GALAHAD II TRINITY PERF/i, { head: ["round", 72, 60], art: "text", inner: true, glow: null, blade: 0x1f2125 }],
+  [/CORE LCD 6/i, { ...CORE, head: ["panel", 152, 84, 82], glow: "blades" }],
+  [/CORE LCD 360 4/i, { ...CORE, head: ["panel", 90, 84, 90] }],
+  [/CORE NEX DIGITAL/i, { head: ["hex", 76, 60], art: "digits", glow: "blades" }],
+  [/\bATMOS\b/i, { head: ["hex", 78, 60], art: "rim", rim: true, glow: "blades" }],
+  [/ELITE LIQUID/i, { head: ["soft", 72, 60], art: "ring", glow: "blades" }],
+];
+// Memory. Points are parts of the stick's length (from its left end, contacts down) and of its height (from the contacts).
+//   plate   the outline of the side plate; over: plates on it, [colour, points]; colours are "light", "skin", "dark", "pale" or a number
+//   crown   the outline of the light between the plates; words: [text, middle, height, size, length, "dark"]
+//   outer   height, length and thickness
+const KLEVV = "https://www.klevv.com/ken/products_details/memory/";
+const PATRIOT = "https://www.patriotmemory.com/products/";
+const bar = (from, to, low, high) => [[from, low], [to, low], [to, high], [from, high]];
+const STICKS = [
+  [/KLEVV.*CRAS V RGB/i, { plate: [[0.01, 0.1], [0.99, 0.1], [0.99, 0.96], [0.7, 0.96], [0.66, 0.9], [0.32, 0.9], [0.28, 0.96], [0.01, 0.96]], crown: bar(0.012, 0.988, 0.6, 1), over: [["skin", [[0.01, 0.66], [0.25, 0.66], [0.33, 0.83], [0.66, 0.83], [0.74, 0.66], [0.99, 0.66], [0.99, 0.95], [0.01, 0.95]]], ["light", [[0.33, 0.77], [0.66, 0.77], [0.68, 0.81], [0.31, 0.81]]]], words: [["CRAS V RGB", 0.5, 0.71, 4, 24], ["KLEVV", 0.12, 0.24, 6, 20]], outer: [44, 133.3, 8], seen: `${KLEVV}Klevv_CrasVRGB` }],
+  [/KLEVV.*FIT V/i, { plate: [[0.03, 0.1], [0.97, 0.1], [0.97, 0.86], [1, 0.88], [1, 0.95], [0.93, 0.95], [0.92, 1], [0.8, 1], [0.78, 0.94], [0.74, 0.94], [0.72, 1], [0.28, 1], [0.26, 0.94], [0.21, 0.94], [0.19, 1], [0.07, 1], [0.06, 0.95], [0, 0.95], [0, 0.88], [0.03, 0.86]], over: [["skin", bar(0.05, 0.95, 0.2, 0.84)], ...[0.24, 0.32, 0.4].map((low) => ["dark", bar(0.06, 0.94, low, low + 0.03)])], words: [["KLEVV", 0.14, 0.66, 5.5, 17], ["FIT V", 0.88, 0.68, 3.6, 10]], outer: [33.21, 136.34, 6.2], seen: `${KLEVV}Klevv_FITV` }],
+  [/KLEVV.*BOLT V/i, { plate: [[0.02, 0.1], [0.98, 0.1], [0.98, 0.88], [1, 0.9], [1, 0.96], [0.98, 1], [0.76, 1], [0.73, 0.97], [0.27, 0.97], [0.24, 1], [0.02, 1], [0, 0.96], [0, 0.9], [0.02, 0.88]], over: [["skin", bar(0.02, 0.98, 0.58, 0.96)], ["dark", [[0.21, 0.66], [0.27, 0.86], [0.73, 0.86], [0.79, 0.66], [0.78, 0.66], [0.725, 0.83], [0.275, 0.83], [0.22, 0.66]]]], words: [["BOLT V", 0.5, 0.72, 4, 14], ["KLEVV", 0.12, 0.3, 6, 20], ["DDR5", 0.93, 0.8, 3.4, 9]], outer: [34, 137.8, 8], seen: `${KLEVV}Klevv_BoltV` }],
+  [/KLEVV.*URBAN\w* V RGB/i, { plate: [[0.03, 0.1], [0.97, 0.1], [0.97, 0.54], [1, 0.58], [1, 0.88], [0.975, 0.96], [0.025, 0.96], [0, 0.88], [0, 0.58], [0.03, 0.54]], crown: [[0.03, 0.7], [0.97, 0.7], [0.97, 1], [0.03, 1]], over: [...[0.16, 0.25, 0.34, 0.43, 0.51].map((low) => ["dark", bar(0.035, 0.965, low, low + 0.025)]), ["skin", [[0.33, 0.95], [0.38, 0.8], [0.62, 0.8], [0.67, 0.95]]]], words: [["URBANE V RGB", 0.5, 0.87, 4, 26], ["KLEVV", 0.12, 0.83, 5.5, 17]], outer: [42.5, 138.95, 8.2], seen: `${KLEVV}Klevv_UrbaneVRGB` }],
+  [/VIPER VENOM/i, { body: 0x2a2b2e, plate: [[0.01, 0.1], [0.99, 0.1], [0.985, 0.6], [1, 0.66], [1, 0.82], [0.56, 0.84], [0.55, 0.96], [0.03, 0.96], [0, 0.86], [0, 0.6], [0.01, 0.55]], crown: bar(0.005, 0.995, 0.6, 1), over: [["pale", [[0.56, 0.86], [0.6, 0.86], [0.7, 0.62], [0.88, 0.62], [0.9, 0.8], [1, 0.8], [0.985, 0.18], [0.9, 0.18], [0.88, 0.14], [0.84, 0.14]]], ["light", [[0.3, 0.95], [0.35, 0.95], [0.38, 0.86], [0.33, 0.86]]], ["light", [[0.41, 0.95], [0.46, 0.95], [0.49, 0.86], [0.44, 0.86]]], ...[0.28, 0.35, 0.42].map((u) => ["dark", [[u, 0.74], [u + 0.03, 0.74], [u + 0.13, 0.38], [u + 0.1, 0.38]]])], words: [["VIPER", 0.84, 0.48, 7, 24, "red"]], seen: `${PATRIOT}viper-venom-ddr5-performance-ram` }],
+  [/VIPER ELITE 5 RGB/i, { body: 0xe4e6ea, plate: [[0.01, 0.12], [0.96, 0.12], [0.99, 0.2], [0.99, 0.92], [0.5, 0.92], [0.44, 0.9], [0.02, 0.6], [0.01, 0.55]], crown: [[0.005, 0.5], [0.995, 0.8], [0.995, 1], [0.06, 1], [0.005, 0.9]], over: [["dark", [[0.02, 0.62], [0.02, 0.84], [0.4, 0.94], [0.5, 0.93], [0.28, 0.74]]], ["dark", bar(0.01, 0.97, 0.1, 0.15)]], words: [["VIPER", 0.17, 0.78, 6, 24]] }],
+];
+// Motherboards of ATX and Micro-ATX size, after the pictures of their lines. The places of slots and drives stay general,
+// so none of them counts as checked.
+//   line    which covers are drawn; skin: the colour of the covers; mark: the word on the rear cover; slashes: printed on the board
+const BOARDS = [
+  [/ROG (MAXIMUS|CROSSHAIR)/i, { line: "hero", mark: "ROG" }],
+  [/ROG STRIX/i, { line: "strix", mark: "STRIX" }],
+  [/\bTUF\b/i, { line: "tuf", mark: "TUF GAMING" }],
+  [/ASUS PROART/i, { line: "proart", mark: "ProArt", skin: 0x26272b }],
+  [/ASUS PRIME (A520|H[4-8]10|B\d+M-[KR]\b)/i, { line: "slim", mark: "PRIME", slashes: true }],
+  [/ASUS PRIME/i, { line: "prime", mark: "ASUS", slashes: true }],
+];
+const LISTS = { case: CASES, gpu: CARDS, cooler: COOLERS, memory: STICKS, motherboard: BOARDS };
 
 export function detail(slot, part) {
   const name = `${part?.manufacturer ?? ""} ${part?.name ?? ""}`.replace(/^(\S+) \1 /i, "$1 ");
