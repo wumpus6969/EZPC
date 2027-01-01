@@ -1,4 +1,4 @@
-import { assistPanel } from "../assist.js";
+import { assistNote, assistPanel } from "../assist.js";
 import { art } from "../art.js";
 import { emptyBuild, encode, loadBuild } from "../build-state.js";
 import { BUILD_SLOTS, CATEGORIES } from "../categories.js";
@@ -128,8 +128,9 @@ export default async function recommend(root) {
   };
   const note = h("p", { role: "status", class: "status" });
   const source = h("span", {}, t("recommend.rules"));
-  loadFeatures().then((state) => { features = state; if (state.assistant) { source.textContent = t("recommend.ai"); if (assist.length && output.childElementCount && !output.querySelector(".assist")) output.append(assistPanel(assist)); } });
-  root.replaceChildren(h("div", { class: "recommend" }, h("div", {}, h("div", { class: "panel" }, h("div", { class: "field" }, h("label", { for: "need" }, t("recommend.text")), text, h("small", { id: "need-help" }, t("recommend.example"), h("br"), source)), button(t("recommend.parse"), parse), note), form), output));
+  const need = h("div", { class: "field" }, h("label", { for: "need" }, t("recommend.text")), text, h("small", { id: "need-help" }, t("recommend.example"), h("br"), source));
+  loadFeatures().then((state) => { features = state; if (state.assistant) { source.textContent = t("recommend.ai"); need.append(assistNote("need-note")); text.setAttribute("aria-describedby", "need-help need-note"); if (assist.length && output.childElementCount && !output.querySelector(".assist")) output.append(assistPanel(assist)); } });
+  root.replaceChildren(h("div", { class: "recommend" }, h("div", {}, h("div", { class: "panel" }, need, button(t("recommend.parse"), parse), note), form), output));
   paintForm();
   if (request.type && request.type !== "upgrade" && !missingInfo(request).some((key) => ["use", "resolution"].includes(key))) {
     output.classList.add("waiting"); // Keeps the place of the answer, so nothing below it jumps.

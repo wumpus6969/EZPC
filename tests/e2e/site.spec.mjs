@@ -43,10 +43,13 @@ const overflow = (page) => page.evaluate(() => {
 
 test.beforeEach(async ({ page }, info) => {
   await page.clock.setFixedTime(DATA_TIME + 60_000); // Prices are current at this time.
+  // The tests never ask the real assistant. A test that needs it answers for it.
+  await page.route("**/data/features.json", (route) => route.fulfill({ json: { assistant: false } }));
   const problems = (info.problems = []);
   page.on("pageerror", (error) => problems.push(error.message));
   page.on("dialog", async (dialog) => { problems.push("dialog"); await dialog.dismiss(); });
-  page.on("console", (message) => message.type() === "error" && !/404/.test(message.text()) && problems.push(message.text()));
+  // Firefox reports a font that is still loading when the page is left: 2152398850 is NS_BINDING_ABORTED. Any other font failure counts.
+  page.on("console", (message) => message.type() === "error" && !/404|downloadable font: download failed .* status=2152398850 /.test(message.text()) && problems.push(message.text()));
   // Safari keeps the icons of its video player in blob: addresses of the page itself.
   page.on("request", (request) => !/^(?:blob:)?http:\/\/127\.0\.0\.1:/.test(request.url()) && problems.push(`outside request ${request.url()}`));
 });
@@ -372,6 +375,31 @@ test("the assistant panel: an answer with a product link, a limit and a failure"
   await expect(page.locator(".assist-log")).toContainText("לא זמין כרגע");
   info.problems.length = 0; // The refused requests are the point of this step.
 });
+test("the assistant: the visitor is told first, and the question stays nowhere in the browser", async ({ page, context }) => {
+  await page.route("**/data/features.json", (route) => route.fulfill({ json: { assistant: true } }));
+  const requests = [];
+  page.on("request", (request) => requests.push([request.url(), request.postData() ?? ""]));
+  await page.route("**/api/advise", (route) => route.fulfill({ json: { answer: "ANSWERWORD", products: [] } }));
+  for (const [path, words] of [["/assistant/", ["ספק בינה מלאכותית חיצוני", "עלולה לטעות", "רפואי", "רשות", "לא שומר", "עשוי לשמור"]], ["/en/assistant/", ["outside artificial intelligence provider", "can be wrong", "medical", "optional", "does not keep", "may keep"]]]) {
+    await ready(page, `${path}?q=FROMLINK`);
+    await expect(page.locator("#ask")).toHaveValue(""); // A question in an address would reach the host's log.
+    await expect(page.locator("#ask")).toHaveAttribute("aria-describedby", "ask-note");
+    for (const word of words) await expect(page.locator("#ask-note")).toContainText(word);
+    await expect(page.locator("#ask-note a")).toHaveAttribute("href", /\/privacy\/#assistant$/);
+    requests.length = 0;
+    await page.locator("#ask").fill("SECRETWORD");
+    expect(requests.filter(([, body]) => body.includes("SECRET"))).toEqual([]); // Nothing leaves before the button is pressed.
+    await page.locator(".assist button[type=submit]").click();
+    await expect(page.locator(".assist-log")).toContainText("ANSWERWORD");
+    expect(requests.filter(([url, body]) => `${url}${body}`.includes("SECRETWORD")).map(([url]) => new URL(url).pathname)).toEqual(["/api/advise"]);
+    const kept = await page.evaluate(async () => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, location.href, history.state, document.cookie, await indexedDB.databases(), await caches.keys()]));
+    expect(kept).not.toMatch(/SECRETWORD|ANSWERWORD/);
+    expect(await context.cookies()).toEqual([]);
+    await page.reload();
+    await expect(page.locator("#ask")).toBeVisible();
+    await expect(page.locator("main")).not.toContainText("ANSWERWORD");
+  }
+});
 test("the assistant page: a build, a comparison and offers are drawn from the site's own data", async ({ page }, info) => {
   await page.route("**/data/features.json", (route) => route.fulfill({ json: { assistant: true } }));
   const name = "AMD Ryzen 7 9800X3D";
@@ -380,6 +408,9 @@ test("the assistant page: a build, a comparison and offers are drawn from the si
   await page.route("**/api/advise", (route) => { sent.push(route.request().postDataJSON()); return reply ? route.fulfill({ json: reply }) : route.fulfill({ status: 503, json: { error: "budget" } }); });
   await ready(page, "/assistant/");
   await page.locator(".assist-start button").first().click();
+  expect(sent).toEqual([]); // An example only fills the field, so that the note is read before anything is sent.
+  await expect(page.locator("#ask")).toBeFocused();
+  await page.locator(".assist button[type=submit]").click();
   await expect(page.locator(".assist-reply .compare thead th")).toHaveCount(3);
   await expect(page.locator(".assist-reply a[href='/guides/bios-version/']")).toHaveCount(1);
   await expect(page.locator("a[href*='evil']")).toHaveCount(0);

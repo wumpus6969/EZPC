@@ -7,20 +7,30 @@ const day = (now) => new Date(now).toISOString().slice(0, 10);
 
 export function createBudget({ path = ":memory:", dailyUsd, monthlyUsd, now = Date.now }) {
   const db = new DatabaseSync(path);
-  db.exec("CREATE TABLE IF NOT EXISTS spending (id INTEGER PRIMARY KEY, day TEXT NOT NULL, usd REAL NOT NULL)");
+  // Totals per day only. Nothing here describes a single question or a single visitor.
+  db.exec("CREATE TABLE IF NOT EXISTS totals (day TEXT PRIMARY KEY, usd REAL NOT NULL, calls INTEGER NOT NULL)");
   db.exec("CREATE TABLE IF NOT EXISTS outcomes (day TEXT NOT NULL, kind TEXT NOT NULL, code TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, kind, code))");
-  db.exec("CREATE TABLE IF NOT EXISTS times (day TEXT NOT NULL, kind TEXT NOT NULL, ms INTEGER NOT NULL)");
-  const time = db.prepare("INSERT INTO times VALUES (?, ?, ?)");
-  const times = db.prepare("SELECT ms FROM times WHERE day LIKE ? AND kind = ? ORDER BY ms");
+  db.exec("CREATE TABLE IF NOT EXISTS durations (day TEXT NOT NULL, kind TEXT NOT NULL, seconds INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, kind, seconds))");
   db.exec("CREATE TABLE IF NOT EXISTS switches (name TEXT PRIMARY KEY, value TEXT NOT NULL)");
+  // Earlier versions kept a row per call. The money that was spent is carried over, and the rows are removed.
+  if (db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'spending'").get()) {
+    db.exec("BEGIN; INSERT INTO totals SELECT day, SUM(usd), COUNT(*) FROM spending GROUP BY day ON CONFLICT DO UPDATE SET usd = usd + excluded.usd, calls = calls + excluded.calls; DROP TABLE spending; DROP TABLE IF EXISTS times; COMMIT; VACUUM");
+  }
+  const time = db.prepare("INSERT INTO durations VALUES (?, ?, ?, 1) ON CONFLICT DO UPDATE SET n = n + 1");
+  const times = db.prepare("SELECT seconds, SUM(n) AS n FROM durations WHERE day LIKE ? AND kind = ? GROUP BY seconds ORDER BY seconds");
   const readSwitch = db.prepare("SELECT value FROM switches WHERE name = ?");
   const setSwitch = db.prepare("INSERT INTO switches VALUES (?, ?) ON CONFLICT DO UPDATE SET value = excluded.value");
   const note = db.prepare("INSERT INTO outcomes VALUES (?, ?, ?, 1) ON CONFLICT DO UPDATE SET n = n + 1");
   const outcomes = db.prepare("SELECT kind, code, SUM(n) AS n FROM outcomes WHERE day LIKE ? GROUP BY kind, code ORDER BY kind, n DESC");
-  const total = db.prepare("SELECT COALESCE(SUM(usd), 0) AS usd, COUNT(*) AS calls FROM spending WHERE day LIKE ?");
-  const insert = db.prepare("INSERT INTO spending (day, usd) VALUES (?, ?)");
-  const update = db.prepare("UPDATE spending SET usd = ? WHERE id = ?");
-  const middle = (kind) => { const rows = times.all(`${month(now())}%`, kind); return rows.length ? { median: rows[rows.length >> 1].ms / 1000, slow: rows[Math.floor(rows.length * 0.9)].ms / 1000, count: rows.length } : null; };
+  const total = db.prepare("SELECT COALESCE(SUM(usd), 0) AS usd, COALESCE(SUM(calls), 0) AS calls FROM totals WHERE day LIKE ?");
+  const add = db.prepare("INSERT INTO totals VALUES (?, ?, 1) ON CONFLICT DO UPDATE SET usd = usd + excluded.usd, calls = calls + 1");
+  const correct = db.prepare("UPDATE totals SET usd = MAX(0, usd + ?) WHERE day = ?");
+  const middle = (kind) => {
+    const rows = times.all(`${month(now())}%`, kind);
+    const count = rows.reduce((sum, { n }) => sum + n, 0);
+    const at = (place) => { let seen = 0; return rows.find(({ n }) => (seen += n) > place).seconds; };
+    return count ? { median: at(count >> 1), slow: at(Math.floor(count * 0.9)), count } : null;
+  };
   const usage = () => ({ today: total.get(day(now())), month: total.get(`${month(now())}%`), dailyUsd, monthlyUsd, outcomes: outcomes.all(`${month(now())}%`), seconds: middle("advise") });
   return {
     usage,
@@ -33,11 +43,13 @@ export function createBudget({ path = ":memory:", dailyUsd, monthlyUsd, now = Da
     reserve(usd) {
       const { today, month: thisMonth } = usage();
       if (today.usd + usd > dailyUsd || thisMonth.usd + usd > monthlyUsd) return null;
-      return insert.run(day(now()), usd).lastInsertRowid;
+      const receipt = { day: day(now()), usd };
+      add.run(receipt.day, usd);
+      return receipt;
     },
-    settle: (receipt, usd) => { update.run(usd, receipt); },
+    settle: (receipt, usd) => { correct.run(usd - receipt.usd, receipt.day); receipt.usd = usd; },
     // How requests ended. Never what was asked.
-    note: (kind, code, ms) => { note.run(day(now()), kind, code); if (ms !== undefined) time.run(day(now()), kind, Math.round(ms)); },
+    note: (kind, code, ms) => { note.run(day(now()), kind, code); if (ms !== undefined) time.run(day(now()), kind, Math.round(ms / 1000)); },
     close: () => db.close(),
   };
 }

@@ -92,16 +92,19 @@ function offersBlock(product, rules) {
     rows.length === 1 && h("p", { class: "muted" }, t("assist.oneShop")));
 }
 
+// What a visitor has to know before sending. Shown wherever text can go to the provider.
+export const assistNote = (id) => h("div", { id, class: "assist-note" }, h("ul", {}, ...["ai", "sent", "kept", "personal", "choice"].map((key) => h("li", {}, t(`assist.note.${key}`)))), h("a", { href: path("/privacy/#assistant") }, t("assist.note.link")));
+
 // ids: products that the page is about. examples: questions to start with.
-export function assistPanel(ids = [], { examples = [], title = t("assist.title"), question = "" } = {}) {
+export function assistPanel(ids = [], { examples = [], title = t("assist.title") } = {}) {
   const turns = [];
   const log = h("div", { class: "assist-log" });
   const status = h("p", { class: "status", role: "status" });
-  const input = h("textarea", { id: "ask", rows: "2", maxlength: String(MAX_QUESTION), placeholder: t("assist.placeholder"), "aria-describedby": "ask-note", required: true }, question);
+  const input = h("textarea", { id: "ask", rows: "2", maxlength: String(MAX_QUESTION), placeholder: t("assist.placeholder"), "aria-describedby": "ask-note", required: true });
   const send = h("button", { type: "submit", class: "button primary" }, t("assist.send"));
   const ready = (text) => { input.value = text; input.focus(); };
-  const start = examples.length > 0 && h("div", { class: "assist-start" }, h("p", { id: "assist-examples" }, t("assist.examples")), h("ul", { class: "row", "aria-labelledby": "assist-examples" }, ...examples.map((text) => h("li", {}, button(text, () => { input.value = text; form.requestSubmit(); }, { class: "chip" })))));
-  const form = h("form", { class: "panel" }, h("div", { class: "field" }, h("label", { for: "ask" }, title), input, h("small", { id: "ask-note" }, t("assist.note"), " ", h("a", { href: path("/privacy/") }, t("nav.privacy")))), h("div", { class: "row" }, send, status));
+  const start = examples.length > 0 && h("div", { class: "assist-start" }, h("p", { id: "assist-examples" }, t("assist.examples")), h("ul", { class: "row", "aria-labelledby": "assist-examples" }, ...examples.map((text) => h("li", {}, button(text, () => ready(text), { class: "chip" })))));
+  const form = h("form", { class: "panel" }, h("div", { class: "field" }, h("label", { for: "ask" }, title), input, assistNote("ask-note")), h("div", { class: "row" }, send, status));
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const asked = input.value.trim();
