@@ -96,9 +96,13 @@ const sum = (context, parts, owned) => Object.entries(parts).reduce((total, [slo
 const label = (parts) => [bareName(parts.cpu), specValue(parts.gpu, "chip")].filter(Boolean).join(" + ");
 
 // request: { use, resolution, budget }; owned: { cpu: product, ... }; priceOf(product) → ILS or null
-export function recommendBuild(request, { products, owned = {}, preferences = {}, priceOf = () => null }) {
+export const recommendBuild = (request, options) => planBuild(request, options)(request.budget);
+
+// The same engine for a budget that moves: every step is worked out once, and then each budget is answered from them.
+export function planBuild(wish, { products, owned = {}, preferences = {}, priceOf = () => null }) {
+  const request = { ...wish };
   const profile = PROFILES[request.use];
-  if (!profile) return { ok: false, reason: "use" };
+  if (!profile) return () => ({ ok: false, reason: "use" });
   const range = profile[request.resolution ?? "1080p"] ?? profile;
   const context = makeContext(products, priceOf);
   const steps = [];
@@ -108,30 +112,33 @@ export function recommendBuild(request, { products, owned = {}, preferences = {}
     return steps[index].parts ? steps[index] : null;
   };
   const all = () => Array.from({ length: range.to - range.from + 1 }, (_, i) => at(range.from + i)).filter(Boolean);
-  let chosen;
-  if (request.budget) {
-    const priced = all();
-    chosen = priced.findLast((row) => row.total <= request.budget) ?? priced.reduce((low, row) => (!low || row.total < low.total ? row : low), null);
-  } else {
-    chosen = at(range.start) ?? all()[0];
-  }
-  if (!chosen) return { ok: false, reason: Object.keys(owned).length ? "conflict" : "none" };
-  const compatibility = checkBuild(chosen.parts);
-  if (compatibility.status === "incompatible") return { ok: false, reason: "conflict" };
-  const differs = (row) => row && row.label !== chosen.label && row.total !== chosen.total;
-  const cheaper = all().filter((row) => row.index < chosen.index && row.total < chosen.total * 0.96 && differs(row)).at(-1) ?? null;
-  const stronger = all().find((row) => row.index > chosen.index && row.total > chosen.total && differs(row)) ?? null;
-  const over = Boolean(request.budget) && chosen.total > request.budget;
-  const { gpu, memory, motherboard } = chosen.parts;
-  const free = (specValue(motherboard, "dimmSlots") ?? 0) - (specValue(memory, "modules") ?? Infinity);
-  const tradeoffs = [
-    gpu && !owned.gpu && request.use === "gaming" && { key: "gpu", share: Math.round((priceOf(gpu) / chosen.total) * 100) },
-    !gpu && { key: "nogpu" },
-    ["content", "workstation"].includes(request.use) && { key: "work" },
-    free > 0 && !owned.memory && { key: "memory", amount: specValue(memory, "capacityGb"), slots: free },
-    request.budget && stronger && !over && { key: "lower", name: chosen.label, next: stronger.label, amount: stronger.total },
-  ].filter(Boolean);
-  return { ok: true, parts: chosen.parts, known: chosen.total, label: chosen.label, compatibility, cheaper, stronger, tradeoffs, budget: !request.budget ? "none" : over ? "over" : "within" };
+  return (budget) => {
+    request.budget = budget;
+    let chosen;
+    if (request.budget) {
+      const priced = all();
+      chosen = priced.findLast((row) => row.total <= request.budget) ?? priced.reduce((low, row) => (!low || row.total < low.total ? row : low), null);
+    } else {
+      chosen = at(range.start) ?? all()[0];
+    }
+    if (!chosen) return { ok: false, reason: Object.keys(owned).length ? "conflict" : "none" };
+    const compatibility = checkBuild(chosen.parts);
+    if (compatibility.status === "incompatible") return { ok: false, reason: "conflict" };
+    const differs = (row) => row && row.label !== chosen.label && row.total !== chosen.total;
+    const cheaper = all().filter((row) => row.index < chosen.index && row.total < chosen.total * 0.96 && differs(row)).at(-1) ?? null;
+    const stronger = all().find((row) => row.index > chosen.index && row.total > chosen.total && differs(row)) ?? null;
+    const over = Boolean(request.budget) && chosen.total > request.budget;
+    const { gpu, memory, motherboard } = chosen.parts;
+    const free = (specValue(motherboard, "dimmSlots") ?? 0) - (specValue(memory, "modules") ?? Infinity);
+    const tradeoffs = [
+      gpu && !owned.gpu && request.use === "gaming" && { key: "gpu", share: Math.round((priceOf(gpu) / chosen.total) * 100) },
+      !gpu && { key: "nogpu" },
+      ["content", "workstation"].includes(request.use) && { key: "work" },
+      free > 0 && !owned.memory && { key: "memory", amount: specValue(memory, "capacityGb"), slots: free },
+      request.budget && stronger && !over && { key: "lower", name: chosen.label, next: stronger.label, amount: stronger.total },
+    ].filter(Boolean);
+    return { ok: true, parts: chosen.parts, known: chosen.total, label: chosen.label, compatibility, cheaper, stronger, tradeoffs, budget: !request.budget ? "none" : over ? "over" : "within" };
+  };
 }
 
 const distinctModels = (products) => {
