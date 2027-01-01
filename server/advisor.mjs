@@ -7,7 +7,7 @@ import { checkBuild } from "../js/compat.js";
 import { formatSpec } from "../js/format.js";
 import { GUIDES as GUIDES_HE } from "../content/guides.mjs";
 import { GUIDES as GUIDES_EN } from "../content/guides.en.mjs";
-import { bestOffer, rankOffers } from "../js/pricing.js";
+import { bestOffer, rankOffers, sellerOf } from "../js/pricing.js";
 import { recommendBuild, recommendLaptops, recommendMonitors, recommendPhones, recommendTablets, upgradeOptions } from "../js/recommend.js";
 import { indexEntries, search, tokenize } from "../js/search.js";
 import { isVerified, specValue } from "../js/store-core.js";
@@ -258,8 +258,9 @@ export function createTools(catalogue) {
       const product = byId.get(id);
       if (!product) return { error: "unknown product" };
       const offers = current(product);
+      const shops = new Set(offers.map(({ offer }) => sellerOf(offer.retailer))).size;
       const { comparable = false } = prices.get(id) ?? {};
-      return { ...row(product), shops_checked_that_sell_it: new Set(offers.map(({ offer }) => offer.retailerId)).size, ...(offers.length < 2 ? { note: "only one shop has a current price, so it cannot be compared" } : { comparable }), offers: offers.slice(0, 10).map(({ offer, itemIls }) => ({ store: offer.retailer.name, price_ils: Math.round(itemIls * 100) / 100, delivery: offer.record.shipping ? `${offer.record.shipping.amount} ${offer.record.shipping.currency}` : "not known", warranty: offer.record.warranty ?? "not stated", condition: offer.record.condition ?? "not stated", checked: offer.price.fetchedAt })) };
+      return { ...row(product), shops_checked_that_sell_it: shops, ...(shops < 2 ? { note: "only one shop has a current price, so it cannot be compared" } : { comparable }), offers: offers.slice(0, 10).map(({ offer, itemIls }) => ({ store: offer.retailer.name, price_ils: Math.round(itemIls * 100) / 100, delivery: offer.record.shipping ? `${offer.record.shipping.amount} ${offer.record.shipping.currency}` : "not known", warranty: offer.record.warranty ?? "not stated", condition: offer.record.condition ?? "not stated", checked: offer.price.fetchedAt })) };
     },
     compare_products({ ids: list }) {
       const items = found(list).slice(0, 4);
