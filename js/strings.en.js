@@ -1,5 +1,8 @@
 // English interface text. Every key of strings.he.js is here; the unit tests compare the two files.
 export default {
+  "card.art": "Illustration", "nav.about": "About EZPC", "nav.faq": "Common questions", "nav.glossary": "Glossary", "nav.report": "Report a mistake", "nav.partners": "Partnerships", "nav.ranking": "Order of results and affiliate links",
+  "foot.tools": "Tools", "foot.learn": "Learn", "foot.about": "About the site", "foot.legal": "Legal and accessibility",
+  "view.title": "Graphics quality", "view.text": "Your choice is kept in this browser only. Every tool and price is the same in every mode.", "view.auto": "Auto (recommended)", "view.auto.text": "Adapts to how fast the computer is.", "view.cinematic": "Cinematic", "view.cinematic.text": "Full 3D with reflections and lighting.", "view.balanced": "Balanced", "view.balanced.text": "Lighter 3D.", "view.performance": "Performance", "view.performance.text": "Pictures instead of 3D. The fastest.", "view.still": "Stop animations", "view.close": "Close", "home.hall": "Main categories", "home.build.go": "Build a PC in 3D",
   "site.name": "EZPC",
   "site.tagline": "Hardware prices, comparison and PC builder",
   "bar.label": "Quick navigation", "bar.home": "Home", "bar.builder": "Build", "bar.assistant": "Assistant", "bar.compare": "Compare", "bar.saved": "Saved",

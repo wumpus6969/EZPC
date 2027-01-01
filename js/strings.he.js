@@ -1,5 +1,8 @@
 // Hebrew interface text. Product names, model numbers and technical identifiers stay in English.
 export default {
+  "card.art": "איור", "nav.about": "על EZPC", "nav.faq": "שאלות נפוצות", "nav.glossary": "מילון מונחים", "nav.report": "דיווח על טעות", "nav.partners": "שיתופי פעולה", "nav.ranking": "סדר ההצגה וקישורי שותפים",
+  "foot.tools": "כלים", "foot.learn": "ידע", "foot.about": "על האתר", "foot.legal": "משפטי ונגישות",
+  "view.title": "איכות גרפית", "view.text": "הבחירה נשמרת בדפדפן הזה בלבד. כל הכלים והמחירים זהים בכל מצב.", "view.auto": "אוטומטי (מומלץ)", "view.auto.text": "מתאים את עצמו למהירות של המחשב.", "view.cinematic": "קולנועי", "view.cinematic.text": "תלת־ממד מלא, השתקפויות ותאורה.", "view.balanced": "מאוזן", "view.balanced.text": "תלת־ממד קל יותר.", "view.performance": "ביצועים", "view.performance.text": "תמונות במקום תלת־ממד. הכי מהיר.", "view.still": "עצירת אנימציות", "view.close": "סגירה", "home.hall": "קטגוריות עיקריות", "home.build.go": "לבניית מחשב בתלת־ממד",
   "site.name": "EZPC",
   "site.tagline": "מחירי חומרה, השוואה והרכבת מחשב",
   "bar.label": "ניווט מהיר", "bar.home": "בית", "bar.builder": "הרכבה", "bar.assistant": "עוזר", "bar.compare": "השוואה", "bar.saved": "שמורים",

@@ -148,6 +148,11 @@ export function toNode([tag, attributes, ...children]) {
   node.append(...children.map((child) => (Array.isArray(child) ? toNode(child) : child)));
   return node;
 }
-const escape = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-export const toMarkup = ([tag, attributes, ...children]) => `<${tag}${Object.entries(attributes).filter(([, value]) => value !== undefined).map(([name, value]) => ` ${name}="${escape(value)}"`).join("")}>${children.map((child) => (Array.isArray(child) ? toMarkup(child) : escape(child))).join("")}</${tag}>`;
-export const art = (product) => toNode(drawing(product));
+// The rendered picture of this look (scripts/lib/pictures.mjs), or the plain drawing when there is none. Both are illustrations.
+export const art = (product) => {
+  const empty = !product.id && product.category; // A place in a build that is still empty shows what belongs there.
+  if (!empty && !Number.isInteger(product.picture)) return toNode(drawing(product));
+  const image = document.createElement("img");
+  for (const [name, value] of Object.entries({ class: "art", alt: "", width: 480, height: 360, loading: "lazy", decoding: "async", src: empty ? `/assets/hall/${empty}.webp` : `/assets/products/${product.category}/${product.picture}.webp` })) image.setAttribute(name, value);
+  return image;
+};

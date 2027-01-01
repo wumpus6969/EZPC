@@ -136,7 +136,7 @@ export default async function product(root, data) {
 
   root.replaceChildren(...[
     h("div", { class: "product" },
-      h("figure", { class: `product-art art-${item.category}` }, art(item), h("figcaption", {}, t("product.art"))),
+      h("figure", { class: `product-art art-${item.category}` }, Object.assign(art(item), { loading: "eager" }), h("figcaption", {}, t("product.art"))),
       h("header", { class: "product-head" },
         h("p", { class: "maker" }, ltr(item.manufacturer)),
         h("h1", {}, ltr(item.title)),
