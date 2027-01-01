@@ -7,6 +7,8 @@ import { LANG, t } from "./i18n.js";
 import { h } from "./dom.js";
 import { $, button, failure } from "./ui.js";
 
+if (globalThis.leaving) await new Promise(() => {}); // theme.js already sent the visitor to the other language, and this page is not complete.
+
 const theme = $("#theme");
 const paintTheme = () => theme.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "dark"));
 theme.addEventListener("click", () => {

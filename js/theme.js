@@ -28,25 +28,6 @@ document.documentElement.toggleAttribute("data-options", new URLSearchParams(loc
 // A link to "Help me choose" that already holds the request opens wide, so the page does not jump when the answer comes.
 document.documentElement.toggleAttribute("data-answer", new URLSearchParams(location.search).has("type"));
 
-// Browsers keep script files for some minutes, so right after a release a page can get old files next to new ones and
-// fail. This gets every script of the page again past the browser's cache, then loads the page again. It happens by
-// itself once for each visit of a page (the mark is in history.state, not in storage), and again when asked to.
-// Returns false when nothing was done.
-globalThis.freshScripts = async (asked = false) => {
-  if (!asked && history.state?.fresh) return false;
-  const scripts = performance.getEntriesByType("resource").map(({ name }) => name).filter((name) => name.startsWith(`${location.origin}/js/`));
-  try {
-    await Promise.all([...new Set(scripts)].map((url) => fetch(url, { cache: "reload" })));
-  } catch {
-    return false; // No connection: old files are not the problem.
-  }
-  history.replaceState({ ...history.state, fresh: true }, "");
-  location.reload();
-  return true;
-};
-// When main.js or a file that it imports cannot start, main.js cannot react. It takes this away once it runs.
-// A file that did not arrive does not come here: that is an event of the script element, not of the window.
-// Safari names no file when an import is missing. A browser extension names its own file.
 // The code of this page, asked for at once. Not behind the coming-soon screen, where nothing of it runs.
 if (!globalThis.leaving && (!document.querySelector("script[data-key]") || "open" in document.documentElement.dataset)) for (const name of document.currentScript.dataset.load?.split(" ") ?? []) {
   const link = document.createElement("link");
@@ -69,5 +50,26 @@ if (document.referrer.startsWith(location.origin) && /^\/(?:en\/)?$/.test(new UR
   globalThis.soften(true);
   addEventListener("load", () => globalThis.soften(false), { once: true });
 }
-globalThis.onScriptFailure = ({ filename }) => { if (!filename || filename.startsWith(`${location.origin}/js/`)) globalThis.freshScripts(); };
+
+// Browsers keep script files for some minutes, so right after a release a page can get old files next to new ones and
+// fail. This gets every script of the page again past the browser's cache, then loads the page again. It happens by
+// itself once for each visit of a page (the mark is in history.state, not in storage), and again when asked to.
+// Returns false when nothing was done.
+globalThis.freshScripts = async (asked = false) => {
+  if (!asked && history.state?.fresh) return false;
+  const scripts = performance.getEntriesByType("resource").map(({ name }) => name).filter((name) => name.startsWith(`${location.origin}/js/`));
+  try {
+    await Promise.all([...new Set(scripts)].map((url) => fetch(url, { cache: "reload" })));
+  } catch {
+    return false; // No connection: old files are not the problem.
+  }
+  history.replaceState({ ...history.state, fresh: true }, "");
+  location.reload();
+  return true;
+};
+// When main.js or a file that it imports cannot start, main.js cannot react. It takes this away once it runs.
+// A file that did not arrive does not come here: that is an event of the script element, not of the window.
+// Safari names no file when an import is missing. A browser extension names its own file.
+// A page that is on its way to the other language is not repaired: loading it again would cancel the way there.
+globalThis.onScriptFailure = ({ filename, message }) => { if (globalThis.leaving || /Importing a module script failed/.test(message)) return; if (!filename || filename.startsWith(`${location.origin}/js/`)) globalThis.freshScripts(); };
 addEventListener("error", globalThis.onScriptFailure);
