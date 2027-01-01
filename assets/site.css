@@ -280,7 +280,7 @@ main:has(> .hero) > :not(.hero, noscript), main > noscript > * { width: min(100%
 .editorial { list-style: none; display: grid; gap: 1rem 2rem; } .editorial a, .list a { display: grid; gap: .15rem; padding-block: .9rem; border-block-start: 2px solid var(--ink); color: var(--ink); text-decoration: none; } .editorial strong { font-size: 1.2rem; line-height: 1.3; } .editorial li:first-child strong { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); line-height: 1.2; } .editorial a:hover strong, .list a:hover strong { text-decoration: underline; } .editorial span, .list span { color: var(--muted); }
 .list { list-style: none; display: grid; gap: .5rem; } .list a { border-block-start: 1px solid var(--line); } .list small { display: none; } .list strong { font-size: 1.1rem; }
 
-main:has(> .article), :root:not([data-answer]) [data-page="recommend"] main:not(:has(.recommend > :last-child:is(.waiting, :not(:empty)))), :root:not([data-answer]) [data-page="upgrade"] main:not(:has(.answer:not(:empty))) { max-width: 46.5rem; } /* The text column and the side padding, in the middle of the screen. */
+main:has(> .article), :root:not([data-answer]) [data-page="recommend"] main:not(:has(.recommend > :last-child:is(.waiting, :not(:empty)))), :root:not([data-options]) [data-page="upgrade"] main:not(:has(.answer:not(:empty))) { max-width: 46.5rem; } /* The text column and the side padding, in the middle of the screen. */
 .article { max-width: 44rem; display: grid; gap: .95rem; font-size: 1.05rem; } .article ul, .article ol { padding-inline-start: 1.4rem; display: grid; gap: .45rem; } .article h2 { margin-block-start: 1rem; }
 kbd { padding: .05rem .4rem; border-radius: 5px; background: var(--sunken); font-family: inherit; }
 
