@@ -9,11 +9,13 @@ import { detail } from "./details.js";
 import { layout } from "./layout.js";
 import { look } from "./looks.js";
 
+// What details.js adds to the body. Where it was seen changes nothing in the drawing.
+const drawn = (slot, part) => Object.fromEntries(Object.entries(detail(slot, part)).filter(([name]) => name !== "seen"));
 const fact = (part, name) => part?.specs?.[name]?.value ?? null;
 // The fields of a look that are geometry. Everything else in it is a finish.
 const BODY = {
-  gpu: (style, part) => ({ form: style.form, blades: style.blades, ring: Boolean(style.ring), lit: style.lit, flow: style.flow ?? null, extraFan: Boolean(style.extraFan), plug: style.plug ?? null, wood: style.trim === "wood", plugs: fact(part, "powerConnectors")?.["8-pin"] ?? 0 }),
-  case: (style, part) => ({ form: style.form, pattern: style.pattern ?? null, lit: Boolean(style.lit), wood: Boolean(style.wood), edge: Boolean(style.edge), roof: Boolean(style.roof), big: style.big, ...Object.fromEntries(Object.entries(detail("case", part)).filter(([name]) => name !== "seen")) }),
+  gpu: (style, part) => ({ ...drawn("gpu", part), form: style.form, blades: style.blades, ring: Boolean(style.ring), lit: style.lit, flow: style.flow ?? null, extraFan: Boolean(style.extraFan), plug: style.plug ?? null, wood: style.trim === "wood", plugs: fact(part, "powerConnectors")?.["8-pin"] ?? 0 }),
+  case: (style, part) => ({ form: style.form, pattern: style.pattern ?? null, lit: Boolean(style.lit), wood: Boolean(style.wood), edge: Boolean(style.edge), roof: Boolean(style.roof), big: style.big, ...drawn("case", part) }),
   cooler: (style, part) => (fact(part, "type") === "liquid" ? { pump: style.pump, screen: Boolean(style.screen), lit: Boolean(style.lit) } : { shape: style.shape, towers: style.towers, fans: style.fans, top: style.top, lit: Boolean(style.lit) }),
   memory: (style) => (style.bare ? { bare: true } : { side: style.side, top: style.top }),
   psu: (style) => ({ sockets: style.sockets, lit: Boolean(style.lit) }),
@@ -62,10 +64,11 @@ export const modelKey = (slot, part) => `${slot}-${code(JSON.stringify(shape(slo
 const MEASURES = { gpu: ["lengthMm", "slots"], cooler: ["heightMm", "radiatorMm"], memory: ["heightMm"], psu: ["formFactor"], motherboard: ["formFactor"], storage: ["placement"], cpu: ["socket"] };
 export function level(slot, part, registry = {}) {
   if (registry.models?.[part.id]) return "official";
-  if (part.outer && detail(slot, part).seen) return "checked";
+  const sized = slot === "gpu" ? MEASURES.gpu.every((name, index) => fact(part, name) ?? part.outer?.[index]) : part.outer;
+  if (sized && detail(slot, part).seen) return "checked";
   if (!known(slot, part)) return "plain";
   if (slot === "case") return part.outer ? "line" : "approximate"; // The room inside a case does not say how large it is.
-  const measured = slot === "gpu" ? MEASURES.gpu.every((name, index) => fact(part, name) ?? part.outer?.[index]) : slot === "cooler" ? (part.outer || MEASURES.cooler.some((name) => fact(part, name))) : MEASURES[slot].every((name) => fact(part, name));
+  const measured = slot === "gpu" ? sized : slot === "cooler" ? (part.outer || MEASURES.cooler.some((name) => fact(part, name))) : MEASURES[slot].every((name) => fact(part, name));
   return measured ? "line" : "approximate";
 }
 // Whether a rule of looks.js knows this line: its look differs from that of the same product without its name.
