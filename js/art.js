@@ -142,6 +142,8 @@ export function drawing(product) {
   return ["svg", { viewBox: "0 0 240 160", "aria-hidden": "true", focusable: "false", class: "art" }, ...DRAW[product.category](facts)];
 }
 
+// The stamp that the page carries (scripts/build-pages.mjs): a new picture has a new address.
+export const stamp = (address) => { const version = globalThis.document?.documentElement?.dataset?.pictures; return version ? `${address}?v=${version}` : address; };
 export function toNode([tag, attributes, ...children]) {
   const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const [name, value] of Object.entries(attributes)) if (value !== undefined) node.setAttribute(name, String(value));
@@ -153,6 +155,6 @@ export const art = (product) => {
   const empty = !product.id && product.category; // A place in a build that is still empty shows what belongs there.
   if (!empty && !Number.isInteger(product.picture)) return toNode(drawing(product));
   const image = document.createElement("img");
-  for (const [name, value] of Object.entries({ class: "art", alt: "", width: 480, height: 360, loading: "lazy", decoding: "async", src: empty ? `/assets/hall/${empty}.webp` : `/assets/products/${product.category}/${product.picture}.webp` })) image.setAttribute(name, value);
+  for (const [name, value] of Object.entries({ class: "art", alt: "", width: 480, height: 360, loading: "lazy", decoding: "async", src: stamp(empty ? `/assets/hall/${empty}.webp` : `/assets/products/${product.category}/${product.picture}.webp`) })) image.setAttribute(name, value);
   return image;
 };

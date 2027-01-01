@@ -5,7 +5,7 @@ import { onChange, quick } from "../graphics.js";
 import { formatMoney, formatNumber, formatWhen, plural, t } from "../i18n.js";
 import { bestOffer, rankOffers, samePack, sellerOf } from "../pricing.js";
 import { loadHome } from "../store.js";
-import { art } from "../art.js";
+import { art, stamp } from "../art.js";
 import { card, ltr, productUrl, storeName } from "../ui.js";
 
 export default async function home() {
@@ -68,7 +68,7 @@ function initRooms() {
     if (room.spin || quick() || navigator.connection?.saveData) return;
     const sheet = new Image();
     sheet.onload = () => { room.spin = h("span", { class: "spin", "aria-hidden": "true" }); room.spin.style.backgroundImage = `url("${sheet.src}")`; frame(room, 7); room.querySelector(".room-art").append(room.spin); room.classList.add("turns"); };
-    sheet.src = `/assets/spin/${room.dataset.room}.webp`;
+    sheet.src = stamp(`/assets/spin/${room.dataset.room}.webp`);
   };
   const near = new IntersectionObserver((entries) => { for (const { target, isIntersecting } of entries) { if (isIntersecting) { seen.add(target); wake(target); } else seen.delete(target); } }, { rootMargin: "300px 0px" });
   for (const room of rooms) {
