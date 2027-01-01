@@ -22,6 +22,9 @@ function warranty(record) {
   return months || text ? h("span", {}, months, months && text ? ". " : null, text && h("bdi", { lang: /[א-ת]/.test(text) ? "he" : "en" }, text)) : t("offer.unknown");
 }
 
+// Stock is as old as the price it came with: what a store said days ago is not "in stock" today.
+const stockNow = (price) => (price.state === "fresh" ? price.availability : "unknown");
+
 // One shop. The same facts in the same order for each, so that rows can be compared.
 function offerRow({ offer, cost, itemIls }, item, rules, { lowest, best }) {
   const { record, retailer, price } = offer;
@@ -39,10 +42,10 @@ function offerRow({ offer, cost, itemIls }, item, rules, { lowest, best }) {
     h("dl", { class: "offer-facts" },
       fact(t("offer.price"), "price", h("strong", { class: fresh ? null : "seen" }, formatMoney(price.price, price.currency)), lowest ? h("small", { class: "good" }, t("offer.lowest")) : gap > 0 ? h("small", {}, t("offer.gap", { amount: formatMoney(gap, "ILS") })) : null),
       fact(t("offer.shipping"), "shipping", shipping.status === "unknown" ? t("cost.unknown") : shipping.amount === 0 ? t("offer.free") : formatMoney(shipping.amount, cost.currency), total && h("small", {}, `${t("offer.total")} ${formatMoney(cost.ils, "ILS")}`)),
-      fact(t("offer.stock"), "stock", h("span", { class: `stock stock-${price.availability}` }, t(`stock.${price.availability}`))),
+      fact(t("offer.stock"), "stock", h("span", { class: `stock stock-${stockNow(price)}` }, t(`stock.${stockNow(price)}`))),
       fact(t("offer.warranty"), "warranty", warranty(record)),
       fact(t("offer.checked"), "checked", fresh ? formatWhen(price.fetchedAt) : t("price.seen", { date: formatDate(price.fetchedAt) }))),
-    buyLink(offer, item.name, { short: true }),
+    buyLink(offer, item.name, { short: true, ...(fresh ? {} : { class: "button strong buy" }) }),
     (before || cost.converted) && h("div", { class: "offer-more" },
       before && h("p", {}, t("price.was", { amount: formatMoney(before.price, before.currency), date: formatDate(before.at) })),
       cost.converted && h("details", {}, h("summary", {}, t("cost.details")), h("dl", { class: "sheet" }, ...cost.lines.map((line) => h("div", {}, h("dt", {}, t(line.key)), h("dd", {}, line.status === "unknown" ? t("cost.unknown") : `${formatMoney(line.amount, cost.currency)}${line.status === "estimated" ? ` (${t("cost.estimated")})` : ""}`))), h("div", { class: "total" }, h("dt", {}, t("cost.total")), h("dd", {}, formatMoney(cost.ils ?? cost.subtotal, cost.ils === null ? cost.currency : "ILS")))), cost.ils !== null && h("p", { class: "muted" }, t("price.converted", { date: formatDate(rules.exchangeRates.asOf) })))));
@@ -60,7 +63,7 @@ function offerTable(rows, item, rules, best) {
   };
   const tests = {
     official: (row) => row.offer.record.importer === "official",
-    stock: (row) => row.offer.price.availability === "in-stock",
+    stock: (row) => stockNow(row.offer.price) === "in-stock",
     shipping: (row) => row.cost.lines.find((line) => line.key === "cost.shipping").status !== "unknown",
   };
   const paint = () => {
@@ -106,7 +109,7 @@ export default async function product(root, data) {
   if (!item) {
     document.title = `${t("product.missing.title")} | EZPC`;
     document.head.append(h("meta", { name: "robots", content: "noindex" }));
-    root.replaceChildren(h("h1", {}, t("product.missing.title")), h("p", {}, t("product.missing.text")), h("p", { class: "row" }, link(t("nav.components"), "/components/"), link(t("nav.home"), "/")));
+    root.replaceChildren(h("div", { class: "empty" }, h("h1", {}, t("product.missing.title")), h("p", {}, t("product.missing.text")), h("p", { class: "row" }, link(t("nav.components"), "/components/"), link(t("nav.home"), "/"))));
     return;
   }
   document.title = `${item.name} | EZPC`;
@@ -141,7 +144,7 @@ export default async function product(root, data) {
         h("dl", { class: "key-facts" }, ...definition.key.filter((key) => item.specs[key]).slice(0, 4).map((key) => h("div", {}, h("dt", {}, t(`spec.${key}`)), h("dd", {}, value(formatSpec(key, item.specs[key].value)))))),
         item.lifecycle === "discontinued" && h("p", { class: "notice" }, t("product.lifecycle.discontinued")),
         note && h("p", { class: "muted" }, note),
-        h("div", { class: "buy-box" }, priceBlock(item, rules, { long: true }), best && h("div", { class: "buy-side" }, buyLink(best.offer, item.name), stores > 1 && h("a", { href: "#offers", class: "all-offers" }, t("product.offers.all", { count: stores })))),
+        h("div", { class: "buy-box", id: "buy-box" }, priceBlock(item, rules, { long: true }), best && h("div", { class: "buy-side" }, buyLink(best.offer, item.name), stores > 1 && h("a", { href: "#offers", class: "all-offers" }, t("product.offers.all", { count: stores })))),
         stores > 1 && best?.highest > best?.price && h("p", { class: "spread" }, t("product.spread", { low: formatMoney(best.price, "ILS"), high: formatMoney(best.highest, "ILS") })),
         h("div", { class: "row" }, buildable && button(t("product.add"), () => addToBuild(item)), saveButton(item, { text: true }), compareButton(item, { text: true }), data.assistant && link(t("assistant.link"), `/assistant/?ids=${item.id}`), button(t("product.share"), () => copyLink(location.href))),
         current && current.id !== item.id && h("p", { class: "muted" }, t("product.replace", { name: current.name })),
@@ -175,6 +178,17 @@ export default async function product(root, data) {
         guide && h("section", { class: "side" }, h("h2", {}, t("product.guide")), h("p", {}, h("a", { href: path(`/guides/${guide[0]}/`) }, guide[1])), h("p", { class: "muted" }, guide[2])))),
     similar.length > 0 && h("section", { class: "band", "aria-labelledby": "similar-title" }, h("h2", { id: "similar-title" }, t("product.alternatives")), h("p", { class: "muted" }, t("product.alternatives.note")), h("div", { class: "grid" }, ...similar.map((other) => card(other, rules)))),
   ].filter(Boolean));
+  // On a phone the price and the store stay in reach while reading. The strip takes the place of the bottom bar.
+  if (best) {
+    const strip = h("div", { class: "buy-strip", hidden: true }, h("p", {}, h("strong", {}, formatMoney(best.price, "ILS")), h("bdi", {}, storeName(best.offer.retailer))), buyLink(best.offer, item.name, { short: true }));
+    root.append(strip);
+    // Everything below the screen counts as seen, so a jump straight past the box is noticed too.
+    new IntersectionObserver((entries) => {
+      const passed = !entries.at(-1).isIntersecting;
+      strip.hidden = !passed;
+      document.documentElement.classList.toggle("strip-on", passed);
+    }, { rootMargin: "-60px 0px 99999px" }).observe(document.querySelector("#buy-box"));
+  }
   // The list is drawn after the page opened, so the browser could not go to it by itself.
   if (location.hash === "#offers") document.querySelector("#offers").scrollIntoView();
   if (buildable) check.replaceChildren(await buildCheck(item).catch(() => h("p", {}, t("product.check.none"))));

@@ -36,7 +36,7 @@ export const link = (label, href, props = {}) => h("a", { href: href.startsWith(
 export const storeName = (retailer) => (LANG === "en" ? retailer.nameEn ?? retailer.name : retailer.name);
 const SIGNS = {
   save: ["path", { d: "M6.5 4h11v16l-5.5-4-5.5 4z" }],
-  compare: ["path", { d: "M8 5v14M8 5 5 8m3-3 3 3M16 19V5m0 14-3-3m3 3 3-3" }],
+  compare: ["path", { d: "M4 4h6v16H4zM14 4h6v16h-6z" }],
   add: ["path", { d: "M12 5v14M5 12h14" }],
   out: ["path", { d: "M9 5h10v10M19 5 6 18" }],
 };

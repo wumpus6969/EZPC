@@ -35,7 +35,8 @@ export default async function category(root, { category: name, view }) {
   const grid = h("div", { class: "grid" });
   const pager = h("nav", { class: "pager", "aria-label": t("page.nav") });
   const panel = h("form", { class: "filters", id: "filters", onsubmit: (event) => event.preventDefault() });
-  const opener = button(t("filter.show"), () => { const open = panel.classList.toggle("open"); opener.setAttribute("aria-expanded", String(open)); }, { class: "button filter-open", "aria-expanded": "false", "aria-controls": "filters" });
+  const fold = (open) => { panel.classList.toggle("open", open); opener.setAttribute("aria-expanded", String(open)); };
+  const opener = button(t("filter.title"), () => fold(!panel.classList.contains("open")), { class: "button filter-open", "aria-expanded": "false", "aria-controls": "filters" });
   const sorter = h("div", { class: "field inline sorter" });
 
   const commit = (patch, { keepPage = false, replace = false } = {}) => {
@@ -78,7 +79,7 @@ export default async function category(root, { category: name, view }) {
       ...groups,
       ...(pool().some((product) => !inStock(product)) ? [h("div", { class: "check" }, h("input", { type: "checkbox", id: "flag-stock", checked: state.stock, onchange: (event) => commit({ stock: event.target.checked }) }), h("label", { for: "flag-stock" }, t("filter.stock")))] : []),
       ...(pool().some((product) => share(product) > 0) ? [h("div", { class: "check" }, h("input", { type: "checkbox", id: "flag-verified", checked: state.verified, onchange: (event) => commit({ verified: event.target.checked }) }), h("label", { for: "flag-verified" }, t("filter.verified")))] : []),
-      button(t("filter.clear"), clear, { id: "clear-filters" }));
+      h("div", { class: "filter-end" }, button(t("filter.clear"), clear, { id: "clear-filters" }), button(t("filter.done"), () => { fold(false); status.scrollIntoView(); status.focus({ preventScroll: true }); }, { id: "filter-done", class: "button primary" })));
     sorter.replaceChildren(h("label", { for: "sort" }, t("sort.label")), select([["", t("sort.default")], ...(current.length ? [["price-asc", t("sort.price-asc")], ["price-desc", t("sort.price-desc")]] : []), ...(definition.sort ? [["spec", t("sort.spec", { label: t(`spec.${definition.sort}`) })]] : []), ["name", t("sort.name")]], state.sort, { id: "sort", onchange: (event) => commit({ sort: event.target.value }) }));
     if (focused) document.getElementById(focused)?.focus();
   }
@@ -93,6 +94,7 @@ export default async function category(root, { category: name, view }) {
       ...(state.stock ? [chip(t("filter.stock"), () => commit({ stock: false }))] : []),
       ...(state.verified ? [chip(t("filter.verified"), () => commit({ verified: false }))] : []),
     ];
+    opener.textContent = chips.length ? `${t("filter.title")} (${chips.length})` : t("filter.title");
     active.hidden = !chips.length;
     active.replaceChildren(...chips);
   }
@@ -112,6 +114,8 @@ export default async function category(root, { category: name, view }) {
     const pages = Math.max(1, Math.ceil(grouped.length / PAGE_SIZE));
     const page = Math.min(state.page, pages);
     status.textContent = plural("filter.count", grouped.length);
+    const done = panel.querySelector("#filter-done");
+    if (done) done.textContent = t("filter.done.count", { results: status.textContent });
     grid.replaceChildren(...(grouped.length ? grouped.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((product) => card(product, rules, { heading: "h2" })) : [emptyState(t("filter.none.title"), t("filter.none.text"), button(t("filter.clear"), clear))]));
     const go = (target) => (event) => { event.preventDefault(); commit({ page: target }, { keepPage: true }); status.scrollIntoView(); status.focus({ preventScroll: true }); };
     const href = (target) => `?${writeState({ ...state, page: target })}`;
