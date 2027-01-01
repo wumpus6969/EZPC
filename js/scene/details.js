@@ -18,7 +18,7 @@
 const ANTEC = "https://www.antec.com/product/case/";
 const LIANLI = "https://lian-li.com/product/";
 const ASUS_CASE = "https://www.asus.com/motherboards-components/cases/";
-const WALNUT = 0x60473a;
+const WALNUT = 0x5b483c;
 // Slanted ridges across the whole open area: "count" of them, each rising by "rise" parts of the height.
 const slant = (count, rise, width = 5, [left, right] = [0, 1]) => Array.from({ length: count }, (_, index) => {
   const v = -Math.max(rise, 0) + ((index + 0.5) * (1 + Math.abs(rise))) / count;
@@ -60,8 +60,8 @@ const CASES = [
   [/LANCOOL 205M.*MESH/i, { ...LANCOOL, chin: 70, base: false, fans: [120, 2] }],
   [/LANCOOL 205\b(?!.*MESH)/i, { form: "solid", base: true, feet: "blocks", lines: [[[0.02, 0.01], [0.02, 0.99], "dark", 3]], outer: [415, 485, 205], seen: `${LIANLI}lancool-205/` }],
   [/LANCOOL 215/i, { form: "mesh", pattern: "fine", chin: 34, brow: 14, near: 12, far: 12, big: 2, outer: [462, 482, 215], seen: `${LIANLI}lancool-215/` }],
-  [/LIAN LI.*A3.*(A3W|WOOD)(?!.*GLASS)/i, { ...A3, trim: 0x5b3d2c, seen: `${LIANLI}a3-matx/` }],
-  [/LIAN LI.*A3.*WOOD.*GLASS/i, { ...A3, side: null, trim: 0x5b3d2c }],
+  [/LIAN LI.*A3.*(A3W|WOOD)(?!.*GLASS)/i, { ...A3, trim: 0x4b3a31, seen: `${LIANLI}a3-matx/` }],
+  [/LIAN LI.*A3.*WOOD.*GLASS/i, { ...A3, side: null, trim: 0x4b3a31 }],
   [/LIAN LI.*\bA3X?\b/i, { form: "mesh", pattern: "fine", chin: 26, text: "", ports: "front", side: "mesh", outer: [443, 321.5, 194] }],
   [/\bB4 MESH/i, { form: "mesh", pattern: "fine", side: "mesh", text: "", feet: "blocks", seen: `${LIANLI}b4-matx/` }],
   [/\bB4 WOOD/i, { slats: [16.5, 9], side: "mesh", text: "", feet: "blocks", seen: `${LIANLI}b4-matx/` }],
