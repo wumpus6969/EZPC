@@ -5,7 +5,8 @@ import { h } from "../dom.js";
 import { cleared, filterChips, filterGroups, valueLabel, withLimit, withValue } from "../filter-panel.js";
 import { apply, facets, inStock, readState } from "../filters.js";
 import { formatMoney, path, plural, t } from "../i18n.js";
-import { art, toNode } from "../art.js";
+import { art } from "../art.js";
+import { play, run } from "../motion.js";
 import { bestOffer } from "../pricing.js";
 import { search } from "../search.js";
 import { loadCategories } from "../store.js";
@@ -15,8 +16,9 @@ const PICKER_LIMIT = 40;
 // The parts that each check is about, to mark them in the drawing.
 const ABOUT = { cpu: ["cpu", "motherboard"], memory: ["memory", "motherboard"], board: ["motherboard", "case"], gpu: ["gpu", "case"], cooler: ["cooler"], psu: ["psu"], storage: ["storage"], display: ["cpu"] };
 const one = (slot) => t(`cat.${slot}.one`);
-// The sentence next to it says the same, so the bar itself is decoration.
-const meter = (share) => h("div", { class: "meter", "aria-hidden": "true" }, toNode(["svg", { viewBox: "0 0 100 6", preserveAspectRatio: "none" }, ["rect", { width: Math.min(100, share * 100), height: 6, fill: share > 1 ? "#d9455f" : "#2f6bff" }]]));
+const STATES = ["incompatible", "missing", "unverified", "compatible"]; // The most serious one speaks for the part.
+const aboutPart = (slot, checks) => checks.filter((check) => ABOUT[check.id.split("-")[0]]?.includes(slot));
+const stateOf = (slot, checks) => STATES.find((state) => aboutPart(slot, checks).some((check) => check.status === state)) ?? null;
 
 export default async function builder(root) {
   let { products, byId, rules, retailers } = await loadCategories(BUILD_SLOTS);
@@ -46,6 +48,8 @@ export default async function builder(root) {
   }
 
   const slots = h("ul", { class: "slots" });
+  const steps = h("div", { class: "steps" });
+  let shown = null; // What the page showed last, so that only what changed moves.
   const result = h("section", { class: "result", "aria-labelledby": "result-title" });
   const store = () => { if (!saveBuild(build)) history.replaceState(history.state, "", `?${encode(build)}`); };
   const update = (focus) => {
@@ -57,7 +61,7 @@ export default async function builder(root) {
 
   const dialog = h("dialog", { class: "picker", "aria-labelledby": "picker-title" });
   dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
-  function openPicker(slot) {
+  function openPicker(slot, { max = null } = {}) {
     const others = parts();
     delete others[slot];
     // Conflicts are worked out against the parts already chosen.
@@ -72,7 +76,7 @@ export default async function builder(root) {
     let all = false;
     const definition = filtersOf(slot);
     const label = valueLabel(retailers);
-    let state = readState(new URLSearchParams(), definition);
+    let state = { ...readState(new URLSearchParams(), definition), ...(max && { max }) };
     const list = h("ul", { class: "picker-list" });
     const status = h("p", { class: "muted", role: "status", tabindex: "-1" });
     const active = h("ul", { class: "active-filters", "aria-label": t("filter.active") });
@@ -98,6 +102,7 @@ export default async function builder(root) {
     // The price fields are made once: the list follows while an amount is typed.
     const priceInput = (key) => h("input", { type: "number", inputmode: "numeric", min: "1", max: "999999", id: `picker-${key}`, "aria-label": t(`filter.price.${key}`), placeholder: t(`filter.price.${key}`), oninput: (event) => { const amount = Math.round(Number(event.target.value)); state = { ...state, [key]: amount > 0 && amount < 1_000_000 ? amount : null }; paintList(); } });
     const price = { min: priceInput("min"), max: priceInput("max") };
+    if (max) price.max.value = max;
 
     // Rebuilding the groups must not lose the keyboard position or the place in a long list.
     const paintGroups = (pool) => {
@@ -146,12 +151,30 @@ export default async function builder(root) {
     document.querySelector("#picker-q").focus();
   }
 
-  const paintSlots = () => slots.replaceChildren(...BUILD_SLOTS.map((slot) => {
+  // Says for one part what the check found about it. Opened, it gives the reasons.
+  const open = new Set();
+  const fit = (slot, checks) => {
+    const state = stateOf(slot, checks);
+    return state && h("details", { class: "fit", open: open.has(slot), ontoggle: (event) => { if (event.target.open) open.add(slot); else open.delete(slot); } },
+      h("summary", { class: `state state-${state}`, "aria-label": `${t(`status.${state}`)}: ${one(slot)}` }, t(`status.${state}`)),
+      h("p", { class: "muted" }, t(`builder.about.${slot}`)),
+      h("ul", {}, ...aboutPart(slot, checks).map((check) => h("li", {}, h("strong", {}, `${check.label}: `), check.message))));
+  };
+  // How far the build is: one mark for each part, in the color of what the check says about it.
+  const paintSteps = (chosen, check) => {
+    const count = Object.keys(chosen).length;
+    const whole = count > 0 && check.status !== "incomplete";
+    steps.replaceChildren(
+      h("p", {}, h("strong", {}, t(whole ? "builder.steps.done" : "builder.steps", { count, total: BUILD_SLOTS.length }))),
+      h("div", { class: whole && check.status !== "incompatible" ? "steps-bar whole" : "steps-bar", "aria-hidden": "true" }, ...BUILD_SLOTS.map((slot) => h("i", { class: chosen[slot] ? `on is-${stateOf(slot, check.checks) ?? "chosen"}` : null }))));
+  };
+
+  const paintSlots = (checks) => slots.replaceChildren(...BUILD_SLOTS.map((slot) => {
     const product = byId.get(build.parts[slot]);
     const owned = build.owned.includes(slot);
     const priced = product && priceOf(product) !== null;
     return h("li", { class: product ? "slot filled" : "slot" }, h("div", { class: "slot-art" }, art(product ?? { category: slot, specs: {}, name: "" })),
-      h("div", { class: "slot-main" }, h("h3", {}, one(slot)), product ? [ltr(product.name, "a", { href: productUrl(product.id, product.category) }), specLine(product)] : slot === "gpu" ? h("p", { class: "muted" }, t("builder.optional")) : null),
+      h("div", { class: "slot-main" }, h("h3", {}, one(slot)), product ? [ltr(product.name, "a", { href: productUrl(product.id, product.category) }), specLine(product), fit(slot, checks)] : h("p", { class: "muted" }, t(`builder.about.${slot}`), slot === "gpu" && ` ${t("builder.optional")}`)),
       h("div", { class: "slot-actions" },
         product ? [button(t("builder.change"), () => openPicker(slot), { id: `change-${slot}`, "aria-label": t("builder.change.label", { part: one(slot) }) }), button(t("builder.remove"), () => { delete build.parts[slot]; delete build.prices[slot]; build.owned = build.owned.filter((item) => item !== slot); update(`#change-${slot}`); }, { "aria-label": t("builder.remove.label", { part: one(slot) }) })] : button(t("builder.choose", { part: one(slot) }), () => openPicker(slot), { id: `change-${slot}`, class: "button primary" })),
       product && h("div", { class: "slot-extra" },
@@ -162,6 +185,7 @@ export default async function builder(root) {
   function paintResult() {
     const chosen = parts();
     if (!Object.keys(chosen).length) {
+      shown = { ...shown, sum: null, widths: null };
       result.replaceChildren(h("h2", { id: "result-title" }, t("builder.result")), h("p", {}, t("builder.empty")), h("p", {}, h("a", { href: path("/recommend/") }, t("builder.start"))));
       return;
     }
@@ -171,18 +195,43 @@ export default async function builder(root) {
     const text = check.status === "not-verified" ? plural("builder.verdict.not-verified.text", open) : check.status === "incomplete" ? t("builder.verdict.incomplete.text") : t(`builder.verdict.${check.status}.text`);
     const actions = nextActions(check);
     const details = result.querySelector("details")?.open;
+    const sum = h("strong", {});
+    const before = shown;
+    const priced = cost.lines.filter((line) => line.amount > 0).sort((a, b) => b.amount - a.amount);
+    const most = priced.length > 1 ? priced[0] : null;
+    const lighter = cost.overBudget ? saving(chosen, check, priced, cost.known - build.budget) : null;
+    // The budget, filled by the parts in their order. The sentence under it says the same, so the bar itself is decoration.
+    const widths = Object.fromEntries(cost.lines.map((line) => [line.slot, `${((line.amount ?? 0) / Math.max(build.budget ?? 1, cost.known)) * 100}%`]));
+    const bar = h("div", { class: cost.overBudget ? "meter over" : "meter", "aria-hidden": "true" }, ...BUILD_SLOTS.filter((slot) => slot in widths).map((slot) => { const part = h("i", {}); part.style.width = widths[slot]; return part; }));
     result.replaceChildren(
       h("h2", { id: "result-title", class: "sr" }, t("builder.result")),
       h("div", { class: `verdict verdict-${check.status}`, role: "status" }, h("strong", {}, t(`builder.verdict.${check.status}`)), h("p", {}, text)),
       ...(actions.length ? [h("h3", {}, t("builder.actions")), h("ol", { class: "actions" }, ...actions.map((action) => h("li", {}, action.text)))] : []),
-      h("p", { class: "sum" }, h("span", {}, t(cost.missing.length ? "builder.cost" : "builder.total")), h("strong", {}, formatMoney(cost.known, "ILS")), h("span", { class: "muted" }, t("builder.shipping"))),
+      h("p", { class: "sum" }, h("span", {}, t(cost.missing.length ? "builder.cost" : "builder.total")), sum, h("span", { class: "muted" }, t("builder.shipping"))),
       ...[cost.lines.some((line) => line.source === "typed") && h("p", { class: "muted" }, t("builder.cost.typed")),
         cost.missing.length > 0 && h("p", { class: "muted" }, t("builder.cost.missing", { list: cost.missing.map(one).join(", ") }))].filter(Boolean),
       h("div", { class: "field inline" }, h("label", { for: "budget" }, t("builder.budget")), h("input", { id: "budget", type: "number", inputmode: "numeric", min: "1", max: "999999", value: build.budget ?? "", onchange: (event) => { const value = Number(event.target.value); build.budget = value > 0 && value < 1_000_000 ? value : null; store(); paintResult(); document.querySelector("#budget").focus(); } })),
-      ...(build.budget ? [meter(cost.known / build.budget), h("p", { class: cost.overBudget ? "bad" : "muted" }, cost.overBudget ? t("builder.cost.over", { amount: formatMoney(cost.known - build.budget, "ILS") }) : t(cost.missing.length ? "builder.cost.left" : "builder.cost.leftAll", { amount: formatMoney(build.budget - cost.known, "ILS") }))] : []),
+      ...(build.budget ? [bar, h("p", { class: cost.overBudget ? "bad" : "muted" }, cost.overBudget ? t("builder.cost.over", { amount: formatMoney(cost.known - build.budget, "ILS") }) : t(cost.missing.length ? "builder.cost.left" : "builder.cost.leftAll", { amount: formatMoney(build.budget - cost.known, "ILS") })), ...(lighter ? [h("p", {}, button(t("builder.cost.swap", { part: one(lighter.slot), amount: formatMoney(lighter.max, "ILS") }), () => openPicker(lighter.slot, { max: lighter.max }), { id: "swap", class: "chip" }))] : [])] : []),
+      most && h("p", { class: "muted" }, t("builder.cost.most", { part: one(most.slot), share: Math.round((most.amount / cost.known) * 100) })),
       ...(check.checks.length ? [h("details", { open: details }, h("summary", {}, t("builder.details", { count: check.checks.length })), h("ul", { class: "checks" }, ...check.checks.map((item) => h("li", {}, h("span", { class: `state state-${item.status}` }, t(`status.${item.status}`)), h("div", {}, h("strong", {}, item.label), h("p", {}, item.message))))), h("h4", {}, t("builder.notChecked")), h("p", { class: "muted" }, t("builder.notChecked.text")))] : []),
       h("div", { class: "row" }, button(t("builder.share"), () => copyLink(`${location.origin}${location.pathname}?${encode(build, { prices: false })}`)), button(t("builder.clear"), () => { const before = build; build = emptyBuild(); update("#change-cpu"); announce(t("builder.cleared"), button(t("builder.undo"), () => { build = before; update("#change-cpu"); })); })),
       h("p", { class: "muted" }, t("builder.share.note")));
+    run(sum, before?.sum ?? null, cost.known, (amount) => formatMoney(amount, "ILS"));
+    if (build.budget && before?.widths) [...bar.children].forEach((part, index) => { const slot = BUILD_SLOTS.filter((name) => name in widths)[index]; play(part, [{ width: before.widths[slot] ?? "0%" }, { width: widths[slot] }], { duration: 420 }); });
+    if (before?.status && before.status !== check.status) play(result.querySelector(".verdict"), [{ opacity: 0.4, transform: "scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 280 });
+    shown = { ...shown, sum: cost.known, widths: build.budget ? widths : null, status: check.status };
+  }
+  // Over the budget: the most expensive part that has a fitting model cheap enough to bring the build back into it.
+  function saving(chosen, check, priced, over) {
+    const clashes = (result) => result.checks.filter((item) => item.status === "incompatible").length;
+    const now = clashes(check);
+    for (const { slot, source, amount } of priced) {
+      const max = Math.floor(amount - over);
+      if (source !== "offer" || max < 1) continue;
+      const models = products.filter((product) => product.category === slot && priceOf(product) !== null && priceOf(product) <= max).sort((a, b) => priceOf(b) - priceOf(a)).slice(0, 60);
+      if (models.some((product) => clashes(checkBuild({ ...chosen, [slot]: product })) <= now)) return { slot, max };
+    }
+    return null;
   }
   const closeLater = () => history.replaceState({ ...history.state, scene: undefined }, "");
   // The 3D view is an extra. Its code is fetched only when it is opened, and the page works in full without it.
@@ -196,13 +245,14 @@ export default async function builder(root) {
     stage.replaceChildren(h("p", { class: "muted", role: "status" }, t("scene.loading")));
     let able = true;
     try {
-      const { mountScene, supported } = await import("../scene/view.js");
+      const [{ mountScene, supported }, { choreograph }] = await Promise.all([import("../scene/view.js"), import("../build-motion.js")]);
       able = supported();
       if (!able) throw new Error("WebGL 2 is off or missing in this browser");
       const reason = (slot) => checkBuild(parts()).checks.find((check) => check.status === "incompatible" && ABOUT[check.id.split("-")[0]]?.includes(slot))?.message ?? null;
-      const made = mountScene(stage, { price: (slot) => { const part = parts()[slot]; return part ? priceOf(part) ?? build.prices[slot] ?? null : null; }, reason, change: openPicker });
+      const motion = choreograph(stage, { reason });
+      const made = mountScene(stage, { built: motion.built, price: (slot) => { const part = parts()[slot]; return part ? priceOf(part) ?? build.prices[slot] ?? null : null; }, reason, change: openPicker });
       made.update(parts());
-      scene = made;
+      scene = { update: made.update, finish: motion.finish, stop() { motion.stop(); made.stop(); } };
       opener.textContent = t("scene.close");
       opener.setAttribute("aria-expanded", "true");
     } catch (error) {
@@ -220,9 +270,32 @@ export default async function builder(root) {
   }, { class: "button primary", "aria-expanded": "false" });
   stage.addEventListener("scene-lost", () => { scene?.stop(); scene = null; stage.replaceChildren(h("p", { class: "notice" }, t("scene.failed"))); opener.textContent = t("scene.open"); opener.setAttribute("aria-expanded", "false"); });
   const viewer = h("section", { class: "panel scene-panel", "aria-labelledby": "scene-title" }, h("div", { class: "scene-head" }, h("div", {}, h("h2", { id: "scene-title" }, t("scene.title")), h("p", { class: "muted" }, t("scene.lead"))), opener), stage);
-  const paint = () => { paintSlots(); paintResult(); scene?.update(parts()); };
+  const paint = () => {
+    const chosen = parts();
+    const check = checkBuild(chosen);
+    const before = shown?.parts;
+    paintSteps(chosen, check);
+    paintSlots(check.checks);
+    paintResult();
+    scene?.update(chosen);
+    shown = { ...shown, parts: Object.fromEntries(Object.entries(chosen).map(([slot, product]) => [slot, product.id])) };
+    if (!before) return;
+    BUILD_SLOTS.forEach((slot, index) => {
+      if (!chosen[slot] || before[slot] === chosen[slot].id) return;
+      const row = slots.children[index];
+      play(row.querySelector(".art"), [{ transform: "translateY(-14px) scale(1.12)", opacity: 0.2 }, { transform: "none", opacity: 1 }], { duration: 380 });
+      play(row, [{ backgroundColor: "color-mix(in srgb, var(--go) 20%, transparent)" }, { backgroundColor: "transparent" }], { duration: 700 });
+      play(steps.querySelectorAll("i")[index], [{ transform: "scaleX(0)" }, { transform: "none" }], { duration: 380 });
+    });
+    // The last part is in and nothing conflicts.
+    const whole = (ids, status) => Object.keys(ids).length > 0 && !["incomplete", "incompatible"].includes(status);
+    if (whole(chosen, check.status) && !done) scene?.finish();
+    done = whole(chosen, check.status);
+  };
+  let done = false;
   const notice = shared && Object.keys(mine.parts).length && encode(mine).toString() !== encode(shared).toString() ? h("p", { class: "notice" }, `${t("builder.loaded")}. `, button(t("builder.keepMine"), () => { build = mine; notice.remove(); update("#change-cpu"); }, { class: "chip" })) : null;
-  root.replaceChildren(...(notice ? [notice] : []), h("div", { class: "builder" }, viewer, h("section", { "aria-labelledby": "parts-title" }, h("h2", { id: "parts-title", class: "sr" }, t("builder.parts")), slots), result), dialog);
+  root.replaceChildren(...(notice ? [notice] : []), h("div", { class: "builder" }, viewer, h("section", { "aria-labelledby": "parts-title" }, h("h2", { id: "parts-title", class: "sr" }, t("builder.parts")), steps, slots), result), dialog);
   paint();
+  done = !["incomplete", "incompatible"].includes(checkBuild(parts()).status) && Object.keys(build.parts).length > 0;
   if (history.state?.scene) { closeLater(); opener.click(); }
 }

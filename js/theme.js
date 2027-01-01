@@ -38,8 +38,8 @@ if (!globalThis.leaving && (!document.querySelector("script[data-key]") || "open
   link.href = `/js/${name}.js`;
   document.head.append(link);
 }
-// The soft change of pages belongs to the way from the home page into a category. Everywhere else a page changes at once.
-// A page takes part only while it holds this rule, so it is added for that one step and taken back after it.
+// The soft change from one page of the site to the next. A page takes part only while it holds this rule, so it is added
+// for a press on a link (js/main.js) and taken back after it. Back and Forward change at once.
 let soft = null;
 globalThis.soften = (on) => {
   const { graphics, still } = document.documentElement.dataset;
@@ -51,7 +51,7 @@ globalThis.soften = (on) => {
 };
 // A browser may drop the effect, for example in a tab that is not seen. The page is there all the same, so that is no error.
 for (const name of ["pageswap", "pagereveal"]) addEventListener(name, ({ viewTransition: way }) => { for (const step of [way?.ready, way?.finished, way?.updateCallbackDone]) step?.catch(() => {}); });
-if (document.referrer.startsWith(location.origin) && /^\/(?:en\/)?$/.test(new URL(document.referrer).pathname)) {
+if (document.referrer.startsWith(location.origin) && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
   globalThis.soften(true);
   addEventListener("load", () => globalThis.soften(false), { once: true });
 }

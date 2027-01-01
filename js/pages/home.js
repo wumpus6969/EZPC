@@ -17,7 +17,6 @@ export default async function home() {
   // One video at a time.
   const videos = [...document.querySelectorAll(".video video")];
   for (const video of videos) video.addEventListener("play", () => { for (const other of videos) if (other !== video) other.pause(); });
-  for (const link of document.querySelectorAll(".tile")) link.addEventListener("click", () => globalThis.soften?.(true));
   // A phone shows the first categories. The rest open in place, and the keyboard goes on from the first new one.
   const more = document.querySelector("#more-tiles");
   more?.addEventListener("click", () => {
