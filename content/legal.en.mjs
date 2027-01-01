@@ -17,7 +17,7 @@ export const LEGAL = {
 <tr><th scope="row">Saved products</th><td>In the browser, as <bdi>ezpc-saved</bdi></td><td>Showing the list</td></tr>
 <tr><th scope="row">Products to compare</th><td>In the browser, as <bdi>ezpc-compare</bdi></td><td>Showing the comparison</td></tr>
 <tr><th scope="row">A message in the form: topic, name, email address and text</th><td>The EZPC mailbox at <bdi>Gmail</bdi>, a Google service</td><td>Handling the message and answering</td></tr>
-<tr><th scope="row">Entry before the launch</th><td>In the browser, as <bdi>ezpc-soon</bdi>, after the entry code was typed</td><td>Opening the site next time</td></tr>
+<tr><th scope="row">Permission to enter the site</th><td>In the browser, as <bdi>ezpc-soon</bdi>, after the entry code was typed</td><td>Opening the site next time</td></tr>
 <tr><th scope="row">Search text, filters and parts in a link</th><td>In the page address, which is sent to the hosting provider like any address</td><td>Returning to the page and sharing it</td></tr>
 </tbody></table></div>
 <p>You do not have to give any information to use the site. You can delete what is kept in the browser with the clear buttons on the site or in the browser's settings.</p>
