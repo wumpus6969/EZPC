@@ -184,40 +184,40 @@ gpu,gigabyte-aorus-rtx-5080-infinity-wood-16gb-gddr7-mor-24957,GVN50801688,Gigab
 gpu,gigabyte-aorus-geforce-rtx-5080-xtreme-waterforce-water-block-16-mor-25181,GV-N5080AORUSX WB-16GD,Gigabyte AORUS GeForce RTX 5080 XTREME WATERFORCE WATER BLOCK 16,gpu-zhz6j0a0b62f,2,approximate
 gpu,msi-rtx-5070-ti-16g-ventus-3x-oc-silver,,MSI RTX 5070 Ti 16G VENTUS 3X OC Silver,gpu-ufifp0nxlau7,3,line
 case,fractal-design-north-xl-rc-charcoal-black-tg-case,,Fractal Design North XL RC Charcoal Black TG,case-ovbrr04iwbfy,1,line
-case,nzxt-h7-flow-rgb-2024-black-mid-tower-case,,NZXT H7 Flow RGB 2024 Black,case-8coj419960ib,1,line
+case,nzxt-h7-flow-rgb-2024-black-mid-tower-case,,NZXT H7 Flow RGB 2024 Black,case-203zb0eexdur,1,checked
 case,fractal-design-north-xl-charcoal-black-mesh-case,,Fractal Design North XL Charcoal Black Mesh,case-8zog611asebr,1,approximate
 case,fractal-design-meshify-2-compact-black-tg-case,,Fractal Design Meshify 2 Compact Black TG,case-knu4z0o29lbf,1,line
 case,nzxt-h9-flow-black-dual-chamber-case,,NZXT H9 Flow Black,case-q0a1a0tdnmkn,1,line
-case,nzxt-h6-flow-rgb-black-compact-dual-chamber-case,,NZXT H6 Flow RGB Black,case-9svg61swyvep,1,line
+case,nzxt-h6-flow-rgb-black-compact-dual-chamber-case,,NZXT H6 Flow RGB Black,case-wx7wn0y0gqn9,1,checked
 case,corsair-5000d-airflow-black-mid-tower-case,,Corsair 5000D Airflow Black,case-43ck40gswn42,2,line
 case,phanteks-nv7-black-showcase-full-tower-case,,Phanteks NV7 Black,case-yprt30wny9dm,1,plain
 case,corsair-4000d-airflow-black-mid-tower-case,,Corsair 4000D Airflow Black,case-kv07t0iu6oii,1,checked
 case,asus-rog-strix-helios-ii-gx601s-white-mid-tower-case,,ASUS ROG Strix Helios II GX601S White,case-z6w1311rqj4p,1,plain
 case,asus-rog-hyperion-gr701-black-full-tower-case,,ASUS ROG Hyperion GR701 Black,case-sewi31peo5za,1,plain
-case,proart-pa602,,ASUS ProArt PA602,case-971ud199z1h9,1,plain
+case,proart-pa602,,ASUS ProArt PA602,case-najei0kh4yv2,1,line
 case,asus-tuf-gaming-gt301-black-argb-mid-tower-case,,ASUS TUF Gaming GT301 Black,case-hy3a61wrx2h0,1,plain
 case,asus-tuf-gaming-gt302-argb-black-mid-tower-case,,ASUS TUF Gaming GT302 ARGB Black,case-sk6xr1ec1wpb,2,line
 case,asus-tuf-gaming-gt302-argb-white-mid-tower-case,,ASUS TUF Gaming GT302 ARGB White,case-sk6xr1ec1wpb,2,line
-case,asus-tuf-gaming-gt502-black-dual-chamber-mid-tower-case,,ASUS TUF Gaming GT502 Black,case-bqhfr1fta86c,1,plain
+case,asus-tuf-gaming-gt502-black-dual-chamber-mid-tower-case,,ASUS TUF Gaming GT502 Black,case-ljrjw0cywulm,1,checked
 case,asus-tuf-gaming-gt501-white-mid-tower-case,,ASUS TUF Gaming GT501 White,case-991ak03hez1q,1,plain
-case,asus-prime-ap201-microatx-case,,ASUS Prime AP201,case-mrb8i0t13djv,1,plain
+case,asus-prime-ap201-microatx-case,,ASUS Prime AP201,case-t8o9g0coxyvp,1,checked
 case,fractal-design-north,FD-C-NOR1C-03,Fractal Design North,case-hb4wx1xa4x7y,5,checked
 case,fractal-design-north-white,FD-C-NOR1C-04,Fractal Design North White,case-hb4wx1xa4x7y,5,checked
-case,fractal-design-pop-air,,Fractal Design Pop Air,case-5ouqu0pe5002,1,plain
+case,fractal-design-pop-air,,Fractal Design Pop Air,case-yc9d3113tpa9,1,plain
 case,fractal-design-terra,,Fractal Design Terra,case-h7nq91prummy,1,plain
-case,nzxt-h5-flow,CC-H51FW-01,NZXT H5 Flow,case-zaamm04pv4ih,1,plain
-case,nzxt-h6-flow,,NZXT H6 Flow,case-4be2q0qvy9wc,1,line
-case,nzxt-h7-flow,,NZXT H7 Flow,case-y30040dm8ard,1,plain
+case,nzxt-h5-flow,CC-H51FW-01,NZXT H5 Flow,case-hqvu90av08n9,1,checked
+case,nzxt-h6-flow,,NZXT H6 Flow,case-7c6tj0jh3xsa,1,checked
+case,nzxt-h7-flow,,NZXT H7 Flow,case-cd3h00bttew4,1,checked
 case,be-quiet-pure-base-501-airflow,,be quiet! Pure Base 501 Airflow,case-bjtfp0b7k1ac,2,line
-case,asus-a31-black-atx-mid-tower-case,,ASUS A31 Black,case-pwfkd0bwozkc,8,plain
-case,asus-a31-white-atx-mid-tower-case,,ASUS A31 White,case-pwfkd0bwozkc,8,plain
-case,asus-a21-black-micro-atx-mid-tower-case,,ASUS A21 Black,case-j6yey1ay7k9m,2,plain
-case,asus-a21-white-micro-atx-mid-tower-case,,ASUS A21 White,case-j6yey1ay7k9m,2,plain
-case,asus-proart-pa401-wood-edition-black-tempered-glass-mid-tower-case,,"ASUS ProArt PA401 Wood Edition Black, Glass",case-ac35t0i5su23,3,plain
-case,asus-proart-pa401-wood-edition-beige-tempered-glass-mid-tower-case,,"ASUS ProArt PA401 Wood Edition Beige, Glass",case-ac35t0i5su23,3,plain
-case,asus-proart-pa401-wood-edition-beige-mesh-mid-tower-case,,"ASUS ProArt PA401 Wood Edition Beige, Mesh",case-ac35t0i5su23,3,plain
-case,asus-proart-pa602-wood-edition-black-mid-tower-case,,ASUS ProArt PA602 Wood Edition Black,case-yowu404pn633,2,plain
-case,asus-proart-pa602-wood-edition-modern-black-mid-tower-case,,ASUS ProArt PA602 Wood Edition Modern Black,case-yowu404pn633,2,plain
+case,asus-a31-black-atx-mid-tower-case,,ASUS A31 Black,case-13pem02b3ldw,2,checked
+case,asus-a31-white-atx-mid-tower-case,,ASUS A31 White,case-13pem02b3ldw,2,checked
+case,asus-a21-black-micro-atx-mid-tower-case,,ASUS A21 Black,case-v51uo1hqhhch,2,checked
+case,asus-a21-white-micro-atx-mid-tower-case,,ASUS A21 White,case-v51uo1hqhhch,2,checked
+case,asus-proart-pa401-wood-edition-black-tempered-glass-mid-tower-case,,"ASUS ProArt PA401 Wood Edition Black, Glass",case-9uvou14vutjm,1,checked
+case,asus-proart-pa401-wood-edition-beige-tempered-glass-mid-tower-case,,"ASUS ProArt PA401 Wood Edition Beige, Glass",case-mtv670ftch0x,2,line
+case,asus-proart-pa401-wood-edition-beige-mesh-mid-tower-case,,"ASUS ProArt PA401 Wood Edition Beige, Mesh",case-mtv670ftch0x,2,line
+case,asus-proart-pa602-wood-edition-black-mid-tower-case,,ASUS ProArt PA602 Wood Edition Black,case-56c171bf8c3m,2,line
+case,asus-proart-pa602-wood-edition-modern-black-mid-tower-case,,ASUS ProArt PA602 Wood Edition Modern Black,case-56c171bf8c3m,2,line
 case,gigabyte-aorus-c700-glass-black,GB-AC700G,Gigabyte AORUS C700 GLASS Black,case-6tskv050cnbu,1,approximate
 case,gigabyte-case-aorus-c700-glass-black-ac700g,AC700G,Gigabyte AORUS C700 GLASS Black AC700G,case-wp5nd1x0sqik,1,approximate
 case,havn-hs-360-black,HVN-CA-HS360-02,HAVN HS 360 Black,case-nuqt906vlap0,2,approximate
@@ -228,7 +228,7 @@ case,cooler-master-e600-wgnn-s02-white,E600-WGNN-S02,Cooler Master E600-WGNN-S02
 case,cooler-master-e600-kgnn-s02-black,E600-KGNN-S02,Cooler Master E600-KGNN-S02 Black,case-crkl10nrs54p,2,plain
 case,corsair-cc-9011345-ww-white,CC-9011345-WW,Corsair CC-9011345-WW White,case-pcjcg0hb5kht,1,plain
 case,antec-0-761345-10236-0-black,0-761345-10236-0,Antec 0-761345-10236-0 Black,case-9lqxu11wmhnb,1,plain
-case,gamdias-aura-gc101m-black,,GAMDIAS AURA GC101M Black,case-pwfkd0bwozkc,8,plain
+case,gamdias-aura-gc101m-black,,GAMDIAS AURA GC101M Black,case-pwfkd0bwozkc,3,plain
 case,gamdias-aura-gc9m-elite-wh-argb-222503,,GAMDIAS AURA GC9M ELITE WH ARGB,case-0ktz31gol570,2,approximate
 case,gamdias-aura-gc9m-elite-argb-222502,,GAMDIAS AURA GC9M ELITE ARGB,case-0ktz31gol570,2,approximate
 case,msi-mag-pano-110r-pz-white,,MSI MAG PANO 110R PZ White,case-vy9pp1aly8f2,1,line
@@ -252,7 +252,7 @@ case,antec-cx200m-rgb-elite-white,CX200MRGBELITEW,Antec CX200M RGB Elite White,c
 case,antec-case-nx292-mid-tower-gaming-tg-3x120mm-argb-fan-nx292-argb,NX292-ARGB,Antec Case NX292 Mid Tower Gaming TG 3x120mm ARGB Fan NX292-ARGB,case-jm07e0flcinx,5,approximate
 case,antec-nx500m-argb-elite-case-black,NX500MARGBELITE,Antec NX500M ARGB Elite Case Black,case-hnfqc1nz7xb2,1,approximate
 case,corsair-2500x-tempered-glass-mid-tower-case-black,CC-9011265-WW,Corsair 2500X Tempered Glass Mid-Tower Case Black,case-pqwpg0jj94ra,1,line
-case,nzxt-h6-flow-rgb-white,CC-H61FW-R1,NZXT H6 Flow RGB White,case-3ziuj18z9dd1,1,line
+case,nzxt-h6-flow-rgb-white,CC-H61FW-R1,NZXT H6 Flow RGB White,case-2qkia1hy68ox,1,checked
 case,antec-nx416l-case-black,NX416L,Antec NX416L Case Black,case-z61qp12c2jf7,1,plain
 case,antec-c8-case-c8w-white,C8W,Antec C8 Case C8W White,case-aa45611m4nrq,1,approximate
 case,fractal-design-ridge-mitx-white,FD-C-RID1N-12,Fractal Design Ridge mITX White,case-m6aoi0s4eat2,2,line
@@ -260,24 +260,24 @@ case,antec-ax20-elite-case-black,AX20ELITE,Antec AX20 Elite Case Black,case-0vpj
 case,ippon-tg-argb-black,CHIMERA,Ippon TG ARGB Black,case-pqts40h8kueg,1,approximate
 case,be-quiet-pure-base-500fx-black,BGW43,be quiet! Pure Base 500FX Black,case-kaa4r1opf3d9,1,approximate
 case,nzxt-h9-elite-white,CM-H91EW-01,NZXT H9 Elite White,case-lugbp1winq92,5,approximate
-case,antec-ax61-elite-black,AX61ELITE,Antec AX61 Elite Black,case-ft3yy18vh3pb,1,plain
-case,antec-performance-series-p20ce,P20CE,Antec Performance Series P20CE,case-oolq01pj107p,6,plain
+case,antec-ax61-elite-black,AX61ELITE,Antec AX61 Elite Black,case-o3zna0lwgzgb,1,plain
+case,antec-performance-series-p20ce,P20CE,Antec Performance Series P20CE,case-jskoy048037i,2,line
 case,be-quiet-case-pure-base-500-window-white,BGW35,be quiet! Case PURE BASE 500 Window White,case-bjtfp0b7k1ac,2,line
-case,antec-ax90-black,AX90,Antec AX90 Black,case-m7a4210v9ufo,1,plain
-case,fractal-design-pop-mini-silent-black,FD-C-POS1M-01,Fractal Design Pop Mini Silent Black,case-nswyj0utuzp7,1,line
+case,antec-ax90-black,AX90,Antec AX90 Black,case-xwmed133gklb,1,checked
+case,fractal-design-pop-mini-silent-black,FD-C-POS1M-01,Fractal Design Pop Mini Silent Black,case-8dss90v0z0b0,1,line
 case,fractal-design-pop-xl-silent-black,FD-C-POS1X-01,Fractal Design Pop XL Silent Black,case-hmf9k07wmnu6,1,line
 case,fractal-design-north-charcoal-black,FD-C-NOR1C-01,Fractal Design North Charcoal Black,case-hb4wx1xa4x7y,5,checked
 case,fractal-design-north-charcoal-black-fd-c-nor1c-02,FD-C-NOR1C-02,Fractal Design North Charcoal Black FD-C-NOR1C-02,case-hb4wx1xa4x7y,5,checked
-case,antec-nx410-black,0-761345-81041-8,Antec NX410 Black,case-6mp9m1k09o9o,1,plain
-case,antec-nx410-white,0-761345-81042-5,Antec NX410 White,case-yrehs02rfzhk,1,plain
+case,antec-nx410-black,0-761345-81041-8,Antec NX410 Black,case-1b9qp1qbwc5q,2,checked
+case,antec-nx410-white,0-761345-81042-5,Antec NX410 White,case-1b9qp1qbwc5q,2,checked
 case,antec-dp505-white,DP505W,Antec DP505 White,case-vhcol1epq7jn,1,approximate
 case,corsair-5000d-rgb-airflow-black,CC-9011242-WW,Corsair 5000D RGB Airflow Black,case-5qtjz1iwrbif,1,line
-case,antec-nx290-black,NX290,Antec NX290 Black,case-fh5v7181m8kp,2,plain
-case,antec-df800flux-black,DF800FLUX,Antec DF800FLUX Black,case-ue4lp0fo509c,2,plain
+case,antec-nx290-black,NX290,Antec NX290 Black,case-kzv460v6hk7m,1,checked
+case,antec-df800flux-black,DF800FLUX,Antec DF800FLUX Black,case-4dhn70ht471n,1,line
 case,corsair-5000d-airflow-tg-white,CC-9011211-WW,Corsair 5000D Airflow TG White,case-43ck40gswn42,2,line
 case,corsair-5000d-tg-white,CC-9011209-WW,Corsair 5000D TG White,case-6tqjy1paxe4p,1,approximate
 case,cooler-master-haf-500-black,H500-KGNN-S00,Cooler Master HAF 500 Black,case-xx6r50klxnlw,1,plain
-case,antec-dp502-flux-white,0-761345-80051-8,Antec DP502 FLUX White,case-g9p8c14nxrnc,1,plain
+case,antec-dp502-flux-white,0-761345-80051-8,Antec DP502 FLUX White,case-vokzp1s9i750,1,line
 case,lian-li-mini-itx-case-a4h2ox4-pcie-4-0-black,PC-A4H2OX4,Lian Li Mini-ITX CASE A4H2OX4 PCIe 4.0 Black,case-qvvrv0bzdmxx,1,approximate
 case,lian-li-mini-itx-case-a4h2oa4-pcie-4-0-silver,PC-A4H2OA4,Lian Li Mini-ITX CASE A4H2OA4 PCIe 4.0 Silver,case-xcmf109wr3bx,3,approximate
 case,fractal-design-torrent-nano-tg-dark-tint-black,FD-C-TOR1N-01,Fractal Design Torrent Nano TG Dark Tint Black,case-0qtgf1lmpovk,1,approximate
@@ -286,29 +286,29 @@ case,fractal-design-torrent-compact-tg-dark-tint-black,FD-C-TOR1C-01,Fractal Des
 case,fractal-design-torrent-compact-solid-black,FD-C-TOR1C-04,Fractal Design Torrent Compact Solid Black,case-4pvct0ouzdlu,3,line
 case,fractal-design-torrent-compact-rgb-tg-light-tint-black,FD-C-TOR1C-02,Fractal Design Torrent Compact RGB TG Light Tint Black,case-vvb3u0k20vtx,1,line
 case,corsair-icue-5000t-rgb-white,CC-9011231-WW,Corsair iCUE 5000T RGB White,case-24pzm0wzwbtj,2,line
-case,cooler-master-masterbox-td300-mesh-white,TD300-WGNN-S00,Cooler Master MasterBox TD300 Mesh White,case-i695f11fsgi2,1,line
+case,cooler-master-masterbox-td300-mesh-white,TD300-WGNN-S00,Cooler Master MasterBox TD300 Mesh White,case-cmo2j01k4jrl,1,line
 case,cooler-master-masterbox-td300-mesh-black,TD300-KGNN-S00,Cooler Master MasterBox TD300 Mesh Black,case-utpwx1ub3zg1,1,approximate
-case,silverstone-kublai-07-usb3-0-type-c-black,SST-KL07B,SilverStone Kublai 07 USB3.0 Type-C Black,case-oolq01pj107p,6,plain
-case,antec-nx280-black,NX280,Antec NX280 Black,case-fh5v7181m8kp,2,plain
+case,silverstone-kublai-07-usb3-0-type-c-black,SST-KL07B,SilverStone Kublai 07 USB3.0 Type-C Black,case-oolq01pj107p,4,plain
+case,antec-nx280-black,NX280,Antec NX280 Black,case-vkppp139htlt,1,line
 case,corsair-icue-5000x-rgb-ql-edition-tg-white,CC-9011233-WW,Corsair iCUE 5000X RGB QL Edition TG White,case-23lbi087gqc2,1,approximate
 case,cooler-master-masterbox-mb500-black,MB500-KGNN-S00,Cooler Master MasterBox MB500 Black,case-els1f1l8om6c,1,plain
 case,silverstone-htpc-milo-slim-ml03-usb3-0-black,SST-ML03B,SilverStone HTPC Milo Slim ML03 USB3.0 Black,case-6w3ih1lkbdsw,1,approximate
 case,lian-li-full-tower-odyssey-x-silver,PC-TR01A,Lian Li Full Tower ODYSSEY X Silver,case-lugbp1winq92,5,approximate
-case,antec-nx200m-black,0-761345-81027-2,Antec NX200M Black,case-evzus0bq76hk,1,plain
+case,antec-nx200m-black,0-761345-81027-2,Antec NX200M Black,case-p4mlf01j9af8,1,checked
 case,silverstone-sugo-sg13-white,SST-SG13WB-Q,SilverStone SUGO SG13 White,case-fbz3f1hbenp9,1,approximate
 case,silverstone-raven-rvz03-argb-white,SST-RVZ03W-ARGB,SilverStone Raven RVZ03-ARGB White,case-01dlq0xtr8qz,1,line
 case,silverstone-sugo-14-black,SST-SG14B,SilverStone Sugo 14 Black,case-vcprv1mw5c6z,1,approximate
 case,silverstone-raven-rvz02-black,SST-RVZ02B,SilverStone Raven RVZ02 Black,case-x18od0w6l15q,1,approximate
 case,antec-isk110-vesa-u3-black,0-761345-10104-2,Antec ISK110 Vesa-U3 Black,case-diico027tqss,1,approximate
-case,antec-nx420-product-short-description-black,0-761345-81046-3,"Antec NX420, product_short_description Black",case-yiguk011rgpn,1,plain
+case,antec-nx420-product-short-description-black,0-761345-81046-3,"Antec NX420, product_short_description Black",case-rosng0wpwc4z,1,line
 case,corsair-icue-7000x-rgb-tg-black,CC-9011226-WW,Corsair ICUE 7000X RGB TG Black,case-9ysil0a1qelh,1,line
 case,antec-dark-cube-black,0-761345-80034-1,Antec Dark Cube Black,case-hx8g21scpotv,1,approximate
 case,lian-li-atx-case-pc-011-dynamic-mini-snow-edition-white,PC-011DMINI-S,Lian Li ATX Case PC-011 Dynamic Mini Snow Edition White,case-x17o51hgikhf,4,approximate
 case,cooler-master-masterbox-lite-5-argb-black,MCW-L5S3-KGNN-05,Cooler Master MasterBox Lite 5 ARGB Black,case-6c7pl0ft50xp,1,approximate
-case,antec-case-df700-flux-black,0-761345-80070-9,Antec CASE DF700 Flux Black,case-ue4lp0fo509c,2,plain
-case,antec-p10-flux-0-761345-80100-3,0-761345-80100-3,Antec P10 FLUX 0-761345-80100-3,case-57b2g14xwkcu,1,plain
-case,lian-li-lancool-215-black,PC-215X,Lian Li Lancool 215 Black,case-pwfkd0bwozkc,8,plain
-case,lian-li-lancool-205-white,PC-205W,Lian Li Lancool 205 White,case-p7l5c1gbfa40,3,plain
+case,antec-case-df700-flux-black,0-761345-80070-9,Antec CASE DF700 Flux Black,case-5cav01lvofes,1,checked
+case,antec-p10-flux-0-761345-80100-3,0-761345-80100-3,Antec P10 FLUX 0-761345-80100-3,case-f07301m5o8nk,1,checked
+case,lian-li-lancool-215-black,PC-215X,Lian Li Lancool 215 Black,case-6yo410xs8x0m,1,checked
+case,lian-li-lancool-205-white,PC-205W,Lian Li Lancool 205 White,case-oh2au0kjwm4q,1,checked
 case,corsair-icue-5000x-rgb-tg-black,CC-9011212-WW,Corsair iCUE 5000X RGB TG Black,case-nywu30sic8vi,2,line
 case,corsair-icue-5000x-rgb-tg-white,CC-9011213-WW,Corsair iCUE 5000X RGB TG White,case-nywu30sic8vi,2,line
 case,cooler-master-masterbox-nr200p-mcb-nr200p-wgnn-s00,MCB-NR200P-WGNN-S00,Cooler Master MasterBox NR200P MCB-NR200P-WGNN-S00,case-d18w51t5qqay,1,line
@@ -321,7 +321,7 @@ case,lian-li-mini-itx-case-pc-tu150-aluminum-tg-silver,PC-TU150WA,Lian Li Mini-I
 case,nzxt-h210i-black,CA-H210I-B1,NZXT H210i Black,case-18l3x0sggqqd,1,approximate
 case,nzxt-h210i-black-ca-h210i-br,CA-H210I-BR,NZXT H210i Black CA-H210I-BR,case-50zsp1iqugl0,2,approximate
 case,nzxt-h210i-white,CA-H210I-W1,NZXT H210i White,case-50zsp1iqugl0,2,approximate
-case,antec-nx800-white,0-761345-81082-1,Antec NX800 White,case-xpwmj1dmec0x,2,plain
+case,antec-nx800-white,0-761345-81082-1,Antec NX800 White,case-5euw81nj7064,2,line
 case,cooler-master-mastercase-sl600m-black,MCM-SL600M-SGNN-S00,Cooler Master MasterCase SL600M Black,case-4inr012k1kgb,1,approximate
 case,cooler-master-mastercase-h500p-mesh-argb-black,MCM-H500P-MGNN-S11,Cooler Master MasterCase H500P Mesh ARGB Black,case-new3007cdth7,1,approximate
 case,cooler-master-mastercase-h500-argb-black,MCM-H500-IGNN-S01,Cooler Master MasterCase H500 ARGB Black,case-jm07e0flcinx,5,approximate
@@ -334,14 +334,14 @@ case,cooler-master-mastercase-h100-argb-black,MCM-H100-KANN-S01,Cooler Master Ma
 case,cooler-master-masterbox-td500-crystal-black,MCB-D500D-KGNN-SAU,Cooler Master MasterBox TD500 Crystal Black,case-vcdcr1fp9krr,2,approximate
 case,cooler-master-masterbox-td500-mesh-w-ctrl-black,MCB-D500D-KGNN-S01,Cooler Master MasterBox TD500 Mesh w/ctrl Black,case-vcdcr1fp9krr,2,approximate
 case,cooler-master-mastercase-h500m-black,MCM-H500M-IHNN-S00,Cooler Master MasterCase H500M Black,case-04buc1oow6jw,1,plain
-case,antec-nx240-black,NX240,Antec NX240 Black,case-p7l5c1gbfa40,3,plain
-case,antec-nx300-white,NX300W,Antec NX300 White,case-p7l5c1gbfa40,3,plain
+case,antec-nx240-black,NX240,Antec NX240 Black,case-0lcg319t2wxx,1,checked
+case,antec-nx300-white,NX300W,Antec NX300 White,case-hdo6q1vq57a5,2,line
 case,nzxt-h210-black,CA-H210B-B1,NZXT H210 Black,case-l2p641c8z6o8,1,approximate
 case,antec-p120-crystal-black,P120C,Antec P120 Crystal Black,case-5qyon0xmonbf,1,approximate
-case,antec-gaming-case-nx300-black,NX300,Antec Gaming Case NX300 Black,case-pwfkd0bwozkc,8,plain
+case,antec-gaming-case-nx300-black,NX300,Antec Gaming Case NX300 Black,case-hdo6q1vq57a5,2,line
 case,lian-li-full-tower-case-pc-011-dynamic-black,PC-011D,Lian Li Full Tower Case PC-011 Dynamic Black,case-u4vmm0i647vf,4,approximate
 case,lian-li-pc-tu150-66651,PC-TU150,Lian Li PC-TU150,case-ns1aa1buoxkt,1,approximate
-case,antec-gaming-case-nx800-black,NX800,Antec Gaming Case NX800 Black,case-xpwmj1dmec0x,2,plain
+case,antec-gaming-case-nx800-black,NX800,Antec Gaming Case NX800 Black,case-5euw81nj7064,2,line
 case,fractal-design-define-s2-vision-rgb-blackout-black,DEF-S2V-RGB-BKO-TGD,Fractal Design Define S2 Vision RGB Blackout Black,case-4rm6z1k3kvng,1,approximate
 case,nzxt-h510-black,CA-H510B-BR,NZXT H510 Black,case-52lpp1vryrgc,2,approximate
 case,nzxt-h510i-black,CA-H510I-BR,NZXT H510i Black,case-52lpp1vryrgc,2,approximate
@@ -354,10 +354,10 @@ case,be-quiet-pure-base-600-window-black,BGW21,be quiet! PURE BASE 600 WINDOW Bl
 case,antec-vsk-4000b-u3-black,VSK-4000B-U3,Antec VSK-4000B-U3 Black,case-js62v0cnyf4u,2,approximate
 case,fractal-design-epoch-tg-rgb-black,FD-C-EPO1A-04,Fractal Design Epoch TG RGB Black,case-lcx7a14ryqeb,2,line
 case,fractal-design-epoch-tg-rgb-white,FD-C-EPO1A-05,Fractal Design Epoch TG RGB White,case-lcx7a14ryqeb,2,line
-case,lian-li-b4-wood-white,B4W-WD,Lian Li B4 Wood White,case-sb24d0m6cgyt,2,line
-case,lian-li-b4-wood-case-black,B4X-WD,Lian Li B4 Wood Black,case-sb24d0m6cgyt,2,line
-case,lian-li-b4-mesh-white,B4W,Lian Li B4 Mesh White,case-2pvw51hnk21x,2,plain
-case,lian-li-b4-mesh-black,B4X,Lian Li B4 Mesh Black,case-2pvw51hnk21x,2,plain
+case,lian-li-b4-wood-white,B4W-WD,Lian Li B4 Wood White,case-0451d0eu937c,2,checked
+case,lian-li-b4-wood-case-black,B4X-WD,Lian Li B4 Wood Black,case-0451d0eu937c,2,checked
+case,lian-li-b4-mesh-white,B4W,Lian Li B4 Mesh White,case-nt1bp0kupfm0,2,checked
+case,lian-li-b4-mesh-black,B4X,Lian Li B4 Mesh Black,case-nt1bp0kupfm0,2,checked
 case,1stplayer-wd8-black,WD8-BK-2FH7R-1FH7,1stPlayer WD8 Black,case-mqleu1f640as,3,plain
 case,1stplayer-pb8-black,PB8-BK-2FH7R-1FH7,1stPlayer PB8 Black,case-mqleu1f640as,3,plain
 case,1stplayer-pb8-white,PB8-WH-2FH7R-W-1FH7-W,1stPlayer PB8 White,case-mqleu1f640as,3,plain
@@ -378,7 +378,7 @@ case,antec-c2m-argb-white,C2MARGB-W,Antec C2M ARGB White,case-jwhpq1w7mqbs,4,app
 case,antec-c2m-argb-microatx-c2margb,C2MARGB,Antec C2M ARGB MicroATX C2MARGB,case-qiivj0ojrivt,8,approximate
 case,antec-c6-curve-argb-black,C6CURVEARGB,Antec C6 Curve ARGB Black,case-40x9m0jegxb8,3,approximate
 case,antec-cx705-argb-black,CX705ARGB,Antec CX705 ARGB Black,case-4mizb0jw7ue5,1,approximate
-case,antec-flux-m-black,FLUXM,Antec FLUX M Black,case-npqjp1n640oa,2,plain
+case,antec-flux-m-black,FLUXM,Antec FLUX M Black,case-w4m211re3z3c,1,checked
 case,antec-st20m-black,ST20M,Antec ST20M Black,case-7j73e08pos4h,1,plain
 case,fractal-design-pop-2-vision-black,FD-C-POV2A-03,Fractal Design Pop 2 Vision Black,case-x17o51hgikhf,4,approximate
 case,fractal-design-north-momentum-edition-black,FD-C-NOR1C-05,Fractal Design North Momentum Edition Black,case-hb4wx1xa4x7y,5,checked
@@ -388,7 +388,7 @@ case,fractal-design-pop-2-air-tg-black,FD-C-POA2A-02,Fractal Design Pop 2 Air TG
 case,lian-li-vector-v100-mini-black,V100MIX,Lian Li Vector V100 Mini Black,case-8y18p09iouau,2,line
 case,lian-li-vector-v100r-mini-black,V100RMIX,Lian Li Vector V100R Mini Black,case-8y18p09iouau,2,line
 case,antec-ax1000-argb-lite-black,AX1000ARGBLILE,Antec AX1000 ARGB Lite Black,case-u6y730sajahf,1,approximate
-case,gamdias-aura-gc107-elite-black,,GAMDIAS AURA GC107 ELITE Black,case-pwfkd0bwozkc,8,plain
+case,gamdias-aura-gc107-elite-black,,GAMDIAS AURA GC107 ELITE Black,case-pwfkd0bwozkc,3,plain
 case,msi-mag-pano-m110r-white,,MSI MAG PANO M110R White,case-5395a03g6ndx,2,approximate
 case,msi-mag-pano-m110r-black,,MSI MAG PANO M110R Black,case-5395a03g6ndx,2,approximate
 case,1stplayer-bv5-mini-tower-black,BV5-BK-2FH7R-1FH7,1stPlayer BV5 Mini Tower Black,case-9eewl0fdtjcu,2,approximate
@@ -405,9 +405,9 @@ case,corsair-3500x-lx-r-rgb-icue-link-black,CC-9011324-WW,Corsair 3500X LX-R RGB
 case,corsair-3500x-lx-r-rgb-icue-link-white,CC-9011325-WW,Corsair 3500X LX-R RGB iCUE LINK White,case-lkds51vorfni,4,checked
 case,antec-p7-silent-black,P7S,Antec P7 Silent Black,case-js62v0cnyf4u,2,approximate
 case,gamdias-atlas-m3m-black,,GAMDIAS ATLAS M3M Black,case-lugbp1winq92,5,approximate
-case,silverstone-fara-513-usb-c-black,SST-FA513-B-C,SilverStone FARA 513 (USB-C) Black,case-13kn514jb9re,1,plain
+case,silverstone-fara-513-usb-c-black,SST-FA513-B-C,SilverStone FARA 513 (USB-C) Black,case-epnys166k9r7,1,plain
 case,silverstone-ps13-black,SST-PS13B,SilverStone PS13 Black,case-hdvhq05u0tii,1,approximate
-case,silverstone-fara-313-black,SST-FA313-B,SilverStone FARA 313 Black,case-v1mqq1owk6lw,1,plain
+case,silverstone-fara-313-black,SST-FA313-B,SilverStone FARA 313 Black,case-lumsq1uxomsr,1,plain
 case,antec-flux-rear-black,FLUXREAR,Antec FLUX REAR Black,case-74e8z0wu22na,1,plain
 case,antec-vcx300-argb-black,VCX300ARGB,Antec VCX300 ARGB Black,case-qiivj0ojrivt,8,approximate
 case,1stplayer-t5-argb-black,T5-WH-4F7,1stPlayer T5 ARGB Black,case-9dzhs11u8gdb,1,approximate
@@ -419,18 +419,18 @@ case,lian-li-lancool-217-infinity-white,LAN217INFW,Lian Li Lancool 217 Infinity 
 case,lian-li-lancool-217-infinity-black,LAN217INFX,Lian Li Lancool 217 Infinity Black,case-phgjf0z8hbbm,3,line
 case,corsair-3500x-rs-r-argb-white,CC-9011323-WW,Corsair 3500X RS-R ARGB White,case-lkds51vorfni,4,checked
 case,corsair-3500x-rs-r-argb-black,CC-9011322-WW,Corsair 3500X RS-R ARGB Black,case-lkds51vorfni,4,checked
-case,be-quiet-pure-base-501-lx-white,BGW79,be quiet! PURE BASE 501 LX White,case-pdk6409rqv3i,2,line
-case,be-quiet-pure-base-501-lx-black,BGW78,be quiet! PURE BASE 501 LX Black,case-pdk6409rqv3i,2,line
+case,be-quiet-pure-base-501-lx-white,BGW79,be quiet! PURE BASE 501 LX White,case-la47o0y1vcr1,2,line
+case,be-quiet-pure-base-501-lx-black,BGW78,be quiet! PURE BASE 501 LX Black,case-la47o0y1vcr1,2,line
 case,fractal-design-meshify-3-rgb-tg-white,FD-C-MES3A-07,Fractal Design Meshify 3 RGB TG White,case-r0gvj11z2sf6,2,line
-case,fractal-design-meshify-3-ambience-pro-rgb-black,FD-C-MES3A-03,Fractal Design Meshify 3 Ambience Pro RGB Black,case-emmu411vbn7j,2,line
-case,fractal-design-meshify-3-ambience-pro-rgb-tg-clear-tint-white,FD-C-MES3A-05,Fractal Design Meshify 3 Ambience Pro RGB TG Clear Tint White,case-emmu411vbn7j,2,line
+case,fractal-design-meshify-3-ambience-pro-rgb-black,FD-C-MES3A-03,Fractal Design Meshify 3 Ambience Pro RGB Black,case-ac4z60mdy0xx,2,line
+case,fractal-design-meshify-3-ambience-pro-rgb-tg-clear-tint-white,FD-C-MES3A-05,Fractal Design Meshify 3 Ambience Pro RGB TG Clear Tint White,case-ac4z60mdy0xx,2,line
 case,fractal-design-meshify-3-rgb-tg-light-tint-black,FD-C-MES3A-06,Fractal Design Meshify 3 RGB TG Light Tint Black,case-r0gvj11z2sf6,2,line
 case,lian-li-vector-v100r-white,V100RW,Lian Li Vector V100R White,case-09bk80603vy9,2,line
 case,lian-li-vector-v100r-black,V100RX,Lian Li Vector V100R Black,case-09bk80603vy9,2,line
-case,lian-li-o11-dynamic-mini-v2-flow-white,O11DMIV2FW,Lian Li O11 Dynamic Mini V2 Flow White,case-gt1ap0tj5zb9,4,line
-case,lian-li-o11-dynamic-mini-v2-flow-black,O11DMIV2FX,Lian Li O11 Dynamic Mini V2 Flow Black,case-gt1ap0tj5zb9,4,line
-case,lian-li-o11-dynamic-mini-v2-black,O11DMIV2X,Lian Li O11 Dynamic Mini V2 Black,case-gt1ap0tj5zb9,4,line
-case,lian-li-o11-dynamic-mini-v2-white,O11DMIV2W,Lian Li O11 Dynamic Mini V2 White,case-gt1ap0tj5zb9,4,line
+case,lian-li-o11-dynamic-mini-v2-flow-white,O11DMIV2FW,Lian Li O11 Dynamic Mini V2 Flow White,case-he7h41vjfxw1,4,line
+case,lian-li-o11-dynamic-mini-v2-flow-black,O11DMIV2FX,Lian Li O11 Dynamic Mini V2 Flow Black,case-he7h41vjfxw1,4,line
+case,lian-li-o11-dynamic-mini-v2-black,O11DMIV2X,Lian Li O11 Dynamic Mini V2 Black,case-he7h41vjfxw1,4,line
+case,lian-li-o11-dynamic-mini-v2-white,O11DMIV2W,Lian Li O11 Dynamic Mini V2 White,case-he7h41vjfxw1,4,line
 case,gigabyte-c102-glass-black,GB-C102G,Gigabyte C102 Glass Black,case-o1b3v19mljfg,2,approximate
 case,gigabyte-c102-glass-ice-white,GB-C102GI,Gigabyte C102 Glass ICE White,case-o1b3v19mljfg,2,approximate
 case,gigabyte-c201-panoramic-black,GB-C201P,Gigabyte C201 Panoramic Black,case-hsoch1g8ipsv,2,approximate
@@ -443,7 +443,7 @@ case,antec-vx320-argb-black,0-761345-10234-6,Antec VX320 ARGB Black,case-jm07e0f
 case,antec-ax1000-argb-black,0-761345-10240-7,Antec AX1000 ARGB Black,case-lyxka180t6a1,1,approximate
 case,antec-ax67-argb-black,0-761345-10207-0,Antec AX67 ARGB Black,case-67j9r161anzw,1,approximate
 case,antec-cx800-argb-black,0-761345-10170-7,Antec CX800 ARGB Black,case-qiivj0ojrivt,8,approximate
-case,be-quiet-pure-base-501-dx-white,BGW77,be quiet! PURE BASE 501 DX White,case-npqjp1n640oa,2,plain
+case,be-quiet-pure-base-501-dx-white,BGW77,be quiet! PURE BASE 501 DX White,case-npqjp1n640oa,1,plain
 case,corsair-frame-5000d-rs-black,CC-9011307-WW,Corsair FRAME 5000D RS Black,case-6swvn0i4nx5e,2,line
 case,corsair-frame-5000d-rs-white,CC-9011308-WW,Corsair FRAME 5000D RS White,case-6swvn0i4nx5e,2,line
 case,corsair-frame-5000d-rs-argb-black,CC-9011309-WW,Corsair FRAME 5000D RS ARGB Black,case-3fbxu0g17onj,2,line
@@ -462,7 +462,7 @@ case,1stplayer-gm7-4x-argb-silver,GM7-SV-3FN7R-W-1FN7-W,1stPlayer GM7 4X ARGB Si
 case,1stplayer-gm7-4x-argb-black,GM7-BK-3FN7R-1FN7,1stPlayer GM7 4X ARGB Black,case-40x9m0jegxb8,3,approximate
 case,1stplayer-gm7-wh-3fn7r-w-1fn7-white,GM7-WH-3FN7R-W-1FN7-W,1stPlayer GM7-WH-3FN7R-W-1FN7 White,case-l5sc70i1zpwj,3,approximate
 case,antec-cx60m-argb-black,CX60MARGB,Antec CX60M ARGB Black,case-jwhpq1w7mqbs,4,approximate
-case,lian-li-a76x-black,PC-A76X,Lian Li A76X Black,case-oolq01pj107p,6,plain
+case,lian-li-a76x-black,PC-A76X,Lian Li A76X Black,case-oolq01pj107p,4,plain
 case,silverstone-alta-g1m-black,SST-ALG1MB,SilverStone ALTA G1M Black,case-mbzmw1ir3z4w,2,line
 case,silverstone-alta-g1m-white,SST-ALG1MW,SilverStone ALTA G1M White,case-mbzmw1ir3z4w,2,line
 case,silverstone-seta-h2m-black,SST-SEH2M-B,SilverStone SETA H2M Black,case-nfnlx1xavskr,2,approximate
@@ -471,25 +471,25 @@ case,silverstone-kublai-07e-black,SST-KL07B-E,SilverStone Kublai 07E Black,case-
 case,silverstone-gd09-black,SST-GD09B,SilverStone GD09 Black,case-37k1a000z26o,1,approximate
 case,gigabyte-aorus-c400-glass-black,AC400G,Gigabyte AORUS C400 GLASS Black,case-lugbp1winq92,5,approximate
 case,gigabyte-c200-glass-mid-tower-rgb-black,GBC200G,Gigabyte C200 Glass Mid-tower RGB Black,case-iqc5w1gh0a6a,1,line
-case,lian-li-a3-wood-and-glass-edition-white,A3W-WDG,Lian Li A3 Wood and Glass Edition White,case-3zu5i14165sc,2,line
-case,lian-li-a3-wood-and-glass-edition-black,A3X-WDG,Lian Li A3 Wood and Glass Edition Black,case-3zu5i14165sc,2,line
-case,lian-li-lancool-207-digital-black,LAN207DX,Lian Li Lancool 207 Digital Black,case-86teb0si17h5,1,plain
+case,lian-li-a3-wood-and-glass-edition-white,A3W-WDG,Lian Li A3 Wood and Glass Edition White,case-v0h3403llx9c,2,line
+case,lian-li-a3-wood-and-glass-edition-black,A3X-WDG,Lian Li A3 Wood and Glass Edition Black,case-v0h3403llx9c,2,line
+case,lian-li-lancool-207-digital-black,LAN207DX,Lian Li Lancool 207 Digital Black,case-r92qb041v498,1,line
 case,lian-li-lancool-217x-black,LAN217X,Lian Li Lancool 217X Black,case-phgjf0z8hbbm,3,line
 case,msi-mpg-velox-300r-airflow-pz-black,,MSI MPG VELOX 300R AIRFLOW PZ Black,case-ihl1f08cn0da,1,plain
 case,corsair-icue-link-5000t-lx-rgb-black,CC-9011298-WW,Corsair iCUE LINK 5000T LX RGB Black,case-24pzm0wzwbtj,2,line
 case,1stplayer-rt7-white,RT7-WH-3FC7R-W-1FC7-W,1stPlayer RT7 White,case-u4vmm0i647vf,4,approximate
 case,1stplayer-rt7-black,RT7-BK-3FC7R-1FC7,1stPlayer RT7 Black,case-u4vmm0i647vf,4,approximate
-case,1stplayer-t5-bk-4f7-black,T5-BK-4F7,1stPlayer T5-BK-4F7 Black,case-tsgdb1g3375q,3,plain
+case,1stplayer-t5-bk-4f7-black,T5-BK-4F7,1stPlayer T5-BK-4F7 Black,case-tsgdb1g3375q,1,plain
 case,antec-performance-1-m-black,0-761345-10169-1,Antec Performance 1 M Black,case-zu6cm04fft7g,2,plain
 case,antec-performance-1-m-black-0-761345-10168-4,0-761345-10168-4,Antec Performance 1 M Black 0-761345-10168-4,case-zu6cm04fft7g,2,plain
 case,lian-li-sup01-white,SUP01W,Lian Li SUP01 White,case-cklak1bnc36m,2,line
 case,lian-li-sup01-black,SUP01X,Lian Li SUP01 Black,case-cklak1bnc36m,2,line
 case,lian-li-o11-vision-compact-white,O11VPW,Lian Li O11 VISION Compact White,case-br6e3064ubh0,1,line
 case,lian-li-o11-vision-compact-black,O11VPX,Lian Li O11 VISION Compact Black,case-re7l80arbwwl,1,line
-case,lian-li-a3-wood-white,A3W-WD,Lian Li A3 Wood White,case-jdmlj0klvm2m,2,approximate
-case,lian-li-a3-wood-black,A3X-WD,Lian Li A3 Wood Black,case-jdmlj0klvm2m,2,approximate
-case,lian-li-a3-a3w-white,A3W,Lian Li A3 A3W White,case-tsgdb1g3375q,3,plain
-case,lian-li-a3-a3x-black,A3X,Lian Li A3 A3X Black,case-tsgdb1g3375q,3,plain
+case,lian-li-a3-wood-white,A3W-WD,Lian Li A3 Wood White,case-1fmvw1tlz47a,3,checked
+case,lian-li-a3-wood-black,A3X-WD,Lian Li A3 Wood Black,case-1fmvw1tlz47a,3,checked
+case,lian-li-a3-a3w-white,A3W,Lian Li A3 A3W White,case-1fmvw1tlz47a,3,checked
+case,lian-li-a3-a3x-black,A3X,Lian Li A3 A3X Black,case-8zs3d0d2yls7,1,line
 case,msi-mag-pano-100r-pz-white,,MSI MAG PANO 100R PZ White,case-7zt9g1n84eh8,2,line
 case,msi-mag-pano-100r-pz-179941,,MSI MAG PANO 100R PZ,case-7zt9g1n84eh8,2,line
 case,gamdias-atlas-p1-179939,,GAMDIAS ATLAS P1,case-wa0gu0dvy8qv,1,approximate
@@ -503,7 +503,7 @@ case,antec-cx300-argb-black,CX300ARGB,Antec CX300 ARGB Black,case-hypmb1vm8r8g,1
 case,antec-cx500m-argb-black,CX500MARGB,Antec CX500M ARGB Black,case-jwhpq1w7mqbs,4,approximate
 case,antec-cx500m-argb-white,CX500MARGB-W,Antec CX500M ARGB White,case-jwhpq1w7mqbs,4,approximate
 case,antec-c8-curve-wood-brown,C8CURVEWOOD,Antec C8 Curve Wood Brown,case-g9b5f1jekvfw,2,line
-case,lian-li-lancool-205m-mesh-snow-white,OE744MS,Lian Li Lancool 205M MESH Snow White,case-9o9xd1ldfe1y,1,plain
+case,lian-li-lancool-205m-mesh-snow-white,OE744MS,Lian Li Lancool 205M MESH Snow White,case-xijpv16tzbf0,1,line
 case,fractal-design-era-2-silver,FD-C-ERA2N-01,Fractal Design Era 2 Silver,case-w6o3t11y0vkb,3,line
 case,fractal-design-era-2-blue,FD-C-ERA2N-03,Fractal Design Era 2 Blue,case-w6o3t11y0vkb,3,line
 case,fractal-design-era-2-gray,FD-C-ERA2N-02,Fractal Design Era 2 Gray,case-w6o3t11y0vkb,3,line
@@ -516,13 +516,13 @@ case,antec-c7-argb-black,C7ARGB,Antec C7 ARGB Black,case-vq6o307ine4e,2,line
 case,antec-c7-argb-white,C7ARGB-W,Antec C7 ARGB White,case-vq6o307ine4e,2,line
 case,antec-cx700-argb-black,CX700ARGB,Antec CX700 ARGB Black,case-czqmh1gwu5ol,2,approximate
 case,antec-cx700-argb-white,CX700ARGB-W,Antec CX700 ARGB White,case-czqmh1gwu5ol,2,approximate
-case,antec-flux-white,FLUX-W,Antec FLUX White,case-9fxb710tksys,1,plain
-case,antec-flux-pro-black,FLUX-PRO,Antec FLUX PRO Black,case-a4ikj1bsrux1,2,plain
-case,antec-flux-pro-white,FLUX-PRO-W,Antec FLUX PRO White,case-a4ikj1bsrux1,2,plain
+case,antec-flux-white,FLUX-W,Antec FLUX White,case-f4akp0bvsmje,1,checked
+case,antec-flux-pro-black,FLUX-PRO,Antec FLUX PRO Black,case-b5tv219a7ojl,2,checked
+case,antec-flux-pro-white,FLUX-PRO-W,Antec FLUX PRO White,case-b5tv219a7ojl,2,checked
 case,gamdias-aura-gc2-elite-wh-v2-atx-4-argb-white,,GAMDIAS AURA GC2 ELITE WH V2 ATX 4 ARGB White,case-kdi3a1c7ix6b,2,approximate
 case,gamdias-aura-gc2-v2-atx-4-argb-169955,,GAMDIAS AURA GC2 V2 ATX 4 ARGB,case-kdi3a1c7ix6b,2,approximate
-case,gamdias-talos-e3-mesh-wh-mid-tower-3-argb-white,,GAMDIAS TALOS E3 MESH WH Mid-Tower 3 ARGB White,case-jz6lv1xuu5xp,1,line
-case,lian-li-lancool-206-black,LAN206RX,Lian Li Lancool 206 Black,case-oolq01pj107p,6,plain
+case,gamdias-talos-e3-mesh-wh-mid-tower-3-argb-white,,GAMDIAS TALOS E3 MESH WH Mid-Tower 3 ARGB White,case-gbmjv0ruw7dm,1,line
+case,lian-li-lancool-206-black,LAN206RX,Lian Li Lancool 206 Black,case-62b171hmdovn,1,checked
 case,antec-c8-wood-black,C8WOOD,Antec C8 Wood Black,case-g9b5f1jekvfw,2,line
 case,antec-cx300m-rgb-black,CX300MRGB,Antec CX300M RGB Black,case-esqmm0bjwuah,1,approximate
 case,antec-c8-argb-black,C8ARGB,Antec C8 ARGB Black,case-tvug40tcf2o6,1,line
@@ -532,20 +532,20 @@ case,silverstone-sugo-16-black,SST-SG16B,SilverStone SUGO 16 Black,case-u7hco1if
 case,silverstone-fara-511z-black,SST-FA511Z-BG,SilverStone FARA 511Z Black,case-ohvzu06p65qt,1,plain
 case,antec-c3-argb-atx-black,C3ARGB,Antec C3 ARGB ATX Black,case-9e64l1yef3ys,2,line
 case,antec-c3-argb-white,C3ARGB-W,Antec C3 ARGB ATX White,case-9e64l1yef3ys,2,line
-case,antec-c5-argb-white,C5ARGB-W,Antec C5 ARGB White,case-q5v190yw5mgl,1,line
-case,antec-c5-argb-black,,Antec C5 ARGB Black,case-9suz202el0ae,1,line
+case,antec-c5-argb-white,C5ARGB-W,Antec C5 ARGB White,case-o137l0uk3i1k,1,line
+case,antec-c5-argb-black,,Antec C5 ARGB Black,case-4ejhe09n4lw7,1,line
 case,corsair-2500x-rgb-tempered-glass-black,CC-9011267-WW,Corsair 2500X RGB Tempered Glass Black,case-clzwt1me7om7,1,line
-case,gigabyte-c301g-v2-atx-case-white,GB-C301GW-V2,Gigabyte C301G V2 ATX Case White,case-oolq01pj107p,6,plain
-case,gigabyte-c301g-v2-atx-case-black,GB-C301G-V2,Gigabyte C301G V2 ATX Case Black,case-oolq01pj107p,6,plain
+case,gigabyte-c301g-v2-atx-case-white,GB-C301GW-V2,Gigabyte C301G V2 ATX Case White,case-oolq01pj107p,4,plain
+case,gigabyte-c301g-v2-atx-case-black,GB-C301G-V2,Gigabyte C301G V2 ATX Case Black,case-oolq01pj107p,4,plain
 case,lian-li-o11-vision-white,O11VW,Lian Li O11 Vision White,case-fhqht0gl41dm,2,checked
 case,lian-li-o11-vision-black,O11VX,Lian Li O11 Vision Black,case-fhqht0gl41dm,2,checked
 case,antec-flux-rear-mid-tower-3x140mm-argb-2x120mm-fan-typec-3-2-db911408d538,,Antec Flux Rear Mid Tower 3X140mm ARGB 2X120MM Fan TypeC 3.2,case-nvu901l4oqj7,1,line
 case,antec-vx310-argb-17c3a64882b6,,Antec VX310 ARGB,case-jm07e0flcinx,5,approximate
 case,corsair-3200d-rs-argb-black,CC-9011344-WW,Corsair 3200D RS ARGB Black,case-oiwir12wolre,2,line
 case,antec-vcx300-argb-mid-tower-atx-5x120mm-fans-include-black,,Antec VCX300 ARGB Mid-Tower ATX 5x120mm Fans include Black,case-qiivj0ojrivt,8,approximate
-case,antec-st10m-micro-atx-case-usb3-black,,Antec ST10M Micro ATX Case USB3 Black,case-pwfkd0bwozkc,8,plain
-case,antec-ax61-elite-argb-mid-tower-5786,,Antec AX61 ELITE ARGB Mid-Tower,case-u5rkz1dvkn59,1,line
-case,antec-p20ce-mid-tower-e-atx-gaming-casetype-c-3-2-gen-2-4758,,Antec P20CE Mid-Tower E-ATX Gaming CaseType-C 3.2 Gen 2,case-pwfkd0bwozkc,8,plain
+case,antec-st10m-micro-atx-case-usb3-black,,Antec ST10M Micro ATX Case USB3 Black,case-pwfkd0bwozkc,3,plain
+case,antec-ax61-elite-argb-mid-tower-5786,,Antec AX61 ELITE ARGB Mid-Tower,case-xdq3e0c6ymct,1,line
+case,antec-p20ce-mid-tower-e-atx-gaming-casetype-c-3-2-gen-2-4758,,Antec P20CE Mid-Tower E-ATX Gaming CaseType-C 3.2 Gen 2,case-jskoy048037i,2,line
 case,corsair-3200d-rs-argb-mid-tower-atx-white,210-3200D345,Corsair 3200D RS ARGB Mid Tower ATX White,case-oiwir12wolre,2,line
 cooler,be-quiet-dark-rock-pro-6,BK048,be quiet! Dark Rock Pro 6,cooler-5xbfu1nfxllc,1,line
 cooler,be-quiet-pure-rock-3-black,,be quiet! Pure Rock 3 Black,cooler-moddq1yz91u3,1,line

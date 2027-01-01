@@ -12,6 +12,8 @@ const PI = Math.PI;
 const BLACK = 0x17191e;
 const WHITE = TONE.white;
 const stated = (part) => TONE[part?.specs?.color?.value] ?? null;
+// The colour of a case: the stated one, or the only one that its name gives.
+const finish = (part) => { const named = new Set((part?.name ?? "").toLowerCase().match(/\b(black|white|silver|gray|beige)\b/g)); return stated(part) ?? (named.size === 1 ? TONE[[...named][0]] : BLACK); };
 const pale = (color) => ((color >> 16) & 255) + ((color >> 8) & 255) + (color & 255) > 480;
 const ink = (color) => (pale(color) ? "#2a2e36" : "#e4e7ec");
 const range = (count) => Array.from({ length: count }, (_, index) => index);
@@ -330,7 +332,7 @@ export function library({ glow = 0x2f7bff } = {}) {
       return group;
     },
 
-    cooler(place, part, { inside, compact }) {
+    cooler(place, part, { inside, compact, short }) {
       const style = look("cooler", part);
       const own = stated(part);
       const noctua = style.fan !== null;
@@ -440,9 +442,9 @@ export function library({ glow = 0x2f7bff } = {}) {
       for (const way of [-1, 1]) {
         const y = way * 9;
         const far = [place.x + long - 9 - bx.x, place.y - 3 - bx.y, midZ + way * 15];
-        const out = (compact ? inside.width - 26 - bx.z : Math.min(92, inside.width - 52 - bx.z)) + way * 3;
+        const out = (compact || short ? inside.width - 26 - bx.z : Math.min(92, inside.width - 52 - bx.z)) + way * 3;
         const over = Math.max(56, (place.clear ?? 0) + 9); // Above the memory, not through it.
-        const points = [[40, y, 48], [50, y, 49], [64, y + 2, over], [86, y + 10, Math.max(out - 14, over)], [(84 + far[0]) / 2 + 12, y + 20 + (far[1] - 40) * 0.25, out - 4], ...(compact ? [[far[0] - 30, far[1] - 44, out], [far[0], far[1] - 20, (out + far[2]) / 2]] : [[far[0] - 4, far[1] - 62, (out + far[2]) / 2], [far[0], far[1] - 24, far[2]]]), far];
+        const points = [[40, y, 48], [50, y, 49], [64, y + 2, over], [86, y + 10, Math.max(out - 14, over)], [(84 + far[0]) / 2 + 12, y + 20 + (far[1] - 40) * 0.25, out - 4], ...(compact || short ? [[far[0] - 30, far[1] - (short ? 24 : 44), out], [far[0], far[1] - (short ? 12 : 20), (out + far[2]) / 2]] : [[far[0] - 4, far[1] - 62, (out + far[2]) / 2], [far[0], far[1] - 24, far[2]]]), far];
         b.hose(sleeve, points, 6, { steps: 72, sides: 14 });
         b.rod(nickel, "x", 42, y, 48, 7.4, 7, { sides: 18 });
         b.rod(metal(0x2a2c31, 0.4), "y", far[0], far[1], far[2], 7.6, 12, { sides: 18 });
@@ -516,38 +518,51 @@ export function library({ glow = 0x2f7bff } = {}) {
       return b.done();
     },
 
-    case(place, part, { inside: { depth: D, height: H, width: W }, floor, compact, slotY, top = H - 66, behind, dual, color: chosen, glass = true }) {
+    case(place, part, { inside: { depth: D, height: H, width: W }, floor, compact, short = false, slotY, top = H - 66, behind, dual, color: chosen, glass = true }) {
       const style = { ...look("case", part), ...detail("case", part) };
-      const color = TONE[chosen] ?? stated(part) ?? BLACK;
+      const color = TONE[chosen] ?? finish(part);
       const white = pale(color);
       const shell = white ? plastic(color) : paint(color === BLACK ? 0x1c1e23 : color);
       const inner = white ? plastic(0xd9dce1) : paint(0x202227);
       const shade = white ? 0xdfe2e7 : color === BLACK ? 0x33363d : color;
       const wall = 1.6;
       const corner = style.dual && !compact; // Glass from the front to the side, with or without a second chamber.
+      const base = style.base && !compact && !short ? Math.max(40, floor - 2) : 0; // A closed panel under the side window.
+      const cut = corner && style.cut ? Math.min(behind, 100) : 0; // The far front corner is cut off at an angle.
       const b = bench();
       const back = -behind;
       const whole = W + behind;
       // The wall that carries the board, with its cable openings.
-      const openings = compact ? [rect(190, top - 64, 16, 70, 7)] : [rect(262, top - 124, 20, 78, 9), rect(262, top - 234, 20, 78, 9), rect(40, H - 24, 44, 15, 7), rect(150, H - 24, 44, 15, 7), rect(60, floor + 6, 44, 13, 6), rect(160, floor + 6, 44, 13, 6)];
+      const openings = compact ? [rect(190, top - 64, 16, 70, 7)] : [rect(262, top - 124, 20, 78, 9), rect(262, top - 234, 20, 78, 9), rect(40, H - 24, 44, 15, 7), rect(150, H - 24, 44, 15, 7), ...(short ? [] : [rect(60, floor + 6, 44, 13, 6), rect(160, floor + 6, 44, 13, 6)])];
       b.plate(inner, "z", rect(0, 0, D, H), 0, wall, { holes: openings, soft: 0 });
       for (const hole of openings) { const xs = hole.map(([x]) => x); const ys = hole.map(([, y]) => y); b.box(rubber, Math.min(...xs) - 1.5, Math.min(...ys) - 1.5, -1.4, Math.max(...xs) - Math.min(...xs) + 3, Math.max(...ys) - Math.min(...ys) + 3, 1.2); }
       for (const [x, y] of [[14, top - 8], [140, top - 9], [242, top - 8], [14, top - 164], [140, top - 164], [242, top - 164]]) if (x < D - 20 && y > floor) b.rod(gold, "z", x, y, 5, 3, 7, { sides: 6 });
       // Outer walls.
-      b.block(shell, -wall, -wall, back - wall, D + wall * 2, H + wall * 2, wall, { r: 3, soft: 0.5 });
-      b.box(shell, -wall, -wall, back, D + wall * 2, wall, whole);
+      b.block(shell, -wall, -wall, back - wall, D + wall * 2 - cut, H + wall * 2, wall, { r: 3, soft: 0.5 });
+      if (cut) b.plate(shell, "y", [[-wall, back], [D + wall - cut, back], [D + wall, 0], [D + wall, W], [-wall, W]], -wall, wall, { soft: 0 });
+      else b.box(shell, -wall, -wall, back, D + wall * 2, wall, whole);
       for (const [x, y] of [[-3, H * 0.9], [-3, H * 0.1]]) b.rod(steel, "x", x, y, back + 8, 4.5, 5, { sides: 16 });
       // The top: a frame around a fine filter.
       if (style.bare) b.plate(shell, "y", rect(-wall, back - wall, D + wall * 2, behind + wall, 3), H, 2.4, { soft: 0.6 });
+      else if (cut) b.plate(shell, "y", [[-wall, back - wall], [D + wall + 4 - cut, back - wall], [D + wall + 4, 2], [D + wall + 4, W + wall], [-wall, W + wall]], H, 2.4, { holes: [rect(24, back + 16, D - 84 - cut, whole - 34, 6)], soft: 0.6 });
+      else if (style.top === "solid") b.plate(shell, "y", rect(-wall, back - wall, D + wall * 2, whole + wall, 3), H, 2.4, { soft: 0.6 });
       else b.plate(shell, "y", rect(-wall, back - wall, D + wall * 2, whole + wall, 3), H, 2.4, { holes: [rect(24, back + 16, D - 74, whole - 34, 6)], soft: 0.6 });
-      if (!style.roof) b.sheet(mesh(shade, "fine"), "+y", D / 2 - 13, H + 1.2, back + 16 + (whole - 34) / 2, D - 74, whole - 34, 30);
+      if (cut) b.sheet(mesh(shade, "fine"), "+y", 24 + (D - 84 - cut) / 2, H + 1.2, back + 16 + (whole - 34) / 2, D - 84 - cut, whole - 34, 30);
+      else if (!style.roof && style.top !== "solid") b.sheet(mesh(shade, "fine"), "+y", D / 2 - 13, H + 1.2, back + 16 + (whole - 34) / 2, D - 74, whole - 34, 30);
       // Sockets and the power button, on the top at the front.
       const portX = D - 26;
       if (style.ports === "front") {
-        const face = D + wall + (corner ? 4 : 22);
-        const from = back + Math.max(9, (behind - 92) / 2);
-        b.rod(metal(0x9ba1ab, 0.3), "x", face, 14, from, 4.5, 1.6, { sides: 24 });
-        for (const [index, wide] of [9, 14, 14].entries()) b.block(rubber, face - 0.3, 11, from + 14 + index * 21, 0.8, 6, wide, { axis: "x", r: 1.5, soft: 0.1 });
+        const face = D + wall + (corner ? (base ? 2 : 4) : 22);
+        // Low in the middle, in the closed panel under the window, or high up in a closed panel at the top.
+        const from = corner && !base && !cut ? back + Math.max(9, (behind - 92) / 2) : cut ? W * 0.28 : back + whole * 0.28;
+        const high = style.brow > 20 ? H - style.brow / 2 : base ? base * 0.5 : style.chin > 20 ? style.chin * 0.5 : cut ? 6 : 14;
+        b.rod(metal(0x9ba1ab, 0.3), "x", face, high, from, cut ? 3 : 4.5, 1.6, { sides: 24 });
+        for (const [index, wide] of [9, 14, 14].entries()) b.block(rubber, face - 0.3, high - 3, from + 14 + index * 21, 0.8, cut ? 4 : 6, wide, { axis: "x", r: 1.5, soft: 0.1 });
+      } else if (style.ports === "post") {
+        // Upright along the closed part of the front, next to the glass.
+        const face = D + wall + 4;
+        b.block(metal(0x9ba1ab, 0.3), face - 0.4, H - 46, -14, 1.4, 11, 8, { axis: "x", r: 2, soft: 0.3 });
+        for (const [index, tall] of [9, 14, 14].entries()) b.block(rubber, face - 0.3, H - 68 - index * 20, -13, 0.8, tall, 6, { axis: "x", r: 1.5, soft: 0.1 });
       } else {
       b.rod(metal(0x9ba1ab, 0.3), "y", portX, H + 2.8, W - 20, 6, 1.6, { sides: 24 });
       if (style.lit) b.ring(light, "y", portX, H + 3.5, W - 20, 5, 0.5, { sides: 5, steps: 24 });
@@ -558,14 +573,15 @@ export function library({ glow = 0x2f7bff } = {}) {
       const fanZ = Math.min(W - 62, 108);
       const fanY = top - 80;
       const io = [top - 158, 8, 156, 42];
-      const supply = compact ? null : dual ? rect(20, back + 6, 150, Math.min(86, behind - 10)) : rect(8, 16, 82, 136, 4);
-      const slots = range(compact ? 2 : 7).map((index) => rect(slotY - 12 - index * 20.32, 12, 16, Math.min(104, W - 26), 1.5)).filter((points) => points[0][1] > floor - 4);
+      const supply = compact || short ? null : dual ? rect(20, back + 6, 150, Math.min(86, behind - 10)) : rect(8, 16, 82, 136, 4);
+      const slotRows = range(compact ? 2 : 7).map((index) => slotY - 12 - index * 20.32).filter((y) => y > Math.max(4, floor - 4));
+      const slots = slotRows.map((y) => rect(y, 12, 16, Math.min(104, W - 26), 1.5));
       b.plate(shell, "x", [[-wall, back - wall], [H + wall, back - wall], [H + wall, W], [-wall, W]], -wall, wall, { holes: [round(fanY, fanZ, 57, 40), rect(...io, 2), ...slots, ...(supply ? [supply] : [])], soft: 0 });
       b.sheet(mesh(shade, "hex"), "-x", -wall - 0.2, fanY, fanZ, 114, 114, 15);
       b.plate(metal(0x6f7580, 0.4), "x", rect(io[0], io[1], io[2], io[3], 2), -wall - 0.4, 0.8, { holes: [rect(io[0] + 4, io[1] + 3, io[2] - 8, io[3] - 8)], soft: 0 });
-      for (const points of slots) { const y = points[0][1]; b.plate(shell, "x", rect(y - 0.5, 13, 16, Math.min(102, W - 28), 1.5), -wall - 0.3, 1.2, { holes: range(4).map((index) => rect(y + 2, 20 + index * 22, 11, 14, 3)), soft: 0 }); b.rod(steel, "y", 3, y + 8, Math.min(118, W - 12), 3.4, 2, { sides: 14 }); }
+      for (const y of slotRows) { b.plate(shell, "x", rect(y - 0.5, 13, 16, Math.min(102, W - 28), 1.5), -wall - 0.3, 1.2, { holes: range(4).map((index) => rect(y + 2, 20 + index * 22, 11, 14, 3)), soft: 0 }); b.rod(steel, "y", 3, y + 8, Math.min(118, W - 12), 3.4, 2, { sides: 14 }); }
       // The cover over the power supply, open where the supply shows.
-      if (!compact && !dual) {
+      if (!compact && !short && !dual) {
         const long = corner ? D - 6 : D - 52;
         b.plate(inner, "y", rect(0, wall, long, W - 4, 2), floor - 4, 2, { holes: range(2).map((index) => rect(long - 92 - index * 100, 22, 80, W - 52, 5)), soft: 0.4 });
         for (const index of range(2)) b.sheet(mesh(shade, "slot"), "+y", long - 52 - index * 100, floor - 3, 22 + (W - 52) / 2, 80, W - 52, 20);
@@ -579,16 +595,35 @@ export function library({ glow = 0x2f7bff } = {}) {
       if (style.solid) b.box(shell, D - style.solid, 7, W - 2, style.solid, H - 12, 5.4);
       b.box(shell, -wall, -wall, W - 6, D + wall, 9, 6);
       if (!corner) b.box(shell, D - 9, -wall, W - 6, 9 + wall, H + wall * 2, 6);
+      if (base) {
+        const long = D + (corner ? wall + 2 : 0);
+        if (style.base === "mesh") { b.plate(shell, "z", rect(0, 0, long, base), W, 3.2, { holes: [rect(12, 8, long - 24, base - 16, 2)], soft: 0.4 }); b.sheet(mesh(shade, "fine"), "+z", long / 2, base / 2, W + 1.6, long - 24, base - 16, 30); }
+        else b.plate(shell, "z", rect(0, 0, long, base), W, 3.2, { soft: 0.4 });
+        if (style.base === "ribs") for (let y = 9; y < base - 5; y += 6) b.box(shell, 1, y, W + 3, long - 2, 2.6, 1.2);
+      }
       // The front.
       const thick = corner ? 4 : 22;
       const fx = D + wall;
       const faceW = whole + wall;
       const midZ = back + faceW / 2 - wall / 2;
-      const size = style.big && W >= 150 ? 180 : W >= 145 ? 140 : 120;
-      const count = style.big && size === 180 ? Math.min(2, Math.floor(H / 190)) : Math.min(3, Math.floor((H - 8) / size));
+      const size = style.fans?.[0] ?? (style.big && W >= 150 ? 180 : W >= 145 ? 140 : 120);
+      const count = short && !style.fans ? 0 : style.fans ? Math.min(style.fans[1], Math.floor((H - 2 - Math.max(6, (style.brow ?? 0) - 6)) / size)) : style.big && size === 180 ? Math.min(2, Math.floor(H / 190)) : Math.min(3, Math.floor((H - 8) / size));
       if (corner) {
         // Glass from the front to the side. The post behind it is where the chambers meet.
-        b.block(shell, fx - 4, -wall, back - wall, thick + 4, H + wall * 2, behind + 6, { axis: "x", r: 3 });
+        if (cut) {
+          // A mesh panel from the glass back to the far side.
+          const long = Math.hypot(cut, behind);
+          const turn = Math.atan2(cut, behind);
+          const [mx, mz] = [fx + 2 - cut / 2, back / 2];
+          for (const y of [4, H - 6]) b.tilted(shell, mx, y, mz, 4, 14, long + 2, "Y", turn);
+          for (const way of [-1, 1]) b.tilted(shell, mx + (way * Math.sin(turn) * (long - 9)) / 2, H / 2, mz + (way * Math.cos(turn) * (long - 9)) / 2, 4, H + wall * 2, 9, "Y", turn);
+          const sheet = new T.PlaneGeometry(long - 16, H - 20).toNonIndexed();
+          const uv = sheet.attributes.uv;
+          for (let index = 0; index < uv.count; index += 1) uv.setXY(index, (uv.getX(index) * (long - 16)) / 30, (uv.getY(index) * (H - 20)) / 30);
+          b.add(mesh(shade, "fine"), sheet, new T.Matrix4().makeRotationY(PI / 2 + turn).setPosition(mx + 1, H / 2, mz));
+        } else b.block(shell, fx - 4, -wall, back - wall, thick + 4, H + wall * 2, behind + 6, { axis: "x", r: 3 });
+        if (base) { b.block(shell, fx - 2, 0, back - wall, thick, base, faceW + 2, { axis: "x", r: 2 }); if (style.base === "ribs") for (let y = 9; y < base - 5; y += 6) b.box(shell, fx + thick - 2.4, y, back, 1.2, 2.6, faceW - 2); }
+        if (style.raised) { const art = { color: white ? "#a4a9b2" : "#4a4e56", turn: PI / 2, weight: 800 }; b.sign("+x", fx + thick + 0.3, H * 0.66, back * 0.45, H * 0.42, behind * 0.42, style.raised, art); }
         if (style.wood) for (const index of range(Math.floor((behind - 6) / 11))) b.block(wood(style.trim), fx + thick - 1, 8, back + 4 + index * 11, 5, H - 14, 7, { axis: "y", r: 1.5, soft: 0.5 });
         b.block(shell, fx - 4, -wall, 0, thick + 2, 10, W, { axis: "x", r: 2 });
         if (!style.bare) b.block(shell, fx - 4, H - 8, 0, thick + 2, 8 + wall, W, { axis: "x", r: 2 });
@@ -596,22 +631,42 @@ export function library({ glow = 0x2f7bff } = {}) {
         const open = ["mesh", "glass", "wood"].includes(style.form);
         const z0 = back - wall;
         const rim = style.rim ?? (style.form === "glass" ? 5 : 9);
-        b.plate(shell, "x", rect(-wall, z0, H + wall * 2, faceW + 1, 5), fx, thick, { holes: open ? [rect(rim, z0 + rim, H - rim * 2, faceW - rim * 2 + 1, 4)] : [], soft: 1.4 });
-        if (style.form === "mesh" && style.pattern === "slats") for (let y = 18; y < H - 12; y += 17) b.tilted(shell, fx + thick - 7, y, midZ, 4, 11, faceW - 18, "Z", 0.35);
+        // The open part of the front: from "chin" to "brow", between the strip at the window and the one at the far side.
+        const [chin, brow, near, far] = [style.chin ?? rim, style.brow ?? rim, style.near ?? rim, style.far ?? rim];
+        const hole = { y: chin, h: H - chin - brow, z: z0 + far, w: faceW - far - near + 1 };
+        const [cy, cz] = [hole.y + hole.h / 2, hole.z + hole.w / 2];
+        const front = fx + thick;
+        b.plate(shell, "x", rect(-wall, z0, H + wall * 2, faceW + 1, 5), fx, thick, { holes: open && style.relief !== "gem" ? [rect(hole.y, hole.z, hole.h, hole.w, 4)] : [], soft: 1.4 });
+        if (style.form === "mesh" && style.pattern === "slats") for (let y = 18; y < H - 12; y += 17) b.tilted(shell, front - 7, y, midZ, 4, 11, faceW - 18, "Z", 0.35);
         else if (style.pattern === "bars") {
-          b.sheet(mesh(shade, "fine"), "+x", fx + 6, H / 2, midZ, faceW - 17, H - 17, 30);
-          for (let z = z0 + 14; z < W - 12; z += 13) b.block(shell, fx + thick - 13, 9, z, 13, H - 18, 7, { axis: "y", r: 1.4, soft: 0.5 });
-          if (style.edge) { const strip = wood(style.trim); for (const z of [z0 + 0.6, W - 6]) b.block(strip, fx + thick - 2, 2, z, 3.4, H - 4, 6, { axis: "y", r: 1.5, soft: 0.5 }); b.block(strip, fx + thick - 2, H - 6, z0 + 1, 3.4, 7, faceW - 2, { axis: "x", r: 2 }); }
-        } else if (style.form === "mesh") {
-          b.sheet(mesh(shade, style.pattern === "facets" ? "fine" : style.pattern), "+x", fx + thick - 3, H / 2, midZ, faceW - rim * 2 + 1, H - rim * 2 + 1, { round: 12, fine: 30, facets: 30, triangle: 20, hex: 14 }[style.pattern] ?? 10);
-          if (style.pattern === "facets") for (const index of range(5)) b.tilted(shell, fx + thick - 2.5, 30 + index * ((H - 60) / 4), midZ, 1.6, 2, faceW * 1.02, "X", index % 2 ? 0.36 : -0.36);
+          const [pitch, width] = style.bars ?? [13, 7];
+          b.sheet(mesh(shade, "fine"), "+x", fx + 6, cy, cz, hole.w, hole.h, 30);
+          for (let z = hole.z + (style.bars ? pitch - width : 6); z < hole.z + hole.w - width + 1; z += pitch) b.block(style.bars && style.wood ? wood(style.trim) : shell, front - 13, hole.y, z, style.bars ? 15 : 13, hole.h, width, { axis: "y", r: 1.4, soft: 0.5 });
+          if (style.edge) { const strip = wood(style.trim); for (const z of [z0 + 0.6, W - 6]) b.block(strip, front - 2, 2, z, 3.4, H - 4, 6, { axis: "y", r: 1.5, soft: 0.5 }); b.block(strip, front - 2, H - 6, z0 + 1, 3.4, 7, faceW - 2, { axis: "x", r: 2 }); }
+        } else if (style.relief) b.add(style.relief === "gem" ? shell : mesh(shade, "fine"), relief(style.relief, hole.w, hole.h), new T.Matrix4().makeRotationY(PI / 2).setPosition(front - 3, cy, cz));
+        else if (style.form === "mesh") {
+          b.sheet(mesh(shade, style.pattern === "facets" ? "fine" : style.pattern), "+x", front - 3, cy, cz, hole.w, hole.h, { round: 12, fine: 30, facets: 30, triangle: 20, hex: 14, dash: 22 }[style.pattern] ?? 10);
+          if (style.pattern === "facets") for (const index of range(5)) b.tilted(shell, front - 2.5, 30 + index * ((H - 60) / 4), midZ, 1.6, 2, faceW * 1.02, "X", index % 2 ? 0.36 : -0.36);
         }
-        if (style.form === "wood") b.sheet(mesh(shade, "fine"), "+x", fx + 4, H / 2, midZ, faceW - 17, H - 17, 30);
-        if (style.form === "solid") { b.box(rubber, fx + 3, 6, W - 0.4, thick - 8, H - 12, 1.2); b.box(rubber, fx + thick - 0.5, 20, z0 + 8, 0.7, 1.2, faceW - 16); }
-        if (style.text) b.sign("+x", fx + thick + 0.1, style.form === "solid" ? 30 : 4.2, midZ, style.form === "solid" ? 62 : 46, style.form === "solid" ? 10 : 6, style.text, { color: white ? "#555b66" : "#aeb5c0" });
+        // Lines over the mesh or the closed front, from edge to edge: [z, y] as parts of the open part, from the window side.
+        const at = ([u, v]) => [hole.z + hole.w * (1 - u), hole.y + hole.h * v];
+        for (const [from, to, kind = "ridge", thickness = 3] of style.lines ?? []) {
+          const [[za, ya], [zb, yb]] = [at(from), at(to)];
+          b.tilted(kind === "light" ? light : kind === "gold" ? gold : kind === "dark" ? rubber : shell, front - (kind === "ridge" ? 1.6 : -0.3), (ya + yb) / 2, (za + zb) / 2, kind === "ridge" ? 5 : 1.4, thickness, Math.hypot(za - zb, ya - yb) + (kind === "ridge" ? 0 : 1), "X", -Math.atan2(yb - ya, zb - za));
+        }
+        // Upright ribs over the closed strip at the far side.
+        if (style.ribs) for (let z = z0 + 5; z < z0 + far - 5; z += 7.5) b.block(shell, front - 2, 3, z, 4, H - 6, 4, { axis: "y", r: 1.2, soft: 0.4 });
+        // A wooden frame around the mesh.
+        if (style.frame) { const strip = wood(style.frame); const wide = 11; for (const z of [z0 + 1, W - wide]) b.block(strip, front - 3, 1, z, 5, H - 2, wide, { axis: "x", r: 1.5, soft: 0.5 }); for (const y of [1, H - wide - 1]) b.block(strip, front - 3, y, z0 + wide, 5, wide, faceW - wide * 2, { axis: "x", r: 1, soft: 0.5 }); }
+        if (style.form === "wood") b.sheet(mesh(shade, "fine"), "+x", fx + 4, cy, cz, hole.w, hole.h, 30);
+        if (style.form === "solid" && !style.lines) { b.box(rubber, fx + 3, 6, W - 0.4, thick - 8, H - 12, 1.2); b.box(rubber, front - 0.5, 20, z0 + 8, 0.7, 1.2, faceW - 16); }
+        const closed = style.chin > 20 || style.form === "solid";
+        if (style.text) b.sign("+x", front + 0.1, style.chin > 20 ? chin * (style.ports === "front" ? 0.2 : 0.5) : closed ? 30 : 4.2, midZ, closed ? 54 : 46, closed ? 10 : 6, style.text, { color: white ? "#555b66" : "#aeb5c0" });
       }
       // Feet.
-      if (style.feet === "peg") for (const x of [34, D - 20]) for (const z of [back + 24, W - 22]) { b.rod(shell, "y", x, -6, z, 11, 10, { sides: 28 }); b.rod(steel, "y", x, -12, z, 11.4, 3, { sides: 28 }); b.rod(rubber, "y", x, -14.2, z, 10, 1.6, { sides: 28 }); }
+      if (style.feet === "legs") { b.block(shell, -wall, -24, back - wall, 22, 24, whole + wall * 2, { axis: "x", r: 2 }); b.block(shell, D - 4, -24, back - wall, 9 + thick, 24, whole + wall * 2, { axis: "x", r: 2 }); b.box(inner, 20, -14, back + 20, D - 24, 13, whole - 50); }
+      else if (style.feet === "blocks") for (const x of [4, D - 32]) for (const z of [back + 2, W - 34]) b.block(shell, x - (cut && z < 0 && x > 99 ? cut : 0), -15, z, 36, 14, 32, { axis: "y", r: 3 });
+      else if (style.feet === "peg") for (const x of [34, D - 20]) for (const z of [back + 24, W - 22]) { b.rod(shell, "y", x, -6, z, 11, 10, { sides: 28 }); b.rod(steel, "y", x, -12, z, 11.4, 3, { sides: 28 }); b.rod(rubber, "y", x, -14.2, z, 10, 1.6, { sides: 28 }); }
       else if (style.feet === "wedge") for (const [x, way] of [[6, 1], [D + 12, -1]]) for (const z of [back + 2, W - 44]) b.plate(shell, "z", [[x, -wall], [x + 74 * way, -wall], [x + 52 * way, -15], [x + 10 * way, -15]], z, 40, { soft: 0.6 });
       else for (const x of [16, D - 62]) { b.block(shell, x, -13, back + 4, 46, 12, whole - 8, { axis: "y", r: 6 }); b.block(rubber, x + 3, -15, back + 8, 40, 2, whole - 16, { axis: "y", r: 5 }); }
       const plank = style.form === "wood" && white ? 0x8d755a : style.trim; // The light version of a wooden front is oak, the dark one walnut.
@@ -619,12 +674,13 @@ export function library({ glow = 0x2f7bff } = {}) {
         const [pitch, width] = style.slats ?? [11.5, 7.2];
         const count2 = Math.floor((faceW - 26) / pitch) + 1;
         const start = midZ - ((count2 - 1) * pitch + width) / 2;
-        for (const index of range(count2)) b.block(wood(plank), fx + thick - 14, 9, start + index * pitch, style.slats ? 11 : 14, H - 18, width, { axis: "y", r: 1.6, soft: 0.5 });
+        for (const index of range(count2)) b.block(wood(plank), fx + thick - 14, style.chin ?? 9, start + index * pitch, style.slats ? 11 : 14, H - 9 - (style.chin ?? 9), width, { axis: "y", r: 1.6, soft: 0.5 });
       }
       const group = b.done();
       // Panes that belong to the case itself.
+      const low = base ? base + 2 : 0;
       const pane = (geometry, x, y, z) => { const made = new T.Mesh(geometry, shop.glass("front", [0.93, 0.945, 0.95])); made.position.set(x, y, z); made.name = "pane"; made.raycast = () => {}; group.add(made); };
-      if (glass && (corner || style.form === "glass")) pane(shop.keep(`frontpane${H}|${corner ? W : faceW}`, () => new T.BoxGeometry(3, H - 4, corner ? W : faceW - 8)), fx + thick - 1, H / 2, corner ? W / 2 : midZ);
+      if (glass && (corner || style.form === "glass")) pane(shop.keep(`frontpane${H}|${low}|${corner ? W : faceW}`, () => new T.BoxGeometry(3, H - 4 - low, corner ? W : faceW - 8)), fx + thick - 1, (H + low) / 2, corner ? W / 2 : midZ);
       if (glass && style.roof) pane(...(style.bare ? [shop.keep(`roofpane${D}|${W}|bare`, () => new T.BoxGeometry(D + 8, 3, W)), D / 2 + 2, H + 1, W / 2] : [shop.keep(`roofpane${D}|${whole}`, () => new T.BoxGeometry(D - 74, 2, whole - 34)), D / 2 - 13, H + 1, back + 16 + (whole - 34) / 2]));
       // Fans. Those with lights carry them only when the product has them.
       const spin = { frame: color === BLACK ? 0x17191d : color, color: white ? 0xe4e7ec : 0x24272c, lit: style.lit ? "ring" : null, blades: 9 };
@@ -634,26 +690,37 @@ export function library({ glow = 0x2f7bff } = {}) {
         if (dual) for (const index of range(row)) place3(120, D - 74 - index * 122, 20, Math.max(62, W / 2), "y", "floor-fan");
         const gap = D - 290;
         if (gap > 100 && !compact) for (const index of range(Math.min(3, Math.floor((H - (dual ? 50 : floor + 20)) / 122)))) place3(120, D - 72, H - 74 - index * 122, 15, "z", "side-fan");
-      } else if (style.form !== "solid") for (const index of range(count)) place3(size, D - 14, H - 6 - size * (index + 0.5), Math.max(size / 2 + 2, W / 2), "x", "front-fan");
-      else for (const index of range(Math.min(2, count))) place3(size, D - 14, H - 6 - size * (index + 0.5), Math.max(size / 2 + 2, W / 2), "x", "front-fan");
+      } else if (style.form !== "solid") for (const index of range(count)) place3(size, D - 14, H - 6 - Math.max(0, (style.brow ?? 0) - 12) - size * (index + 0.5), style.far > 40 ? W - (style.near ?? 9) - size / 2 - 4 : Math.max(size / 2 + 2, W / 2), "x", "front-fan");
+      else for (const index of range(Math.min(2, count))) place3(size, D - 14, H - 6 - Math.max(0, (style.brow ?? 0) - 12) - size * (index + 0.5), style.far > 40 ? W - (style.near ?? 9) - size / 2 - 4 : Math.max(size / 2 + 2, W / 2), "x", "front-fan");
       place3(120, 14, fanY, fanZ, "x", "back-fan");
       return group;
     },
 
-    glass({ inside: { depth, height, width } }) {
+    // What closes the open side: a pane, or the mesh of cases that have no window. It can be taken off to see the parts.
+    glass({ inside: { depth, height, width }, floor = 0, compact, short }, part) {
+      const style = detail("case", part);
+      const low = style.base && !compact && !short ? Math.max(40, floor - 2) + 2 : 0;
       const group = new T.Group();
-      const pane = new T.Mesh(new T.BoxGeometry(depth - 2, height + 1, 3), shop.glass("side", [0.9, 0.915, 0.925]));
+      const b = bench();
+      if (style.side === "mesh") {
+        const color = finish(part);
+        const skin = pale(color) ? plastic(color) : paint(0x1c1e23);
+        b.plate(skin, "z", rect(2, 0, depth - 2, height, 2), width, 3, { holes: [rect(12, 10, depth - 22, height - 20, 2)], soft: 0.5 });
+        b.sheet(shop.mesh(pale(color) ? 0xdfe2e7 : 0x33363d, "open"), "+z", depth / 2 + 1, height / 2, width + 1.6, depth - 22, height - 20, 24);
+        return b.done(group);
+      }
+      const pane = new T.Mesh(new T.BoxGeometry(depth - 2, height + 1 - low, 3), shop.glass("side", [0.9, 0.915, 0.925]));
       pane.geometry.userData.own = true;
       shop.keep(pane.geometry, () => pane.geometry);
-      pane.position.set(depth / 2 + 1, height / 2, width + 1.6);
+      pane.position.set(depth / 2 + 1, (height + low) / 2, width + 1.6);
       group.add(pane);
-      const b = bench();
-      for (const [x, y] of [[8, 10], [8, height - 10], [depth - 8, 10], [depth - 8, height - 10]]) b.rod(metal(0x2a2c31, 0.35), "z", x, y, width + 4, 5, 3, { sides: 20 });
+      for (const [x, y] of [[8, low + 10], [8, height - 10], [depth - 8, low + 10], [depth - 8, height - 10]]) b.rod(metal(0x2a2c31, 0.35), "z", x, y, width + 4, 5, 3, { sides: 20 });
       return b.done(group);
     },
 
     // The cables that can be seen: to the board, to the processor and to the graphics card.
-    cables({ at, inside, compact }, { motherboard, gpu, psu }, white = false) {
+    cables({ at, inside, compact: small, short }, { motherboard, gpu, psu }, white = false) {
+      const compact = small || short;
       const b = bench();
       const sleeve = plastic(white ? 0xd5d8dd : 0x1a1c20);
       const bundle = (count, wide, axis, points, radius = 1.9) => { for (const index of range(count)) { const o = (index - (count - 1) / 2) * wide; b.hose(sleeve, points.map(([x, y, z]) => (axis === "x" ? [x + o, y, z] : axis === "y" ? [x, y + o, z] : [x, y, z + o])), radius, { steps: 20, sides: 7 }); } };
@@ -684,6 +751,24 @@ export function library({ glow = 0x2f7bff } = {}) {
     },
   };
 
+  // A front that is not flat. "star": small pyramids pressed into the mesh. "wave": folds that run down it. "gem": large cut faces.
+  function relief(kind, width, height) {
+    return shop.keep(`relief${kind}|${width}|${height}`, () => {
+      const [across, up] = kind === "wave" ? [36, 24] : kind === "gem" ? [2, 4] : [4, Math.max(4, Math.round((height / width) * 4))];
+      const deep = (i, j) => (kind === "wave" ? 5 * Math.sin((i / across) * 12 + Math.sin((j / up) * 3.1) * 2.2) : i === 0 || j === 0 || i === across || j === up ? 0 : kind === "gem" ? (j % 2 ? 26 : 8) : (i + j) % 2 ? 9 : 0);
+      const points = [];
+      const uv = [];
+      const put = (i, j, z = deep(i, j)) => { points.push((i / across - 0.5) * width, (j / up - 0.5) * height, z); uv.push((i / across) * (width / 30), (j / up) * (height / 30)); };
+      for (let i = 0; i < across; i += 1) for (let j = 0; j < up; j += 1) {
+        if (kind === "wave") { put(i, j); put(i + 1, j); put(i + 1, j + 1); put(i, j); put(i + 1, j + 1); put(i, j + 1); } else if ((i + j) % 2) { put(i, j); put(i + 1, j); put(i, j + 1); put(i + 1, j); put(i + 1, j + 1); put(i, j + 1); } else { put(i, j); put(i + 1, j); put(i + 1, j + 1); put(i, j); put(i + 1, j + 1); put(i, j + 1); }
+      }
+      const geometry = new T.BufferGeometry();
+      geometry.setAttribute("position", new T.Float32BufferAttribute(points, 3));
+      geometry.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+      geometry.computeVertexNormals();
+      return geometry;
+    });
+  }
   // A pattern of crossed threads for the sleeves of the hoses.
   function woven(color) {
     const art = shop.picture("woven", 64, 64, (pen) => { pen.fillStyle = "#9a9a9a"; pen.fillRect(0, 0, 64, 64); pen.lineWidth = 9; for (const [style, way] of [["#fff", 1], ["#4a4a4a", -1]]) { pen.strokeStyle = style; for (let x = -64; x < 128; x += 32) { pen.beginPath(); pen.moveTo(x, way > 0 ? 0 : 64); pen.lineTo(x + 64, way > 0 ? 64 : 0); pen.stroke(); } } }, { color: false, repeat: true });
