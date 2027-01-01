@@ -89,7 +89,8 @@ export async function* records(context) {
     for (const row of rows.slice(0, context.limit)) {
       const item = toItem(row, index, makers);
       // One request brings the whole file, so the short scans use all of it too.
-      yield item && shopRecord(item, { brands: context.brands, fetchedAt });
+      // What the shop confirmed in writing for its whole file: the delivery price and that everything is new.
+      yield item && shopRecord({ ...item, ...feed.stated }, { brands: context.brands, fetchedAt });
     }
     return;
   }
