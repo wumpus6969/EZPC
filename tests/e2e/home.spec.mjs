@@ -101,3 +101,43 @@ test("prices: eight parts add up, categories start at a checked price, and a gap
     expect(violations.map(({ id, nodes }) => `${theme} ${id}: ${nodes.slice(0, 3).map(({ target }) => target)}`)).toEqual([]);
   }
 });
+
+test("pictures mode: every part of the opened computer has its full name and price, and no card covers another or the words", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("ezpc-graphics", "performance still"));
+  await page.goto("/");
+  const tour = page.locator("#tour");
+  await expect(tour).not.toHaveClass(/live/);
+  await page.locator("#plan-parts").scrollIntoViewIfNeeded();
+  await expect(page.locator("#plan-parts li")).toHaveCount(8, { timeout: 20000 });
+  const found = await tour.evaluate((node) => {
+    const all = [...node.querySelectorAll(".tags a, .bill a, .beat h2, #tour-sum")].map((item) => ({ name: item.textContent, box: item.getBoundingClientRect() }));
+    const over = [];
+    all.forEach((one, i) => all.slice(i + 1).forEach((two) => { if (Math.min(one.box.right, two.box.right) - Math.max(one.box.left, two.box.left) > 1 && Math.min(one.box.bottom, two.box.bottom) - Math.max(one.box.top, two.box.top) > 1) over.push([one.name, two.name]); }));
+    return { over, cut: [...node.querySelectorAll(".tags .part-name")].filter((name) => name.scrollHeight > name.clientHeight + 2 || name.scrollWidth > name.clientWidth + 2).map((name) => name.textContent), wide: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  expect(found).toEqual({ over: [], cut: [], wide: 0 });
+  expect((await new AxeBuilder({ page }).include("#tour").analyze()).violations).toEqual([]);
+});
+
+test("the logo: its gates open at a press, the home page goes to the top, and nothing moves for visitors who want less movement", async ({ page }) => {
+  await page.goto("/");
+  const logo = page.locator(".top .brand");
+  await logo.click();
+  await expect(page.locator(".wave").first()).toBeAttached();
+  await expect(page.locator(".wave")).toHaveCount(0);
+  await page.goto("/contact/");
+  await logo.click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator(".hero")).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await logo.click();
+  await expect(page.locator(".wave")).toHaveCount(0);
+});
+
+test("our own pictures carry a stamp, so a new picture is never hidden behind an old copy", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#tour .tags li")).toHaveCount(8);
+  const plain = await page.evaluate(() => [...document.images].map((image) => image.getAttribute("src")).filter((address) => /^\/assets\/(hall|products|soon|spin)\//.test(address) && !/\?v=\w{8}$/.test(address)));
+  expect(plain).toEqual([]);
+});

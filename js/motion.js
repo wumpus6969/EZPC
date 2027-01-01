@@ -10,6 +10,23 @@ export const settle = (node) => play(node, [{ opacity: 0.35, transform: "transla
 // A button that took something in.
 export const pop = (node) => play(node, [{ transform: "scale(.86)" }, { transform: "scale(1.12)", offset: 0.55 }, { transform: "none" }], { duration: 300, easing: "ease-out" });
 
+// The logo is three gates, one inside the other, like the hall. A press sends them out towards the visitor, one after the other.
+export function gates(brand) {
+  const mark = brand?.querySelector(".mark");
+  if (still() || !mark) return;
+  const size = mark.getBoundingClientRect();
+  for (const [index, gate] of [...mark.children].reverse().entries()) gate.animate([{ transform: "scale(.2)", opacity: 0 }, { transform: "scale(1.14)", opacity: 1, offset: 0.6 }, { transform: "none", opacity: 1 }], { duration: 620, delay: index * 90, easing: OUT, fill: "backwards" });
+  play(brand.querySelector("bdi"), [{ transform: "translateX(-.5rem)", opacity: 0.2, letterSpacing: ".16em" }, { transform: "none", opacity: 1, letterSpacing: ".01em" }], { duration: 620, delay: 90, fill: "backwards" });
+  for (const index of [0, 1, 2]) {
+    const wave = mark.cloneNode(true);
+    wave.classList.add("wave");
+    wave.replaceChildren(wave.firstElementChild);
+    Object.assign(wave.style, { left: `${size.left}px`, top: `${size.top}px`, width: `${size.width}px`, height: `${size.height}px`, color: ["#43dfd0", "#426dff", "#43dfd0"][index] });
+    document.body.append(wave);
+    wave.animate([{ transform: "none", opacity: 0 }, { opacity: 0.9, offset: 0.12 }, { transform: `scale(${2.6 + index * 1.5})`, opacity: 0 }], { duration: 900, delay: index * 130, easing: "cubic-bezier(.16, .8, .3, 1)", fill: "backwards" }).finished.catch(() => {}).then(() => wave.remove());
+  }
+}
+
 // An amount that runs to its new value. The text is right again at the end, whatever happens in between.
 const running = new WeakMap();
 export function run(node, from, to, format) {

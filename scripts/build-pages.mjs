@@ -2,7 +2,8 @@
 // --check fails when a committed file is out of date.
 import { sellerOf } from "../js/pricing.js";
 import { readFileSync } from "node:fs";
-import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { appendFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GUIDES as GUIDES_HE } from "../content/guides.mjs";
@@ -30,6 +31,14 @@ const { shop, home } = shopFiles({ ...store, history: await readJson("price-hist
 const names = Object.keys(CATEGORIES).filter((name) => products.some((product) => product.category === name));
 const onSale = new Set(Object.values(shop).flatMap((file) => file.offers.map((offer) => offer.p)));
 const files = new Map();
+// Browsers keep a picture for as long as its address stays the same. This stamp changes with any of our own pictures, so a new one is seen at once.
+const OWN = ["hall", "products", "soon", "spin"];
+const PICTURES = await (async () => {
+  const hash = createHash("sha256");
+  for (const folder of OWN) for (const name of (await readdir(join(root, "assets", folder), { recursive: true })).filter((file) => /\.(webp|mp4)$/.test(file)).sort()) hash.update(name).update(await readFile(join(root, "assets", folder, name)));
+  return hash.digest("hex").slice(0, 8);
+})();
+const stamped = (html) => html.replace(new RegExp(`(/assets/(?:${OWN.join("|")})/[\\w/-]+\\.(?:webp|mp4))(?=["\\s])`, "g"), `$1?v=${PICTURES}`);
 // false, true (the server that sends the pages also answers questions), or the https address of the assistant's server.
 const { assistant = false, comingSoon = false } = await readJson("features", {});
 // comingSoon is false, or the SHA-256 of the code that opens the site. Search engines then get only the home page and the public pages.
@@ -114,7 +123,7 @@ function page({ path: address, title, description, lead, crumbs = [], view, data
   const trail = isHome ? "" : `<nav class="crumbs" aria-label="${t("nav.breadcrumb")}"><ol id="crumbs"><li>${a("/", t("nav.home"))}</li>${crumbs.map(([href, text]) => `<li>${a(href, text)}</li>`).join("")}</ol></nav>`;
   const languages = single || noindex || !canonical ? "" : `${Object.entries(LANGS).map(([lang, { base }]) => `<link rel="alternate" hreflang="${lang}" href="${SITE}${base}${address}">`).join("\n")}\n<link rel="alternate" hreflang="x-default" href="${SITE}${address}">\n`;
   return `<!doctype html>
-<html lang="${LANG}" dir="${DIR}">
+<html lang="${LANG}" dir="${DIR}" data-pictures="${PICTURES}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -148,6 +157,8 @@ ${viewDialog()}
 
 // A render of a typical product of each kind (assets/hall), not a specific one.
 const picture = (name) => `<img class="art" src="/assets/hall/${name}.webp" alt="" width="560" height="420" decoding="async">`;
+// From the card of each part to the part itself, in hundredths of assets/hall/tour-open-*.webp. Cards stand in four rows on both sides.
+const TOUR_LINES = `<svg class="tour-lines" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">${[[18, 14, 43.5, 16.6], [18, 38, 23.3, 32.6], [18, 62, 26.2, 50.5], [18, 86, 20.8, 74], [82, 14, 77.4, 30], [82, 38, 70.8, 55], [82, 62, 79, 62.6], [82, 86, 78, 86]].map(([x, y, a, b]) => `<path d="M${x} ${y}L${a} ${b}"/><path class="dot" d="M${a} ${b}h.01"/>`).join("")}</svg>`;
 const amount = (name) => (home.categories[name] ? `<span>${plural("home.count", home.categories[name].products)}</span>` : "");
 const tile = (name, big = false) => `<li${big ? ' class="big"' : ["gpu", "keyboards"].includes(name) ? ' class="broad"' : ""}><a class="tile art-${name}" href="${path(CATEGORIES[name].path)}">${picture(name).replace("<img", '<img loading="lazy"')}<strong>${t(`cat.${name}`)}</strong>${amount(name)}</a></li>`;
 const tiles = (list, big = []) => `<ul class="tiles">${list.map((name) => tile(name, big.includes(name))).join("")}</ul>`;
@@ -172,7 +183,7 @@ const radios = (name, values, prefix) => `<fieldset class="choices plan-${name}"
 const homeBody = (guides) => `<div class="hero" id="hall"><div class="hero-text"><h1>${t("home.title")}</h1><p>${t("home.lead")}</p>${searchForm(" find-big")}
 <p class="try"><span>${t("home.try")}:</span> ${TRY.map((words) => `<a href="${path(`/search/?q=${encodeURIComponent(words)}`)}"><bdi>${words}</bdi></a>`).join(" ")}</p></div>${hall()}</div>
 <ul class="facts-line" id="facts"><li>${t("nav.methodology")}</li></ul>
-<section class="tour" id="tour" aria-labelledby="h-tour"><div class="tour-in"><div class="tour-view" aria-hidden="true">${["closed", "open"].map((name) => ["dark", "light"].map((theme) => `<img class="tour-${name} only-${theme}" src="/assets/hall/tour-${name}-${theme}.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async">`).join("")).join("")}</div>
+<section class="tour" id="tour" aria-labelledby="h-tour"><div class="tour-in"><div class="tour-view" aria-hidden="true">${["closed", "open"].map((name) => ["dark", "light"].map((theme) => `<img class="tour-${name} only-${theme}" src="/assets/hall/tour-${name}-${theme}.webp" alt="" width="1920" height="950" loading="lazy" decoding="async">`).join("")).join("")}${TOUR_LINES}</div>
 <div class="beat"><h2 id="h-tour">${t("home.tour")}</h2><p>${t("home.tour.text")}</p></div>
 <div class="beat"><h2>${t("home.tour.prices")}</h2><p id="tour-sum">${t("home.tour.part")}</p></div><ul class="tags" aria-label="${t("home.tour.prices")}"></ul>
 <div class="beat budget"><h2 id="h-plan">${t("home.plan")}</h2>
@@ -249,6 +260,7 @@ files.set("robots.txt", "User-agent: *\nAllow: /\nDisallow: /search/\nDisallow: 
 // --data-only: only the files under data/, in the data folder. A server uses it after each scan.
 const dataOnly = process.argv.includes("--data-only");
 if (dataOnly) for (const name of files.keys()) if (!name.startsWith("data/")) files.delete(name);
+for (const [name, content] of files) if (name.endsWith(".html")) files.set(name, stamped(content));
 const stale = [];
 for (const [name, content] of files) {
   const file = name.startsWith("data/") ? join(dataDir(), name.slice(5)) : join(root, name);
