@@ -3,6 +3,7 @@
 import { packOffer } from "../../js/shop-format.js";
 import { convert, SEEN_DAYS } from "../../js/pricing.js";
 import { flatten, groupKey } from "../../js/store-core.js";
+import { pictureOf } from "./pictures.mjs";
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -23,6 +24,8 @@ export function shopFiles({ files, retailers, prices, history, rules }) {
 
   for (const [category, file] of Object.entries(files)) {
     const products = file.products.map((model) => ({ ...model, variants: model.variants.filter((variant) => byProduct.has(variant.id)) })).filter((model) => model.variants.length);
+    const pictures = new Map(flatten({ category, products }).map((product) => [product.id, pictureOf(product)]));
+    for (const model of products) model.variants = model.variants.map((variant) => (pictures.get(variant.id) === null ? variant : { ...variant, picture: pictures.get(variant.id) }));
     const offers = products.flatMap((model) => model.variants.flatMap((variant) => byProduct.get(variant.id))).map((record) => {
       const points = history.offers[record.offerId] ?? [];
       return { ...packOffer(record, shops.get(record.retailerId)), ...(points.length > 1 ? { h: points.slice(-HISTORY_POINTS) } : {}) };

@@ -9,6 +9,15 @@ document.documentElement.toggleAttribute("data-options", new URLSearchParams(loc
     // Storage can be blocked; light stays the default.
   }
   document.documentElement.dataset.theme = theme;
+  document.querySelector("meta[name=theme-color]")?.setAttribute("content", theme === "dark" ? "#080c12" : "#f8fafc");
+  // How rich the picture is, and whether movement is off (js/graphics.js).
+  try {
+    const [graphics, still] = (localStorage.getItem("ezpc-graphics") ?? "auto").split(" ");
+    document.documentElement.dataset.graphics = graphics;
+    document.documentElement.toggleAttribute("data-still", Boolean(still));
+  } catch {
+    document.documentElement.dataset.graphics = "auto";
+  }
   // Someone who chose English and opens the bare address gets English. Links inside the site are never redirected.
   try {
     if (location.pathname === "/" && localStorage.getItem("ezpc-lang") === "en" && !document.referrer.startsWith(location.origin)) location.replace(`/en/${location.hash}`);
@@ -38,5 +47,17 @@ globalThis.freshScripts = async (asked = false) => {
 // When main.js or a file that it imports cannot start, main.js cannot react. It takes this away once it runs.
 // A file that did not arrive does not come here: that is an event of the script element, not of the window.
 // Safari names no file when an import is missing. A browser extension names its own file.
+// The code of this page, asked for at once. Not behind the coming-soon screen, where nothing of it runs.
+if (!document.querySelector("script[data-key]") || "open" in document.documentElement.dataset) for (const name of document.currentScript.dataset.load?.split(" ") ?? []) {
+  const link = document.createElement("link");
+  link.rel = "modulepreload";
+  link.href = `/js/${name}.js`;
+  document.head.append(link);
+}
+// The soft change of pages belongs to the way from the home page into a category. Everywhere else a page changes at once.
+addEventListener("pageswap", (event) => {
+  const { graphics, still } = document.documentElement.dataset;
+  if (!globalThis.entering || graphics === "performance" || still !== undefined) event.viewTransition?.skipTransition();
+});
 globalThis.onScriptFailure = ({ filename }) => { if (!filename || filename.startsWith(`${location.origin}/js/`)) globalThis.freshScripts(); };
 addEventListener("error", globalThis.onScriptFailure);

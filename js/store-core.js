@@ -35,6 +35,7 @@ export function flatten(file) {
       multiConfig: model.multiConfig === true,
       specs: { ...resolveSpecs(model.specs, model.sources), ...resolveSpecs(variant.specs, model.sources) },
       offers: variant.offers,
+      ...(Number.isInteger(variant.picture) ? { picture: variant.picture } : {}),
     };
   }));
 }

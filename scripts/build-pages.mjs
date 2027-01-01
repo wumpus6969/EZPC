@@ -1,18 +1,18 @@
 // Writes every HTML page in Hebrew and English, the files the shop pages read, the search index and sitemap.xml.   npm run build
 // --check fails when a committed file is out of date.
+import { readFileSync } from "node:fs";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GUIDES as GUIDES_HE } from "../content/guides.mjs";
 import { GUIDES as GUIDES_EN } from "../content/guides.en.mjs";
-import { HERO } from "../content/hero.mjs";
+import { info } from "../content/info.mjs";
 import { ASSISTANT as ASSISTANT_HE, LEGAL as LEGAL_HE } from "../content/legal.mjs";
 import { ASSISTANT as ASSISTANT_EN, LEGAL as LEGAL_EN } from "../content/legal.en.mjs";
 import { methodology } from "../content/methodology.mjs";
 import { PUBLIC, soonScreen } from "../content/soon.mjs";
 import { SEND_ORIGINS, SEND_TO } from "../js/contact.js";
 import { VIDEOS } from "../content/videos.mjs";
-import { drawing, toMarkup } from "../js/art.js";
 import { CATEGORIES, VIEWS } from "../js/categories.js";
 import { DIR, formatDate, LANG, LANGS, path, plural, setLang, t } from "../js/i18n.js";
 import { dataDir, readJson, readStore } from "./lib/catalog.mjs";
@@ -62,11 +62,14 @@ const drawer = (address) => {
 ${group("devices", [["/phones/", t("cat.phone")], ["/phones/iphone/", t("view.iphone")], ["/phones/android/", t("view.android")], ...of("devices").slice(1)])}
 ${group("components", [["/components/", t("nav.components.all")], ...of("parts")])}
 ${group("extras", of("extras"))}
-<ul class="menu-main">${li([a("/compare/", t("nav.compare")), a("/saved/", t("nav.saved")), a("/guides/", t("nav.guides")), a("/contact/", t("nav.contact"))])}</ul></nav></dialog>`;
+<ul class="menu-main">${li([a("/compare/", t("nav.compare")), a("/saved/", t("nav.saved")), a("/guides/", t("nav.guides")), a("/contact/", t("nav.contact")), `<button type="button" data-view>${t("view.title")}</button>`])}</ul></nav></dialog>`;
 };
+// The mark: three gates of light, one inside the other. It is the same shape as the hall on the home page.
+const mark = '<svg class="mark" viewBox="0 0 47 32" fill="none" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="44" height="29" rx="9"/><rect x="9" y="7" width="29" height="18" rx="6"/><rect x="16.5" y="12.5" width="14" height="7" rx="3"/></svg>';
+const dial = '<path d="M4 7h9m5 0h2M4 17h3m5 0h8"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/>';
 const header = (address, isHome) => `<header class="top"><div class="top-in">
 <button type="button" id="menu-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">${svg('<path d="M4 7h16M4 12h16M4 17h16"/>')}<span>${t("nav.menu")}</span></button>
-<a class="brand" href="${path("/")}" aria-label="EZPC, ${t("nav.home")}"><bdi>EZ<b>PC</b></bdi></a>
+<a class="brand" href="${path("/")}" aria-label="EZPC, ${t("nav.home")}">${mark}<bdi>EZPC</bdi></a>
 ${isHome ? '<span class="find-space"></span>' : searchForm()}
 <div class="tools">
 <a href="${path("/compare/")}">${svg('<path d="M4 4h6v16H4zM14 4h6v16h-6z"/>')}<span class="word">${t("nav.compare")}</span><span class="badge" id="count-compare" data-count="compare" hidden></span></a>
@@ -76,13 +79,33 @@ ${isHome ? '<span class="find-space"></span>' : searchForm()}
 </div></div>
 <nav class="quick" aria-label="${t("nav.categories")}"><ul>${li([a("/components/", t("nav.components")), ...["phone", "laptop", "desktop", "monitor"].filter((name) => names.includes(name)).map((name) => a(CATEGORIES[name].path, t(`cat.${name}`))), a("/builder/", t("nav.builder")), ...(assistant ? [a("/assistant/", t("nav.assistant"))] : []), a("/recommend/", t("nav.recommend")), a("/guides/", t("nav.guides"))])}</ul></nav></header>
 ${drawer(address)}`;
-const footer = () => `<footer class="foot"><div class="foot-in"><p class="brand"><bdi>EZ<b>PC</b></bdi></p><nav aria-label="${t("nav.categories.all")}">${[["devices", "devices"], ["components", "parts"], ["extras", "extras"]].map(([key, group]) => `<div><p class="foot-title">${t(`nav.${key}`)}</p><ul>${li(cats(group))}</ul></div>`).join("")}</nav><nav aria-label="${t("nav.footer")}"><p class="foot-title"><bdi>EZPC</bdi></p><ul>${li([a("/guides/", t("nav.guides")), a("/methodology/", t("nav.methodology")), a("/contact/", t("nav.contact")), a("/privacy/", t("nav.privacy")), a("/terms/", t("nav.terms")), a("/accessibility/", t("nav.accessibility"))])}</ul></nav><p>${t("footer.note")} ${t("footer.models")}</p></div></footer>`;
+const footer = () => {
+  const column = (title, items) => `<div><p class="foot-title">${title}</p><ul>${li(items.map((item) => (Array.isArray(item) ? a(...item) : item)))}</ul></div>`;
+  return `<footer class="foot"><div class="foot-in"><p class="brand">${mark}<bdi>EZPC</bdi></p><nav aria-label="${t("nav.categories.all")}">${[["devices", "devices"], ["components", "parts"], ["extras", "extras"]].map(([key, group]) => `<div><p class="foot-title">${t(`nav.${key}`)}</p><ul>${li(cats(group))}</ul></div>`).join("")}</nav><nav class="foot-site" aria-label="${t("nav.footer")}">${column(t("foot.tools"), [["/builder/", t("nav.builder")], ["/recommend/", t("nav.recommend")], ["/upgrade/", t("nav.upgrade")], ["/compare/", t("nav.compare")], ...(assistant ? [["/assistant/", t("nav.assistant")]] : [])])}${column(t("foot.learn"), [["/guides/", t("nav.guides")], ["/faq/", t("nav.faq")], ["/glossary/", t("nav.glossary")], ["/methodology/", t("nav.methodology")]])}${column(t("foot.about"), [["/about/", t("nav.about")], ["/contact/", t("nav.contact")], ["/contact/?topic=mistake", t("nav.report")], ["/contact/?topic=store", t("nav.partners")], `<button type="button" data-view>${t("view.title")}</button>`])}${column(t("foot.legal"), [["/privacy/", t("nav.privacy")], ["/terms/", t("nav.terms")], ["/accessibility/", t("nav.accessibility")], ["/methodology/#order", t("nav.ranking")]])}</nav><p>${t("footer.note")} ${t("footer.models")}</p></div></footer>`;
+};
 
 // The places people return to, within reach of a thumb. Only on a phone, where the header has no room for words.
 const SHAPES = { home: '<path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z"/>', builder: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 2.5V6m5-3.5V6m-5 12v3.5m5-3.5v3.5M2.5 9.5H6m-3.5 5H6m12-5h3.5m-3.5 5h3.5"/>', assistant: '<path d="M4 5h16v11h-8l-5 4v-4H4z"/>', compare: '<path d="M4 4h6v16H4zM14 4h6v16h-6z"/>', saved: '<path d="M6.5 4h11v16l-5.5-4-5.5 4z"/>' };
 const bar = (address) => `<nav class="bar" aria-label="${t("bar.label")}"><ul>${li([["home", "/"], ["builder", "/builder/"], ...(assistant ? [["assistant", "/assistant/"]] : []), ["compare", "/compare/"], ["saved", "/saved/"]].map(([key, href]) => `<a href="${path(href)}"${href === address ? ' aria-current="page"' : ""}><span class="bar-sign">${svg(SHAPES[key])}${["compare", "saved"].includes(key) ? `<span class="badge" data-count="${key}" hidden></span>` : ""}</span><span>${t(`bar.${key}`)}</span></a>`))}</ul></nav>`;
 
-const FONTS = { he: ["hebrew-400", "hebrew-600"], en: ["latin-400", "latin-600"] };
+// How rich the picture is, and a switch that stops movement (js/graphics.js).
+const viewDialog = () => `<dialog id="view" aria-labelledby="view-title"><form method="dialog"><h2 id="view-title">${t("view.title")}</h2><p class="muted">${t("view.text")}</p><fieldset><legend class="sr">${t("view.title")}</legend>${["auto", "cinematic", "balanced", "performance"].map((key) => `<label class="view-mode"><input type="radio" name="graphics" value="${key}"${key === "auto" ? " checked" : ""}><span><strong>${t(`view.${key}`)}</strong><small>${t(`view.${key}.text`)}</small></span></label>`).join("")}</fieldset><label class="check"><input type="checkbox" name="still">${t("view.still")}</label><button class="button primary">${t("view.close")}</button></form></dialog>`;
+
+// Everything that the code of a page imports, so that the browser asks for all of it at once and not file after file.
+const imports = (file, found = new Set()) => {
+  if (found.has(file)) return found;
+  found.add(file);
+  for (const [, next] of readFileSync(new URL(`..${file}`, import.meta.url), "utf8").matchAll(/^(?:import|export) .*?from "(\.[^"]+)";$/gm)) imports(new URL(next, `file://${file}`).pathname, found);
+  return found;
+};
+const needed = new Map();
+const needs = (view) => {
+  const key = `${LANG} ${view}`;
+  if (!needed.has(key)) needed.set(key, [...imports(view ? `/js/pages/${view}.js` : "/js/main.js", imports("/js/main.js")), `/js/strings.${LANG}.js`].map((file) => file.slice(4, -3)).join(" "));
+  return needed.get(key);
+};
+
+const FONTS = { he: ["hebrew", "latin"], en: ["latin"] };
 function page({ path: address, title, description, lead, crumbs = [], view, data = {}, body = "", app = false, heading = true, noindex = false, canonical = true, single = false }) {
   noindex ||= unlisted(address);
   const attributes = Object.entries(data).map(([key, value]) => ` data-${key}="${esc(value)}"`).join("");
@@ -96,12 +119,12 @@ function page({ path: address, title, description, lead, crumbs = [], view, data
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="${view === "contact" && SEND_TO ? CSP.replace("connect-src 'self'", `connect-src 'self' ${SEND_ORIGINS.join(" ")}`) : CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#0a1230">
+<meta name="theme-color" content="#f8fafc">
 <title>${esc(title)}${isHome ? "" : " | EZPC"}</title>
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex">' : canonical ? `<link rel="canonical" href="${SITE}${path(address)}">` : ""}
-${languages}${comingSoon ? `<script src="/js/soon.js" data-key="${comingSoon}"></script>\n` : ""}<script src="/js/theme.js"></script>
-${FONTS[LANG].map((name) => `<link rel="preload" href="/assets/fonts/ibm-plex-sans-hebrew-${name}-normal.woff2" as="font" type="font/woff2" crossorigin>`).join("\n")}
+${languages}${comingSoon ? `<script src="/js/soon.js" data-key="${comingSoon}"></script>\n` : ""}<script src="/js/theme.js" data-load="${needs(view)}"></script>
+${FONTS[LANG].map((name) => `<link rel="preload" href="/assets/fonts/google-sans-${name}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`).join("\n")}${view === "builder" ? '\n<link rel="preload" href="/assets/hall/desktop.webp" as="image">' : ""}
 <link rel="stylesheet" href="/assets/site.css">${comingSoon ? '\n<link rel="stylesheet" href="/assets/soon.css">' : ""}
 <link rel="icon" href="/assets/icons/cpu.svg" type="image/svg+xml">${comingSoon ? "" : '\n<script type="module" src="/js/main.js"></script>'}
 </head>
@@ -109,23 +132,23 @@ ${FONTS[LANG].map((name) => `<link rel="preload" href="/assets/fonts/ibm-plex-sa
 ${closed(address) ? soonScreen(LANG, path, `<h2 id="soon-videos">${t("videos.title")}</h2><div class="rail videos" tabindex="0" role="group" aria-labelledby="soon-videos">${VIDEOS.map(video).join("")}</div>`) : ""}<a class="skip" href="#main">${t("nav.skip")}</a>
 ${header(single ? "/" : address, isHome)}
 <main id="main" tabindex="-1">
-${trail}${heading ? `<div class="page-head"><h1>${esc(title)}</h1>${lead ? `<p>${esc(lead)}</p>` : ""}</div>` : ""}
+${trail}${heading ? `<div class="page-head${view === "category" ? ` stage-head art-${data.category}` : ""}"><div><h1>${esc(title)}</h1>${lead ? `<p>${esc(lead)}</p>` : ""}</div>${view === "category" ? picture(data.category) : ""}</div>` : ""}
 <noscript><p class="notice">${t("noscript")}</p></noscript>
 ${body}${app ? `<div id="app" aria-busy="true"><p class="muted">${t("loading")}</p></div>` : ""}
 </main>
 ${footer()}
 ${bar(single ? "" : address)}
+${viewDialog()}
 <div id="toast" role="status"></div>
 </body>
 </html>
 `;
 }
 
-// Plain drawings for the category tiles: a typical product of each kind, not a specific one.
-const TYPICAL = { cpu: { socket: "AM5" }, gpu: { lengthMm: 300 }, motherboard: { formFactor: "ATX" }, memory: { modules: 2, memoryType: "DDR5" }, storage: { placement: "M.2" }, psu: {}, case: {}, cooler: { type: "liquid", radiatorMm: 360 }, monitor: { curved: false }, keyboards: { kind: "set" }, headphones: { kind: "headset" }, networking: { kind: "router" }, accessories: { kind: "fan" }, desktop: { kind: "tower" } };
-const sketch = (name) => toMarkup(drawing({ category: name, specs: Object.fromEntries(Object.entries(TYPICAL[name] ?? {}).map(([key, value]) => [key, { value }])) }));
+// A render of a typical product of each kind (assets/hall), not a specific one.
+const picture = (name) => `<img class="art" src="/assets/hall/${name}.webp" alt="" width="560" height="420" decoding="async">`;
 const amount = (name) => (home.categories[name] ? `<span>${plural("home.count", home.categories[name].products)}</span>` : "");
-const tile = (name, big = false) => `<li${big ? ' class="big"' : ""}><a class="tile art-${name}" href="${path(CATEGORIES[name].path)}">${sketch(name)}<strong>${t(`cat.${name}`)}</strong>${amount(name)}</a></li>`;
+const tile = (name, big = false) => `<li${big ? ' class="big"' : ["gpu", "keyboards"].includes(name) ? ' class="broad"' : ""}><a class="tile art-${name}" href="${path(CATEGORIES[name].path)}">${picture(name).replace("<img", '<img loading="lazy"')}<strong>${t(`cat.${name}`)}</strong>${amount(name)}</a></li>`;
 const tiles = (list, big = []) => `<ul class="tiles">${list.map((name) => tile(name, big.includes(name))).join("")}</ul>`;
 const guideItem = (guide) => `<li><a href="${path(`/guides/${guide.slug}/`)}"><small>${esc(guide.topic)}</small><strong>${esc(guide.title)}</strong><span>${esc(guide.lead)}</span></a></li>`;
 const articleList = (items) => `<ul class="list">${items.map(guideItem).join("")}</ul>`;
@@ -139,16 +162,20 @@ const video = ({ id, partner, ...words }) => {
   return `<article class="video"><video controls playsinline preload="none" width="720" height="1280" poster="/assets/videos/${id}.webp" aria-label="${title}" src="/assets/videos/${id}.mp4"></video><h3>${title}</h3>${partner?.url ? `<p><a href="${partner.url}" rel="noopener external">${t("videos.partner.link", { name: partner[LANG] })}</a></p>` : ""}</article>`;
 };
 
-const homeBody = (guides) => `<div class="hero"><div class="hero-in"><div class="hero-text"><h1>${t("home.title")}</h1><p>${t("home.lead")}</p>${searchForm(" find-big")}
-<p class="try"><span>${t("home.try")}:</span> ${TRY.map((words) => `<a href="${path(`/search/?q=${encodeURIComponent(words)}`)}"><bdi>${words}</bdi></a>`).join(" ")}</p>
-<ul class="facts-line" id="facts"><li>${t("nav.methodology")}</li></ul></div>${HERO}</div></div>
+// The showroom: a link lies over each product of the picture (the places are in site.css, .at-…). On a phone the same links are a row to swipe.
+const HALL = ["headphones", "desktop", "phone", "monitor", "keyboards", "tablet", "laptop", "gpu"].filter((name) => names.includes(name)); // From left to right.
+const hall = () => `<div class="hall-view"><ul class="hall-items" aria-label="${t("home.hall")}">${(DIR === "rtl" ? [...HALL].reverse() : HALL).map((name) => `<li class="at-${name} art-${name}"><a class="hall-item" data-item="${name}" href="${path(CATEGORIES[name].path)}">${picture(name).replace("<img", '<img loading="lazy"')}<strong>${t(`cat.${name}`)}</strong>${amount(name)}</a></li>`).join("")}</ul></div><button type="button" class="hall-mode" data-view>${svg(dial)}${t("view.title")}</button>`;
+const homeBody = (guides) => `<div class="hero" id="hall"><div class="hero-text"><h1>${t("home.title")}</h1><p>${t("home.lead")}</p>${searchForm(" find-big")}
+<p class="try"><span>${t("home.try")}:</span> ${TRY.map((words) => `<a href="${path(`/search/?q=${encodeURIComponent(words)}`)}"><bdi>${words}</bdi></a>`).join(" ")}</p></div>${hall()}</div>
+<ul class="facts-line" id="facts"><li>${t("nav.methodology")}</li></ul>
 <section class="home-block" aria-labelledby="h-categories"><h2 id="h-categories">${t("home.categories")}</h2>${tiles([...inGroup("devices"), ...inGroup("parts"), ...inGroup("extras")], ["phone", "laptop"])}<button type="button" class="button more-tiles" id="more-tiles">${t("home.categories.more")}</button></section>
+<section class="duo">${["build", "upgrade"].map((key) => `<a class="duo-${key}" href="${path(key === "build" ? "/builder/" : "/upgrade/")}"><strong>${t(`home.${key}`)}</strong><span>${t(`home.${key}.text`)}</span>${picture(key === "build" ? "desktop" : "gpu").replace("<img", '<img loading="lazy"')}</a>`).join("")}</section>
 <section class="plan" aria-labelledby="h-plan"><div><h2 id="h-plan">${t("home.plan")}</h2><p>${t("home.plan.text")}</p></div>
 <form data-plan action="${path("/recommend/")}" method="get"><input type="hidden" name="type" value="pc"><div class="field"><label for="plan-budget">${t("recommend.budget")}</label><input id="plan-budget" name="budget" type="number" inputmode="numeric" min="1000" max="999999" step="100" value="5000" required></div><div class="field"><label for="plan-use">${t("recommend.use")}</label><select id="plan-use" name="use">${options(["gaming", "office", "study", "content", "workstation"], "recommend.use")}</select></div><div class="field"><label for="plan-resolution">${t("recommend.resolution")}</label><select id="plan-resolution" name="resolution">${options(["1080p", "1440p", "4k"], "recommend.resolution")}</select></div><button class="button primary" type="submit">${t("home.plan.submit")}</button></form></section>
 <section class="home-block" id="across-block" aria-labelledby="h-across" hidden><h2 id="h-across">${t("home.across")}</h2><p class="muted">${t("home.across.note")}</p><ul class="across" id="across"></ul></section>
 <section class="home-block" id="picks-block" aria-labelledby="h-picks" hidden><div class="rail-head"><div><h2 id="h-picks">${t("home.checked")}</h2><p class="muted">${t("home.checked.note")}</p></div><div class="rail-moves"><button type="button" class="icon-button" data-move="-1" aria-controls="picks" aria-label="${t("rail.back")}">${svg('<path d="m15 5-7 7 7 7"/>')}</button><button type="button" class="icon-button" data-move="1" aria-controls="picks" aria-label="${t("rail.on")}">${svg('<path d="m9 5 7 7-7 7"/>')}</button></div></div><div class="rail" id="picks" tabindex="0" role="group" aria-labelledby="h-picks"></div></section>
 <section class="home-block" id="shops-block" aria-labelledby="h-shops" hidden><h2 id="h-shops">${t("home.shops")}</h2><p class="muted">${t("home.shops.note")}</p><ul class="shops" id="shops"></ul></section>
-<section class="duo">${["build", "upgrade"].map((key) => `<a class="duo-${key}" href="${path(key === "build" ? "/builder/" : "/upgrade/")}"><strong>${t(`home.${key}`)}</strong><span>${t(`home.${key}.text`)}</span>${sketch(key === "build" ? "motherboard" : "gpu")}</a>`).join("")}</section>
+
 <section class="home-block" aria-labelledby="h-videos"><h2 id="h-videos">${t("videos.title")}</h2><div class="rail videos" tabindex="0" role="group" aria-labelledby="h-videos">${VIDEOS.map(video).join("")}</div></section>
 <section class="home-block" aria-labelledby="h-guides"><h2 id="h-guides">${t("home.guides")}</h2><ul class="editorial">${["importer", "common-mistakes", "monitor", "power-supply"].map((slug) => guideItem(guides.find((guide) => guide.slug === slug))).join("")}</ul><p>${a("/guides/", t("home.guides.all"))}</p></section><div id="app" data-short hidden></div>`;
 
@@ -165,9 +192,10 @@ function pages() {
     ...Object.entries(VIEWS).map(([view, { category, path: address }]) => ({ path: address, title: t(`view.${view}`), description: t(`lead.${view}`), lead: t(`lead.${view}`), crumbs: [["/phones/", t("cat.phone")]], view: "category", data: { category, view }, app: true, after: guideLink(category) })),
     { path: "/product/", title: t("product.specs"), description: t("home.lead"), view: "product", data: { guides: JSON.stringify(guideMap), ...(assistant ? { assistant: "on" } : {}) }, heading: false, app: true, canonical: false },
     simple("compare"), simple("saved"), { path: "/search/", title: t("search.title"), description: t("search.start"), view: "search", app: true, noindex: true }, simple("builder"), simple("recommend"), simple("upgrade"), simple("assistant", { noindex: !assistant }),
-    { path: "/guides/", title: t("guides.title"), description: t("guides.lead"), lead: t("guides.lead"), body: `${[...new Set(guides.map((guide) => guide.topic))].map((topic) => `<section class="home-block"><h2>${esc(topic)}</h2>${articleList(guides.filter((guide) => guide.topic === topic))}</section>`).join("")}` },
+    { path: "/guides/", title: t("guides.title"), description: t("guides.lead"), lead: t("guides.lead"), body: `<p class="row">${a("/faq/", t("nav.faq"), ' class="button"')}${a("/glossary/", t("nav.glossary"), ' class="button"')}</p>${[...new Set(guides.map((guide) => guide.topic))].map((topic) => `<section class="home-block"><h2>${esc(topic)}</h2>${articleList(guides.filter((guide) => guide.topic === topic))}</section>`).join("")}` },
     ...guides.map((guide) => ({ path: `/guides/${guide.slug}/`, title: guide.title, description: guide.lead, lead: guide.lead, crumbs: [["/guides/", t("guides.title")]], body: `<article class="article">${guide.body.join("\n")}<p><a class="button primary" href="${path(guide.tool[0])}">${esc(guide.tool[1])}</a></p><p class="muted">${t("guides.updated", { date: formatDate(guide.updated) })}</p></article>` })),
     ...Object.entries(legal).map(([name, { title, description, body }]) => ({ path: `/${name}/`, title, description, ...(name === "contact" ? { lead: description, view: "contact" } : {}), body: `<div class="article">${body}</div>` })),
+    ...info(LANG),
     { path: "/methodology/", title: t("nav.methodology"), description: t("method.description"), body: `<div class="article">${methodology(retailers, esc)}</div>` },
   ];
 }

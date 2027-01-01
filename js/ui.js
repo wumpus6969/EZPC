@@ -114,7 +114,7 @@ export function specLine(product, limit = 3, tag = "p") {
 export function card(product, rules, { heading = "h3", extra } = {}) {
   const best = bestOffer(product, rules);
   return h("article", { class: "card" },
-    h("div", { class: `card-art art-${product.category}` }, art(product)),
+    h("div", { class: `card-art art-${product.category}` }, art(product), h("span", { class: "art-mark" }, t("card.art"))),
     h("div", { class: "card-marks" }, saveButton(product), compareButton(product)),
     h("div", { class: "card-body" },
       h(heading, { class: "card-title" }, ltr(product.title, "a", { href: productUrl(product.id, product.category) })),

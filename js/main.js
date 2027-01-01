@@ -1,5 +1,6 @@
 // Starts the parts every page shares, then the page's own script.
 import { onListChange, readList } from "./saved.js";
+import { initGraphics } from "./graphics.js";
 import { initMenu } from "./menu.js";
 import { initSuggest } from "./suggest.js";
 import { LANG, t } from "./i18n.js";
@@ -12,6 +13,7 @@ theme.addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = next;
   try { localStorage.setItem("ezpc-theme", next); } catch { /* The choice lasts for this page only. */ }
+  document.querySelector("meta[name=theme-color]")?.setAttribute("content", next === "dark" ? "#080c12" : "#f8fafc");
   paintTheme();
 });
 paintTheme();
@@ -36,6 +38,7 @@ if (!chosen && wanted && (wanted === "iw" ? "he" : wanted) !== LANG) {
 }
 
 initMenu();
+initGraphics();
 
 const paintCounts = () => {
   for (const name of ["compare", "saved"]) {
