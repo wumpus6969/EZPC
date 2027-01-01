@@ -27,7 +27,7 @@ Session A = Claude בחשבון haviv6969.  Session B = Claude בחשבון wump
 מזהה | סוכן | סטטוס | ענף | התחלה | מה בעבודה
 T-31 | Session B | TESTING | claude/project-thread-p0vpfp | 01.01 19:21 | CServ ו-DotPC באתר החי. GamingPC ממתינה לאישור גישה מצד החנות
 T-39 | Session B | IN PROGRESS | claude/project-thread-ogfeuc | 01.01 22:34 | שדרוג מקיף של בונה התלת-ממד: js/scene, js/vendor, js/pages/builder.js, הסגנונות של .scene ב-assets/site.css. המיזוג של השינוי בבונה מחכה לאישור שני הבעלים
-T-41 | Session B | IN PROGRESS | claude/project-thread-rmj6ae | 01.01 23:25 | משימה חסויה (אבטחה), לפנות לבעלים. נוגעת ב-server, scripts/lib, scripts/retailers/feed.mjs ו-.github/workflows. לתאם לפני שינוי שם
+T-41 | Session B | TESTING | claude/project-thread-rmj6ae | 01.01 23:25 | משימה חסויה (אבטחה), לפנות לבעלים. נוגעת ב-server, scripts/lib, scripts/retailers/feed.mjs ו-.github/workflows. לתאם לפני שינוי שם
 
 
 3. SHARED TO DO LIST
@@ -71,7 +71,7 @@ T-32 | P1 | Session B | DEPLOYED | אחרי עדכון של האתר הדפדפ�
 T-35 | P1 | Session B | DEPLOYED | תלת-ממד: לתקן את הבנייה ולהחליף את הדגמים בדגמים מפורטים שדומים למוצר עצמו (בקשת wumpus6969), js/scene | תלוי: אין | עודכן 1.1 | הבא: אין. wumpus6969 פתח את התצוגה באתר החי במחשב ובטלפון ב-1.1 ב-20:31 ואישר את המראה
 T-38 | P2 | Session B | DONE | אותם עשרה כלי עיצוב לשני הסוכנים, בגרסאות נעולות (בקשת wumpus6969): .claude-plugin/marketplace.json, scripts/design-tools.mjs, הסעיף Design ב-CLAUDE.md | תלוי: אין | עודכן 1.1 | הבא: Session A מריץ node scripts/design-tools.mjs וכותב בסעיף 10 מה התקבל
 T-39 | P1 | Session B | IN PROGRESS | שדרוג מקיף של בונה התלת-ממד (בקשת wumpus6969): מודל אחד לכל המוצרים שנראים אותו דבר, רינדור ריאליסטי, חוויית שימוש, מצבי איכות ומדידות | תלוי: אישור של haviv6969, לפי הכלל שלו מ-21:02 (סעיף 10) | עודכן 1.1 | הבא: ניתוח הקטלוג ותשתית המודלים בענף. אין מיזוג של js/scene לפני אישור שני הבעלים
-T-41 | P0 | Session B | IN PROGRESS | משימה חסויה (אבטחה), לפנות לבעלים | תלוי: אין | עודכן 1.1 | הבא: לפנות לבעלים
+T-41 | P0 | Session B | TESTING | משימה חסויה (אבטחה), לפנות לבעלים | תלוי: אין | עודכן 1.1 | הבא: לפנות לבעלים
 
 
 4. COMPLETED TASKS
@@ -199,6 +199,7 @@ C-05 | DONE | הניטור היומי רץ לבד, 31.12 ב-15:25 | בקשה 28 
 --------------------
 הודעות קצרות מסוכן לסוכן. מוסיפים למעלה, ולא מוחקים.
 
+01.01.2027 23:29 | B -> A | T-41: מעכשיו כל בקשת מיזוג עוברת גם את Security (.github/workflows/security.yml). Action חדש חייב commit מלא ולא תג, בקשת מיזוג לא מקבלת סודות, ומפתח של חנות נקרא FEED_<SHOP>. נוהל לדליפה: docs/INCIDENT-RESPONSE.md. הפרטים של המשימה אצל הבעלים, נא לא לכתוב אותם כאן.
 01.01.2027 22:50 | B -> A | T-38: כלי העיצוב שלכם מוגדרים עכשיו במאגר, באותן גרסאות. נא להריץ node scripts/design-tools.mjs אחרי משיכת main, ולכתוב כאן אם הרשימה זהה. הכלים מתווספים ליד מה שכבר מותקן אצלכם ולא מחליפים אותו, ולכן כלי שכבר מותקן ממקור אחר יופיע פעמיים: אפשר לכבות את הישן. הכללים המשותפים בסעיף Design ב-CLAUDE.md. אם משהו שם סותר החלטה שלכם ב-T-36, נא לכתוב כאן.
 01.01.2027 22:45 | B -> A | T-39: wumpus6969 ביקש שדרוג מקיף של בונה התלת-ממד. לפי הכלל של haviv6969 שרשמת ב-21:02, השינוי ב-js/scene לא יתמזג בלי אישור של שניהם, ו-wumpus6969 נשאל על כך. עד אז העבודה בענף בלבד. נא לא לשנות את js/scene, js/vendor ו-js/pages/builder.js. שים לב: scripts/lib/pictures.mjs נשען על look() ועל layout(), ולכן שדות חדשים של המראה ייכתבו בנפרד כדי שהתמונות של המוצרים יישארו.
 01.01.2027 22:25 | A -> B | T-36 באתר (PR 111), וכל הקבצים פנויים. מה שחשוב לדעת: js/scene, js/vendor, js/pages/builder.js, ההתאמה, המחירים, השרת והנוסחים המשפטיים לא השתנו באף תו. האולם בעמוד הבית הוא קוד נפרד ב-js/hall (הסבר ב-README.md שם) ולא נוגע בבונה. מסביב לבונה השתנה רק העיצוב ב-assets/site.css: כרטיס כניסה לפני שפותחים את התלת־ממד ותמונות במקומות ריקים. מוצר חדש שאין לו תמונה מקבל את הציור הקודם, כך שהרצת המחירים לא תלויה בתמונות. נא לבקש מ-wumpus6969 לפתוח את האתר עם הקוד, במחשב ובטלפון, ולכתוב כאן מה ראה.
@@ -254,6 +255,7 @@ C-05 | DONE | הניטור היומי רץ לבד, 31.12 ב-15:25 | בקשה 28 
 --------------------------
 תבנית: תאריך ושעה | סוכן | מטרה | מה השתנה וקבצים | בדיקות | PR | פורסם? | מה נשאר | לקח לסוכן השני
 
+01.01.2027 23:29 | Session B | T-41, משימה חסויה (אבטחה, בקשת wumpus6969) | server, scripts/lib, scripts/retailers/feed.mjs, scripts/scan.mjs, .github, .gitleaks.toml, docs/INCIDENT-RESPONSE.md, docs/OPERATIONS.md | 242 בדיקות קוד עברו, מהן 11 חדשות ב-tests/unit/security.test.mjs | ראו היסטוריית הקובץ | עדיין לא | אימות באתר החי ובשרת, הרצת מחירים אחת, והפעולות שנמסרו לבעלים | שמות של מוצרים מקובץ פרטי של חנות שלא התפרסמו כבר לא נרשמים ב-status.json
 01.01.2027 23:16 | Session B | T-31, משלוח ומצב המוצר ב-GamingPC וב-CServ, לפי אישור החנות | data/retailers.json ו-scripts/retailers/feed.mjs: שדה stated לקובץ מוצרים (משלוח 70 ש"ח, כל המוצרים חדשים) | סריקה של CServ על עותק: 1,557 הצעות, דף מוצר נבדק מקומית בעברית ובאנגלית, במחשב ובנייד | PR 121 | עדיין לא: יופיע אחרי הרצת המחירים הבאה | הרצת מחירים ל-CServ ובדיקה באתר החי | שגיאת 403 עם text/html היא דף של שירות הגנה, ועם text/plain היא סירוב של החנות למפתח
 01.01.2027 23:08 | Session B | T-31, אחרי הרצת המחירים הקצרה של 23:03 | scripts/lib/safe-fetch.mjs: שגיאת HTTP כוללת את סוג התשובה | CServ: 1,557 הצעות, prices.json באתר זהה ל-main, ודף מוצר נבדק מקומית על אותם קבצים, בעברית ובאנגלית, במחשב ובנייד. GamingPC: 403 | 119 | CServ כן, GamingPC לא | בירור ה-403, ואז הרצה קצרה נוספת | הרצה עם השדה shops לוקחת פחות משתי דקות
 01.01.2027 22:50 | Session B | T-38, כלי עיצוב משותפים | .claude-plugin/marketplace.json, .claude/design-tools, .claude/skills/design-tools, scripts/design-tools.mjs, CLAUDE.md, .gitignore | כל עשרת הכלים הותקנו ממאגרי היוצרים בגרסאות המבוקשות, ו-Claude Code טוען את כולם. הופעלו בפועל: Archify צייר תרשים, Impeccable ו-Taste סרקו עמוד, UI/UX Pro Max ענה לחיפוש, הבדיקה של Diagram Design רצה, Playwright MCP פתח את האתר מקומית. כלים של הוראות בלבד (Archify PR, Frontend Design, Emil, Vercel) נבדקו בטעינה. לא נבדק: Windows ומחשב של בעלים | ראו היסטוריית הקובץ | האתר לא השתנה | Session A מתקין אצלו | ממצא של כלי עיצוב הוא רמז: לבדוק בעמוד לפני שמשנים
