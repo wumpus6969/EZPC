@@ -88,7 +88,8 @@ export async function* records(context) {
     const makers = makersIn(index);
     for (const row of rows.slice(0, context.limit)) {
       const item = toItem(row, index, makers);
-      if (!context.wanted || context.wanted.has(item?.itemId)) yield item && shopRecord(item, { brands: context.brands, fetchedAt });
+      // One request brings the whole file, so the short scans use all of it too.
+      yield item && shopRecord(item, { brands: context.brands, fetchedAt });
     }
     return;
   }
