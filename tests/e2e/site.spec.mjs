@@ -48,7 +48,8 @@ test.beforeEach(async ({ page }, info) => {
   const problems = (info.problems = []);
   page.on("pageerror", (error) => problems.push(error.message));
   page.on("dialog", async (dialog) => { problems.push("dialog"); await dialog.dismiss(); });
-  page.on("console", (message) => message.type() === "error" && !/404/.test(message.text()) && problems.push(message.text()));
+  // Firefox reports a font that is still loading when the page is left: 2152398850 is NS_BINDING_ABORTED. Any other font failure counts.
+  page.on("console", (message) => message.type() === "error" && !/404|downloadable font: download failed .* status=2152398850 /.test(message.text()) && problems.push(message.text()));
   // Safari keeps the icons of its video player in blob: addresses of the page itself.
   page.on("request", (request) => !/^(?:blob:)?http:\/\/127\.0\.0\.1:/.test(request.url()) && problems.push(`outside request ${request.url()}`));
 });
