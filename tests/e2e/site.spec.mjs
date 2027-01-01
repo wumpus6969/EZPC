@@ -20,6 +20,12 @@ const ready = async (page, url) => {
 };
 // Safari reports a data file that is still loading when the page is left as an error.
 const settled = (page) => page.waitForLoadState("networkidle");
+// Under the fixed header a link counts as a small target, and on a phone the search row slides back after a scroll up.
+const atTop = async (page) => {
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect(page.locator("html.find-off")).toHaveCount(0);
+  await page.locator(".top .find").evaluate((find) => Promise.all(find.getAnimations().map((animation) => animation.finished)));
+};
 const axe = async (page, off = []) => (await new AxeBuilder({ page }).withTags(TAGS).disableRules(off).analyze()).violations.map(({ id, nodes }) => ({ id, target: nodes.slice(0, 3).map((node) => `${node.target} ${node.any[0]?.message ?? ""}`) }));
 // Empty when the page fits its width. Otherwise the kinds of element without which it would fit, outermost first.
 const overflow = (page) => page.evaluate(() => {
@@ -358,6 +364,7 @@ test("the assistant panel: an answer with a product link, a limit and a failure"
   await ask();
   await expect(page.locator(".assist-log")).toContainText("<b>טקסט</b> פשוט");
   await expect(page.locator(".assist-reply .card")).toHaveCount(1);
+  await atTop(page);
   expect(await axe(page)).toEqual([]);
   status = 429; await ask();
   await expect(page.locator(".assist-log")).toContainText("מגבלת השאלות");
@@ -377,9 +384,7 @@ test("the assistant page: a build, a comparison and offers are drawn from the si
   await expect(page.locator(".assist-reply a[href='/guides/bios-version/']")).toHaveCount(1);
   await expect(page.locator("a[href*='evil']")).toHaveCount(0);
   await expect(page.locator(".assist-start")).toHaveCount(0);
-  await page.evaluate(() => scrollTo(0, 0)); // Under the fixed header a link counts as a small target.
-  await expect(page.locator("html.find-off")).toHaveCount(0);
-  await page.locator(".top .find").evaluate((find) => Promise.all(find.getAnimations().map((animation) => animation.finished))); // On a phone the search row slides back.
+  await atTop(page);
   expect(await axe(page)).toEqual([]);
   reply = { answer: "הצעה.", products: [{ id: SHARED, name: "x" }], show: { offers: SHARED } };
   await page.locator("#ask").fill("איפה הכי זול?");
@@ -509,7 +514,9 @@ test("without JavaScript the text pages work", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:4173/guides/monitor/");
-  await expect(page.locator("article")).toContainText("IPS");
+  await expect(page.locator("#main article")).toContainText("IPS");
+  // The coming-soon screen covers the page without JavaScript too. When the site is open, the text must also be seen.
+  if (!JSON.parse(readFileSync(new URL("../../data/features.json", import.meta.url))).comingSoon) await expect(page.locator("#main article")).toBeVisible();
   await context.close();
 });
 
