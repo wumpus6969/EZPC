@@ -195,7 +195,18 @@ const STICKS = [
   [/VIPER VENOM/i, { body: 0x2a2b2e, plate: [[0.01, 0.1], [0.99, 0.1], [0.985, 0.6], [1, 0.66], [1, 0.82], [0.56, 0.84], [0.55, 0.96], [0.03, 0.96], [0, 0.86], [0, 0.6], [0.01, 0.55]], crown: bar(0.005, 0.995, 0.6, 1), over: [["pale", [[0.56, 0.86], [0.6, 0.86], [0.7, 0.62], [0.88, 0.62], [0.9, 0.8], [1, 0.8], [0.985, 0.18], [0.9, 0.18], [0.88, 0.14], [0.84, 0.14]]], ["light", [[0.3, 0.95], [0.35, 0.95], [0.38, 0.86], [0.33, 0.86]]], ["light", [[0.41, 0.95], [0.46, 0.95], [0.49, 0.86], [0.44, 0.86]]], ...[0.28, 0.35, 0.42].map((u) => ["dark", [[u, 0.74], [u + 0.03, 0.74], [u + 0.13, 0.38], [u + 0.1, 0.38]]])], words: [["VIPER", 0.84, 0.48, 7, 24, "red"]], seen: `${PATRIOT}viper-venom-ddr5-performance-ram` }],
   [/VIPER ELITE 5 RGB/i, { body: 0xe4e6ea, plate: [[0.01, 0.12], [0.96, 0.12], [0.99, 0.2], [0.99, 0.92], [0.5, 0.92], [0.44, 0.9], [0.02, 0.6], [0.01, 0.55]], crown: [[0.005, 0.5], [0.995, 0.8], [0.995, 1], [0.06, 1], [0.005, 0.9]], over: [["dark", [[0.02, 0.62], [0.02, 0.84], [0.4, 0.94], [0.5, 0.93], [0.28, 0.74]]], ["dark", bar(0.01, 0.97, 0.1, 0.15)]], words: [["VIPER", 0.17, 0.78, 6, 24]] }],
 ];
-const LISTS = { case: CASES, gpu: CARDS, cooler: COOLERS, memory: STICKS };
+// Motherboards of ATX and Micro-ATX size, after the pictures of their lines. The places of slots and drives stay general,
+// so none of them counts as checked.
+//   line    which covers are drawn; skin: the colour of the covers; mark: the word on the rear cover; slashes: printed on the board
+const BOARDS = [
+  [/ROG (MAXIMUS|CROSSHAIR)/i, { line: "hero", mark: "ROG" }],
+  [/ROG STRIX/i, { line: "strix", mark: "STRIX" }],
+  [/\bTUF\b/i, { line: "tuf", mark: "TUF GAMING" }],
+  [/ASUS PROART/i, { line: "proart", mark: "ProArt", skin: 0x26272b }],
+  [/ASUS PRIME (A520|H[4-8]10|B\d+M-[KR]\b)/i, { line: "slim", mark: "PRIME", slashes: true }],
+  [/ASUS PRIME/i, { line: "prime", mark: "ASUS", slashes: true }],
+];
+const LISTS = { case: CASES, gpu: CARDS, cooler: COOLERS, memory: STICKS, motherboard: BOARDS };
 
 export function detail(slot, part) {
   const name = `${part?.manufacturer ?? ""} ${part?.name ?? ""}`.replace(/^(\S+) \1 /i, "$1 ");

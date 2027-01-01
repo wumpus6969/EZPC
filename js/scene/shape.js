@@ -19,7 +19,7 @@ const BODY = {
   cooler: (style, part) => (fact(part, "type") === "liquid" ? { ...drawn("cooler", part), pump: style.pump, screen: Boolean(style.screen), lit: Boolean(style.lit) } : { ...drawn("cooler", part), shape: style.shape, towers: style.towers, fans: style.fans, top: style.top, lit: Boolean(style.lit) }),
   memory: (style, part) => (detail("memory", part).plate ? drawn("memory", part) : style.bare ? { bare: true } : { side: style.side, top: style.top }),
   psu: (style) => ({ sockets: style.sockets, lit: Boolean(style.lit) }),
-  motherboard: (style, part) => ({ lean: style.lean, lit: style.lit, intel: /LGA/i.test(fact(part, "socket") ?? ""), slots: fact(part, "dimmSlots") ?? 4, wifi: fact(part, "wifi") !== false }),
+  motherboard: (style, part) => ({ ...drawn("motherboard", part), lean: style.lean, lit: style.lit, intel: /LGA/i.test(fact(part, "socket") ?? ""), slots: fact(part, "dimmSlots") ?? 4, wifi: fact(part, "wifi") !== false }),
   storage: (style) => ({ sink: style.sink }),
   cpu: (style) => ({ body: /AM5/.test(style.socket) ? "AM5" : style.amd ? "AM4" : "LGA" }),
 };
