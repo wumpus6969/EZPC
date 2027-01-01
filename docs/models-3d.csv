@@ -1,17 +1,17 @@
 part,product,part number,name,model,products with this model,level
 gpu,gigabyte-geforce-rtx-5080-windforce-oc-sff-16g-n5080wf3oc16gd,GV-N5080WF3OC-16GD,Gigabyte GeForce RTX 5080 WINDFORCE OC SFF 16G N5080WF3OC16GD,gpu-hj5nx0w0ooec,2,line
-gpu,asus-tuf-gaming-geforce-rtx-5070-ti-oc-16gb-graphics-card,TUF-RTX5070TI-O16G-GAMING,ASUS TUF Gaming GeForce RTX 5070 Ti OC 16GB,gpu-hkgmb1rixtpp,2,line
+gpu,asus-tuf-gaming-geforce-rtx-5070-ti-oc-16gb-graphics-card,TUF-RTX5070TI-O16G-GAMING,ASUS TUF Gaming GeForce RTX 5070 Ti OC 16GB,gpu-sjqlk1rlkkhp,2,checked
 gpu,msi-geforce-rtx-5080-16g-gaming-trio-oc-graphics-card,,MSI GeForce RTX 5080 16G Gaming Trio OC,gpu-ld8gk1vfxqla,1,line
 gpu,asus-dual-geforce-rtx-4060-oc-8gb-graphics-card,DUAL-RTX4060-O8G,ASUS Dual GeForce RTX 4060 OC 8GB,gpu-0ern51w573c3,1,line
-gpu,asus-prime-geforce-rtx-5060-8gb-gddr7-oc-graphics-card,PRIME-RTX5060-O8G,ASUS Prime GeForce RTX 5060 8GB GDDR7 OC,gpu-7qj8k1vpqw9f,1,line
-gpu,asus-dual-geforce-rtx-5060-8gb-gddr7-oc-graphics-card,DUAL-RTX5060-O8G,ASUS Dual GeForce RTX 5060 8GB GDDR7 OC,gpu-6slm90lth90g,3,line
-gpu,asus-dual-geforce-rtx-5060-8gb-gddr7-graphics-card,DUAL-RTX5060-8G,ASUS Dual GeForce RTX 5060 8GB GDDR7,gpu-6slm90lth90g,3,line
+gpu,asus-prime-geforce-rtx-5060-8gb-gddr7-oc-graphics-card,PRIME-RTX5060-O8G,ASUS Prime GeForce RTX 5060 8GB GDDR7 OC,gpu-us1w11iozwrn,1,line
+gpu,asus-dual-geforce-rtx-5060-8gb-gddr7-oc-graphics-card,DUAL-RTX5060-O8G,ASUS Dual GeForce RTX 5060 8GB GDDR7 OC,gpu-ww30b1v569r0,3,checked
+gpu,asus-dual-geforce-rtx-5060-8gb-gddr7-graphics-card,DUAL-RTX5060-8G,ASUS Dual GeForce RTX 5060 8GB GDDR7,gpu-ww30b1v569r0,3,checked
 gpu,gigabyte-geforce-rtx-5060-windforce-oc-8g-graphics-card,GV-N5060WF2OC-8GD,Gigabyte GeForce RTX 5060 WINDFORCE OC 8G,gpu-z77h01vqb2nk,2,line
 gpu,msi-geforce-rtx-5060-8g-ventus-2x-oc-graphics-card,,MSI GeForce RTX 5060 8G Ventus 2X OC,gpu-66aan13xq6b6,3,line
 gpu,gigabyte-geforce-rtx-5060-eagle-oc-8g-graphics-card,GV-N5060EAGLE-OC-8GD,Gigabyte GeForce RTX 5060 Eagle OC 8G,gpu-hhxsm05vcayg,1,line
 gpu,msi-geforce-rtx-5060-8g-gaming-oc-graphics-card,,MSI GeForce RTX 5060 8G Gaming OC,gpu-mxoec0qf75qm,1,line
 gpu,asus-tuf-gaming-geforce-rtx-5060-8gb-gddr7-oc-graphics-card,TUF-RTX5060-O8G-GAMING,ASUS TUF Gaming GeForce RTX 5060 8GB GDDR7 OC,gpu-ghj161be07rb,1,line
-gpu,asus-prime-geforce-rtx-5060-ti-8gb-gddr7-oc-graphics-card,PRIME-RTX5060TI-O8G,ASUS Prime GeForce RTX 5060 Ti 8GB GDDR7 OC,gpu-e7ok003ogqmp,2,line
+gpu,asus-prime-geforce-rtx-5060-ti-8gb-gddr7-oc-graphics-card,PRIME-RTX5060TI-O8G,ASUS Prime GeForce RTX 5060 Ti 8GB GDDR7 OC,gpu-pgpnk093at35,2,line
 gpu,msi-geforce-rtx-5060-ti-16g-ventus-2x-oc-plus-graphics-card,,MSI GeForce RTX 5060 Ti 16G Ventus 2X OC Plus,gpu-qzsln1l392f9,2,line
 gpu,gigabyte-geforce-rtx-5060-ti-gaming-oc-16g-graphics-card,GV-N506TGAMING-OC-16GD,Gigabyte GeForce RTX 5060 Ti Gaming OC 16G,gpu-54spf02x0t6g,2,line
 gpu,pny-geforce-rtx-5060-ti-16gb-oc-dual-fan-graphics-card,,PNY GeForce RTX 5060 Ti 16GB OC Dual Fan,gpu-dbxwq1af7u6n,1,line
@@ -19,13 +19,13 @@ gpu,asus-geforce-rtx-5060-ti-dual-oc-16gb-graphics-card,DUAL-RTX5060TI-O16G,ASUS
 gpu,msi-geforce-rtx-5060-ti-16gb-ventus-2x-plus-graphics-card,,MSI GeForce RTX 5060 Ti 16GB Ventus 2X Plus,gpu-mkn771amxtsc,1,line
 gpu,pny-nvidia-geforce-rtx-5060-8gb-oc-dual-fan-graphics-card,VCG50608DFXPB1-O,PNY GeForce RTX 5060 8GB OC Dual Fan,gpu-vpe3s09uay0n,1,line
 gpu,msi-geforce-rtx-5060-shadow-2x-oc-8gb-graphics-card,,MSI GeForce RTX 5060 Shadow 2X OC 8GB,gpu-66aan13xq6b6,3,line
-gpu,asus-dual-geforce-rtx-5060-white-oc-8gb-graphics-card,DUAL-RTX5060-O8G-WHITE,ASUS Dual GeForce RTX 5060 White OC 8GB,gpu-6slm90lth90g,3,line
+gpu,asus-dual-geforce-rtx-5060-white-oc-8gb-graphics-card,DUAL-RTX5060-O8G-WHITE,ASUS Dual GeForce RTX 5060 White OC 8GB,gpu-ww30b1v569r0,3,line
 gpu,gigabyte-geforce-rtx-5060-aero-oc-8gb-graphics-card,GV-N5060AERO-OC-8GD,Gigabyte GeForce RTX 5060 AERO OC 8GB,gpu-0m6pi0k793ql,2,line
 gpu,msi-geforce-rtx-5060-ventus-3x-oc-8gb-graphics-card,,MSI GeForce RTX 5060 Ventus 3X OC 8GB,gpu-oj8pp08p3y8c,1,line
 gpu,msi-geforce-rtx-5060-ventus-2x-oc-white-8gb-graphics-card,,MSI GeForce RTX 5060 Ventus 2X OC White 8GB,gpu-66aan13xq6b6,3,line
 gpu,pny-nvidia-geforce-rtx-5060-8gb-argb-epic-x-rgb-oc-graphics-card,VCG50608TFXXPB1-O,PNY GeForce RTX 5060 8GB ARGB EPIC-X RGB OC,gpu-jp1sm1m75p1c,1,plain
 gpu,gigabyte-geforce-rtx-5060-ti-windforce-oc-8g-n506twf2oc8gd,GV-N506TWF2OC-8GD,Gigabyte GeForce RTX 5060 Ti WINDFORCE OC 8GB N506TWF2OC8GD,gpu-o17p50ywpwew,2,line
-gpu,asus-prime-geforce-rtx-5060-ti-16gb-graphics-card,PRIME-RTX5060TI-16G,ASUS Prime GeForce RTX 5060 Ti 16GB,gpu-e7ok003ogqmp,2,line
+gpu,asus-prime-geforce-rtx-5060-ti-16gb-graphics-card,PRIME-RTX5060TI-16G,ASUS Prime GeForce RTX 5060 Ti 16GB,gpu-pgpnk093at35,2,line
 gpu,pny-nvidia-geforce-rtx-5060-ti-8gb-oc-dual-fan-graphics-card,VCG5060T8DFXPB1-O,PNY GeForce RTX 5060 Ti 8GB OC Dual Fan,gpu-00ss116iwu9u,1,line
 gpu,msi-geforce-rtx-5060-ti-shadow-2x-oc-8gb-graphics-card,,MSI GeForce RTX 5060 Ti Shadow 2X OC 8GB,gpu-qh6im1bmceq7,1,approximate
 gpu,msi-geforce-rtx-5060-ti-ventus-2x-oc-plus-8gb-graphics-card,,MSI GeForce RTX 5060 Ti Ventus 2X OC Plus 8GB,gpu-qzsln1l392f9,2,line
@@ -35,43 +35,43 @@ gpu,msi-geforce-rtx-5060-ti-gaming-trio-oc-8gb-graphics-card,,MSI GeForce RTX 50
 gpu,gigabyte-geforce-rtx-5060-ti-aero-oc-8gb-graphics-card,GV-N506TAERO-OC-8GD,Gigabyte GeForce RTX 5060 Ti Aero OC 8GB,gpu-0m6pi0k793ql,2,line
 gpu,msi-geforce-rtx-5060-ti-gaming-oc-8gb-graphics-card,,MSI GeForce RTX 5060 Ti Gaming OC 8GB,gpu-2jstw00jp6eg,1,line
 gpu,msi-geforce-rtx-5060-ti-gaming-trio-oc-white-8gb-graphics-card,,MSI GeForce RTX 5060 Ti Gaming Trio OC White 8GB,gpu-3o11j0grga7z,2,line
-gpu,asus-dual-geforce-rtx-5060-ti-oc-8gb-graphics-card,DUAL-RTX5060TI-O8G,ASUS Dual GeForce RTX 5060 Ti OC 8GB,gpu-sye1z0dexclo,1,line
-gpu,asus-tuf-gaming-geforce-rtx-5070-oc-12gb-graphics-card,TUF-RTX5070-O12G-GAMING,ASUS TUF Gaming GeForce RTX 5070 OC 12GB,gpu-hkgmb1rixtpp,2,line
-gpu,asus-prime-geforce-rtx-5070-12gb-graphics-card,PRIME-RTX5070-12G,ASUS Prime GeForce RTX 5070 12GB,gpu-bchk31ale4zy,5,line
-gpu,pny-geforce-rtx-5070-argb-epic-x-rgb-oc-triple-fan-graphics-card,VCG507012TFXXPB1-O,PNY GeForce RTX 5070 ARGB EPIC-X RGB OC Triple Fan,gpu-16c5611fbzda,2,plain
-gpu,asus-prime-geforce-rtx-5070-oc-12gb-graphics-card,PRIME-RTX5070-O12G,ASUS Prime GeForce RTX 5070 OC 12GB,gpu-bchk31ale4zy,5,line
-gpu,asus-prime-geforce-rtx-5070-oc-white-12gb-graphics-card,PRIME-RTX5070-O12G-WHITE,ASUS Prime GeForce RTX 5070 OC White 12GB,gpu-bchk31ale4zy,5,line
+gpu,asus-dual-geforce-rtx-5060-ti-oc-8gb-graphics-card,DUAL-RTX5060TI-O8G,ASUS Dual GeForce RTX 5060 Ti OC 8GB,gpu-bxdt70bf8ayw,1,line
+gpu,asus-tuf-gaming-geforce-rtx-5070-oc-12gb-graphics-card,TUF-RTX5070-O12G-GAMING,ASUS TUF Gaming GeForce RTX 5070 OC 12GB,gpu-sjqlk1rlkkhp,2,line
+gpu,asus-prime-geforce-rtx-5070-12gb-graphics-card,PRIME-RTX5070-12G,ASUS Prime GeForce RTX 5070 12GB,gpu-rxvx30j2t8u6,5,checked
+gpu,pny-geforce-rtx-5070-argb-epic-x-rgb-oc-triple-fan-graphics-card,VCG507012TFXXPB1-O,PNY GeForce RTX 5070 ARGB EPIC-X RGB OC Triple Fan,gpu-321pc1h86jg6,1,checked
+gpu,asus-prime-geforce-rtx-5070-oc-12gb-graphics-card,PRIME-RTX5070-O12G,ASUS Prime GeForce RTX 5070 OC 12GB,gpu-rxvx30j2t8u6,5,checked
+gpu,asus-prime-geforce-rtx-5070-oc-white-12gb-graphics-card,PRIME-RTX5070-O12G-WHITE,ASUS Prime GeForce RTX 5070 OC White 12GB,gpu-rxvx30j2t8u6,5,line
 gpu,gigabyte-geforce-rtx-5070-windforce-sff-12gb-graphics-card,GV-N5070WF3-16GD,Gigabyte GeForce RTX 5070 WINDFORCE SFF 12GB,gpu-anq2d1mj4jdb,2,line
 gpu,msi-geforce-rtx-5070-shadow-2x-oc-12gb-graphics-card,,MSI GeForce RTX 5070 Shadow 2X OC 12GB,gpu-vam6j0ge2esi,1,line
 gpu,msi-geforce-rtx-5070-shadow-3x-oc-12gb-graphics-card,,MSI GeForce RTX 5070 Shadow 3X OC 12GB,gpu-ufifp0nxlau7,3,line
-gpu,pny-geforce-rtx-5070-oc-triple-fan-12gb-graphics-card,VCG507012TFXPB1-O,PNY GeForce RTX 5070 OC Triple Fan 12GB,gpu-16c5611fbzda,2,plain
+gpu,pny-geforce-rtx-5070-oc-triple-fan-12gb-graphics-card,VCG507012TFXPB1-O,PNY GeForce RTX 5070 OC Triple Fan 12GB,gpu-16c5611fbzda,1,plain
 gpu,msi-geforce-rtx-5070-ventus-2x-oc-white-12gb-graphics-card,,MSI GeForce RTX 5070 Ventus 2X OC White 12GB,gpu-h4cxa0uln08h,2,line
 gpu,msi-geforce-rtx-5070-ventus-2x-oc-12gb-graphics-card,,MSI GeForce RTX 5070 Ventus 2X OC 12GB,gpu-h4cxa0uln08h,2,line
 gpu,gigabyte-geforce-rtx-5070-windforce-oc-sff-12g-n5070wf3oc12gd,GV-N5070WF3OC-12GD,Gigabyte GeForce RTX 5070 WINDFORCE OC SFF 12GB N5070WF3OC12GD,gpu-anq2d1mj4jdb,2,line
 gpu,pny-geforce-rtx-5070-slim-oc-dual-fan-12gb-graphics-card,VCG507012DFSXPB1-O,PNY GeForce RTX 5070 Slim OC Dual Fan 12GB,gpu-u08ae1sw9xld,1,line
 gpu,gigabyte-rtx-5070-eagle-oc-ice-sff-12g-white,GV-N5070EAGLEOC-ICE-12GD,Gigabyte GeForce RTX 5070 Eagle OC ICE SFF 12GB White,gpu-fj7sz1e4s5aa,2,line
 gpu,gigabyte-rtx-5070-eagle-oc-sff-12g-n5070eagleoc12gd,GV-N5070EAGLE-OC-12GD,Gigabyte GeForce RTX 5070 Eagle OC SFF 12GB N5070EAGLEOC12GD,gpu-fj7sz1e4s5aa,2,line
-gpu,asus-prime-rtx5080-o16g,PRIME-RTX5080-O16G,ASUS Prime GeForce RTX 5080 OC 16GB,gpu-bchk31ale4zy,5,line
-gpu,asus-tuf-rtx5080-o16g-gaming,TUF-RTX5080-O16G-GAMING,ASUS TUF Gaming GeForce RTX 5080 OC 16GB,gpu-tdrfo03o5kgc,1,line
-gpu,asus-prime-rtx5070ti-o16g,PRIME-RTX5070TI-O16G,ASUS Prime GeForce RTX 5070 Ti OC 16GB,gpu-bchk31ale4zy,5,line
-gpu,asus-prime-rx9070xt-o16g,PRIME-RX9070XT-O16G,ASUS Prime Radeon RX 9070 XT OC 16GB,gpu-e7j1r0gxil2j,1,line
-gpu,asus-prime-rx9070-o16g,PRIME-RX9070-O16G,ASUS Prime Radeon RX 9070 OC 16GB,gpu-0azdk1cbbt2u,1,line
-gpu,asus-tuf-rx9070xt-o16g-gaming,TUF-RX9070XT-O16G-GAMING,ASUS TUF Gaming Radeon RX 9070 XT OC 16GB,gpu-oar250kk2li8,1,line
-gpu,asus-prime-rx9060xt-o16g,PRIME-RX9060XT-O16G,ASUS Prime Radeon RX 9060 XT OC 16GB,gpu-eubbo1v2ajfv,1,line
+gpu,asus-prime-rtx5080-o16g,PRIME-RTX5080-O16G,ASUS Prime GeForce RTX 5080 OC 16GB,gpu-rxvx30j2t8u6,5,line
+gpu,asus-tuf-rtx5080-o16g-gaming,TUF-RTX5080-O16G-GAMING,ASUS TUF Gaming GeForce RTX 5080 OC 16GB,gpu-zau2h0wy2onw,1,line
+gpu,asus-prime-rtx5070ti-o16g,PRIME-RTX5070TI-O16G,ASUS Prime GeForce RTX 5070 Ti OC 16GB,gpu-rxvx30j2t8u6,5,line
+gpu,asus-prime-rx9070xt-o16g,PRIME-RX9070XT-O16G,ASUS Prime Radeon RX 9070 XT OC 16GB,gpu-ggf8412q8c4b,1,line
+gpu,asus-prime-rx9070-o16g,PRIME-RX9070-O16G,ASUS Prime Radeon RX 9070 OC 16GB,gpu-bsjve0ljdy5i,1,line
+gpu,asus-tuf-rx9070xt-o16g-gaming,TUF-RX9070XT-O16G-GAMING,ASUS TUF Gaming Radeon RX 9070 XT OC 16GB,gpu-n1k3v1eltt68,1,line
+gpu,asus-prime-rx9060xt-o16g,PRIME-RX9060XT-O16G,ASUS Prime Radeon RX 9060 XT OC 16GB,gpu-ts3i21537qxn,1,line
 gpu,asus-dual-rtx3050-o6g,DUAL-RTX3050-O6G,ASUS Dual GeForce RTX 3050 OC 6GB,gpu-vcpgr1bi8qog,2,line
 gpu,asus-dual-geforce-rtx-3050-oc-edition-6gb-90yv0k60-m0na00,90YV0K60-M0NA00,ASUS Dual GeForce RTX 3050 OC 6GB 90YV0K60-M0NA00,gpu-vcpgr1bi8qog,2,line
-gpu,asus-dual-rtx5050-o8g,DUAL-RTX5050-O8G,ASUS Dual GeForce RTX 5050 OC 8GB,gpu-odujn078lfl3,1,line
+gpu,asus-dual-rtx5050-o8g,DUAL-RTX5050-O8G,ASUS Dual GeForce RTX 5050 OC 8GB,gpu-fhfkx0uk340z,1,line
 gpu,zotac-gaming-geforce-rtx-5060-ti-8gb-twin-edge-oc-edition-white,ZT-B50610Q-10M,ZOTAC GAMING GeForce RTX 5060 Ti 8GB Twin Edge OC Edition White,gpu-bav141sq9njl,3,line
 gpu,zotac-gaming-geforce-rtx-5060-ti-8gb-amp-black,ZT-B50610F-10M,ZOTAC GAMING GeForce RTX 5060 Ti 8GB AMP Black,gpu-bav141sq9njl,3,line
 gpu,zotac-gaming-geforce-rtx-5060-ti-twin-edge-oc-16gb-black,ZT-B50620H-10M,ZOTAC GAMING GeForce RTX 5060 Ti Twin Edge OC 16GB Black,gpu-bav141sq9njl,3,line
 gpu,palit-geforce-rtx-5060-infinity-2-oc-v1-8gb-black,NE75060V19P1-GB2051L,Palit GeForce RTX 5060 Infinity 2 OC V1 8GB Black,gpu-t1lfc16kphlb,1,approximate
 gpu,gigabyte-rtx-3060-n3060gamingoc8gd2-0,N3060GAMINGOC8GD2.0,Gigabyte RTX 3060 N3060GAMINGOC8GD2.0,gpu-ceh6t01ye4y0,1,approximate
-gpu,asus-dual-geforce-rtx-5060-8gb-gddr7-oc-edition-advanced-dual-rtx5060-o8g-a-black,90YV0PS0-M0NA00,"ASUS Dual GeForce RTX 5060 8GB GDDR7 OC Edition Advanced, DUAL-RTX5060-O8G-A Black",gpu-3jb001jwom8m,2,approximate
+gpu,asus-dual-geforce-rtx-5060-8gb-gddr7-oc-edition-advanced-dual-rtx5060-o8g-a-black,90YV0PS0-M0NA00,"ASUS Dual GeForce RTX 5060 8GB GDDR7 OC Edition Advanced, DUAL-RTX5060-O8G-A Black",gpu-v7iwn03qggzu,2,approximate
 gpu,gigabyte-geforce-rtx-5080-windforce-oc-v2-sff-16g-black,GV-N5080WF3OCV2-16GD,Gigabyte GeForce RTX 5080 WINDFORCE OC V2 SFF 16G Black,gpu-hj5nx0w0ooec,2,approximate
 gpu,msi-geforce-rtx-5080-16g-ventus-3x-oc-gray,,MSI GeForce RTX 5080 16G VENTUS 3X OC Gray,gpu-ufifp0nxlau7,3,line
 gpu,gigabyte-gv-n506twf2max-oc-8gd-222805,GV-N506TWF2MAX OC-8GD,Gigabyte GV-N506TWF2MAX OC-8GD,gpu-o17p50ywpwew,2,line
-gpu,asus-prime-rx-9070-xt-oc-edition-16gb-gddr6-white,90YV0L75-M0NA00,ASUS Prime RX 9070 XT OC Edition 16GB GDDR6 White,gpu-jeszj008jxjo,1,line
-gpu,asus-prime-rx-9070-evo-oc-edition-16gb-gddr6-90yv0mq0-m0na00,90YV0MQ0-M0NA00,ASUS Prime RX 9070 EVO OC Edition 16GB GDDR6 90YV0MQ0-M0NA00,gpu-x9rig1nj2mvy,1,approximate
+gpu,asus-prime-rx-9070-xt-oc-edition-16gb-gddr6-white,90YV0L75-M0NA00,ASUS Prime RX 9070 XT OC Edition 16GB GDDR6 White,gpu-pclce0wk5hpg,1,line
+gpu,asus-prime-rx-9070-evo-oc-edition-16gb-gddr6-90yv0mq0-m0na00,90YV0MQ0-M0NA00,ASUS Prime RX 9070 EVO OC Edition 16GB GDDR6 90YV0MQ0-M0NA00,gpu-jodmm0bis172,1,approximate
 gpu,xfx-swift-rx-9060-xt-oc-gaming-edition-16gb-rx-96tsw16bq,RX-96TSW16BQ,XFX Swift RX 9060 XT OC Gaming Edition 16GB RX-96TSW16BQ,gpu-vjf6t1v7b5wg,1,line
 gpu,asrock-rx-9070-xt-challenger-16gb-90-ga61zz-00uanf,90-GA61ZZ-00UANF,ASRock RX 9070 XT Challenger 16GB 90-GA61ZZ-00UANF,gpu-3hw521gu7imh,1,line
 gpu,powercolor-radeon-ai-pro-r9700-32gb-gddr6-aipror970032g-b,AIPROR970032G-B,PowerColor Radeon AI PRO R9700 32GB GDDR6 AIPROR970032G-B,gpu-53l6l05zpkk5,1,line
@@ -97,11 +97,11 @@ gpu,gigabyte-aorus-rtx-5090-ai-box-n5090ixeb32gd,N5090IXEB32GD,Gigabyte AORUS RT
 gpu,gigabyte-radeon-rx-9070-xt-gaming-oc-ice-16g-white,R907XGAMINGOCICE16GD,Gigabyte Radeon RX 9070 XT GAMING OC ICE 16G White,gpu-uvr6x00r9i2k,1,line
 gpu,gigabyte-radeon-rx-9060-xt-gaming-oc-ice-16g-white,R906XGAMINGOCICE16GD,Gigabyte Radeon RX 9060 XT GAMING OC ICE 16G White,gpu-rtomj0jyxe9d,2,line
 gpu,nvidia-rtx-pro-2000-blackwell-16g-gddr7-900-5g195-2551-000,900-5G195-2551-000,Nvidia RTX PRO 2000 Blackwell 16G GDDR7 900-5G195-2551-000,gpu-bvpk70sebj9i,7,approximate
-gpu,asus-dual-radeon-rx9060xt-16g-gddr6-black,90YV0LG2-M0NA00,ASUS Dual Radeon RX9060XT 16G GDDR6 Black,gpu-3g8aa1b7hneu,2,line
-gpu,asus-dual-radeon-rx-9060-xt-16gb-gddr6-white,90YV0LG3-M0NA00,ASUS Dual Radeon RX 9060 XT 16GB GDDR6 White,gpu-3g8aa1b7hneu,2,line
+gpu,asus-dual-radeon-rx9060xt-16g-gddr6-black,90YV0LG2-M0NA00,ASUS Dual Radeon RX9060XT 16G GDDR6 Black,gpu-uf4ia1sze0fu,2,line
+gpu,asus-dual-radeon-rx-9060-xt-16gb-gddr6-white,90YV0LG3-M0NA00,ASUS Dual Radeon RX 9060 XT 16GB GDDR6 White,gpu-uf4ia1sze0fu,2,line
 gpu,gigabyte-geforce-rtx-5060-windforce-max-oc-8g-n5060wf2maxoc8gd,N5060WF2MAXOC8GD,Gigabyte GeForce RTX 5060 WINDFORCE MAX OC 8G N5060WF2MAXOC8GD,gpu-z77h01vqb2nk,2,line
 gpu,msi-rtx-5080-16g-gaming-trio-oc-rgb-black,,MSI RTX 5080 16G GAMING TRIO OC RGB Black,gpu-t4b8u041z0wn,1,line
-gpu,asus-prime-geforce-rtx-5070-oc-edition-12gb-gddr7-white,90YV0M19-M0NA00,ASUS PRIME GeForce RTX 5070 OC Edition 12GB GDDR7 White,gpu-k1uxw1qpqk6h,1,line
+gpu,asus-prime-geforce-rtx-5070-oc-edition-12gb-gddr7-white,90YV0M19-M0NA00,ASUS PRIME GeForce RTX 5070 OC Edition 12GB GDDR7 White,gpu-bbd3a15vj0m1,1,line
 gpu,gigabyte-aorus-geforce-rtx-5090-stealth-ice-32g-white,N5090AORUSSTICE32GD,Gigabyte AORUS GeForce RTX 5090 STEALTH ICE 32G White,gpu-fuu5y1nrzuoc,1,line
 gpu,powercolor-hellhound-rx-9060-xt-16gb-gddr6-blue,RX9060XT16G-LOC,PowerColor Hellhound RX 9060 XT 16GB GDDR6 Blue,gpu-im4y30sby0rk,1,line
 gpu,powercolor-reaper-rx-9060-xt-16gb-gddr6-rx9060xt16g-a,RX9060XT16G-A,PowerColor Reaper RX 9060 XT 16GB GDDR6 RX9060XT16G-A,gpu-295if1uiqbpg,1,line
@@ -113,11 +113,11 @@ gpu,msi-geforce-rtx-5060-8g-gaming-oc-rgb-black,,MSI GeForce RTX 5060 8G GAMING 
 gpu,gainward-rtx5060-ghost-8gb-gddr7-128bit-3-dp-hdmi-ne75060019p1-gb2063b,NE75060019P1-GB2063B,Gainward RTX5060 GHOST 8GB GDDR7 128bit 3-DP HDMI NE75060019P1-GB2063B,gpu-3jp7r0vu5bam,1,line
 gpu,gigabyte-radeon-rx-9060-xt-gaming-oc-16g-black,R9060XTGAMINGOC16GD,Gigabyte Radeon RX 9060 XT GAMING OC 16G Black,gpu-rtomj0jyxe9d,2,line
 gpu,gigabyte-geforce-rtx-3050-windforce-oc-v2-6g-n3050wf2ocv26gd,N3050WF2OCV26GD,Gigabyte GeForce RTX 3050 WINDFORCE OC V2 6G N3050WF2OCV26GD,gpu-zu70y1q00v1j,1,approximate
-gpu,asus-prime-radeon-rx-9070-oc-edition-16gb-gddr6-90yv0l71-m0na00,90YV0L71-M0NA00,ASUS Prime Radeon RX 9070 OC Edition 16GB GDDR6 90YV0L71-M0NA00,gpu-7q9lk19nvty9,1,line
+gpu,asus-prime-radeon-rx-9070-oc-edition-16gb-gddr6-90yv0l71-m0na00,90YV0L71-M0NA00,ASUS Prime Radeon RX 9070 OC Edition 16GB GDDR6 90YV0L71-M0NA00,gpu-q8ncv04pw1jl,1,line
 gpu,msi-rtx-5070-12g-trio-oc-rgb-black,,MSI RTX 5070 12G TRIO OC RGB Black,gpu-aofvp0bfc4bg,1,line
-gpu,asus-dual-geforce-rtx-5060-oc-8gb-gddr7-dual-rtx5060-o8g-90yv0n12-m0na00,90YV0N12-M0NA00,ASUS Dual GeForce RTX 5060 OC 8GB GDDR7 DUAL-RTX5060-O8G 90YV0N12-M0NA00,gpu-3jb001jwom8m,2,line
+gpu,asus-dual-geforce-rtx-5060-oc-8gb-gddr7-dual-rtx5060-o8g-90yv0n12-m0na00,90YV0N12-M0NA00,ASUS Dual GeForce RTX 5060 OC 8GB GDDR7 DUAL-RTX5060-O8G 90YV0N12-M0NA00,gpu-v7iwn03qggzu,2,checked
 gpu,gigabyte-geforce-rtx-5060-gaming-oc-8g-black,N5060GAMINGOC8GD,Gigabyte GeForce RTX 5060 GAMING OC 8G Black,gpu-746p01h5nnye,1,approximate
-gpu,asus-tuf-gaming-geforce-rtx-5090-32gb-gddr7-oc-edition-90yv0ly0-m0na00,90YV0LY0-M0NA00,ASUS TUF Gaming GeForce RTX 5090 32GB GDDR7 OC Edition 90YV0LY0-M0NA00,gpu-xjaiv0c70gzj,1,line
+gpu,asus-tuf-gaming-geforce-rtx-5090-32gb-gddr7-oc-edition-90yv0ly0-m0na00,90YV0LY0-M0NA00,ASUS TUF Gaming GeForce RTX 5090 32GB GDDR7 OC Edition 90YV0LY0-M0NA00,gpu-ugic81jtgbyn,1,line
 gpu,inno3d-rtx-5060-ti-16gb-twin-x2-n506t2-16d7-191073n,N506T2-16D7-191073N,Inno3D RTX 5060 Ti 16GB TWIN X2 N506T2-16D7-191073N,gpu-yymp91do0nyk,4,approximate
 gpu,inno3d-rtx-5060-ti-8gb-twin-x2-oc-n506t2-08d7x-193075n,N506T2-08D7X-193075N,Inno3D RTX 5060 Ti 8GB TWIN X2 OC N506T2-08D7X-193075N,gpu-yymp91do0nyk,4,approximate
 gpu,inno3d-rtx-5060-ti-8gb-twin-x2-n506t2-08d7-193075n,N506T2-08D7-193075N,Inno3D RTX 5060 Ti 8GB TWIN X2 N506T2-08D7-193075N,gpu-yymp91do0nyk,4,approximate
@@ -339,7 +339,7 @@ case,antec-nx300-white,NX300W,Antec NX300 White,case-p7l5c1gbfa40,3,plain
 case,nzxt-h210-black,CA-H210B-B1,NZXT H210 Black,case-l2p641c8z6o8,1,approximate
 case,antec-p120-crystal-black,P120C,Antec P120 Crystal Black,case-5qyon0xmonbf,1,approximate
 case,antec-gaming-case-nx300-black,NX300,Antec Gaming Case NX300 Black,case-pwfkd0bwozkc,8,plain
-case,lian-li-full-tower-case-pc-011-dynamic-black,PC-011D,Lian Li Full Tower Case PC-011 Dynamic Black,case-u4vmm0i647vf,3,approximate
+case,lian-li-full-tower-case-pc-011-dynamic-black,PC-011D,Lian Li Full Tower Case PC-011 Dynamic Black,case-u4vmm0i647vf,4,approximate
 case,lian-li-pc-tu150-66651,PC-TU150,Lian Li PC-TU150,case-ns1aa1buoxkt,1,approximate
 case,antec-gaming-case-nx800-black,NX800,Antec Gaming Case NX800 Black,case-xpwmj1dmec0x,2,plain
 case,fractal-design-define-s2-vision-rgb-blackout-black,DEF-S2V-RGB-BKO-TGD,Fractal Design Define S2 Vision RGB Blackout Black,case-4rm6z1k3kvng,1,approximate
@@ -378,7 +378,7 @@ case,antec-c2m-argb-white,C2MARGB-W,Antec C2M ARGB White,case-jwhpq1w7mqbs,4,app
 case,antec-c2m-argb-microatx-c2margb,C2MARGB,Antec C2M ARGB MicroATX C2MARGB,case-qiivj0ojrivt,8,approximate
 case,antec-c6-curve-argb-black,C6CURVEARGB,Antec C6 Curve ARGB Black,case-40x9m0jegxb8,3,approximate
 case,antec-cx705-argb-black,CX705ARGB,Antec CX705 ARGB Black,case-4mizb0jw7ue5,1,approximate
-case,antec-flux-m-black,FLUXM,Antec FLUX M Black,case-yxznw1ipo9qb,1,plain
+case,antec-flux-m-black,FLUXM,Antec FLUX M Black,case-npqjp1n640oa,2,plain
 case,antec-st20m-black,ST20M,Antec ST20M Black,case-7j73e08pos4h,1,plain
 case,fractal-design-pop-2-vision-black,FD-C-POV2A-03,Fractal Design Pop 2 Vision Black,case-x17o51hgikhf,4,approximate
 case,fractal-design-north-momentum-edition-black,FD-C-NOR1C-05,Fractal Design North Momentum Edition Black,case-hb4wx1xa4x7y,5,checked
@@ -395,7 +395,7 @@ case,1stplayer-bv5-mini-tower-black,BV5-BK-2FH7R-1FH7,1stPlayer BV5 Mini Tower B
 case,1stplayer-bv7-mid-tower-black,BV7-BK-3FH7R-1FH7,1stPlayer BV7 Mid Tower Black,case-x17o51hgikhf,4,approximate
 case,1stplayer-bv7-white,BV7-WH-3FH7R-W-1FH7-W,1stPlayer BV7 White,case-x17o51hgikhf,4,approximate
 case,msi-mag-pano-130r-pz-midi-tower-white,,MSI MAG PANO 130R PZ Midi Tower White,case-lugbp1winq92,5,approximate
-case,antec-cx-mirror-mini-tower-black,CXMIRROR,Antec CX Mirror Mini Tower Black,case-ro1g01dj9zcn,1,approximate
+case,antec-cx-mirror-mini-tower-black,CXMIRROR,Antec CX Mirror Mini Tower Black,case-u4vmm0i647vf,4,approximate
 case,antec-p30-argb-black,P30ARGB,Antec P30 ARGB Black,case-rrm8g0eurpox,1,approximate
 case,corsair-air-5400-lx-r-rgb-icue-link-triple-chamber-black,CC-9011320-WW,Corsair AIR 5400 LX-R RGB iCUE LINK Triple Chamber Black,case-t2kn50ew2orb,4,line
 case,corsair-air-5400-lx-r-rgb-icue-link-triple-chamber-white,CC-9011321-WW,Corsair AIR 5400 LX-R RGB iCUE LINK Triple Chamber White,case-t2kn50ew2orb,4,line
@@ -443,7 +443,7 @@ case,antec-vx320-argb-black,0-761345-10234-6,Antec VX320 ARGB Black,case-jm07e0f
 case,antec-ax1000-argb-black,0-761345-10240-7,Antec AX1000 ARGB Black,case-lyxka180t6a1,1,approximate
 case,antec-ax67-argb-black,0-761345-10207-0,Antec AX67 ARGB Black,case-67j9r161anzw,1,approximate
 case,antec-cx800-argb-black,0-761345-10170-7,Antec CX800 ARGB Black,case-qiivj0ojrivt,8,approximate
-case,be-quiet-pure-base-501-dx-white,BGW77,be quiet! PURE BASE 501 DX White,case-npqjp1n640oa,1,plain
+case,be-quiet-pure-base-501-dx-white,BGW77,be quiet! PURE BASE 501 DX White,case-npqjp1n640oa,2,plain
 case,corsair-frame-5000d-rs-black,CC-9011307-WW,Corsair FRAME 5000D RS Black,case-6swvn0i4nx5e,2,line
 case,corsair-frame-5000d-rs-white,CC-9011308-WW,Corsair FRAME 5000D RS White,case-6swvn0i4nx5e,2,line
 case,corsair-frame-5000d-rs-argb-black,CC-9011309-WW,Corsair FRAME 5000D RS ARGB Black,case-3fbxu0g17onj,2,line
@@ -477,8 +477,8 @@ case,lian-li-lancool-207-digital-black,LAN207DX,Lian Li Lancool 207 Digital Blac
 case,lian-li-lancool-217x-black,LAN217X,Lian Li Lancool 217X Black,case-phgjf0z8hbbm,3,line
 case,msi-mpg-velox-300r-airflow-pz-black,,MSI MPG VELOX 300R AIRFLOW PZ Black,case-ihl1f08cn0da,1,plain
 case,corsair-icue-link-5000t-lx-rgb-black,CC-9011298-WW,Corsair iCUE LINK 5000T LX RGB Black,case-24pzm0wzwbtj,2,line
-case,1stplayer-rt7-white,RT7-WH-3FC7R-W-1FC7-W,1stPlayer RT7 White,case-u4vmm0i647vf,3,approximate
-case,1stplayer-rt7-black,RT7-BK-3FC7R-1FC7,1stPlayer RT7 Black,case-u4vmm0i647vf,3,approximate
+case,1stplayer-rt7-white,RT7-WH-3FC7R-W-1FC7-W,1stPlayer RT7 White,case-u4vmm0i647vf,4,approximate
+case,1stplayer-rt7-black,RT7-BK-3FC7R-1FC7,1stPlayer RT7 Black,case-u4vmm0i647vf,4,approximate
 case,1stplayer-t5-bk-4f7-black,T5-BK-4F7,1stPlayer T5-BK-4F7 Black,case-tsgdb1g3375q,3,plain
 case,antec-performance-1-m-black,0-761345-10169-1,Antec Performance 1 M Black,case-zu6cm04fft7g,2,plain
 case,antec-performance-1-m-black-0-761345-10168-4,0-761345-10168-4,Antec Performance 1 M Black 0-761345-10168-4,case-zu6cm04fft7g,2,plain
@@ -499,7 +499,7 @@ case,fractal-design-mood-gray,FD-C-MOD1N-01,Fractal Design Mood Gray,case-ga9l80
 case,fractal-design-mood-black,FD-C-MOD1N-02,Fractal Design Mood Black,case-ga9l80cmctm5,2,line
 case,antec-vx100m-argb-black,VX100M-ARGB,Antec VX100M ARGB Black,case-bgnz40ozp7yj,1,approximate
 case,antec-cx300-argb-white,CX300ARGB-W,Antec CX300 ARGB White,case-qiivj0ojrivt,8,approximate
-case,antec-cx300-argb-black,CX300ARGB,Antec CX300 ARGB Black,case-cs10b0mefnju,1,approximate
+case,antec-cx300-argb-black,CX300ARGB,Antec CX300 ARGB Black,case-hypmb1vm8r8g,1,approximate
 case,antec-cx500m-argb-black,CX500MARGB,Antec CX500M ARGB Black,case-jwhpq1w7mqbs,4,approximate
 case,antec-cx500m-argb-white,CX500MARGB-W,Antec CX500M ARGB White,case-jwhpq1w7mqbs,4,approximate
 case,antec-c8-curve-wood-brown,C8CURVEWOOD,Antec C8 Curve Wood Brown,case-g9b5f1jekvfw,2,line
@@ -517,8 +517,8 @@ case,antec-c7-argb-white,C7ARGB-W,Antec C7 ARGB White,case-vq6o307ine4e,2,line
 case,antec-cx700-argb-black,CX700ARGB,Antec CX700 ARGB Black,case-czqmh1gwu5ol,2,approximate
 case,antec-cx700-argb-white,CX700ARGB-W,Antec CX700 ARGB White,case-czqmh1gwu5ol,2,approximate
 case,antec-flux-white,FLUX-W,Antec FLUX White,case-9fxb710tksys,1,plain
-case,antec-flux-pro-black,FLUX-PRO,Antec FLUX PRO Black,case-5ws8d0c5pw0v,1,plain
-case,antec-flux-pro-white,FLUX-PRO-W,Antec FLUX PRO White,case-a4ikj1bsrux1,1,plain
+case,antec-flux-pro-black,FLUX-PRO,Antec FLUX PRO Black,case-a4ikj1bsrux1,2,plain
+case,antec-flux-pro-white,FLUX-PRO-W,Antec FLUX PRO White,case-a4ikj1bsrux1,2,plain
 case,gamdias-aura-gc2-elite-wh-v2-atx-4-argb-white,,GAMDIAS AURA GC2 ELITE WH V2 ATX 4 ARGB White,case-kdi3a1c7ix6b,2,approximate
 case,gamdias-aura-gc2-v2-atx-4-argb-169955,,GAMDIAS AURA GC2 V2 ATX 4 ARGB,case-kdi3a1c7ix6b,2,approximate
 case,gamdias-talos-e3-mesh-wh-mid-tower-3-argb-white,,GAMDIAS TALOS E3 MESH WH Mid-Tower 3 ARGB White,case-jz6lv1xuu5xp,1,line

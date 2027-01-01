@@ -22,6 +22,34 @@ export function library({ glow = 0x2f7bff } = {}) {
   const nickel = metal(0xc9ced6, 0.2);
   const fin = metal(0xb4bac4, 0.38);
   const dark = plastic(0x15171b);
+  // The lines and lettering of a graphics card's back plate, as on the maker's pictures: names as plain text, no logos.
+  function backPlate(b, { back, maker }, { L, H, y, white }) {
+    const line = white ? plastic(0x8b919b) : nickel;
+    const thin = (x, z, w, d) => b.box(line, x, y, z, w, 0.5, d);
+    const slope = (x, z, size, angle) => b.tilted(line, x, y + 0.25, z, 0.9, 0.5, size, "Y", angle);
+    const color = white ? "#5b616b" : "#dfe3ea";
+    if (back === "wave") {
+      for (const index of range(12)) b.hose(dark, [[L * 0.05 + index * 1.6, y + 0.1, H * 0.5], [L * 0.16, y + 0.1, H * 0.16 + index * 1.7], [L * 0.34, y + 0.1, H * 0.44 + index * 1.5], [L * 0.52, y + 0.1, H * 0.72 - index * 1.5], [L * 0.67, y + 0.1, H * 0.2 + index * 0.8]], 0.4, { steps: 30, sides: 5 });
+      b.sign("+y", L * 0.56, y + 0.6, H * 0.66, L * 0.16, 13, "PNY", { color });
+    } else b.sign("+y", L * 0.07, y + 0.6, H * 0.52, H * 0.72, 12, maker === "RADEON" ? "RADEON RX" : "GEFORCE RTX", { color, turn: PI / 2 });
+    // The brace behind the processor, with its opening.
+    const [cx, cz] = [L * 0.4, H * 0.47];
+    if (back !== "dual") {
+      for (const way of [-1, 1]) b.tilted(dark, cx, y + 0.7, cz, 7, 1.6, 66, "Y", way * 0.62);
+      b.block(dark, cx - 16, y, cz - 19, 32, 2, 38, { axis: "y", r: 4, soft: 0.4 });
+      b.block(rubber, cx - 10, y + 1.7, cz - 13, 20, 0.5, 26, { axis: "y", r: 2, soft: 0.1 });
+      for (const x of [-6, 0, 6]) for (const z of [-8, 0, 8]) b.box(gold, cx + x - 1.6, y + 2.1, cz + z - 2, 3.2, 0.5, 4);
+      for (const x of [-1, 1]) for (const z of [-1, 1]) b.screw("y", cx + x * 19, y + 1.5, cz + z * 26.5, 2.6);
+    }
+    if (back === "prime") { thin(L * 0.15, H * 0.1, L * 0.55, 0.9); thin(L * 0.15, 3, 0.9, H * 0.1 - 3); thin(4, H * 0.92, L * 0.66, 0.9); thin(L * 0.7, 4, 0.9, H - 8); }
+    if (back === "tuf") for (const index of range(7)) for (const [from, to] of [[0.14, 0.29], [0.51, 0.69]]) b.box(dark, L * from, y, H * (0.12 + index * 0.125), L * (to - from), 0.45, 1.6);
+    if (back === "dual") {
+      b.block(line, cx - 13, y, cz - 13, 26, 0.5, 26, { axis: "y", r: 5, soft: 0.1 });
+      b.block(dark, cx - 12, y + 0.1, cz - 12, 24, 0.7, 24, { axis: "y", r: 4, soft: 0.1 });
+      for (const [x, z] of [[-24, 24], [22, 24], [22, -24]]) { b.ring(line, "y", cx + x, y + 0.4, cz + z, 5, 0.5, { sides: 6, steps: 24 }); b.screw("y", cx + x, y + 0.3, cz + z, 2.6); }
+      slope(cx + 36, cz + 4, 66, 0.9); slope(cx - 30, cz - 4, 40, 0.9); thin(L * 0.62, H * 0.12, L * 0.2, 0.9);
+    }
+  }
 
   // A board with its copper tracks and printed marks, drawn once for each colour and size.
   const tracks = (key, color, width, height, seed) => {
@@ -196,7 +224,7 @@ export function library({ glow = 0x2f7bff } = {}) {
     },
 
     gpu({ size: [length, thick, height], fans, connectors }, part) {
-      const style = look("gpu", part);
+      const style = { ...look("gpu", part), ...detail("gpu", part) };
       const own = stated(part);
       const shell = own !== null && pale(own) !== pale(style.shell) ? (pale(own) ? 0xe2e5ea : 0x202227) : style.shell;
       const white = pale(shell);
@@ -242,6 +270,10 @@ export function library({ glow = 0x2f7bff } = {}) {
       // The long sides. Their lower edge follows the cover, and the fins stay visible above it.
       const skirt = { plain: [[2, 3], [L - 1, 3], [L - 1, wall], [2, wall]], round: [[2, 3], [L - 14, 3], [L - 3, wall * 0.5], [L - 10, wall], [2, wall]], armour: [[2, 3], [L - 1, 3], [L - 1, wall + 6], [L * 0.78, wall + 6], [L * 0.74, wall], [L * 0.3, wall], [L * 0.26, wall + 6], [2, wall + 6]], sharp: [[2, 3], [L - 6, 3], [L - 1, 10], [L - 12, wall + 9], [L * 0.72, wall + 9], [L * 0.66, wall - 2], [L * 0.34, wall - 2], [L * 0.28, wall + 9], [2, wall + 9]], blower: [[2, 3], [L - 1, 3], [L - 1, thick - 7], [2, thick - 7]], pro: [[2, 3], [L - 1, 3], [L - 1, thick - 8], [2, thick - 8]], block: [[2, 3], [L - 1, 3], [L - 1, thick - 7], [2, thick - 7]] }[style.form];
       if (skirt) { b.plate(cover, "z", skirt, H - 3.2, 2.8, { soft: 0.8 }); b.plate(cover, "z", skirt, 1.4, 2.6, { soft: 0.8 }); }
+      // A frame up to the back plate, with openings through which the fins and the board are seen.
+      if (style.windows) b.plate(cover, "z", rect(2, wall - 1, L - 4, thick - wall - 2, 3), H - 3.2, 2.6, { holes: style.windows.map(([from, to]) => rect(L * from, wall + 3, L * (to - from), thick - wall - 10, 3)), soft: 0.5 });
+      if (style.corners) for (const [x, way] of [[3, 1], [L - 2, -1]]) for (const [z, up] of [[2, 1], [H - 1, -1]]) { b.plate(metal(0xbfc4cc, 0.34), "y", [[x, z], [x + 30 * way, z], [x + 20 * way, z + 7 * up], [x + 8 * way, z + 20 * up], [x, z + 26 * up]], 0.9, 1, { soft: 0.3 }); b.screw("y", x + 7 * way, 0.8, z + 7 * up, 1.9); }
+      if (style.face === "lines") for (const index of range(count - 1)) b.box(nickel, 8 + span * (index + 1) - 0.5, 1.1, 2, 1, 0.7, H - 4);
       if (style.form === "sharp") {
         for (const [x, w, way] of [[L * 0.06, 34, 1], [L * 0.77, 34, -1]]) b.plate(trim, "z", [[x, 8], [x + w, 8], [x + w + 9 * way, wall + 4], [x + 9 * way, wall + 4]], H - 0.6, 0.9, { soft: 0.25 });
         for (const index of range(count - 1)) { const x = 8 + span * (index + 1); for (const z of [6, H - 18]) b.plate(trim, "y", [[x - 12, z], [x + 12, z], [x, z + (z < 10 ? 12 : -2)], ...(z < 10 ? [] : [[x - 12, z + 11]])].slice(0, 4), 1, 1, { soft: 0.25 }); }
@@ -259,11 +291,14 @@ export function library({ glow = 0x2f7bff } = {}) {
       const plateSkin = white ? paint(0xdfe2e7) : metal(style.form === "plain" ? 0x2b2d32 : 0x26282d, 0.44);
       if (!low) {
         b.plate(plateSkin, "y", back, thick - 3, 2.4, { holes: through ? [through] : [], soft: 0.7 });
-        if (through) { const [x0, z0] = [L * 0.72, H * 0.14]; for (const index of range(7)) b.tilted(plateSkin, x0 + L * 0.016 + index * L * 0.0315, thick - 2, z0 + H * 0.35, 2.2, 2, H * 0.72, "Y", style.form === "sharp" ? 0.16 : 0); }
-        for (const index of range(style.form === "sharp" ? 5 : 3)) b.plate(trim, "y", style.form === "sharp" ? [[24 + index * 9, H * 0.2], [27 + index * 9, H * 0.2], [41 + index * 9, H * 0.72], [38 + index * 9, H * 0.72]] : [[18, H * 0.22 + index * 6], [L * 0.28, H * 0.22 + index * 6], [L * 0.28, H * 0.22 + index * 6 + 1.6], [18, H * 0.22 + index * 6 + 1.6]], thick - 0.7, 0.5, { soft: 0.1 });
+        if (through && !style.vent) { const [x0, z0] = [L * 0.72, H * 0.14]; for (const index of range(7)) b.tilted(plateSkin, x0 + L * 0.016 + index * L * 0.0315, thick - 2, z0 + H * 0.35, 2.2, 2, H * 0.72, "Y", style.form === "sharp" ? 0.16 : 0); }
+        if (through && style.vent === "truss") { const [x0, wide, z0, deep] = [L * 0.72, L * 0.22, H * 0.14, H * 0.7]; const tilt = Math.atan2(wide, deep); for (const way of [-1, 1]) b.tilted(plateSkin, x0 + wide / 2, thick - 1.9, z0 + deep / 2, 7, 2, Math.hypot(wide, deep), "Y", tilt * way); }
+        if (through && style.vent === "arrow") for (const x of [L * 0.745, L * 0.825]) for (const way of [-1, 1]) b.tilted(light, x + L * 0.035, thick - 1.4, H * 0.49 + way * H * 0.16, 2.2, 1.2, Math.hypot(H * 0.32, L * 0.07), "Y", -way * Math.atan2(L * 0.07, H * 0.32));
+        if (style.back) backPlate(b, style, { L, H, y: thick - 0.55, white, maker: style.maker });
+        else for (const index of range(style.form === "sharp" ? 5 : 3)) b.plate(trim, "y", style.form === "sharp" ? [[24 + index * 9, H * 0.2], [27 + index * 9, H * 0.2], [41 + index * 9, H * 0.72], [38 + index * 9, H * 0.72]] : [[18, H * 0.22 + index * 6], [L * 0.28, H * 0.22 + index * 6], [L * 0.28, H * 0.22 + index * 6 + 1.6], [18, H * 0.22 + index * 6 + 1.6]], thick - 0.7, 0.5, { soft: 0.1 });
         for (const [x, z] of [[9, 10], [9, H - 9], [L * 0.38, 9], [L * 0.62, 9], [L * 0.38, H - 9], [L * 0.62, H - 9]]) b.screw("y", x, thick - 0.2, z, 2.2);
         for (const [x, z] of [[L * 0.42, H * 0.34], [L * 0.58, H * 0.34], [L * 0.42, H * 0.66], [L * 0.58, H * 0.66]]) b.screw("y", x, thick - 0.2, z, 2.6);
-        b.sign("+y", L * 0.5, thick - 0.45, H * 0.5, L * 0.3, 15, style.text || "GRAPHICS", { color: white ? "#6b7280" : "#aab1bc", slant: style.form === "sharp" });
+        if (!style.back) b.sign("+y", L * 0.5, thick - 0.45, H * 0.5, L * 0.3, 15, style.text || "GRAPHICS", { color: white ? "#6b7280" : "#aab1bc", slant: style.form === "sharp" });
       }
       // The name on the edge, its light and the power socket.
       const label = style.maker ? `${style.maker} ${style.chip}` : style.text;
@@ -271,8 +306,9 @@ export function library({ glow = 0x2f7bff } = {}) {
       const tall = Math.min(13, wall - 9);
       if (!low || style.form === "pro") {
         if (style.lit === "bar") b.block(light, L * 0.05, wall - 3, H - 0.6, L * 0.9, 2.4, 1, { r: 1, soft: 0.2 });
-        b.sign("+z", L * 0.5, edgeY + (low ? 4 : 0), H - 0.3 + 0.1, L * 0.3, tall, label, { color: ink(shell), weight: 600 });
-        if (style.text && !low) b.sign("+z", L * 0.13, (style.form === "sharp" || style.form === "armour" ? wall / 2 + 5 : edgeY), H + 0.5, L * 0.15, tall * 0.8, style.text, { color: style.lit ? "#ffffff" : style.form === "plain" || style.form === "round" ? ink(shell) : ink(accent), lit: Boolean(style.lit), slant: style.form === "sharp" });
+        if (style.edge) for (const [text, middle, wide, tone] of style.edge) b.sign("+z", L * middle, edgeY, H - 0.1, L * wide, tone ? wall - 7 : tall, text === "chip" ? label : text, { color: tone ? (white ? "#b9bec6" : "#0b0c0e") : ink(shell), weight: 700 });
+        else b.sign("+z", L * 0.5, edgeY + (low ? 4 : 0), H - 0.3 + 0.1, L * 0.3, tall, label, { color: ink(shell), weight: 600 });
+        if (style.text && !low && !style.edge) b.sign("+z", L * 0.13, (style.form === "sharp" || style.form === "armour" ? wall / 2 + 5 : edgeY), H + 0.5, L * 0.15, tall * 0.8, style.text, { color: style.lit ? "#ffffff" : style.form === "plain" || style.form === "round" ? ink(shell) : ink(accent), lit: Boolean(style.lit), slant: style.form === "sharp" });
         if (style.lit === true) b.block(light, L * 0.68, edgeY - 1.2, H - 0.6, L * 0.07, 2.4, 1, { r: 1, soft: 0.2 });
       }
       if (!low && style.plug !== "hidden") {
