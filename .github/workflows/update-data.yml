@@ -8,6 +8,10 @@ on:
     # is due (scripts/next-scope.mjs): popular products, every known offer, everything, or nothing, which takes seconds.
     - cron: "9,29,49 * * * *"
   workflow_dispatch:
+    inputs:
+      shops:
+        description: 'Only these shops, by id with commas: gamingpc,cserv. Empty reads all of them.'
+        default: ''
 permissions: {}
 concurrency:
   group: update-data
@@ -33,19 +37,24 @@ jobs:
         id: due
         env:
           EVENT: ${{ github.event_name }}
+          SHOPS: ${{ inputs.shops }}
         run: |
           scope=full; [ "$EVENT" != schedule ] || scope="$(node scripts/next-scope.mjs)"
+          if [ -n "$SHOPS" ]; then [[ "$SHOPS" =~ ^[a-z0-9]+(,[a-z0-9]+)*$ ]] || { echo "Write shop ids with commas between them"; exit 1; }; scope=shops; fi
           echo "scope=$scope" | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
       - name: Scan
         id: scan
         if: steps.due.outputs.scope != 'skip'
         env:
           SCOPE: ${{ steps.due.outputs.scope }}
+          SHOPS: ${{ inputs.shops }}
           BESTBUY_API_KEY: ${{ secrets.BESTBUY_API_KEY }}
           RAKUTEN_CLIENT_ID: ${{ secrets.RAKUTEN_CLIENT_ID }}
           RAKUTEN_CLIENT_SECRET: ${{ secrets.RAKUTEN_CLIENT_SECRET }}
           RAKUTEN_ACCOUNT_ID: ${{ secrets.RAKUTEN_ACCOUNT_ID }}
           FEED_BUG: ${{ secrets.FEED_BUG }}
+          FEED_CSERV: ${{ secrets.FEED_CSERV }}
+          FEED_GAMINGPC: ${{ secrets.FEED_GAMINGPC }}
           FEED_IVORY: ${{ secrets.FEED_IVORY }}
           FEED_KSP: ${{ secrets.FEED_KSP }}
           FEED_PAYNGO: ${{ secrets.FEED_PAYNGO }}
@@ -53,7 +62,7 @@ jobs:
           FEED_STARTPC: ${{ secrets.FEED_STARTPC }}
           FEED_TMS: ${{ secrets.FEED_TMS }}
         run: |
-          scope=(); [ "$SCOPE" = full ] || scope=(--scope "$SCOPE")
+          case "$SCOPE" in full) scope=() ;; shops) scope=(--retailer "$SHOPS") ;; *) scope=(--scope "$SCOPE") ;; esac
           { node scripts/update-rates.mjs || echo "Exchange rates were not updated"; } 2>&1 | tee run.log
           code=0; node scripts/scan.mjs "${scope[@]}" 2>&1 | tee -a run.log || code=${PIPESTATUS[0]}
           links=0; [ ${#scope[@]} -gt 0 ] || node scripts/check-offers.mjs 2>&1 | tee -a run.log || links=${PIPESTATUS[0]}

@@ -506,6 +506,7 @@ export default {
   "offers.only.stock": "רק במלאי",
   "offers.only.shipping": "רק עם מחיר משלוח",
   "offers.shown": "{shown} מתוך {total} הצעות",
+  "offers.same": "המחירים של {stores} זהים, ולכן הן נספרות כחנות אחת.",
   "offers.condition": "מצב המוצר (חדש או מחודש) לא צוין בעמוד של: {stores}.",
   "offers.paid": "קישור שמסומן כקישור שותפים עשוי לזכות אותנו בעמלה. זה לא משנה את המחיר או את הסדר.",
   "offers.unpaid": "EZPC לא מקבל עמלה מהחנויות האלה, והסדר נקבע לפי המחיר.",

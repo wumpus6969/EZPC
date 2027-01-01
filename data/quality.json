@@ -1,20 +1,20 @@
 {
  "schemaVersion": 1,
  "total": 5154,
- "shown": 4953,
- "onSale": 4629,
- "severalShops": 794,
+ "shown": 4954,
+ "onSale": 4648,
+ "severalShops": 1608,
  "groups": {
-  "A": 2215,
-  "B": 2414,
-  "C": 201
+  "A": 2921,
+  "B": 1727,
+  "C": 200
  },
  "reasons": {
   "accessory": 43,
   "better-for-less": 17,
   "business": 58,
   "by-hand": 52,
-  "old": 33,
+  "old": 32,
   "used-only": 8
  },
  "heldOffers": {
@@ -372,15 +372,6 @@
    "id": "arktek-gt610-2g-ddr3-64bit-low-profile-akn610d3s2gl1",
    "category": "gpu",
    "name": "Arktek GT610 2G DDR3 64Bit Low Profile AKN610D3S2GL1",
-   "state": "hide",
-   "reasons": [
-    "old"
-   ]
-  },
-  {
-   "id": "asus-gt-730-2gb-gddr5-black",
-   "category": "gpu",
-   "name": "ASUS GT 730 2GB GDDR5 Black",
    "state": "hide",
    "reasons": [
     "old"

@@ -1,7 +1,7 @@
 // Builds the small files the site reads: data/shop/<category>.json and data/home.json.
 // The result depends only on data/, never on the clock, so a rebuild without new data changes nothing.
 import { packOffer } from "../../js/shop-format.js";
-import { convert, SEEN_DAYS } from "../../js/pricing.js";
+import { convert, SEEN_DAYS, sellerOf } from "../../js/pricing.js";
 import { flatten, groupKey } from "../../js/store-core.js";
 import { pictureOf } from "./pictures.mjs";
 
@@ -37,7 +37,7 @@ export function shopFiles({ files, retailers, prices, history, rules }) {
     const counted = flat.filter((product) => priced.has(product.id));
     home.categories[category] = { products: new Set(counted.map(groupKey)).size, versions: counted.length, offers: current.filter((record) => counted.some((product) => product.id === record.productId)).length };
     // The product to show from each category: most shops, then most known facts, then most versions. Not a ranking by price or by who pays.
-    const storesOf = (product) => new Set(byProduct.get(product.id).map((record) => record.retailerId)).size;
+    const storesOf = (product) => new Set(byProduct.get(product.id).map((record) => sellerOf(shops.get(record.retailerId)))).size;
     const versions = Map.groupBy(flat, groupKey);
     const order = [...flat].sort((a, b) => storesOf(b) - storesOf(a) || Object.keys(b.specs).length - Object.keys(a.specs).length || versions.get(groupKey(b)).length - versions.get(groupKey(a)).length || a.id.localeCompare(b.id));
     const embed = (product) => {

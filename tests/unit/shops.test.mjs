@@ -6,9 +6,12 @@ import { readCatalog } from "../../scripts/lib/catalog.mjs";
 import { importerOf, titleSpecs } from "../../scripts/lib/product-text.mjs";
 import { otherThing, shopRecord } from "../../scripts/lib/shop-item.mjs";
 import { LISTINGS, toRecord } from "../../scripts/retailers/onepc.mjs";
+import * as feed from "../../scripts/retailers/feed.mjs";
 import * as jsonld from "../../scripts/retailers/jsonld.mjs";
 import * as modulus from "../../scripts/retailers/modulus.mjs";
 import * as woo from "../../scripts/retailers/woo.mjs";
+import { bestOffer } from "../../js/pricing.js";
+import { judge } from "../../scripts/lib/quality.mjs";
 import { outLink } from "../../js/urls.js";
 
 const at = "2026-12-30T10:00:00.000Z";
@@ -144,4 +147,24 @@ test("a promise for all products counts only where the shop's entry quotes it an
   assert.equal(read("אין כאן דבר", { importerPromise: promise }), null);
   assert.equal(read("למה לקוחות קונים אצלנו: אחריות היבואן הרשמי"), null);
   assert.equal(read("אחריות: 12 חודשי אחריות יבואן רשמי המילטון"), "official");
+});
+test("a product file without categories: the catalogue's exact part number decides, the shop's own number never invents one", () => {
+  const index = feed.partNumbers(files());
+  const row = (more) => ({ sku: "301", name: "GIGABYTE RTX 5070 OC", mpn: "", brand: "GIGABYTE", price_ils_incl_vat: "2500.00", in_stock: "yes", url: "https://shop.test/product.php?id=77", image_url: "", ...more });
+  const item = (more) => feed.toItem(row(more), index);
+  assert.deepEqual([item({ mpn: "GV-N5070GAMING OC-12GD" }).category, item({ sku: "GV-N5070GAMING OC-12GD" }).category], ["gpu", "gpu"]);
+  const plain = item({ sku: "1001143-X" });
+  assert.deepEqual([plain.itemId, plain.price, plain.available, plain.category, plain.mpn], ["77", 2500, true, undefined, ""]);
+  assert.equal(item({ mpn: "GV-N5070GAMING OC-12GD", brand: "MSI", name: "RTX 5070" }).category, undefined, "another maker");
+  assert.equal(item({ in_stock: "no" }).available, false);
+  assert.equal(item({ price_ils_incl_vat: "" }), null);
+  assert.equal(item({ url: "https://shop.test/" }), null);
+});
+test("two shops with one price list count as one", () => {
+  const offer = (id, more = {}) => ({ retailerId: id, retailer: { id, name: id, region: "IL", ...more }, price: { state: "fresh", availability: "in-stock" }, record: { price: 100, currency: "ILS", vatIncluded: true, condition: "new", shipping: null, retailerId: id } });
+  const best = (...offers) => bestOffer({ category: "gpu", offers }, { exchangeRates: {} });
+  assert.deepEqual([best(offer("a"), offer("b", { samePricesAs: "a" })).retailers, best(offer("a"), offer("b")).retailers], [1, 2]);
+  const prices = { offers: Object.fromEntries(["a", "b"].map((id) => [id, { offerId: id, productId: "g5070", retailerId: id, price: 100, currency: "ILS", condition: "new", availability: "in-stock" }])) };
+  const shops = (seller) => judge({ files: { gpu: files().gpu }, prices, rules: {}, seller }).get("g5070").shops;
+  assert.deepEqual([shops(() => "a"), shops()], [1, 2]);
 });
