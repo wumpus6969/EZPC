@@ -1,6 +1,7 @@
 // Spending and request limits. Spending is stored on disk, so a restart does not reset it.
 import { DatabaseSync } from "node:sqlite";
 import { createHmac, randomBytes } from "node:crypto";
+import { isIP } from "node:net";
 
 const month = (now) => new Date(now).toISOString().slice(0, 7);
 const day = (now) => new Date(now).toISOString().slice(0, 10);
@@ -54,12 +55,21 @@ export function createBudget({ path = ":memory:", dailyUsd, monthlyUsd, now = Da
   };
 }
 
+// One visitor holds a whole IPv6 network (/64) and can take a new address from it for every request, so the network counts.
+export function visitorOf(address) {
+  const text = String(address).toLowerCase().replace(/^::ffff:(?=\d+\.)/, "").split("%")[0];
+  if (isIP(text) !== 6) return text;
+  const [head, tail] = text.split("::").map((part) => (part ? part.split(":") : []));
+  const groups = tail ? [...head, ...Array(Math.max(0, 8 - head.length - tail.length)).fill("0"), ...tail] : head;
+  return groups.slice(0, 4).map((group) => group.replace(/^0+(?=.)/, "")).join(":");
+}
+
 // Counts requests per visitor. Addresses are kept only as a keyed hash, in memory, for one window.
 export function createRateLimit({ limit, windowMs, maxVisitors = 10_000, now = Date.now }) {
   const secret = randomBytes(32);
   let visitors = new Map();
   let started = now();
-  const idOf = (address) => createHmac("sha256", secret).update(String(address)).digest("base64");
+  const idOf = (address) => createHmac("sha256", secret).update(visitorOf(address)).digest("base64");
   const roll = () => { if (now() - started > windowMs) { visitors = new Map(); started = now(); } };
   const allow = (address) => {
     roll();
@@ -70,5 +80,6 @@ export function createRateLimit({ limit, windowMs, maxVisitors = 10_000, now = D
     return count <= limit;
   };
   allow.reached = (address) => { roll(); return (visitors.get(idOf(address)) ?? 0) >= limit; }; // Looks without counting.
+  allow.undo = (address) => { const id = idOf(address); if (visitors.get(id) > 0) visitors.set(id, visitors.get(id) - 1); };
   return allow;
 }

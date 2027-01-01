@@ -10,7 +10,7 @@ const oneOf = (value, list) => list.includes(value);
 // Returns a reason to reject, or null.
 export function problem(record, retailer, { now = Date.now(), rates } = {}) {
   if (!record?.itemId || !/^[\w-]{1,60}$/.test(record.itemId)) return "item id";
-  if (!record.name || record.name.length > 160 || /[<>\u0000-\u001f]/.test(record.name + (record.label ?? "") + (record.warranty?.text ?? record.warranty ?? ""))) return "name";
+  if (!record.name || record.name.length > 160 || `${record.warranty?.text ?? record.warranty ?? ""}`.length > 300 || /[<>\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/.test(record.name + (record.label ?? "") + (record.warranty?.text ?? record.warranty ?? ""))) return "name";
   if (!CATEGORIES[record.category]) return "category";
   if (!safeHttpsUrl(record.url, retailer.hosts)) return "address is not on the retailer's site";
   if (!retailer.currencies.includes(record.currency)) return "currency";
