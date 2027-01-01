@@ -1,0 +1,21 @@
+# What a key looks like to gitleaks, plus the private product links of shops.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "private-feed-link"
+description = "A shop's product file with its key in the address"
+regex = '''https?://[^\s"'<>]+[?&](?:key|token|apikey|api_key|auth|secret|hash|access|pass|password|sig|signature)=([^&\s"'<>]{8,})'''
+secretGroup = 1
+
+[[allowlists]]
+description = "The public check value of the coming-soon screen. It hides the site and locks nothing."
+regexTarget = "line"
+regexes = ['''<script src="/js/soon\.js" data-key="[0-9a-f]{64}"''']
+
+[[allowlists]]
+description = "Model names of access points"
+condition = "AND"
+paths = ['''^data/(?:shop|catalog)/networking\.json$''']
+regexes = ['''access-point''']
+regexTarget = "match"

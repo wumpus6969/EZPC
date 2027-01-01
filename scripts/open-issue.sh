@@ -14,5 +14,5 @@ if [ -n "$close" ]; then
   [ -z "$number" ] || gh issue close "$number" --comment "The check found no problem: $run"
   exit 0
 fi
-body="$(printf 'Run: %s\n\n```\n%s\n```\n' "$run" "$(tail -c 5000 "$2")")"
+body="$(printf 'Run: %s\n\n```\n%s\n```\n' "$run" "$(tail -c 5000 "$2" | tr -d '`')")" # The log holds text of shops, which must not end the block.
 if [ -n "$number" ]; then gh issue comment "$number" --body "$body"; else gh issue create --title "$1" --body "$body"; fi

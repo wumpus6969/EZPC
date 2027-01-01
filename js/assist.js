@@ -100,11 +100,12 @@ function offersBlock(product, rules) {
 export const assistNote = (id) => h("div", { id, class: "assist-note" }, h("ul", {}, ...["ai", "sent", "kept", "personal", "choice"].map((key) => h("li", {}, t(`assist.note.${key}`)))), h("a", { href: path("/privacy/#assistant") }, t("assist.note.link")));
 
 // ids: products that the page is about. examples: questions to start with.
-export function assistPanel(ids = [], { examples = [], title = t("assist.title") } = {}) {
+export function assistPanel(ids = [], { examples = [], title = t("assist.title"), text = "" } = {}) {
   const turns = [];
   const log = h("div", { class: "assist-log" });
   const status = h("p", { class: "status", role: "status" });
   const input = h("textarea", { id: "ask", rows: "2", maxlength: String(MAX_QUESTION), placeholder: t("assist.placeholder"), "aria-describedby": "ask-note", required: true });
+  input.value = text;
   const send = h("button", { type: "submit", class: "button primary" }, t("assist.send"));
   const ready = (text) => { input.value = text; input.focus(); };
   const start = examples.length > 0 && h("div", { class: "assist-start" }, h("p", { id: "assist-examples" }, t("assist.examples")), h("ul", { class: "row", "aria-labelledby": "assist-examples" }, ...examples.map((text) => h("li", {}, button(text, () => ready(text), { class: "chip" })))));

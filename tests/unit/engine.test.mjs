@@ -189,3 +189,16 @@ test("a card whose length is unknown gets a case with room for the longest card 
   assert.ok(seen > 0);
 });
 test("full HD in Hebrew letters is a resolution", () => assert.equal(understand("מחשב נייח למשחקים בפול אייצ' די עד 5000").resolution, "1080p"));
+
+test("one plan answers every budget as a fresh recommendation would", async () => {
+  const { planBuild } = await import("../../js/recommend.js");
+  const { flatten } = await import("../../js/store-core.js");
+  const { readFile } = await import("node:fs/promises");
+  const files = await Promise.all(["cpu", "motherboard", "memory", "gpu", "storage", "psu", "case", "cooler"].map(async (slot) => JSON.parse(await readFile(new URL(`../../data/shop/${slot}.json`, import.meta.url), "utf8"))));
+  const lowest = new Map();
+  for (const { offers } of files) for (const { p, price } of offers) lowest.set(p, Math.min(lowest.get(p) ?? Infinity, price));
+  const options = { products: files.flatMap(flatten), priceOf: (product) => lowest.get(product.id) ?? null };
+  const plan = planBuild({ use: "gaming", resolution: "1440p" }, options);
+  const brief = (answer) => [answer.known, answer.budget, ...Object.values(answer.parts).map((part) => part?.id)];
+  for (const budget of [3000, 9000, 20000, 9000]) assert.deepEqual(brief(plan(budget)), brief(recommendBuild({ use: "gaming", resolution: "1440p", budget }, options)), String(budget));
+});
