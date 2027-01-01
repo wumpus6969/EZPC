@@ -4,27 +4,20 @@
 //   /llms.txt         lets AI systems reference specifications, availability, price and warranty as
 //                     listed on the live product page, with a link to it, and names /brand/ for crawling
 //   /terms/           no clause against automated reading or reuse of product facts
-// On the same day the site's firewall answered this scanner with a browser challenge. The scanner stops
-// there: it does not solve challenges or change identity. BUG has to allow it first (docs/RETAILERS.md).
+// On that day the site's firewall answered this scanner with a browser challenge. On 2027-01-01 the same scanner,
+// with the same name, got the normal pages. If the challenge comes back the scan stops: it does not solve
+// challenges or change identity (docs/RETAILERS.md).
+// /llms.txt asks to take price, stock and warranty from the product page, so a price is never taken from a category page.
 // Kept: facts only. Not kept: photos and marketing text. The warranty line is kept word for word.
 import { decode, stripTags, table } from "../lib/html.mjs";
-import { importerOf } from "../lib/product-text.mjs";
-import { openRetailer } from "../lib/polite-fetch.mjs";
+import { importerOf, rowSpecs } from "../lib/product-text.mjs";
+import { openRetailer, PageError } from "../lib/polite-fetch.mjs";
 import { cleanName, sizeFromName } from "../lib/names.mjs";
+import { shopRecord } from "../lib/shop-item.mjs";
 
 export const id = "bug";
 export const host = "www.bug.co.il";
-export const LISTINGS = [
-  { category: "phone", path: "/smartphones/" },
-  { category: "laptop", path: "/laptops/" },
-  { category: "monitor", path: "/computerscreens/" },
-  { category: "tablet", path: "/tablets/" },
-  { category: "desktop", path: "/desktops/" },
-  { category: "desktop", path: "/allinonecomputers/" },
-  { category: "case", path: "/pccases" },
-  { category: "keyboards", path: "/keyboardsandmouses/" },
-  { category: "headphones", path: "/headphones/" },
-];
+export const LISTINGS = ["/smartphones/", "/laptops/", "/computerscreens/", "/tablets/", "/desktops/", "/allinonecomputers/", "/pccomponents", "/harddrives/", "/keyboardsandmouses/", "/headphones/"];
 
 const attribute = (text, name) => decode(decode(text.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? "")).trim(); // The site encodes these twice.
 
@@ -116,14 +109,6 @@ function titleSpecs(category, name) {
   return Object.fromEntries(Object.entries(specs).filter(([, value]) => value !== undefined));
 }
 
-const number = (text) => Number(text?.match(/\d+(?:\.\d+)?/)?.[0]) || undefined;
-function pageSpecs(category, rows) {
-  const row = (pattern) => rows.find(([label]) => pattern.test(label))?.[1];
-  if (category !== "monitor") return {};
-  const resolution = row(/^רזולוצי/)?.match(/(\d{3,4})\s*[x×]\s*(\d{3,4})/i);
-  return Object.fromEntries(Object.entries({ sizeIn: number(row(/^גודל מסך \(אינץ/)), resolution: resolution && `${resolution[1]}x${resolution[2]}`, refreshHz: number(row(/^קצב רענון/)), panel: row(/^סוג פאנל/) }).filter(([, value]) => value));
-}
-
 const url = (path) => `https://${host}${path}`;
 
 export function fromCard(card, fetchedAt) {
@@ -133,39 +118,73 @@ export function fromCard(card, fetchedAt) {
   return { itemId: card.itemId, url: url(card.path), category, brand: card.brand, ...cleanName(card.name, card.brand), gtin: card.path.split("/").find(validGtin) ?? null, mpn: null, specs: titleSpecs(category, card.name), price: card.price, currency: "ILS", vatIncluded: true, availability: "unknown", condition: "unknown", warranty: null, importer: null, shipping: null, fetchedAt, method: "category-page" };
 }
 
-export function fromPage(card, page, fetchedAt) {
-  const category = categoryOf(page.name) ?? categoryOf(card.name);
-  if (!category) return null;
-  return { itemId: card.itemId, url: url(card.path), category, brand: page.brand, ...cleanName(page.name, page.brand), gtin: page.gtin, mpn: page.mpn, specs: { ...titleSpecs(category, page.name), ...pageSpecs(category, page.rows) }, price: page.price, currency: page.currency, vatIncluded: page.vatIncluded, availability: page.availability, condition: page.condition, warranty: page.warranty, importer: page.importer, shipping: page.freeShipping ? { amount: 0, currency: page.currency } : null, fetchedAt, method: "product-page" };
+// Some product pages leave the model out of their heading ("סמארטפון"); the card of the category page has it.
+const named = (card, page) => (/[A-Za-z]{2}|\d{2}/.test(page.name) ? page.name : card.name);
+export function toItem(card, page = { name: "", brand: "" }) {
+  return {
+    itemId: card.itemId, url: url(card.path), name: named(card, page), brand: page.brand || card.brand, mpn: page.mpn, gtin: page.gtin, price: page.price ?? card.price,
+    available: { "in-stock": true, "out-of-stock": false }[page.availability], condition: page.condition === "unknown" ? undefined : page.condition,
+    // The warranty is the shop's own sentence, word for word.
+    warranty: page.warranty ? { months: null, text: page.warranty } : null, importer: page.importer, shipping: page.freeShipping ? { amount: 0, currency: "ILS" } : null, method: "product-page",
+  };
 }
+export function fromPage(card, page, fetchedAt, options) {
+  if (page.currency !== "ILS" || !(page.price > 0)) throw new Error("no price in shekels on the page");
+  const record = shopRecord(toItem(card, page), { ...options, fetchedAt });
+  if (!record) return null;
+  // What the name states wins over the table, which may describe the whole series.
+  const { color, ...facts } = rowSpecs(record.category, page.rows);
+  return { ...record, specs: { ...facts, ...record.specs } };
+}
+
+export const pagesOf = (html) => Math.min(40, Math.max(1, ...[...html.matchAll(/[?&]page=(\d+)/g)].map(([, page]) => Number(page))));
 
 // Live scan. Yields one record per product; `context` counts what happened.
 export async function* records(context) {
   const site = await openRetailer(host, context.fetchOptions);
+  const options = { brands: context.brands, adds: context.retailer.source?.adds };
+  const seen = new Set();
   for (const listing of LISTINGS) {
-    const cards = discover(await site.page(listing.path));
-    context.discovered += cards.length;
-    for (const card of cards.slice(0, context.limit ?? Infinity)) {
-      if (context.wanted && !context.wanted.has(card.itemId)) continue;
+    let left = context.limit ?? Infinity;
+    for (let page = 1, last = 1; page <= last && left > 0; page += 1) {
+      let cards;
       try {
-        const page = parse(await site.page(card.path), card.path);
-        const record = fromPage(card, page, new Date().toISOString());
-        if (record) yield record;
+        const html = await site.page(page === 1 ? listing : `${listing}?page=${page}`);
+        cards = discover(html);
+        if (page === 1) last = pagesOf(html);
+        if (!cards.length) throw new PageError("no products on the page");
       } catch (error) {
         if (error.name === "RefusedError") throw error;
-        context.failed.push({ itemId: card.itemId, reason: error.message });
+        // "page": what is missing here may still be in the shop.
+        context.failed.push({ itemId: `page ${listing} ${page}`, reason: error.message });
+        continue;
+      }
+      context.discovered += cards.length;
+      for (const card of cards) {
+        if (left <= 0) break;
+        if (seen.has(card.itemId) || (context.wanted && !context.wanted.has(card.itemId))) continue;
+        seen.add(card.itemId);
+        // The name alone shows that it is another kind of thing, so its page is not opened.
+        if (!shopRecord(toItem(card), { ...options, fetchedAt: new Date().toISOString() })) { yield null; continue; }
+        left -= 1;
+        try {
+          yield fromPage(card, parse(await site.page(encodeURI(card.path)), card.path), new Date().toISOString(), options);
+        } catch (error) {
+          if (error.name === "RefusedError") throw error;
+          context.failed.push({ itemId: card.itemId, reason: error.message });
+        }
       }
     }
   }
 }
 
 // Pages that were already received, with the time each one was read.
-export function* savedRecords(pages) {
+export function* savedRecords(pages, { retailer, brands }) {
   const seen = new Set();
   const cards = pages.filter((page) => page.type === "listing").flatMap((page) => discover(page.html).map((card) => ({ card, fetchedAt: page.fetchedAt })));
   for (const page of pages.filter((item) => item.type === "product")) {
     const card = cards.find((item) => item.card.path === page.path)?.card;
-    const record = card && fromPage(card, parse(page.html, page.path), page.fetchedAt);
+    const record = card && fromPage(card, parse(page.html, page.path), page.fetchedAt, { brands, adds: retailer.source?.adds });
     if (record && !seen.has(record.itemId)) { seen.add(record.itemId); yield record; }
   }
   for (const { card, fetchedAt } of cards) {
