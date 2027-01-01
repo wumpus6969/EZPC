@@ -276,7 +276,7 @@ case,antec-nx290-black,NX290,Antec NX290 Black,case-kzv460v6hk7m,1,checked
 case,antec-df800flux-black,DF800FLUX,Antec DF800FLUX Black,case-4dhn70ht471n,1,line
 case,corsair-5000d-airflow-tg-white,CC-9011211-WW,Corsair 5000D Airflow TG White,case-43ck40gswn42,2,line
 case,corsair-5000d-tg-white,CC-9011209-WW,Corsair 5000D TG White,case-6tqjy1paxe4p,1,approximate
-case,cooler-master-haf-500-black,H500-KGNN-S00,Cooler Master HAF 500 Black,case-xx6r50klxnlw,1,plain
+case,cooler-master-haf-500-black,H500-KGNN-S00,Cooler Master HAF 500 Black,case-4osi01vzgx6m,1,checked
 case,antec-dp502-flux-white,0-761345-80051-8,Antec DP502 FLUX White,case-vokzp1s9i750,1,line
 case,lian-li-mini-itx-case-a4h2ox4-pcie-4-0-black,PC-A4H2OX4,Lian Li Mini-ITX CASE A4H2OX4 PCIe 4.0 Black,case-jcs4g0k25gib,1,line
 case,lian-li-mini-itx-case-a4h2oa4-pcie-4-0-silver,PC-A4H2OA4,Lian Li Mini-ITX CASE A4H2OA4 PCIe 4.0 Silver,case-fv6ss17batq8,3,line
@@ -286,8 +286,8 @@ case,fractal-design-torrent-compact-tg-dark-tint-black,FD-C-TOR1C-01,Fractal Des
 case,fractal-design-torrent-compact-solid-black,FD-C-TOR1C-04,Fractal Design Torrent Compact Solid Black,case-4pvct0ouzdlu,3,line
 case,fractal-design-torrent-compact-rgb-tg-light-tint-black,FD-C-TOR1C-02,Fractal Design Torrent Compact RGB TG Light Tint Black,case-vvb3u0k20vtx,1,line
 case,corsair-icue-5000t-rgb-white,CC-9011231-WW,Corsair iCUE 5000T RGB White,case-24pzm0wzwbtj,2,line
-case,cooler-master-masterbox-td300-mesh-white,TD300-WGNN-S00,Cooler Master MasterBox TD300 Mesh White,case-cmo2j01k4jrl,1,line
-case,cooler-master-masterbox-td300-mesh-black,TD300-KGNN-S00,Cooler Master MasterBox TD300 Mesh Black,case-utpwx1ub3zg1,1,approximate
+case,cooler-master-masterbox-td300-mesh-white,TD300-WGNN-S00,Cooler Master MasterBox TD300 Mesh White,case-lt8dn13ass1x,1,checked
+case,cooler-master-masterbox-td300-mesh-black,TD300-KGNN-S00,Cooler Master MasterBox TD300 Mesh Black,case-38vpo1jmp9f8,1,checked
 case,silverstone-kublai-07-usb3-0-type-c-black,SST-KL07B,SilverStone Kublai 07 USB3.0 Type-C Black,case-oolq01pj107p,4,plain
 case,antec-nx280-black,NX280,Antec NX280 Black,case-vkppp139htlt,1,line
 case,corsair-icue-5000x-rgb-ql-edition-tg-white,CC-9011233-WW,Corsair iCUE 5000X RGB QL Edition TG White,case-23lbi087gqc2,1,approximate
@@ -311,8 +311,8 @@ case,lian-li-lancool-215-black,PC-215X,Lian Li Lancool 215 Black,case-6yo410xs8x
 case,lian-li-lancool-205-white,PC-205W,Lian Li Lancool 205 White,case-oh2au0kjwm4q,1,checked
 case,corsair-icue-5000x-rgb-tg-black,CC-9011212-WW,Corsair iCUE 5000X RGB TG Black,case-nywu30sic8vi,2,line
 case,corsair-icue-5000x-rgb-tg-white,CC-9011213-WW,Corsair iCUE 5000X RGB TG White,case-nywu30sic8vi,2,line
-case,cooler-master-masterbox-nr200p-mcb-nr200p-wgnn-s00,MCB-NR200P-WGNN-S00,Cooler Master MasterBox NR200P MCB-NR200P-WGNN-S00,case-d18w51t5qqay,1,line
-case,cooler-master-masterbox-nr200p-mcb-nr200p-kgnn-s00,MCB-NR200P-KGNN-S00,Cooler Master MasterBox NR200P MCB-NR200P-KGNN-S00,case-oam5d1g71907,1,line
+case,cooler-master-masterbox-nr200p-mcb-nr200p-wgnn-s00,MCB-NR200P-WGNN-S00,Cooler Master MasterBox NR200P MCB-NR200P-WGNN-S00,case-3j8p20khskwb,2,checked
+case,cooler-master-masterbox-nr200p-mcb-nr200p-kgnn-s00,MCB-NR200P-KGNN-S00,Cooler Master MasterBox NR200P MCB-NR200P-KGNN-S00,case-3j8p20khskwb,2,checked
 case,fractal-design-era-itx-cobalt-tg-era-itx-bu,ERA-ITX-BU,Fractal Design Era ITX Cobalt TG ERA-ITX-BU,case-sag1f0s1xg35,2,approximate
 case,cooler-master-masterbox-k501l-rgb-black,MCB-K501L-KGNN-SR1,Cooler Master MasterBox K501L RGB Black,case-inp10069busy,1,approximate
 case,corsair-icue-4000x-rgb-tg-black,CC-9011204-WW,Corsair iCUE 4000X RGB TG Black,case-yolds174wpzz,1,line
@@ -325,14 +325,14 @@ case,antec-nx800-white,0-761345-81082-1,Antec NX800 White,case-5euw81nj7064,2,li
 case,cooler-master-mastercase-sl600m-black,MCM-SL600M-SGNN-S00,Cooler Master MasterCase SL600M Black,case-4inr012k1kgb,1,approximate
 case,cooler-master-mastercase-h500p-mesh-argb-black,MCM-H500P-MGNN-S11,Cooler Master MasterCase H500P Mesh ARGB Black,case-new3007cdth7,1,approximate
 case,cooler-master-mastercase-h500-argb-black,MCM-H500-IGNN-S01,Cooler Master MasterCase H500 ARGB Black,case-jm07e0flcinx,3,approximate
-case,cooler-master-masterbox-pro-5-argb-black,MCY-B5P2-KWGN-03,Cooler Master MasterBox Pro 5 ARGB Black,case-mqhuz02mnf9q,1,approximate
-case,cooler-master-masterbox-mb511-argb-black,MCB-B511D-KGNN-RGA,Cooler Master MasterBox MB511 ARGB Black,case-zdkn70l5f2ct,1,approximate
+case,cooler-master-masterbox-pro-5-argb-black,MCY-B5P2-KWGN-03,Cooler Master MasterBox Pro 5 ARGB Black,case-fvhcl1yc10ge,1,checked
+case,cooler-master-masterbox-mb511-argb-black,MCB-B511D-KGNN-RGA,Cooler Master MasterBox MB511 ARGB Black,case-6i4p30cttnah,1,checked
 case,cooler-master-cosmos-c700m-black,MCC-C700M-MG5N-S00,Cooler Master Cosmos C700M Black,case-bcak10ch95nz,1,line
 case,fractal-design-era-itx-tg-gold,ERA-ITX-CHP,Fractal Design Era ITX TG Gold,case-sag1f0s1xg35,2,approximate
 case,fractal-design-define-7-compact-black,FD-C-DEF7C-01,Fractal Design Define 7 Compact Black,case-ret7t1h2vqkp,1,line
 case,cooler-master-mastercase-h100-argb-black,MCM-H100-KANN-S01,Cooler Master MasterCase H100 ARGB Black,case-1kgjf19wwqna,1,approximate
-case,cooler-master-masterbox-td500-crystal-black,MCB-D500D-KGNN-SAU,Cooler Master MasterBox TD500 Crystal Black,case-vcdcr1fp9krr,2,approximate
-case,cooler-master-masterbox-td500-mesh-w-ctrl-black,MCB-D500D-KGNN-S01,Cooler Master MasterBox TD500 Mesh w/ctrl Black,case-vcdcr1fp9krr,2,approximate
+case,cooler-master-masterbox-td500-crystal-black,MCB-D500D-KGNN-SAU,Cooler Master MasterBox TD500 Crystal Black,case-ha99o13w52x3,1,line
+case,cooler-master-masterbox-td500-mesh-w-ctrl-black,MCB-D500D-KGNN-S01,Cooler Master MasterBox TD500 Mesh w/ctrl Black,case-17uuo071autd,1,checked
 case,cooler-master-mastercase-h500m-black,MCM-H500M-IHNN-S00,Cooler Master MasterCase H500M Black,case-04buc1oow6jw,1,plain
 case,antec-nx240-black,NX240,Antec NX240 Black,case-0lcg319t2wxx,1,checked
 case,antec-nx300-white,NX300W,Antec NX300 White,case-hdo6q1vq57a5,2,line
@@ -474,7 +474,7 @@ case,gigabyte-c200-glass-mid-tower-rgb-black,GBC200G,Gigabyte C200 Glass Mid-tow
 case,lian-li-a3-wood-and-glass-edition-white,A3W-WDG,Lian Li A3 Wood and Glass Edition White,case-yhoq90huapbb,2,line
 case,lian-li-a3-wood-and-glass-edition-black,A3X-WDG,Lian Li A3 Wood and Glass Edition Black,case-yhoq90huapbb,2,line
 case,lian-li-lancool-207-digital-black,LAN207DX,Lian Li Lancool 207 Digital Black,case-m8wgq1dlu4yt,1,checked
-case,lian-li-lancool-217x-black,LAN217X,Lian Li Lancool 217X Black,case-smuib113n78z,1,checked
+case,lian-li-lancool-217x-black,LAN217X,Lian Li Lancool 217X Black,case-ljrkz0r7kpdu,1,checked
 case,msi-mpg-velox-300r-airflow-pz-black,,MSI MPG VELOX 300R AIRFLOW PZ Black,case-ihl1f08cn0da,1,plain
 case,corsair-icue-link-5000t-lx-rgb-black,CC-9011298-WW,Corsair iCUE LINK 5000T LX RGB Black,case-24pzm0wzwbtj,2,line
 case,1stplayer-rt7-white,RT7-WH-3FC7R-W-1FC7-W,1stPlayer RT7 White,case-u4vmm0i647vf,2,approximate
@@ -502,7 +502,7 @@ case,antec-cx300-argb-white,CX300ARGB-W,Antec CX300 ARGB White,case-2jo8z0xsigsi
 case,antec-cx300-argb-black,CX300ARGB,Antec CX300 ARGB Black,case-2jo8z0xsigsi,2,checked
 case,antec-cx500m-argb-black,CX500MARGB,Antec CX500M ARGB Black,case-gum4d01upzhj,2,checked
 case,antec-cx500m-argb-white,CX500MARGB-W,Antec CX500M ARGB White,case-gum4d01upzhj,2,checked
-case,antec-c8-curve-wood-brown,C8CURVEWOOD,Antec C8 Curve Wood Brown,case-k6nkp1egr9b1,2,line
+case,antec-c8-curve-wood-brown,C8CURVEWOOD,Antec C8 Curve Wood Brown,case-pl8wr1uw5pdi,2,line
 case,lian-li-lancool-205m-mesh-snow-white,OE744MS,Lian Li Lancool 205M MESH Snow White,case-xijpv16tzbf0,1,line
 case,fractal-design-era-2-silver,FD-C-ERA2N-01,Fractal Design Era 2 Silver,case-w6o3t11y0vkb,3,line
 case,fractal-design-era-2-blue,FD-C-ERA2N-03,Fractal Design Era 2 Blue,case-w6o3t11y0vkb,3,line
@@ -523,7 +523,7 @@ case,gamdias-aura-gc2-elite-wh-v2-atx-4-argb-white,,GAMDIAS AURA GC2 ELITE WH V2
 case,gamdias-aura-gc2-v2-atx-4-argb-169955,,GAMDIAS AURA GC2 V2 ATX 4 ARGB,case-kdi3a1c7ix6b,2,approximate
 case,gamdias-talos-e3-mesh-wh-mid-tower-3-argb-white,,GAMDIAS TALOS E3 MESH WH Mid-Tower 3 ARGB White,case-gbmjv0ruw7dm,1,line
 case,lian-li-lancool-206-black,LAN206RX,Lian Li Lancool 206 Black,case-62b171hmdovn,1,checked
-case,antec-c8-wood-black,C8WOOD,Antec C8 Wood Black,case-k6nkp1egr9b1,2,checked
+case,antec-c8-wood-black,C8WOOD,Antec C8 Wood Black,case-pl8wr1uw5pdi,2,checked
 case,antec-cx300m-rgb-black,CX300MRGB,Antec CX300M RGB Black,case-esqmm0bjwuah,1,approximate
 case,antec-c8-argb-black,C8ARGB,Antec C8 ARGB Black,case-63kgh13lqqa7,1,checked
 case,antec-ax83-rgb-elite-black,AX83RGBELITE,Antec AX83 RGB Elite Black,case-lvuny0mfdk77,1,line

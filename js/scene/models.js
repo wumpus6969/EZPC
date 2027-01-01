@@ -13,11 +13,11 @@ const TURN = PI * 2;
 const BLACK = 0x17191e;
 const WHITE = TONE.white;
 const stated = (part) => TONE[part?.specs?.color?.value] ?? null;
-// The colour of a case: the stated one, or the only one that its name gives.
-const finish = (part, none = BLACK) => { const named = new Set((part?.name ?? "").toLowerCase().match(/\b(black|white|silver|gray|beige)\b/g)); return stated(part) ?? (named.size === 1 ? TONE[[...named][0]] : none); };
+// The colour of a case: the stated one, or the only one that its name gives (WGNN is Cooler Master's code for white).
+const finish = (part, none = BLACK) => { const named = new Set((part?.name ?? "").toLowerCase().replace(/-w(?=gnn\b)/, " white ").match(/\b(black|white|silver|gray|beige)\b/g)); return stated(part) ?? (named.size === 1 ? TONE[[...named][0]] : none); };
 const pale = (color) => ((color >> 16) & 255) + ((color >> 8) & 255) + (color & 255) > 480;
 const ink = (color) => (pale(color) ? "#2a2e36" : "#e4e7ec");
-const WALNUT = 0x8a5a3c;
+const WALNUT = 0x6b4f3c;
 const range = (count) => Array.from({ length: count }, (_, index) => index);
 
 export function library({ glow = 0x2f7bff } = {}) {

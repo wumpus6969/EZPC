@@ -23,6 +23,7 @@
 const ANTEC = "https://www.antec.com/product/case/";
 const LIANLI = "https://lian-li.com/product/";
 const ASUS_CASE = "https://www.asus.com/motherboards-components/cases/";
+const COOLCASE = "https://www.coolermaster.com/en-global/products/";
 const WALNUT = 0x5b483c;
 // Slanted ridges across the whole open area: "count" of them, each rising by "rise" parts of the height.
 const slant = (count, rise, width = 5, [left, right] = [0, 1]) => Array.from({ length: count }, (_, index) => {
@@ -76,8 +77,8 @@ const CASES = [
   [/ANTEC C6 CURVE/i, { form: "pano", dual: true, sides: 0, deck: 2, base: "fins", ports: "front", feet: "wedge", outer: [480, 470, 235] }],
   [/ANTEC C6 WOOD/i, { form: "pano", dual: true, sides: 0, deck: 2, base: true, ports: "front", feet: "wedge", sill: 0xa9704a, outer: [455, 485, 235], seen: `${ANTEC}c6-wood` }],
   [/ANTEC C7 /i, { form: "pano", dual: true, sides: 3, base: "mesh", ports: "front", feet: "wedge", strip: 26, outer: [485, 504, 241], seen: `${ANTEC}c7-argb` }],
-  [/ANTEC C8 CURVE/i, { form: "pano", dual: true, sides: 0, below: 0, feet: "wedge", wood: false, plank: 0x6a4836, outer: [464, 476, 303] }],
-  [/ANTEC C8 WOOD/i, { form: "pano", dual: true, sides: 0, below: 0, feet: "wedge", wood: false, plank: 0x6a4836, outer: [464, 476, 303], seen: `${ANTEC}c8-wood` }],
+  [/ANTEC C8 CURVE/i, { form: "pano", dual: true, sides: 0, below: 0, feet: "wedge", wood: false, plank: 0x5b483c, outer: [464, 476, 303] }],
+  [/ANTEC C8 WOOD/i, { form: "pano", dual: true, sides: 0, below: 0, feet: "wedge", wood: false, plank: 0x5b483c, outer: [464, 476, 303], seen: `${ANTEC}c8-wood` }],
   [/ANTEC C8 ARGB/i, { form: "pano", dual: true, sides: 0, below: 2, feet: "wedge", outer: [464, 476, 303], seen: `${ANTEC}c8-argb` }],
   [/ANTEC C8 CASE/i, { form: "pano", dual: true, sides: 0, below: 0, feet: "wedge", outer: [464, 476, 303], seen: `${ANTEC}c8` }],
   [/ANTEC CX ?MIRROR/i, { form: "pano", dual: true, sides: 3, feet: "wedge", outer: [438, 400, 275], seen: `${ANTEC}cx-mirror` }],
@@ -90,6 +91,13 @@ const CASES = [
   [/ANTEC AX20/i, { ...TOWER, pattern: "dash", near: 18, far: 10, chin: 34, brow: 16, fans: [120, 3], base: true, feet: "peg", outer: [358, 451, 207] }],
   [/ANTEC PERFORMANCE 1 M/i, { ...TOWER, text: "", pattern: "bars", bars: [6.4, 4], near: 6, far: 6, chin: 6, brow: 6, side: "mesh", feet: "legs", outer: [424, 260, 175] }],
   [/ANTEC CX705 ARGB/i, { form: "pano", dual: true, base: "mesh", ports: "front", feet: "blocks", strip: 10, outer: [460, 466, 222], seen: `${ANTEC}cx705-argb` }],
+  [/HAF 500\b/i, { form: "mesh", dual: false, text: "", pattern: "fine", near: 20, far: 20, chin: 26, brow: 20, fans: [180, 2], feet: "wedge", outer: [516, 510, 224], seen: `${COOLCASE}haf-500.html` }],
+  [/MASTERBOX MB511 ARGB/i, { form: "mesh", dual: false, text: "", pattern: "fine", near: 32, far: 32, chin: 34, brow: 26, fans: [120, 3], feet: "wedge", lines: HIVE, outer: [496, 469, 217], seen: `${COOLCASE}masterbox-mb511-argb.html` }],
+  [/MASTERBOX NR200P/i, { form: "solid", dual: false, text: "", side: "mesh", feet: "wedge", lines: [], outer: [376, 292, 185], seen: `${COOLCASE}masterbox-nr200p.html` }],
+  [/MASTERBOX PRO 5 ARGB/i, { form: "glass", dual: false, text: "", near: 26, far: 26, chin: 10, brow: 10, fans: [120, 3], feet: "wedge", lines: [[[-0.03, 0], [-0.03, 1], "light", 2], [[1.03, 0], [1.03, 1], "light", 2]], outer: [500, 475, 223], seen: `${COOLCASE}masterbox-pro-5-argb.html` }],
+  [/MASTERBOX TD500 CRYSTAL/i, { form: "glass", dual: false, text: "", near: 24, far: 24, chin: 18, brow: 22, fans: [120, 3], feet: "wedge", outer: [493, 468, 217] }],
+  [/MASTERBOX TD500 MESH/i, { form: "mesh", dual: false, text: "", relief: "star", near: 24, far: 24, chin: 18, brow: 26, fans: [120, 3], feet: "wedge", outer: [493, 469, 217], seen: `${COOLCASE}masterbox-td500-mesh.html` }],
+  [/MASTERBOX TD300 MESH/i, { form: "mesh", dual: false, text: "", relief: "star", near: 14, far: 14, chin: 18, brow: 24, fans: [120, 2], base: true, feet: "wedge", outer: [433, 420.5, 210], seen: `${COOLCASE}td300-mesh.html` }],
   [/LANCOOL 206/i, { ...LANCOOL, chin: 30, brow: 22, near: 9, far: 9, outer: [462, 488.2, 220], seen: `${LIANLI}lancool-206/` }],
   [/LANCOOL 207 DIGITAL/i, { ...LANCOOL, chin: 92, brow: 9, near: 12, far: 12, fans: [140, 2], screen: true, outer: [455.6, 456, 219], seen: `${LIANLI}lancool-207-digital/` }],
   [/LANCOOL 207/i, { ...LANCOOL, chin: 92, near: 12, far: 12 }],
@@ -115,7 +123,7 @@ const CASES = [
   [/CORSAIR.*\b4000D/i, { rim: 27, feet: "wedge", seen: "https://www.corsair.com/us/en/p/pc-cases/cc-9011200-ww/4000d-airflow-tempered-glass-mid-tower-atx-case-black-cc-9011200-ww" }],
   [/FRACTAL.*NORTH XL/i, { slats: [18.6, 9.6], solid: 78, feet: "peg" }],
   [/LANCOOL 217 INF/i, { form: "solid", text: "LIAN LI", portholes: 2, pattern: "none", near: 9, far: 9, chin: 22, brow: 12, base: true, feet: "blocks", outer: [482, 503, 238], seen: `${LIANLI}lancool-217-inf/` }],
-  [/LANCOOL 217/i, { form: "mesh", pattern: "bars", bars: [19, 9], text: "", near: 13, far: 13, chin: 13, brow: 13, frame: 0x8a5a3c, big: 2, base: true, feet: "blocks", outer: [482, 503, 238], seen: `${LIANLI}lancool-217/` }],
+  [/LANCOOL 217/i, { form: "mesh", pattern: "bars", bars: [19, 9], text: "", near: 13, far: 13, chin: 13, brow: 13, frame: 0x6b4f3c, big: 2, base: true, feet: "blocks", outer: [482, 503, 238], seen: `${LIANLI}lancool-217/` }],
   [/VECTOR V150/i, { form: "solid", dual: false, text: "LIAN LI", portholes: 2, pattern: "none", near: 9, far: 9, chin: 22, brow: 12, base: true, feet: "blocks", outer: [470, 443.9, 221.5], seen: `${LIANLI}vector-v150inf/` }],
   [/VECTOR V100R? MINI/i, { form: "pano", dual: true, sides: 3, base: true, feet: "wedge", strip: 22, outer: [436, 443.9, 221.5], seen: `${LIANLI}vector-v100-mini/` }],
   [/VECTOR V100/i, { form: "pano", dual: true, sides: 3, base: true, feet: "wedge", strip: 16, outer: [446, 484.7, 235.5], seen: `${LIANLI}vector-v100/` }],

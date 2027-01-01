@@ -122,7 +122,7 @@ export function layout(parts) {
     const form = fact(psu, "formFactor");
     const [z, y, x] = supply;
     measure("psu", "size", PSU[form] ? z : null, z);
-    at.psu = compact || short ? { x: inside.depth - x - (short ? 25 : 32), y: slotY + 12, z: 16, size: [x, z, y] } : dual ? { x: 6, y: 20, z: 6 - behind, size: [x, z, Math.min(y, behind - 10)] } : { x: 6, y: 5, z: inside.width - z - 8, size: [x, y, z] };
+    at.psu = compact || short ? { x: inside.depth - x - (short ? 25 : 32), y: slotY + 12, z: 16, size: [x, z, y] } : dual ? { x: 6, y: 20, z: 6 - behind, size: [x, z, Math.min(y, behind - 10)] } : { x: 6, y: Math.max(0, Math.min(5, floor - 7 - y)), z: inside.width - z - 8, size: [x, y, z] }; // Under the cover, not through it.
   }
   return { inside, floor, top, compact, short, dual, behind, slotY, room, at: Object.fromEntries(Object.entries(at).filter(([, place]) => place)), sizes };
 }
