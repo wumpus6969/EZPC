@@ -35,7 +35,7 @@ Both sessions use the same tools, pinned in [`.claude-plugin/marketplace.json`](
 
 - **Install, once on each computer or container**: `node scripts/design-tools.mjs`. `--check` only lists. When to use which tool: the skill [`design-tools`](.claude/skills/design-tools/SKILL.md). Load it before any design work.
 - A tool gives advice. The rules of this file, the decisions in `PROJECT.txt` and the existing look (`assets/site.css`) win. No redesign without a task that an owner asked for.
-- The 3D PC builder (`js/scene`) stays as it is. A change there needs the approval of both owners.
+- The 3D PC builder (`js/scene`) changes only in a task of its own, under the rule of 01.01.2027 21:02 in `PROJECT.txt`, section 10 (approval of both owners). Other design work leaves it alone.
 - Every design change keeps: Hebrew (right to left) and English, light and dark, WCAG 2.2 AA, keyboard, screen reader, `prefers-reduced-motion`, 200% text, and no sideways scroll from 320 px.
 - Check it with the Playwright tests of the repository, which include axe, and look at the page on desktop and phone size. A finding of a detector is a lead, not a fact: look at the page before you change it.
 - No accounts, paid features or usage data: do not sign in to a tool, and leave the telemetry of Impeccable off. Do not commit files that the tools write for themselves.
