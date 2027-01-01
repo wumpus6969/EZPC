@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
+import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { createServer } from "node:http";
+import { DatabaseSync } from "node:sqlite";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { after, test } from "node:test";
 import { createAssistant, SCHEMA } from "../../server/assistant.mjs";
 import { createApp, readConfig } from "../../server/index.mjs";
@@ -25,10 +29,54 @@ const FULL = { type: "pc", budget: 5000, use: "gaming", resolution: null, os: nu
 test("settings: the assistant and the dashboard stay off, and half a setup does not start", () => {
   assert.deepEqual([readConfig({}).ai, readConfig({}).adminPassword], [null, null]);
   assert.throws(() => readConfig({ EZPC_ADMIN_PASSWORD: "short" }), /16/);
-  const env = { EZPC_AI_ENABLED: "1", ANTHROPIC_API_KEY: "k", EZPC_AI_MODEL: "m", EZPC_ORIGIN: ORIGIN, EZPC_AI_DB: "x", EZPC_AI_INPUT_USD: "4", EZPC_AI_OUTPUT_USD: "20", EZPC_AI_DAILY_USD: "2" };
+  const env = { EZPC_AI_ENABLED: "1", ANTHROPIC_API_KEY: "k", EZPC_AI_MODEL: "m", EZPC_ORIGIN: ORIGIN, EZPC_AI_DB: "x", EZPC_AI_INPUT_USD: "4", EZPC_AI_OUTPUT_USD: "20", EZPC_AI_DAILY_USD: "2", EZPC_AI_RETENTION: "zero" };
   assert.throws(() => readConfig(env), /privacy/);
   assert.throws(() => readConfig({ ...env, EZPC_AI_PRIVACY_APPROVED: "yes" }), /MONTHLY/);
   assert.equal(readConfig({ ...env, EZPC_AI_PRIVACY_APPROVED: "yes", EZPC_AI_MONTHLY_USD: "20" }).ai.dailyUsd, 2);
+  const held = readConfig({ ...env, EZPC_AI_RETENTION: undefined, EZPC_AI_PRIVACY_APPROVED: "yes", EZPC_AI_MONTHLY_USD: "20" });
+  assert.deepEqual([held.ai, held.held], [null, true], "no assistant while the provider may keep what visitors write");
+});
+test("the assistant is not on in the site before the provider's zero retention was confirmed", async () => {
+  const read = async (path) => JSON.parse(await readFile(new URL(`../../${path}`, import.meta.url), "utf8"));
+  const gate = (await read("docs/launch-gates.json")).find(({ id }) => id === "ai-retention");
+  assert.ok(gate, "the gate exists");
+  if ((await read("data/features.json")).assistant) assert.ok(gate.confirmedOn && gate.confirmedBy, "see docs/ASSISTANT.md, Retention");
+});
+test("nothing a visitor wrote, and no address, is left in the logs or on the disk", async () => {
+  const folder = await mkdtemp(join(tmpdir(), "ezpc-privacy-"));
+  const path = join(folder, "a.sqlite");
+  const old = new DatabaseSync(path); // The file of the earlier version, with a row per call.
+  old.exec("CREATE TABLE spending (id INTEGER PRIMARY KEY, day TEXT NOT NULL, usd REAL NOT NULL); CREATE TABLE times (day TEXT NOT NULL, kind TEXT NOT NULL, ms INTEGER NOT NULL)");
+  const today = new Date().toISOString().slice(0, 10);
+  for (const usd of [0.1, 0.2]) old.prepare("INSERT INTO spending (day, usd) VALUES (?, ?)").run(today, usd);
+  old.close();
+  const budget = createBudget({ path, dailyUsd: 1, monthlyUsd: 10 });
+  assert.deepEqual([budget.usage().today.calls, budget.usage().today.usd.toFixed(1)], [2, "0.3"], "the money that was spent is still counted");
+  const lines = [];
+  const secret = "my-name-is-SECRETWORD 0501234567";
+  let fail = false;
+  const site = await listen(createApp({ ...base, trustProxy: true, ai: SETTINGS }, { assistant: async () => FULL, advisor: async ({ question }) => { if (fail) throw new Error(question); return { answer: question, products: [] }; }, budget, log: (line) => lines.push(line) }));
+  const ask = () => fetch(`${site}/api/advise`, { method: "POST", headers: { "content-type": "application/json", origin: ORIGIN, "x-forwarded-for": "203.0.113.77" }, body: JSON.stringify({ question: secret, lang: "he" }) });
+  const reply = await ask();
+  assert.deepEqual([reply.status, reply.headers.get("cache-control"), reply.headers.get("set-cookie")], [200, "no-store", null]);
+  fail = true;
+  assert.equal((await ask()).status, 502);
+  budget.close();
+  const disk = (await Promise.all((await readdir(folder)).map((name) => readFile(join(folder, name), "latin1")))).join("");
+  for (const text of ["SECRETWORD", "0501234567", "203.0.113.77"]) assert.ok(!`${disk}${lines.join()}`.includes(text), text);
+  const db = new DatabaseSync(path);
+  assert.deepEqual(db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name").all().map(({ name }) => name), ["durations", "outcomes", "switches", "totals"]);
+  db.close();
+  await rm(folder, { recursive: true });
+});
+test("the privacy page names everything the site keeps in the browser", async () => {
+  const folder = new URL("../../js/", import.meta.url);
+  const files = (await readdir(folder, { recursive: true })).filter((name) => name.endsWith(".js"));
+  const code = (await Promise.all(files.map((name) => readFile(new URL(name, folder), "utf8")))).join("\n");
+  const keys = [...new Set(code.match(/"ezpc-(?:soon|lang|theme|build|saved|compare)[a-z-]*"/g))].map((key) => key.slice(1, -1));
+  assert.ok(keys.length >= 6);
+  assert.doesNotMatch(code, /sessionStorage|indexedDB|document\.cookie/);
+  for (const file of ["legal.mjs", "legal.en.mjs"]) { const { LEGAL } = await import(`../../content/${file}`); for (const key of keys) assert.ok(LEGAL.privacy.body.includes(`<bdi>${key}</bdi>`), `${file}: ${key}`); }
 });
 test("the budget is reserved before the call, settled after it, and holds under parallel requests", () => {
   const budget = createBudget({ dailyUsd: 1, monthlyUsd: 10 });

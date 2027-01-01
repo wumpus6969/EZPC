@@ -29,7 +29,9 @@ export function readConfig(env) {
     if (env.EZPC_ADMIN_PASSWORD.length < 16) throw new Error("EZPC_ADMIN_PASSWORD needs at least 16 characters");
     config.adminPassword = env.EZPC_ADMIN_PASSWORD;
   }
-  if (env.EZPC_AI_ENABLED === "1") {
+  // The owners decided on 1 January 2027: no assistant while the provider may keep what visitors write.
+  if (env.EZPC_AI_ENABLED === "1" && env.EZPC_AI_RETENTION !== "zero") config.held = true;
+  else if (env.EZPC_AI_ENABLED === "1") {
     for (const name of ["ANTHROPIC_API_KEY", "EZPC_AI_MODEL", "EZPC_ORIGIN", "EZPC_AI_DB"]) if (!env[name]) throw new Error(`${name} is required when the assistant is on`);
     if (env.EZPC_AI_PRIVACY_APPROVED !== "yes") throw new Error("Update the privacy page first, then set EZPC_AI_PRIVACY_APPROVED=yes");
     config.ai = {
@@ -147,6 +149,7 @@ export function createApp(config, { assistant = null, advisor = null, budget = n
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const config = readConfig(process.env);
+  if (config.held) console.log("The assistant stays off: EZPC_AI_RETENTION is not zero. See docs/ASSISTANT.md");
   let assistant = null;
   let budget = null;
   let advisor = null;

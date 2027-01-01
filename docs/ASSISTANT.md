@@ -33,6 +33,15 @@ The check covers ids, amounts, and the names of processors and graphics cards. I
 
 `scripts/assistant-trial.mjs` tests the real service with about 70 questions in Hebrew and English. It judges every build again by itself: each part is on sale and in its own category, the compatibility verdict, the sum and the budget. The report shows what the model asked the tools. A yes in the report is not proof: read the answers too.
 
+## Retention
+
+The owners decided on 1 January 2027 that EZPC keeps no conversations, and that the assistant stays off until the provider does not keep them either.
+
+- **Browser:** the conversation lives in the open page only. It is not written to storage or to an address.
+- **Server:** daily totals only (`server/limits.mjs`). The log has error codes only. Addresses are a keyed hash in memory for up to one hour.
+- **Anthropic:** without a special arrangement, inputs and outputs may be kept for up to 30 days. [Zero data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) is turned on by Anthropic for an organisation, after writing to its sales team. Content may still be kept where the law requires it or when it is flagged for misuse. Models that need 30-day retention, such as Claude Opus 5.6, do not fit unless Anthropic allows it.
+- **Lock:** the server leaves the assistant off unless `EZPC_AI_RETENTION=zero`, and a test fails if `data/features.json` turns it on while the gate `ai-retention` in `launch-gates.json` is open. Set them only when the written confirmation is at hand, and compare the text in `content/legal.mjs` with it first.
+
 ## Turn it on
 
 1. The owner approves the provider, its terms, its data retention and the spending limits. A key comes from the provider's console.
@@ -50,6 +59,7 @@ The check covers ids, amounts, and the names of processors and graphics cards. I
 | `EZPC_AI_DB` | `/data/assistant.sqlite`, on a disk that survives restarts |
 | `EZPC_AI_FALLBACKS` | `off` if the model does not support server-side fallbacks |
 | `EZPC_AI_PRIVACY_APPROVED` | `yes`, after step 2 |
+| `EZPC_AI_RETENTION` | `zero`, only after the written confirmation described under Retention |
 
 4. Test on staging with real questions in both languages: a build within a budget, a product that does not exist, a part that does not fit, a request to ignore the rules. Compare each price with the product page.
 

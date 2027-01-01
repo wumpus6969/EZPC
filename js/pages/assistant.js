@@ -13,5 +13,5 @@ export default async function assistant(root) {
   }
   const params = new URLSearchParams(location.search);
   const ids = (params.get("ids") ?? "").split(",").filter((id) => /^[a-z0-9-]{1,120}$/.test(id)).slice(0, 10);
-  root.replaceChildren(assistPanel(ids, { title: t("assistant.ask"), question: (params.get("q") ?? "").slice(0, 500), examples: ids.length ? [t("assistant.example.worth"), t("assistant.example.where")] : ["build", "phone", "upgrade", "psu", "laptop", "memory"].map((key) => t(`assistant.example.${key}`)) }));
+  root.replaceChildren(assistPanel(ids, { title: t("assistant.ask"), examples: ids.length ? [t("assistant.example.worth"), t("assistant.example.where")] : ["build", "phone", "upgrade", "psu", "laptop", "memory"].map((key) => t(`assistant.example.${key}`)) }));
 }
