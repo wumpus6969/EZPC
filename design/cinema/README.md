@@ -8,6 +8,6 @@ One interactive prototype for the new look of EZPC. It is a design proposal. The
 - `stage.js`, `scene/`, `booth.js`: the exhibition hall and the drawings. The drawings are EZPC's own and are not product photos.
 - `check.cjs`: the checks. Serve this folder, then `node check.cjs pages|wide|flow|builder|calm`.
 
-What it does not do: it does not refresh prices, the assistant answers by rules and not by AI, and it lists only products that have a price (the site's picker can also show the others, and takes a typed price for them).
+What it does not do: it does not refresh prices, the assistant answers by rules and not by AI, and it lists only products that have a price (the site's picker can also show the others, and takes a typed price for them), and a build is copied as a list and not as a link.
 
 Before any of this reaches the site: both owners approve the design, scripts and styles that are written inside the page move to files because of the site's security policy, and the site's own tests pass.

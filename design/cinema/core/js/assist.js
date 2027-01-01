@@ -49,15 +49,19 @@ function buildBlock(ids, { byId, rules }, ask) {
     opener.disabled = true;
     stage.hidden = false;
     stage.replaceChildren(h("p", { class: "muted", role: "status" }, t("scene.loading")));
+    let able = true;
     try {
       const { mountScene, supported } = await import("./scene/view.js");
-      if (!supported()) throw new Error("no WebGL");
+      able = supported();
+      if (!able) throw new Error("WebGL 2 is off or missing in this browser");
       scene = mountScene(stage, { price: (slot) => bestOffer(parts[slot], rules)?.price ?? null, reason: () => null, change: (slot) => ask(slot, parts[slot]) });
       scene.update(parts);
       opener.textContent = t("scene.close");
       opener.setAttribute("aria-expanded", "true");
-    } catch {
-      stage.replaceChildren(h("p", { class: "notice" }, t("scene.failed")));
+    } catch (error) {
+      console[able ? "error" : "warn"]("3D view:", error);
+      // Loading the page again would lose the conversation, so it only says what happened.
+      stage.replaceChildren(h("p", { class: "notice", role: "alert" }, t(able ? "load.error" : "scene.failed")));
     }
     opener.disabled = false;
   }, { "aria-expanded": "false" });

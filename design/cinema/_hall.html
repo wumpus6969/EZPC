@@ -1,3 +1,0 @@
-<!DOCTYPE html><body style="margin:0;background:#000"><canvas id="c" style="width:100vw;height:100vh;display:block"></canvas><script type="module">
-import {createStage} from "./stage.js"; import {load} from "./data.js"; const P={}; for (const [s,re] of [["cpu",/9800X3D/],["gpu",/AORUS Radeon RX 9070 XT/],["motherboard",/B850 GAMING X/],["memory",/Corsair.*32GB.*RGB/i],["storage",/990 PRO.*1TB/],["psu",/RM1000e/],["case",/C5 CURVE.*Black/i],["cooler",/Skeleton 360.*Black/i]]) P[s]=(await load(s)).find(p=>re.test(p.name)); window.P=P; window.s=createStage(c,{still:true,tier:2}); s.load(P); window.ok=1;
-</script>
