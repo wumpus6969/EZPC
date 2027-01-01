@@ -100,7 +100,7 @@ export function step(s, dt, pace) {
 export function createStage(canvas, { level = 1, pale = false, still = false, onslow } = {}) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.06; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
-  const scene = new T.Scene(), camera = new T.PerspectiveCamera(21.8, 16 / 9, 30, 16000), items = {};
+  const scene = new T.Scene(), camera = new T.PerspectiveCamera(21.8, 16 / 9, 2200, 16000), items = {};
   const sky = new T.Mesh(new T.SphereGeometry(9000, 32, 24), shaded(SKY)); sky.position.y = -10; scene.add(sky);
   const key = new T.DirectionalLight(0xffffff, 2); key.castShadow = true; key.shadow.bias = -.0006; key.shadow.normalBias = 2.6; key.shadow.radius = 4; Object.assign(key.shadow.camera, { left: -1900, right: 1900, top: 1300, bottom: -1000, near: 100, far: 4600 }); key.position.set(600, 1900, 1500);
   const cold = new T.DirectionalLight(0x5f86ff, 1), sea = new T.DirectionalLight(ICE, 1.2), lamp = new T.SpotLight(0xffffff, 0, 0, .34, 1, 0), inner = new T.PointLight(0xdfe8ff, 0, 900, 1.25);
