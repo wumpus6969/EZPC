@@ -113,3 +113,23 @@ test("a case that was compared with its maker's pictures is drawn in its own out
     kit.dispose();
   }
 });
+
+test("an air cooler and a memory kit that were compared with pictures are drawn in the maker's size", () => {
+  const read = (slot) => flatten(JSON.parse(readFileSync(new URL(`../../data/catalog/${slot}.json`, import.meta.url)))).map((item) => withShape(slot, item, {})).filter((item) => item.outer && detail(slot, item).seen && item.specs.type?.value !== "liquid");
+  const [coolers, sticks] = [read("cooler"), read("memory")];
+  assert.ok(coolers.length > 10 && sticks.length > 5, `${coolers.length} coolers, ${sticks.length} kits`);
+  for (const item of coolers) {
+    const kit = library();
+    const drawn = size(kit.cooler(layout({ cooler: item }).at.cooler, item, {}));
+    const wanted = [item.outer[1], item.outer[2], layout({ cooler: item }).at.cooler.height - 8];
+    for (const [index, axis] of ["x", "y", "z"].entries()) assert.ok(Math.abs(drawn[axis] - wanted[index]) <= 12, `${item.name}: ${axis} is ${Math.round(drawn[axis])} mm and should be ${wanted[index]} mm`);
+    kit.dispose();
+  }
+  for (const item of sticks) {
+    const kit = library();
+    const place = layout({ memory: item }).at.memory;
+    const drawn = size(kit.memory({ ...place, sticks: [0] }, item));
+    for (const [axis, wanted] of [["z", item.outer[0]], ["y", item.outer[1]], ["x", item.outer[2]]]) assert.ok(Math.abs(drawn[axis] - wanted) <= 2, `${item.name}: ${axis} is ${drawn[axis].toFixed(1)} mm and should be ${wanted} mm`);
+    kit.dispose();
+  }
+});

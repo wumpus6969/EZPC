@@ -16,19 +16,20 @@ const fact = (part, name) => part?.specs?.[name]?.value ?? null;
 const BODY = {
   gpu: (style, part) => ({ ...drawn("gpu", part), form: style.form, blades: style.blades, ring: Boolean(style.ring), lit: style.lit, flow: style.flow ?? null, extraFan: Boolean(style.extraFan), plug: style.plug ?? null, wood: style.trim === "wood", plugs: fact(part, "powerConnectors")?.["8-pin"] ?? 0 }),
   case: (style, part) => ({ form: style.form, pattern: style.pattern ?? null, lit: Boolean(style.lit), wood: Boolean(style.wood), edge: Boolean(style.edge), roof: Boolean(style.roof), big: style.big, ...drawn("case", part) }),
-  cooler: (style, part) => (fact(part, "type") === "liquid" ? { pump: style.pump, screen: Boolean(style.screen), lit: Boolean(style.lit) } : { shape: style.shape, towers: style.towers, fans: style.fans, top: style.top, lit: Boolean(style.lit) }),
-  memory: (style) => (style.bare ? { bare: true } : { side: style.side, top: style.top }),
+  cooler: (style, part) => (fact(part, "type") === "liquid" ? { ...drawn("cooler", part), pump: style.pump, screen: Boolean(style.screen), lit: Boolean(style.lit) } : { ...drawn("cooler", part), shape: style.shape, towers: style.towers, fans: style.fans, top: style.top, lit: Boolean(style.lit) }),
+  memory: (style, part) => (detail("memory", part).plate ? drawn("memory", part) : style.bare ? { bare: true } : { side: style.side, top: style.top }),
   psu: (style) => ({ sockets: style.sockets, lit: Boolean(style.lit) }),
-  motherboard: (style, part) => ({ lean: style.lean, lit: style.lit, intel: /LGA/i.test(fact(part, "socket") ?? ""), slots: fact(part, "dimmSlots") ?? 4, wifi: fact(part, "wifi") !== false }),
+  motherboard: (style, part) => ({ ...drawn("motherboard", part), lean: style.lean, lit: style.lit, intel: /LGA/i.test(fact(part, "socket") ?? ""), slots: fact(part, "dimmSlots") ?? 4, wifi: fact(part, "wifi") !== false }),
   storage: (style) => ({ sink: style.sink }),
   cpu: (style) => ({ body: /AM5/.test(style.socket) ? "AM5" : style.amd ? "AM4" : "LGA" }),
 };
 // How many sticks a kit has changes how often its one model is used, not the model.
-const room = (slot, place, plan) => {
+const room = (slot, place, plan, part) => {
   if (slot === "case") return [plan.inside.depth, plan.inside.height, plan.inside.width, plan.room];
-  if (slot === "cooler") return place.kind === "liquid" ? [place.unit, place.count] : [...place.size];
+  if (slot === "cooler") return place.kind === "liquid" ? [place.unit, place.count, ...(part.outer?.slice(2) ?? [])] : [...place.size, ...(part.outer?.slice(1) ?? [])];
   if (slot === "gpu") return [...place.size, place.fans];
   if (slot === "storage") return [place.kind];
+  if (slot === "memory") return [...place.size, ...(part.outer?.slice(1) ?? [])];
   return slot === "cpu" ? [] : [...place.size];
 };
 
@@ -42,7 +43,7 @@ export const withShape = (slot, part, shapes) => {
 export const SLOTS = Object.keys(BODY);
 export function shape(slot, part) {
   const plan = layout({ [slot]: part });
-  return { ...BODY[slot](look(slot, part), part), size: room(slot, plan.at[slot], plan).map((side) => (typeof side === "number" ? Math.round(side * 10) / 10 : side)) };
+  return { ...BODY[slot](look(slot, part), part), size: room(slot, plan.at[slot], plan, part).map((side) => (typeof side === "number" ? Math.round(side * 10) / 10 : side)) };
 }
 
 // A short code for a shape, the same in every browser and in Node (FNV-1a, 52 bits).

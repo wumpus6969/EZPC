@@ -9,11 +9,12 @@ import { look } from "./looks.js";
 export { GLOWS } from "./kit.js";
 
 const PI = Math.PI;
+const TURN = PI * 2;
 const BLACK = 0x17191e;
 const WHITE = TONE.white;
 const stated = (part) => TONE[part?.specs?.color?.value] ?? null;
 // The colour of a case: the stated one, or the only one that its name gives.
-const finish = (part) => { const named = new Set((part?.name ?? "").toLowerCase().match(/\b(black|white|silver|gray|beige)\b/g)); return stated(part) ?? (named.size === 1 ? TONE[[...named][0]] : BLACK); };
+const finish = (part, none = BLACK) => { const named = new Set((part?.name ?? "").toLowerCase().match(/\b(black|white|silver|gray|beige)\b/g)); return stated(part) ?? (named.size === 1 ? TONE[[...named][0]] : none); };
 const pale = (color) => ((color >> 16) & 255) + ((color >> 8) & 255) + (color & 255) > 480;
 const ink = (color) => (pale(color) ? "#2a2e36" : "#e4e7ec");
 const range = (count) => Array.from({ length: count }, (_, index) => index);
@@ -79,6 +80,265 @@ export function library({ glow = 0x2f7bff } = {}) {
     for (let i = 0; i < columns; i += 1) for (let j = 0; j < rows; j += 1) b.box(rubber, x + (wide / columns) * (i + 0.18), y + (tall / rows) * (j + 0.18), z + deep - 0.3, (wide / columns) * 0.64, (tall / rows) * 0.64, 0.5);
   };
 
+  // Coolers drawn after the maker's pictures (details.js). The air runs along x, the board lies below z = 0.
+  const seg = (b, material, [x1, y1], [x2, y2], z, width, high = 0.9) => b.tilted(material, (x1 + x2) / 2, (y1 + y2) / 2, z, Math.hypot(x2 - x1, y2 - y1) + width * 0.6, width, high, "Z", Math.atan2(y2 - y1, x2 - x1));
+  const run = (b, material, points, z, width, high) => { for (let index = 1; index < points.length; index += 1) seg(b, material, points[index - 1], points[index], z, width, high); };
+  function tower(b, group, place, part, d, { body, fanLook, text }) {
+    const light3 = pale(body);
+    const [height, deep, wide] = [place.height, ...(part.outer ? part.outer.slice(1) : d.body ?? place.size)];
+    const size = d.fan ?? 120;
+    const thin = d.thick ?? 25;
+    const [set, w, front, back] = [d.set ?? "single", wide / 2, deep / 2, -deep / 2];
+    const fins = light3 ? paint(0xe6e8ec) : d.fins ? metal(d.fins, 0.36) : paint(0x24262b);
+    const pipe = light3 ? paint(0xe2e5e9) : d.pipe === 0xb9714a ? copper : metal(d.pipe ?? 0x24262a, 0.3);
+    const skin = light3 ? plastic(body) : paint(body === BLACK ? 0x26282d : body);
+    const shade = light3 ? plastic(0xd4d7dc) : plastic(0x191b1f);
+    const tip = d.tips ? 8 : 0;
+    const cap = d.roof === "bare" ? 1.4 : 8;
+    const top = height - tip;
+    const from = top - cap - Math.max(size - 14, 80) > 34 ? top - cap - (size - 8) : 34;
+    const rear = set === "pull" ? 26 : 0;
+    const block = set === "twin" ? (deep - thin - 27) / 2 : deep - thin - 1 - rear;
+    const blocks = set === "twin" ? [back, back + block + 26] : [back + rear];
+    b.block(nickel, -21, -21, 7.9, 42, 42, 12, { r: 3 });
+    b.block(shade, -26, -34, 15, 52, 68, 4, { r: 3 });
+    for (const y of [-1, 1]) { b.rod(steel, "z", 0, y * 30, 21, 3.4, 9, { sides: 14 }); b.rod(nickel, "z", 0, y * 30, 27, 2.2, 4, { sides: 8 }); }
+    for (const x0 of blocks) {
+      const x1 = x0 + block;
+      const notch = Math.min(4, block * 0.12);
+      const shape = [[x0, -w + 7], [x0 + 5, -w], [x1 - 5, -w], [x1, -w + 7], [x1, -w * 0.5], [x1 - notch, -w * 0.34], [x1 - notch, w * 0.34], [x1, w * 0.5], [x1, w - 7], [x1 - 5, w], [x0 + 5, w], [x0, w - 7], [x0, w * 0.5], [x0 + notch, w * 0.34], [x0 + notch, -w * 0.34], [x0, -w * 0.5]];
+      for (let z = from; z < top - cap; z += 2.35) b.plate(fins, "z", shape, z, 0.55, { soft: 0 });
+      // Each pipe runs under the processor plate and comes up at both ends of the block.
+      const mid = (x0 + x1) / 2;
+      const count = d.pipes ?? 4;
+      for (const index of range(count)) for (const side of [-1, 1]) {
+        const base = (index - (count - 1) / 2) * 6.3;
+        const x = mid + (index % 2 ? 1 : -1) * Math.min(8, block * 0.22);
+        const y = side * w * (0.42 + 0.4 * (count > 1 ? index / (count - 1) : 0.5));
+        b.hose(pipe, [[base, side * 8, 12.5], [base, side * 22, 13], [(base + x) / 2, side * 22 + (y - side * 22) * 0.6, 19], [x, y, from - 3], [x, y, from + 6]], 3, { steps: 20, sides: 10 });
+        const end = tip ? top : top - cap; b.rod(pipe, "z", x, y, (from + end) / 2, 3, end - from, { sides: 10 });
+        if (tip) { b.rod(pipe, "z", x, y, top + 2, 3, 4, { sides: 12 }); b.rod(pipe, "z", x, y, top + 6, 3, 4, { end: 1.1, sides: 12 }); }
+      }
+      if (d.roof === "bare") b.plate(d.cap ? metal(d.cap, 0.4) : fins, "z", shape, top - cap, cap, { soft: 0.3 });
+      else if (d.roof !== "ribs" && !(d.roof === "plain" && d.house)) b.block(skin, x0 - 0.5, -w, top - cap, block + 1, wide, cap, { r: 3, soft: 1 });
+    }
+    const wheel = (x, z, edge = size, depth = thin) => {
+      const turned = fan(edge, depth, { ...fanLook, ...(d.round ? { frame: null, ring: true } : d.smoke ? { frame: 0x24272d } : {}) });
+      turned.rotation.y = PI / 2; turned.position.set(x, 0, z); group.add(turned);
+    };
+    const level = Math.max(size / 2 + 20, top - size / 2 - (d.house || set !== "single" || d.roof === "bare" ? 1 : 4));
+    const frontLevel = set === "twin" || deep > 100 ? Math.min(height - size / 2, Math.max(level, (place.clear ?? 0) + size / 2 + 1)) : level;
+    wheel(front - thin / 2, frontLevel);
+    if (set === "pull") wheel(back + 12.5, level, size, 25);
+    if (set === "twin") wheel(back + block + 13, level, size, 25);
+    if (d.round) { const grip = bench(); for (const y of [-1, 1]) for (const z of [-1, 1]) grip.tilted(shade, front - 20, y * size * 0.36, level + z * size * 0.36, 20, 5, 5, "X", 0.785); grip.done(group); }
+    // The housing round the front fan, as high as the block.
+    if (d.house) {
+      const low = frontLevel - size / 2;
+      for (const y of [-1, 1]) { b.box(shade, front - thin - 11, y > 0 ? w - 1.2 : -w, low, thin + 10, 1.2, height - low - 1); b.tilted(skin, front - thin - 3, y * (w + 0.2), (low + height) / 2, 1.4, 1, size * 0.55, "Y", 0.28); }
+      if (d.roof !== "plain") b.block(skin, front - thin + 1, -w, height - 4, thin - 1, wide, 4, { r: 2, soft: 0.8 });
+      if (d.face) { b.plate(light3 ? plastic(0xdfe2e6) : metal(d.face, 0.4), "x", rect(-w, low, wide, height - low - 0.5, 5), front - 1.5, 2.4, { holes: [round(0, frontLevel, size / 2 - 3, 48)], soft: 0.5 }); }
+    }
+    const [x0] = blocks.slice(-1);
+    const z = top + 0.35;
+    const word = (x, y, long, tall, words = text) => b.sign("+z", x, y, top + 0.15, long, tall, words, { color: ink(body), turn: PI / 2 });
+    if (d.roof === "plain") {
+      if (d.house) b.block(skin, back, -w, top - 7.5, deep - (d.face ? 1 : 0), wide, 7.5, { r: 6, soft: 1.2 });
+      if (d.house) { b.box(shade, back + 27, -w + 2, top - 0.1, 0.8, wide - 4, 0.3); if (d.mark) b.ring(steel, "z", back + 14, w - 20, top, 6.5, 0.5, { sides: 6, steps: 6 }); } else if (d.mark) for (const x of blocks) b.ring(nickel, "z", x + block / 2, 0, top, 8, 0.6, { sides: 6, steps: 6 }); else word(x0 + block / 2, 0, 40, 9);
+    }
+    if (d.roof === "grooves") { for (const side of [-1, 1]) for (const index of range(5)) b.box(rubber, x0 + 4, side * (w * 0.4 + index * 8) - 0.7, top - 0.2, block - 8, 1.4, 0.4); word(x0 + block / 2, 0, 34, 8); }
+    if (d.roof === "trace" || d.roof === "mirror") {
+      const [a, c, v] = [x0 + 2.5, x0 + block - 2.5, w - 3];
+      b.block(gloss(light3 ? 0xd9dce1 : 0x07080a), x0 + 1, -w + 1.5, top - 0.3, block - 2, wide - 3, 0.5, { r: 2, soft: 0.1 });
+      const at = (u, s) => [a + (c - a) * u, v - 2 * v * s];
+      run(b, light, [at(0, 0), at(1, 0), at(1, 1), at(0, 1), at(0, 0)], z, 1.1);
+      if (d.roof === "trace") {
+        for (const line of [[[0.25, 0], [0.25, 0.14], [0.5, 0.24], [0.5, 0.36]], [[0.8, 0.1], [0.8, 0.3], [0.62, 0.4], [0.62, 0.55], [0.85, 0.66], [0.85, 0.9]], [[0, 0.5], [0.3, 0.6], [0.3, 0.72], [0.55, 0.82]]]) run(b, light, line.map(([u, s]) => at(u, s)), z, 1.3);
+      } else { run(b, light, [[0, 0.1], [0.62, 0.17], [0.62, 0.26], [1, 0.3]].map(([u, s]) => at(u, s)), z, 1.6); b.block(skin, a, -v, top - 0.2, (c - a) * 0.6, v * 0.38, 1.6, { r: 2, soft: 0.4 }); }
+      word(x0 + block * 0.5, -w * (d.roof === "trace" ? 0.84 : 0.42), 24, 7);
+    }
+    if (d.roof === "slash") for (const [index, x] of blocks.entries()) {
+      for (const [from, to, line, yellow] of [[0.08, 0.3, 0], [0.34, 0.6, 0, true], [0.08, 0.42, 1, true], [0.5, 0.8, 1], [0.08, 0.34, 2], [0.42, 0.95, 2, true], [0.3, 0.6, 3]]) { const at = (u) => [x + block * u, w - 5 - line * 6 - u * block * 0.9]; seg(b, yellow ? plastic(0xe0b92c) : plastic(light3 ? 0xa9aeb6 : 0x565a61), at(from), at(to), z - 0.2, 2.2, 0.5); }
+      word(x + block / 2, -w + 14, 22, 6);
+      if (index) b.sign("+z", x + block / 2, 2, top + 0.2, 20, 12, "--°", { color: light3 ? "#2a2e36" : "#f3f6fb", lit: !light3, turn: PI / 2 });
+    }
+    if (d.roof === "hive") {
+      for (const side of [-1, 1]) {
+        for (const index of range(5)) b.box(light, x0 + 7 + index * ((block - 16) / 4), side > 0 ? w - 32 : -w + 6, top - 0.1, 2, 26, 0.8);
+        run(b, light, [[x0 + 3, side * (w - 26)], [x0 + block * 0.3, side * (w - 40)], [x0 + block * 0.7, side * (w - 40)], [x0 + block - 3, side * (w - 26)]], z, 1.6);
+      }
+      word(x0 + block / 2, 0, 30, 9);
+    }
+    if (d.roof === "ribs") {
+      const plate = light3 ? plastic(body) : plastic(0x202226);
+      for (const [x, words] of [[back, "V8 ACE"], [front - 46, "V8 3DHP"]]) {
+        b.block(plate, x, -w, top - 9, 46, wide, 9, { r: 7, soft: 1.5 });
+        for (const side of [-1, 1]) for (const index of range(4)) b.box(nickel, x + 12 + index * 6.5, side > 0 ? w - 36 : -w + 10, top - 0.2, 1.4, 26, 0.5);
+        word(x + 23, 0, 54, 10, words);
+      }
+      b.box(shade, back + 44, -w + 4, top - 16, deep - 90, wide - 8, 8);
+      for (const index of range(5)) b.hose(light3 ? pipe : plastic(0x1c1e21), [[back + 40, (index - 2) * 21, top - 13], [back + 50, (index - 2) * 21, top - 4.5], [front - 50, (index - 2) * 21, top - 4.5], [front - 40, (index - 2) * 21, top - 13]], 6, { steps: 14, sides: 12 });
+      for (const side of [-1, 1]) b.block(nickel, -13, side > 0 ? w - 1 : -w - 0.4, top - 11, 26, 1.4, 9, { axis: "y", r: 2, soft: 0.2 });
+    }
+    return b.done(group);
+  }
+  function dome(b, group, place, part, { body, fanLook }) {
+    const height = place.height;
+    const r = (part.outer?.[1] ?? 120) / 2;
+    const skin = paint(pale(body) ? 0xd8dbe0 : 0x3c3e43);
+    b.rod(nickel, "z", 0, 0, 12, 19, 8, { sides: 32 });
+    for (const [inner, low, high] of [[r * 0.62, 10, height * 0.34], [r * 0.82, height * 0.3, height * 0.62]]) for (const index of range(72)) { const turn = (index * PI) / 36; b.tilted(metal(0x202226, 0.4), Math.cos(turn) * inner * 0.72, Math.sin(turn) * inner * 0.72, (low + high) / 2, inner * 0.56, 0.9, high - low, "Z", turn); }
+    b.plate(skin, "z", round(0, 0, r - 3, 64), height * 0.56, height * 0.18, { holes: [round(0, 0, r - 9, 64)], soft: 2 });
+    b.plate(skin, "z", round(0, 0, r, 64), height * 0.72, height * 0.25, { holes: [round(0, 0, r - 10, 64)], soft: 3 });
+    for (const index of range(6)) for (const k of range(5)) { const turn = (index * PI) / 3 + k * 0.12; b.tilted(light, Math.cos(turn) * (r - 5), Math.sin(turn) * (r - 5), height - 2, 2.2, 6.6, 1.4, "Z", turn); }
+    for (const x of [-1, 1]) b.block(steel, x * 38 - 6, -5, 9, 12, 10, 14, { r: 2 });
+    const wheel = fan(r * 2 - 20, 22, { ...fanLook, frame: null });
+    wheel.position.set(0, 0, height - 13); group.add(wheel);
+    return b.done(group);
+  }
+  // The pump of a liquid cooler: its outline, and what its face shows.
+  function pumpHead(b, d, { body, skin, text }) {
+    const [form, width, high, tall = width] = d.head;
+    const r = width / 2;
+    const black = gloss(0x07080a);
+    const color = "#dfe3ea";
+    const low = 15;
+    if (form === "panel") { // A flat screen on an arm over the pump.
+      const thick = 9;
+      b.rod(skin, "z", 0, 0, 34, 33, 40, { end: 31, sides: 48 });
+      b.ring(light, "z", 0, 0, 52, 30, 1.4, { steps: 48 });
+      b.rod(plastic(0x15171b), "z", 0, 0, (54 + high - thick) / 2, 12, high - thick - 54, { sides: 24 });
+      b.plate(skin, "z", rect(-r, -tall / 2, width, tall, 5), high - thick, thick - 0.6, { soft: 1.2 });
+      b.plate(black, "z", rect(-r + 2, -tall / 2 + 2, width - 4, tall - 4, 3), high - 0.8, 0.8, { soft: 0.2 });
+      b.sign("+z", 0, 0, high + 0.15, width - 8, tall - 8, dial(`panel${Math.round((100 * width) / tall)}`), { lit: true });
+      return;
+    }
+    const outline = { round: () => round(0, 0, r, 64), square: () => rect(-r, -r, width, width, 10), soft: () => rect(-r, -r, width, width, r * 0.62), cube: () => chamfered(-r, -r, width, width, 9), hex: () => round(0, 0, r, 6) }[form]();
+    b.plate(skin, "z", form === "round" ? round(0, 0, r * 0.93, 64) : outline, low, high - low - (form === "round" ? 16 : form === "cube" ? 9 : 2), { soft: 2 });
+    if (form === "round") b.plate(skin, "z", outline, high - 20, 18.6, { soft: 1.2 });
+    if (form === "cube") b.rod(skin, "z", 0, 0, high - 5.5, r - 0.5, 8, { sides: 64 });
+    const disc = form === "square" || form === "hex" ? null : form === "soft" ? r * 0.76 : r - 3;
+    if (d.art === "vrm") { // A small fan under the cover blows over the board through slots.
+      b.ring(skin, "z", 0, 0, high - 1.4, r - 3, 2.4, { sides: 10, steps: 64 });
+      b.rod(rubber, "z", 0, 0, high - 1.6, r - 5, 0.8, { sides: 48 });
+      for (const index of range(28)) b.tilted(skin, Math.cos(index * 0.2244) * r * 0.68, Math.sin(index * 0.2244) * r * 0.68, high - 1, r * 0.42, 3, 1.6, "Z", index * 0.2244 + 0.16);
+      b.rod(skin, "z", 0, 0, high - 1.2, r * 0.47, 2.8, { sides: 48 });
+      b.sign("+z", 0, 0, high + 0.35, r * 0.66, 7, text, { color: pale(body) ? "#3a3e46" : "#9ba1ab" });
+      return;
+    }
+    if (disc) { b.rod(black, "z", 0, 0, high - 1, disc, 1.8, { sides: 64 }); b.ring(metal(pale(body) ? 0xd5d8dd : 0x7d838c, 0.25), "z", 0, 0, high - 0.6, disc + 0.8, 1.3, { steps: 64 }); } else b.plate(black, "z", form === "hex" ? round(0, 0, r - 4, 6) : rect(-r + 3, -r + 3, width - 6, width - 6, 8), high - 2, 1.9, { soft: 0.5 });
+    if (d.rim) { if (form === "round") b.ring(light, "z", 0, 0, high - 2.6, r - 0.6, 1.9, { steps: 64 }); else b.plate(light, "z", form === "hex" ? round(0, 0, r - 1.4, 6) : rect(-r + 0.6, -r + 0.6, width - 1.2, width - 1.2, 10), high - 2.4, 1.6, { holes: [form === "hex" ? round(0, 0, r - 5, 6) : rect(-r + 2.6, -r + 2.6, width - 5.2, width - 5.2, 8)], soft: 0.3 }); }
+    const z = high + 0.3;
+    if (d.art === "screen") { const wide = (disc ?? r) * 1.9; b.sign("+z", 0, 0, high + 0.1, wide, wide, dial("round"), { lit: true }); }
+    if (d.art === "mirror") { for (const index of range(5)) b.ring(light, "z", 0, 0, high - 0.1, disc - 2 - index * 2.6, 0.55 - index * 0.07, { sides: 6, steps: 64 }); b.sign("+z", 0, 0, z, r * 1.05, 9, text, { color, lit: true }); }
+    if (d.art === "ring") b.ring(light, "z", 0, 0, high, disc * 0.62, 2, { steps: 56 });
+    if (d.art === "full") { b.rod(halo, "z", 0, 0, high - 0.4, disc - 1, 1.6, { sides: 64 }); b.sign("+z", 0, 0, high + 0.6, r * 1.1, 9, text, { color: "#15171b" }); }
+    if (d.art === "arc") { // A ring that is open on one side, where a bar carries the name.
+      for (const index of range(40)) { const turn = 0.42 + (index * (TURN - 0.84)) / 39; b.tilted(light, Math.cos(turn) * (disc - 5), Math.sin(turn) * (disc - 5), high, 2.4, (disc - 5) * 0.145, 1, "Z", turn); }
+      b.block(skin, r * 0.12, -6, high - 0.4, r * 0.86, 12, 2, { r: 3, soft: 0.5 }); b.sign("+z", r * 0.55, 0, high + 1.75, r * 0.72, 7, text, { color: pale(body) ? "#2a2e36" : color });
+    }
+    if (d.art === "stripes") { for (const index of range(9)) { const y = r - 9 - index * ((width - 18) / 8); const from = r * 0.05 + index * r * 0.045; b.box(light, from, y - 1.5, high - 0.2, r - 5 - from, 3, 0.8); } b.sign("+z", -r * 0.45, -2, z, r * 0.8, 8, text, { color, lit: true }); }
+    if (d.art === "digits") b.sign("+z", 0, 0, z, r, 17, "--°", { color: "#f3f6fb", lit: true });
+    if (d.art === "text") { b.sign("+z", 0, 0, z, r * 1.1, 10, text, { color, lit: true }); if (d.inner) for (const index of range(3)) b.ring(light, "z", 0, 0, high - 0.1, disc - 2.5 - index * 2, 0.7, { sides: 6, steps: 64 }); }
+  }
+
+  // A stick of memory drawn after the maker's picture: its side plate, what lies on it and the light between the plates.
+  function stick({ thick, length, slot, wide, height, sticks }, part, d) {
+    const color = stated(part) ?? d.body ?? BLACK;
+    const white = pale(color);
+    const skin = white ? paint(color) : color === BLACK ? paint(0x25272b) : metal(color, 0.45);
+    const tone = { light, skin: white ? paint(color - 0x0c0c0c) : color === BLACK ? paint(0x363a41) : skin, dark: white ? metal(0xa3a9b3, 0.4) : plastic(0x101114), pale: metal(0xc9cdd4, 0.35) };
+    const start = (slot - length) / 2;
+    const at = (points) => points.map(([u, v]) => [start + u * length, v * height]);
+    const b = bench();
+    const s = bench();
+    for (const x0 of sticks) {
+      const mid = x0 + wide / 2;
+      const x = mid - thick / 2;
+      b.box(plastic(0x121418), mid - 0.6, 0, 0.2, 1.2, slot, height * 0.72);
+      for (const side of [-1, 1]) b.box(gold, mid + side * 0.65 - 0.1, 5, 0, 0.2, slot - 10, 3.4);
+      if (d.crown) b.plate(light, "x", at(d.crown), mid - thick * 0.34, thick * 0.68, { soft: 0.4 });
+      for (const side of [-1, 1]) {
+        b.plate(skin, "x", at(d.plate), side < 0 ? x + 0.5 : mid + 0.7, thick / 2 - 1.2, { soft: 0.3 });
+        for (const [name, points] of d.over ?? []) b.plate(tone[name] ?? plastic(name), "x", at(points), side < 0 ? x + 0.1 : x + thick - 0.6, 0.5, { soft: 0.12 });
+      }
+      for (const [words, u, v, size, long, shade] of d.words ?? []) s.sign("+x", x + thick + 0.05, start + u * length, v * height, size, long, vertical(words, shade === "red" ? "#c8323a" : ink(color)));
+    }
+    const group = b.done();
+    s.done(group);
+    return group;
+  }
+
+  // The covers of a motherboard after the pictures of its line (details.js): over the rear sockets, the drives and the chipset.
+  function covers(b, d, { width, height, top, cy, slotY, skin, white, lit }) {
+    const light3 = pale(skin);
+    const dark = light3 ? metal(skin, 0.4) : paint(skin);
+    const edge = light3 ? metal(0x9aa1ac, 0.4) : paint(0x3c3f46);
+    const white3 = plastic(0xe4e7ec);
+    const color = light3 ? "#2a2e36" : "#eef0f4";
+    const foot = height - 158;
+    const atx = height > 290;
+    const m2 = Math.min(cy - 96, slotY + 18);
+    const rib = (x, y, w, h, z, along = "y", step = 4) => { for (let at = 1; at < (along === "y" ? w : h) - 1.5; at += step) along === "y" ? b.box(edge, x + at, y + 2, z, 1.3, h - 4, 1.2) : b.box(edge, x + 2, y + at, z, w - 4, 1.3, 1.2); };
+    if (d.slashes) for (const [x, y, long] of [[16, 40, 26], [30, 70, 18], [70, 30, 34], [96, 58, 22], [150, 96, 30], [118, 22, 18], [186, 124, 26], [224, 40, 20], [150, 150, 16], [60, 96, 20], ...(atx ? [[90, 96, 26], [204, 130, 20]] : [])]) b.tilted(white3, x, y, top + 0.2, long, 2.4, 0.3, "Z", 0.785);
+    if (d.line === "slim") {
+      b.plate(dark, "z", [[27, cy - 44], [38, cy - 40], [42, cy - 36], [42, cy + 42], [30, cy + 42], [27, cy + 38]], top, 22, { soft: 1 });
+      for (const index of range(3)) b.tilted(edge, 34.5, cy + 22 - index * 8, top + 22, 17, 2, 0.6, "Z", 0.785);
+      b.block(dark, width - 72, 42, top, 36, 36, 9, { r: 2 }); rib(width - 72, 42, 36, 36, top + 9);
+      b.sign("+z", 104, cy - 46, top + 0.4, 46, 6, d.mark, { color: "#e4e7ec", slant: true });
+      return;
+    }
+    // Over the rear sockets, with the ribs of the cooler beside it.
+    const shroud = { tuf: [[0, foot], [40, foot], [40, height - 24], [44, height - 14], [44, height - 3], [0, height - 3]], prime: [[0, foot + 4], [41, foot + 4], [41, height - 3], [0, height - 3]], proart: [[0, foot], [27, foot], [27, height - 3], [0, height - 3]], strix: [[0, foot + 2], [34, foot + 2], [58, foot + 34], [58, height - 30], [46, height - 3], [0, height - 3]], hero: [[0, foot + 2], [32, foot + 2], [56, foot + 28], [56, height - 44], [40, height - 3], [0, height - 3]] }[d.line];
+    b.plate(dark, "z", shroud, top, 33, { soft: 1.6 });
+    if (["tuf", "prime", "proart"].includes(d.line)) { const from = d.line === "proart" ? 28 : 42; b.block(dark, from, cy - 52, top, 58 - from, 104, 27, { r: 2 }); if (d.line !== "proart") rib(from, cy - 52, 58 - from, 104, top + 27); }
+    b.block(dark, 66, height - 24, top, 104, 20, 26, { r: 2.5 });
+    if (d.line !== "proart") rib(66, height - 24, 104, 20, top + 26, "x", 5);
+    const gold3 = metal(0xb08d57, 0.35);
+    if (d.line === "tuf") { b.sign("+z", 20, height - 92, top + 33.2, 96, 14, d.mark, { color, turn: PI / 2 }); rib(30, foot + 2, 10, 150, top + 32.6); }
+    if (d.line === "prime") { b.sign("+z", 20, height - 30, top + 33.2, 30, 11, d.mark, { color, slant: true }); for (const x of [14, 26]) b.box(edge, x, foot + 16, top + 32.8, 1, 74, 0.6); b.block(rubber, 30, foot + 20, top + 32.7, 4, 34, 0.6, { r: 1.9, soft: 0.1 }); }
+    if (d.line === "proart") { b.sign("+z", 13, height - 62, top + 33.2, 52, 12, d.mark, { color: "#c9a26a", turn: PI / 2 }); for (const index of range(3)) b.hose(gold3, [[30, cy - 44 + index * 9, top + 27], [44 - index * 3, cy - 20, top + 27], [50 - index * 4, cy + 48, top + 27]], 0.4, { steps: 20, sides: 6 }); }
+    if (d.line === "strix") {
+      b.plate(edge, "z", [[6, height - 62], [30, height - 38], [30, height - 12], [6, height - 12]], top + 32.8, 0.8, { soft: 0.2 });
+      if (lit) for (const index of range(3)) b.tilted(light, 15 + index * 4, height - 32 - index * 5, top + 34, 20 - index * 4, 2.6, 0.8, "Z", 0.785);
+      for (const index of range(3)) b.tilted(edge, 42, foot + 60 - index * 9, top + 33, 30, 1.6, 0.8, "Z", 0.785);
+    }
+    if (d.line === "hero") { b.plate(gloss(0x08090b), "z", [[6, foot + 30], [34, foot + 30], [44, foot + 42], [44, height - 50], [34, height - 20], [6, height - 20]], top + 32.8, 0.8, { soft: 0.2 }); b.sign("+z", 24, height - 74, top + 33.8, 84, 26, d.mark, { color: "#f0f2f6", turn: PI / 2, lit: true }); }
+    // The first drive, under the processor.
+    b.block(dark, 50, m2, top, 98, 21, 7, { r: 2.5 }); b.screw("z", 143, m2 + 10.5, top + 7); b.sign("+z", 72, m2 + 10.5, top + 7.1, 16, 5, "M.2", { color });
+    const chip = atx ? 60 : 44;
+    const chipX = width - chip - 12;
+    const chipY = atx ? slotY - 78 : 26;
+    if (d.line === "tuf") {
+      if (atx) {
+        b.block(dark, chipX, chipY + 4, top, chip, chip - 8, 10, { r: 3 });
+        for (const [x, y, w, h] of [[3, 7, chip - 6, 1], [3, chip - 8, chip - 6, 1], [3, 7, 1, chip - 14], [chip - 4, 7, 1, chip - 14]]) b.box(white3, chipX + x, chipY + y, top + 9.9, w, h, 0.3);
+        b.sign("+z", chipX + chip / 2, chipY + chip / 2, top + 10.1, chip - 14, 9, d.mark, { color });
+      }
+      const [x, y, w] = atx ? [20, slotY - 118, 204] : [66, 16, 166];
+      b.block(dark, x, y, top, w, 21, 8, { r: 2.5 }); b.box(edge, x + 4, y + 3, top + 7.9, w - 50, 1, 0.3);
+      for (const index of range(7)) b.tilted(white3, x + w - 42 + index * 5.4, y + 10.5, top + 8, 11, 2, 0.4, "Z", 1.05);
+    }
+    if (d.line === "prime") {
+      b.block(dark, chipX, chipY + 4, top, chip, chip, 9, { r: 1.5 });
+      for (const index of range(3)) b.tilted(edge, chipX + chip * (0.35 + index * 0.14), chipY + 4 + chip * (0.62 - index * 0.1), top + 9, chip * 0.6, 0.9, 0.4, "Z", 0.785);
+      b.sign("+z", chipX + chip * 0.7, chipY + chip * 0.26, top + 9.2, chip * 0.4, 6, d.mark, { color, slant: true });
+      if (atx) { b.block(dark, 48, slotY - 48, top, 104, 21, 7, { r: 2.5 }); b.screw("z", 147, slotY - 37, top + 7); }
+      b.sign("+z", 148, cy - 6, top + 0.5, 60, 6, "PRIME", { color: white ? "#2a2e36" : "#e4e7ec", turn: PI / 2, slant: true });
+    }
+    if (["proart", "strix", "hero"].includes(d.line)) { // One cover over the lower half; the slots stand in it.
+      const [left, low, high] = [d.line === "hero" ? 22 : 34, 15, slotY - 12];
+      const outline = d.line === "strix" ? [[left, low + 18], [left + 16, low + 6], [width - 14, low + 6], [width - 14, high - 2], [width - 70, high + 12], [width - 96, high], [left, high]] : [[left, low], [width - 12, low], [width - 12, high + 14], [width - 82, high + 14], [width - 90, high], [left, high]];
+      b.plate(dark, "z", outline, top, 8, { soft: 1 });
+      const middle = (low + high) / 2 + (atx ? 12 : 4);
+      if (d.line === "proart") { for (const y of [low + 24, middle + 16]) b.box(gold3, left + 4, y, top + 7.9, width - left - 22, 1, 0.3); const x = width - 78; for (const [dx, dy, w, h] of [[0, 0, 62, 1], [0, 46, 62, 1], [0, 0, 1, 47], [61, 0, 1, 47], [0, 23, 62, 0.6], [31, 0, 0.6, 47]]) b.box(gold3, x + dx, high - 36 + dy, top + 7.9, w, h, 0.3); } else {
+        b.sign("+z", left + 66, middle, top + 8.2, d.line === "hero" ? 84 : 78, 17, d.line === "hero" ? "ROG" : "STRIX", { color: light3 ? "#3a3f48" : "#dfe3ea", slant: true });
+        for (const [index, tone] of [0x35c6c9, 0xd0407f].entries()) b.tilted(d.line === "strix" ? plastic(tone) : edge, width - 62 + index * 7, middle + 4, top + 8.1, 52, 1.2, 0.4, "Z", d.line === "strix" ? -0.7 : 0.7);
+        b.tilted(edge, width - 40, middle - 6, top + 8.1, 46, 2, 0.4, "Z", d.line === "strix" ? -0.7 : 0.7);
+      }
+    }
+  }
+
   const parts = {
     motherboard({ size: [width, height, thick] }, part, { slots = 4, slotY }) {
       const style = look("motherboard", part);
@@ -90,6 +350,7 @@ export function library({ glow = 0x2f7bff } = {}) {
       const sink = metal(heat, 0.42);
       const trim = metal(style.accent, 0.35);
       const small = width === 170;
+      const d = small || width < 240 ? {} : detail("motherboard", part);
       const cx = small ? 78 : 104;
       const cy = height - (small ? 68 : 84);
       const top = thick;
@@ -102,14 +363,15 @@ export function library({ glow = 0x2f7bff } = {}) {
       b.rod(steel, "y", cx + 31, cy, top + 2.5, 1.1, 60, { sides: 8 });
       for (const [x, y] of [[-38, -45], [38, -45], [-38, 45], [38, 45]]) b.rod(metal(0x8b919b), "z", cx + x, cy + y, top + 1.5, 3.4, 3, { sides: 12 });
       // Coils and capacitors of the power stages.
-      for (const index of range(small ? 6 : 9)) b.block(plastic(0x2f3238), small ? 30 : 42, cy - 50 + index * (small ? 15 : 11.6), top, small ? 7 : 9, 8.6, 6.5, { r: 1 });
+      for (const index of range(small ? 6 : 9)) b.block(plastic(0x2f3238), small ? 30 : d.line && !["slim"].includes(d.line) ? 60 : 42, cy - 50 + index * (small ? 15 : 11.6), top, small ? 7 : 9, 8.6, 6.5, { r: 1 });
       for (const index of range(small ? 5 : 6)) b.block(plastic(0x2f3238), cx - 38 + index * 12.4, cy + (small ? 41 : 47), top, 9, 7, 6.5, { r: 1 });
       const can = (x, y, r = 3.1, tall = 8) => { b.rod(metal(0x2a2c31, 0.5), "z", x, y, top + tall / 2, r, tall, { sides: 14 }); b.rod(metal(0xb9bec7, 0.3), "z", x, y, top + tall + 0.1, r * 0.86, 0.4, { sides: 14 }); };
-      for (const index of range(6)) { can((small ? 41 : 56), cy - 40 + index * 15); if (!small) can(cx - 34 + index * 13, cy + 40.5); }
+      for (const index of range(6)) { can((small ? 41 : d.line && d.line !== "slim" ? 71.5 : 56), cy - 40 + index * 15); if (!small) can(cx - 34 + index * 13, cy + 40.5); }
       // The cover over the rear sockets and the coolers of the power stages.
       const ioY = height - 158;
       const fins = (x, y, w, h, deep, along) => { b.block(sink, x, y, top, w, h, deep - 8, { r: 3 }); for (let at = 2; at < (along === "y" ? h : w) - 3; at += 5.2) (along === "y" ? b.block(sink, x + 1, y + at, top + deep - 9, w - 2, 2.9, 9, { r: 0.8 }) : b.block(sink, x + at, y + 1, top + deep - 9, 2.9, h - 2, 9, { r: 0.8 })); };
-      if (style.lean) {
+      if (d.line) covers(b, d, { width, height, top, cy, slotY, skin: d.skin ?? heat, white: pale(pcb), lit: style.lit, text: style.text });
+      else if (style.lean) {
         fins(small ? 20 : 26, cy - 46, 14, 84, 20, "y");
       } else {
         const shroud = [[0, ioY + 8], [small ? 17 : 24, ioY + 8], [small ? 20 : 31, ioY + 24], [small ? 20 : 31, height - 34], [small ? 26 : 42, height - 18], [small ? 26 : 42, height - 3], [0, height - 3]];
@@ -142,7 +404,7 @@ export function library({ glow = 0x2f7bff } = {}) {
         b.block(plastic(0x34383f), 136, y - 5, top, 9, 9, 9, { r: 1.5 });
       }
       // Covers of the drives and the chipset.
-      if (!small) {
+      if (d.line) { /* drawn with the rear cover */ } else if (!small) {
         const coverY = Math.min(cy - 74 - 22, slotY + 18);
         if (!style.lean) {
           b.block(sink, 48, coverY, top, 96, 23, 7, { r: 2.5 }); b.screw("z", 139, coverY + 11.5, top + 7);
@@ -187,6 +449,8 @@ export function library({ glow = 0x2f7bff } = {}) {
 
     memory({ size: [thick, length, height], sticks }, part) {
       const style = look("memory", part);
+      const d = detail("memory", part);
+      if (d.plate) return stick({ thick: part.outer?.[2] ?? thick, length: part.outer?.[1] ?? length, slot: length, wide: thick, height, sticks }, part, d);
       const color = stated(part) ?? style.tone ?? BLACK;
       const b = bench();
       for (const x of sticks) {
@@ -227,7 +491,7 @@ export function library({ glow = 0x2f7bff } = {}) {
 
     gpu({ size: [length, thick, height], fans, connectors }, part) {
       const style = { ...look("gpu", part), ...detail("gpu", part) };
-      const own = stated(part);
+      const own = finish(part, null);
       const shell = own !== null && pale(own) !== pale(style.shell) ? (pale(own) ? 0xe2e5ea : 0x202227) : style.shell;
       const white = pale(shell);
       const tinted = own !== null && ![TONE.black, TONE.white, TONE.gray, TONE.silver].includes(own);
@@ -275,6 +539,16 @@ export function library({ glow = 0x2f7bff } = {}) {
       // A frame up to the back plate, with openings through which the fins and the board are seen.
       if (style.windows) b.plate(cover, "z", rect(2, wall - 1, L - 4, thick - wall - 2, 3), H - 3.2, 2.6, { holes: style.windows.map(([from, to]) => rect(L * from, wall + 3, L * (to - from), thick - wall - 10, 3)), soft: 0.5 });
       if (style.corners) for (const [x, way] of [[3, 1], [L - 2, -1]]) for (const [z, up] of [[2, 1], [H - 1, -1]]) { b.plate(metal(0xbfc4cc, 0.34), "y", [[x, z], [x + 30 * way, z], [x + 20 * way, z + 7 * up], [x + 8 * way, z + 20 * up], [x, z + 26 * up]], 0.9, 1, { soft: 0.3 }); b.screw("y", x + 7 * way, 0.8, z + 7 * up, 1.9); }
+      if (style.face === "panels" || style.face === "slash") { // Bright plates between and beside the fans.
+        const tone = white ? plastic(0xc9cdd3) : metal(0xd3d7dd, 0.3);
+        const lay = (points) => b.plate(tone, "y", points, 0.9, 1, { soft: 0.3 });
+        const mid = 8 + span;
+        if (style.face === "panels") {
+          lay([[mid - 15, H * 0.24], [mid + 15, H * 0.24], [mid + 5, H * 0.5], [mid + 15, H * 0.76], [mid - 15, H * 0.76], [mid - 5, H * 0.5]]);
+          lay([[3, H * 0.3], [16, H * 0.3], [9, H * 0.5], [24, H * 0.9], [14, H * 0.9], [3, H * 0.74]]);
+          lay([[L - 3, H * 0.7], [L - 16, H * 0.7], [L - 9, H * 0.5], [L - 24, H * 0.1], [L - 14, H * 0.1], [L - 3, H * 0.26]]);
+        } else for (const points of [[[mid - 30, 4], [mid - 16, 4], [mid + 10, H * 0.24], [mid - 2, H * 0.24]], [[mid - 10, H * 0.76], [mid + 2, H * 0.76], [mid + 28, H - 4], [mid + 14, H - 4]], [[10, 4], [24, 4], [14, H * 0.14], [4, H * 0.14]], [[4, H * 0.84], [12, H * 0.84], [26, H - 4], [14, H - 4]], [[L - 16, H * 0.38], [L - 3, H * 0.41], [L - 3, H * 0.44], [L - 16, H * 0.41]], [[L - 16, H * 0.57], [L - 3, H * 0.54], [L - 3, H * 0.57], [L - 16, H * 0.6]]]) lay(points);
+      }
       if (style.face === "lines") for (const index of range(count - 1)) b.box(nickel, 8 + span * (index + 1) - 0.5, 1.1, 2, 1, 0.7, H - 4);
       if (style.form === "sharp") {
         for (const [x, w, way] of [[L * 0.06, 34, 1], [L * 0.77, 34, -1]]) b.plate(trim, "z", [[x, 8], [x + w, 8], [x + w + 9 * way, wall + 4], [x + 9 * way, wall + 4]], H - 0.6, 0.9, { soft: 0.25 });
@@ -336,10 +610,15 @@ export function library({ glow = 0x2f7bff } = {}) {
       const style = look("cooler", part);
       const own = stated(part);
       const noctua = style.fan !== null;
+      const own3d = detail("cooler", part);
       const body = own !== null && own !== TONE.brown && own !== TONE.beige ? own : style.tone ?? BLACK;
       const fanLook = { frame: noctua ? style.fan : body, blades: 9, color: noctua ? style.blade : pale(body) ? 0xe9ebef : 0x23262b, pads: style.pads, lit: style.lit ? "ring" : null, hub: noctua ? style.blade : null };
+      if (own3d.glow !== undefined) fanLook.lit = own3d.glow;
+      if (own3d.blade !== undefined && !pale(body)) fanLook.color = own3d.blade;
       const group = new T.Group();
       const b = bench();
+      if (place.kind === "air" && own3d.roof) return tower(b, group, place, part, own3d, { body, fanLook, text: style.text });
+      if (place.kind === "air" && own3d.dome) return dome(b, group, place, part, { body, fanLook });
       if (place.kind === "air") {
         const [deep, wide, height] = place.size;
         const heat = style.fins !== null ? metal(style.fins, 0.36) : own !== null && own !== TONE.silver && !noctua ? (pale(body) ? paint(0xe3e6eb) : metal(0x2a2c31, 0.42)) : metal(0xbfc5ce, 0.34);
@@ -403,7 +682,8 @@ export function library({ glow = 0x2f7bff } = {}) {
       b.plate(steel, "z", [[-46, -46], [-38, -48], [-20, -32], [20, -32], [38, -48], [46, -46], [32, -20], [32, 20], [46, 46], [38, 48], [20, 32], [-20, 32], [-38, 48], [-46, 46], [-32, 20], [-32, -20]], 10.5, 2, { soft: 0.3 });
       for (const [x, y] of [[-40, -44], [40, -44], [-40, 44], [40, 44]]) { b.rod(steel, "z", x, y, 15, 4, 10, { sides: 14 }); b.rod(nickel, "z", x, y, 21, 2.2, 4, { sides: 8 }); }
       const capTop = 62;
-      if (style.pump === "square") {
+      if (own3d.head) pumpHead(b, own3d, { body, skin: shellSkin, text: style.text });
+      else if (style.pump === "square") {
         b.plate(shellSkin, "z", rect(-34, -34, 68, 68, 9), 12, capTop - 14, { soft: 2 });
         b.plate(gloss(0x08090b), "z", rect(-31, -31, 62, 62, 7), capTop - 2.4, 1.6, { soft: 0.5 });
         if (style.lit) b.plate(light, "z", rect(-34.4, -34.4, 68.8, 68.8, 9), capTop - 8, 2.4, { holes: [rect(-33, -33, 66, 66, 8)], soft: 0.3 });
@@ -414,24 +694,28 @@ export function library({ glow = 0x2f7bff } = {}) {
         b.rod(gloss(0x08090b), "z", 0, 0, capTop - 1.4, 33.6, 2, { sides: 56 });
         if (style.lit) b.ring(light, "z", 0, 0, 46, 36.2, 1.1, { steps: 64 });
       }
-      const face = style.screen ? dial(style.pump) : null;
-      if (face) b.sign("+z", 0, 0, capTop - 0.2, style.pump === "square" ? 56 : 62, style.pump === "square" ? 56 : 62, face, { lit: true });
+      const face = style.screen && !own3d.head ? dial(style.pump) : null;
+      if (own3d.head) { /* drawn above */ } else if (face) b.sign("+z", 0, 0, capTop - 0.2, style.pump === "square" ? 56 : 62, style.pump === "square" ? 56 : 62, face, { lit: true });
       else { b.sign("+z", 0, 0, capTop - 0.2, 42, 10, style.text, { color: "#dfe3ea", lit: style.lit }); if (style.lit && style.pump !== "square") b.ring(light, "z", 0, 0, capTop - 0.6, 27, 0.9, { steps: 56 }); }
       b.block(shellSkin, 26, -17, 40, 14, 34, 15, { r: 3 });
       const { long, unit, count } = place;
       const radiator = new T.Group();
       const r = bench();
       const rad = pale(body) ? paint(0xe3e6ea) : paint(0x1a1c20);
-      r.block(rad, 0, 0, 0, 15, unit, 27, { r: 3, soft: 1.2 });
-      r.block(rad, long - 20, 0, 0, 20, unit, 27, { r: 3, soft: 1.2 });
-      for (const y of [0, unit - 3]) r.box(rad, 10, y, 0, long - 24, 3, 27);
+      const core = part?.outer?.[2] ?? 27; // A thicker radiator hangs lower; its top stays under the roof.
+      const sink = core - 27;
+      r.block(rad, 0, 0, -sink, 15, unit, core, { r: 3, soft: 1.2 });
+      r.block(rad, long - 20, 0, -sink, 20, unit, core, { r: 3, soft: 1.2 });
+      for (const y of [0, unit - 3]) r.box(rad, 10, y, -sink, long - 24, 3, core);
       const channels = Math.round((unit - 8) / 10);
-      for (const index of range(channels)) { const y = 5 + index * ((unit - 10) / channels); r.box(rad, 14, y, 3, long - 32, 1.9, 21); }
+      for (const index of range(channels)) { const y = 5 + index * ((unit - 10) / channels); r.box(rad, 14, y, 3 - sink, long - 32, 1.9, core - 6); }
       r.sheet(shop.mesh(pale(body) ? 0xd3d6dc : 0x2b2e34, "fine"), "+z", long / 2 - 3, unit / 2, 22.5, long - 34, unit - 8, 12);
-      r.sheet(shop.mesh(pale(body) ? 0xd3d6dc : 0x2b2e34, "fine"), "-z", long / 2 - 3, unit / 2, 4.5, long - 34, unit - 8, 12);
+      r.sheet(shop.mesh(pale(body) ? 0xd3d6dc : 0x2b2e34, "fine"), "-z", long / 2 - 3, unit / 2, 4.5 - sink, long - 34, unit - 8, 12);
       for (const index of range(count)) for (const [dx, dy] of [[7.5, 7.5], [unit - 7.5, 7.5], [7.5, unit - 7.5], [unit - 7.5, unit - 7.5]]) r.screw("z", 16 + unit * index + dx, dy, 27.4, 2.8);
+      if (own3d.edge === "strip") for (const y of [-0.6, unit - 0.6]) r.box(light, 17, y, -sink - 15, unit * count - 2, 1.2, 5);
+      if (own3d.edge === "corner") for (const index of range(count)) for (const x of [-1, 1]) for (const y of [-1, 1]) r.tilted(light, 16 + unit * (index + 0.5) + x * (unit / 2 - 11), unit / 2 + y * (unit / 2 - 11), -sink - 25.9, 27, 1.8, 1, "Z", -x * y * 0.785);
       r.done(radiator);
-      for (const index of range(count)) { const wheel = fan(unit, 25, fanLook); wheel.position.set(16 + unit * (index + 0.5), unit / 2, -12.8); radiator.add(wheel); }
+      for (const index of range(count)) { const wheel = fan(unit, 25, fanLook); wheel.position.set(16 + unit * (index + 0.5), unit / 2, -12.8 - sink); radiator.add(wheel); }
       const bx = place.block;
       radiator.rotation.x = -PI / 2;
       radiator.position.set(place.x - bx.x, place.y - bx.y, place.z + unit - bx.z);
@@ -778,13 +1062,15 @@ export function library({ glow = 0x2f7bff } = {}) {
   function dial(shape) {
     const tint = unlit ? "#aeb6c4" : glow === "rainbow" ? "#8fd0ff" : `#${glow.toString(16).padStart(6, "0")}`;
     return Object.assign((pen, w, h) => {
+      const side = Math.min(w, h); const [x, y] = [w / 2, h / 2];
       pen.fillStyle = "#05070b";
-      if (shape === "round") { pen.beginPath(); pen.arc(w / 2, h / 2, w / 2, 0, 7); pen.fill(); } else pen.fillRect(0, 0, w, h);
-      pen.lineCap = "round"; pen.lineWidth = w * 0.045;
-      pen.strokeStyle = "#1d2531"; pen.beginPath(); pen.arc(w / 2, h / 2, w * 0.37, PI * 0.75, PI * 2.25); pen.stroke();
-      pen.strokeStyle = tint; pen.beginPath(); pen.arc(w / 2, h / 2, w * 0.37, PI * 0.75, PI * 1.6); pen.stroke();
-      pen.fillStyle = "#f3f6fb"; pen.textAlign = "center"; pen.textBaseline = "middle"; pen.font = `700 ${w * 0.2}px 'IBM Plex Sans Hebrew', Arial, sans-serif`; pen.fillText("CPU", w / 2, h * 0.5);
-      pen.fillStyle = tint; for (let index = 0; index < 5; index += 1) { const tall = h * (0.03 + 0.02 * ((index * 2) % 5)); pen.fillRect(w * (0.37 + index * 0.06), h * 0.72 - tall, w * 0.035, tall); }
+      if (shape === "round") { pen.beginPath(); pen.arc(x, y, w / 2, 0, 7); pen.fill(); } else pen.fillRect(0, 0, w, h);
+      if (shape.startsWith("panel")) { const wash = pen.createLinearGradient(0, 0, w, h); wash.addColorStop(0, tint); wash.addColorStop(0.55, "#101827"); wash.addColorStop(1, tint); pen.globalAlpha = 0.45; pen.fillStyle = wash; pen.fillRect(0, 0, w, h); pen.globalAlpha = 1; }
+      pen.lineCap = "round"; pen.lineWidth = side * 0.045;
+      pen.strokeStyle = "#1d2531"; pen.beginPath(); pen.arc(x, y, side * 0.37, PI * 0.75, PI * 2.25); pen.stroke();
+      pen.strokeStyle = tint; pen.beginPath(); pen.arc(x, y, side * 0.37, PI * 0.75, PI * 1.6); pen.stroke();
+      pen.fillStyle = "#f3f6fb"; pen.textAlign = "center"; pen.textBaseline = "middle"; pen.font = `700 ${side * 0.2}px 'IBM Plex Sans Hebrew', Arial, sans-serif`; pen.fillText("CPU", x, y);
+      pen.fillStyle = tint; for (let index = 0; index < 5; index += 1) { const tall = side * (0.03 + 0.02 * ((index * 2) % 5)); pen.fillRect(x + side * (index * 0.06 - 0.13), y + side * 0.22 - tall, side * 0.035, tall); }
     }, { key: `dial${shape}${tint}` });
   }
   // A label of a drive: a coloured band, the name and the capacity.

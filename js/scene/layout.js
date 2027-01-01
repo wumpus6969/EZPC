@@ -14,6 +14,8 @@ const SLOT = 20.32;
 const fact = (part, name) => part?.specs?.[name]?.value ?? null;
 // Outer sizes of a product, when data/shapes.json has them (see withShape in shape.js).
 const outer = (part, index) => part?.outer?.[index] ?? null;
+// A radiator that no fact states: the number that the maker put in the name.
+const radiatorOf = (cooler) => fact(cooler, "radiatorMm") ?? (Number(/(?<!\d)(?:120|240|280|360|420)(?!\d)/.exec(cooler?.name ?? "")?.[0]) || null);
 const largest = (list) => ["E-ATX", "ATX", "Micro-ATX", "Mini-ITX"].find((size) => list?.includes(size));
 
 export function layout(parts) {
@@ -47,7 +49,7 @@ export function layout(parts) {
   let floor = compact ? Math.max(12, gpuSize ? gpuSize[1] - 18 : 0) : dual ? 42 : 100; // Elsewhere the supply lies under a cover.
   const supply = psu && (PSU[fact(psu, "formFactor")] ?? PSU.ATX);
   // The radiator hangs under the top, so the case is drawn at least as deep as the radiator is long.
-  const radiator = cooler && fact(cooler, "type") === "liquid" ? fact(cooler, "radiatorMm") ?? 240 : 0;
+  const radiator = cooler && fact(cooler, "type") === "liquid" ? radiatorOf(cooler) ?? 240 : 0;
   const roomy = { depth: Math.max(gpuRoom + 30, roomWidth + 90, compact ? 360 : dual ? 430 : 0, radiator + 56), height: floor + roomHeight + 72, width: Math.max(coolerRoom + 28, gpuSize ? gpuSize[2] + 22 : 0, supply && !dual ? (compact ? supply[1] + (radiator ? 54 : 22) : supply[0] + 12) : 0, radiator ? (radiator % 140 === 0 ? 140 : 120) + 8 : 0) };
   // With its outer size known, the case is drawn in that size, and grows only where a part would not fit inside.
   const [deep, tall, wide] = [outer(chassis, 0) - (corner ? 8 : 26), outer(chassis, 1) - 19, outer(chassis, 2) - 6 - behind];
@@ -76,7 +78,7 @@ export function layout(parts) {
   if (memory) {
     const count = Math.min(fact(memory, "modules") ?? 2, 4);
     const slots = boardWidth === 170 ? 2 : (fact(motherboard, "dimmSlots") ?? 4);
-    const height = measure("memory", "heightMm", fact(memory, "heightMm"), look("memory", memory).height);
+    const height = measure("memory", "heightMm", fact(memory, "heightMm") ?? outer(memory, 0), look("memory", memory).height);
     const first = socket.x + 62;
     // Two sticks go to the second and fourth slots.
     const used = slots === 4 && count === 2 ? [1, 3] : slots === 4 && count === 1 ? [1] : Array.from({ length: Math.min(count, slots) }, (_, index) => index);
@@ -85,7 +87,7 @@ export function layout(parts) {
 
   if (cooler) {
     if (fact(cooler, "type") === "liquid") {
-      const length = measure("cooler", "radiatorMm", fact(cooler, "radiatorMm"), 240);
+      const length = measure("cooler", "radiatorMm", radiatorOf(cooler), 240);
       const unit = length % 140 === 0 ? 140 : 120;
       const count = Math.max(1, Math.round(length / unit));
       const long = count * unit + 37;
