@@ -159,6 +159,7 @@
   {"r":"onepc","i":"223319","p":"samsung-galaxy-a08-4gb-64gb","price":649,"at":"2027-01-01T16:04:26.596Z","m":"category-page","warranty":{"months":12,"text":"שנה אחת"},"importer":"official","variant":"blue"},
   {"r":"onepc","i":"223266","p":"samsung-galaxy-a08-4gb-64gb","price":549,"at":"2027-01-01T16:04:26.596Z","m":"category-page","warranty":{"months":12,"text":"אלפא"},"variant":"silver"},
   {"r":"onepc","i":"223154","p":"samsung-galaxy-a27-6gb-128gb","price":979,"at":"2027-01-01T16:04:26.596Z","m":"category-page","warranty":{"months":12,"text":"יבוא מקביל, שירות במעבדות הספק"},"importer":"parallel","variant":"black"},
+  {"r":"cserv","i":"135782","p":"samsung-galaxy-a27-6gb-128gb","price":1098,"at":"2027-01-01T21:03:33.492Z","m":"retailer-feed","condition":"unknown","variant":"black"},
   {"r":"onepc","i":"223147","p":"apple-iphone-18-pro-mjq94ll-a-512gb","price":5999,"at":"2027-01-01T16:04:26.596Z","m":"category-page","shipping":{"amount":0,"currency":"ILS"},"warranty":{"months":12,"text":"מעבדה רשמית DCS אפל ישראל"},"variant":"red"},
   {"r":"onepc","i":"222596","p":"samsung-galaxy-a18-4gb-128gb","price":849,"at":"2027-01-01T16:04:26.596Z","m":"category-page","warranty":{"months":12,"text":""},"importer":"official","variant":"silver"},
   {"r":"onepc","i":"222595","p":"samsung-galaxy-a18-4gb-128gb","price":849,"at":"2027-01-01T16:04:26.596Z","m":"category-page","warranty":{"months":12,"text":""},"importer":"official","variant":"blue"},

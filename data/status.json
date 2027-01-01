@@ -601,9 +601,127 @@
    "failed": [],
    "error": null,
    "lastSuccess": "2027-01-01T19:13:42.577Z"
+  },
+  "gamingpc": {
+   "lastAttempt": "2027-01-01T21:03:30.235Z",
+   "result": "failed",
+   "mode": "live",
+   "scope": "full",
+   "discovered": 0,
+   "read": 0,
+   "published": 0,
+   "newProducts": 0,
+   "matched": 0,
+   "newFacts": 0,
+   "skipped": 0,
+   "held": [],
+   "rejected": [],
+   "failed": [],
+   "error": "HTTP 403",
+   "lastSuccess": null
+  },
+  "cserv": {
+   "lastAttempt": "2027-01-01T21:03:30.245Z",
+   "result": "partial",
+   "mode": "live",
+   "scope": "full",
+   "discovered": 5794,
+   "read": 5794,
+   "published": 1557,
+   "newProducts": 0,
+   "matched": 1557,
+   "newFacts": 95,
+   "skipped": 546,
+   "held": [
+    {
+     "itemId": "96626",
+     "name": "Gigabyte 15 Z890 AORUS MASTER 10GBE LAN WIFI7 ATX",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "96689",
+     "name": "Gigabyte X870E AORUS MASTER WIFI 7 ATX DDR5 AM5 5GBE LAN",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "96703",
+     "name": "Gigabyte B850M GAMING X WIFI6E MICRO-ATX DDR5 AM5 BT 2.5GB",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "96715",
+     "name": "Gigabyte B840M DS3H for AMD AM5 Cpu DDR5 HDMI",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "97141",
+     "name": "Klevv SSD CRAS C715 1TB M2 NVMe Gen3 3200MBs",
+     "reason": "matched by mpn but capacityGb differs"
+    },
+    {
+     "itemId": "97925",
+     "name": "Razer DeathAdder V3 30K Optical Sensor Wired Gaming Mouse",
+     "reason": "matched by model words but the price is far from the other shops"
+    },
+    {
+     "itemId": "97962",
+     "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "98263",
+     "name": "Cudy AC1200 Mesh WiFi Extender",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "99878",
+     "name": "Genius KM-100SE USB",
+     "reason": "matched by model words but the price is far from the other shops"
+    },
+    {
+     "itemId": "99907",
+     "name": "Genius NX-7000",
+     "reason": "matched by model words but the price is far from the other shops"
+    },
+    {
+     "itemId": "99914",
+     "name": "Genius NX-7000",
+     "reason": "matched by model words but the price is far from the other shops"
+    },
+    {
+     "itemId": "99915",
+     "name": "Genius NX-8000S",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "99916",
+     "name": "Genius NX-8000S BLUETOOTH",
+     "reason": "matches 2 products"
+    },
+    {
+     "itemId": "100014",
+     "name": "Cudy AC1200 Wi-Fi Mesh Repeater",
+     "reason": "matches 2 products"
+    }
+   ],
+   "rejected": [
+    {
+     "itemId": "95651",
+     "name": "HP DeskJet 2910 Advantage All-in-One",
+     "reason": "price outside the plausible range for desktop"
+    },
+    {
+     "itemId": "251050",
+     "name": "AMD EPYC 9454P",
+     "reason": "price outside the plausible range for cpu"
+    }
+   ],
+   "failed": [],
+   "error": null,
+   "lastSuccess": "2027-01-01T21:03:34.221Z"
   }
  },
- "generatedAt": "2027-01-01T19:13:42.638Z",
+ "generatedAt": "2027-01-01T21:03:34.228Z",
  "scans": {
   "full": "2027-01-01T18:31:52.212Z",
   "popular": "2027-01-01T07:28:14.427Z",
