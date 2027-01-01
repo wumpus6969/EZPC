@@ -3,6 +3,7 @@ import { h } from "../dom.js";
 import { cleared, filterChips, filterGroups, valueLabel, withLimit, withValue } from "../filter-panel.js";
 import { inStock, apply, facets, PAGE_SIZE, readState, sortProducts, writeState } from "../filters.js";
 import { formatDateTime, plural, t } from "../i18n.js";
+import { settle } from "../motion.js";
 import { bestOffer, seenOffer } from "../pricing.js";
 import { search } from "../search.js";
 import { loadCategories } from "../store.js";
@@ -40,6 +41,7 @@ export default async function category(root, { category: name, view }) {
     const query = writeState(state).toString();
     history[replace ? "replaceState" : "pushState"](null, "", query ? `?${query}` : location.pathname);
     paint();
+    settle(grid);
   };
   const onValue = (key, value, on) => commit(withValue(state, key, value, on));
   const onLimit = (key, limit) => commit(withLimit(state, key, limit));
