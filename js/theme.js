@@ -20,7 +20,7 @@ document.documentElement.toggleAttribute("data-options", new URLSearchParams(loc
   }
   // Someone who chose English and opens the bare address gets English. Links inside the site are never redirected.
   try {
-    if (location.pathname === "/" && localStorage.getItem("ezpc-lang") === "en" && !document.referrer.startsWith(location.origin)) location.replace(`/en/${location.hash}`);
+    if (location.pathname === "/" && localStorage.getItem("ezpc-lang") === "en" && !document.referrer.startsWith(location.origin)) { globalThis.leaving = true; location.replace(`/en/${location.hash}`); }
   } catch {
     // Without storage there is no saved choice.
   }
@@ -48,16 +48,26 @@ globalThis.freshScripts = async (asked = false) => {
 // A file that did not arrive does not come here: that is an event of the script element, not of the window.
 // Safari names no file when an import is missing. A browser extension names its own file.
 // The code of this page, asked for at once. Not behind the coming-soon screen, where nothing of it runs.
-if (!document.querySelector("script[data-key]") || "open" in document.documentElement.dataset) for (const name of document.currentScript.dataset.load?.split(" ") ?? []) {
+if (!globalThis.leaving && (!document.querySelector("script[data-key]") || "open" in document.documentElement.dataset)) for (const name of document.currentScript.dataset.load?.split(" ") ?? []) {
   const link = document.createElement("link");
   link.rel = "modulepreload";
   link.href = `/js/${name}.js`;
   document.head.append(link);
 }
 // The soft change of pages belongs to the way from the home page into a category. Everywhere else a page changes at once.
-addEventListener("pageswap", (event) => {
+// A page takes part only while it holds this rule, so it is added for that one step and taken back after it.
+let soft = null;
+globalThis.soften = (on) => {
   const { graphics, still } = document.documentElement.dataset;
-  if (!globalThis.entering || graphics === "performance" || still !== undefined) event.viewTransition?.skipTransition();
-});
+  try {
+    if (!soft) { soft = new CSSStyleSheet(); soft.insertRule("@view-transition { navigation: auto; }"); }
+    const wanted = on && graphics !== "performance" && still === undefined && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets.filter((sheet) => sheet !== soft), ...(wanted ? [soft] : [])];
+  } catch { /* A browser without it changes the page as usual. */ }
+};
+if (document.referrer.startsWith(location.origin) && /^\/(?:en\/)?$/.test(new URL(document.referrer).pathname)) {
+  globalThis.soften(true);
+  addEventListener("load", () => globalThis.soften(false), { once: true });
+}
 globalThis.onScriptFailure = ({ filename }) => { if (!filename || filename.startsWith(`${location.origin}/js/`)) globalThis.freshScripts(); };
 addEventListener("error", globalThis.onScriptFailure);

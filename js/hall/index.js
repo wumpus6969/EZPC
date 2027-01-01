@@ -68,7 +68,7 @@ export function initHall(box) {
     link.addEventListener("blur", () => { if (!chosen) wake(null); });
     link.addEventListener("click", (event) => {
       if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      globalThis.entering = true;
+      globalThis.soften?.(true);
       // The keyboard, a second press, a calm page and a phone go straight in.
       if (!event.detail || chosen || quick() || !wide.matches) return;
       event.preventDefault(); clearTimeout(wait); chosen = link; wake(link);
@@ -80,7 +80,7 @@ export function initHall(box) {
     });
   }
   // Back from a category with the page still in memory: everything is at rest again.
-  const rest = () => { chosen = null; globalThis.entering = false; box.classList.remove("entering"); stage?.choose(null); wake(null); };
+  const rest = () => { chosen = null; globalThis.soften?.(false); box.classList.remove("entering"); stage?.choose(null); wake(null); };
   addEventListener("pageshow", (event) => { if (event.persisted) rest(); });
   addEventListener("keydown", (event) => { if (event.key === "Escape" && chosen) rest(); });
 

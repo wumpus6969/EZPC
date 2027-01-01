@@ -326,9 +326,7 @@ main:has(> .hero) > :not(.hero, noscript), main > noscript > * { width: min(100%
 :root:not([data-theme="dark"]) .stage-head { color: #0a111c; background: radial-gradient(26rem 17rem at 84% 58%, #fff, transparent 78%), hsl(var(--h) 42% 88%); } :root:not([data-theme="dark"])[dir="rtl"] .stage-head { background: radial-gradient(26rem 17rem at 16% 58%, #fff, transparent 78%), hsl(var(--h) 42% 88%); }
 .stage-head h1 { font-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.9rem); } .page-head.stage-head p { max-width: 36rem; color: inherit; opacity: .9; } .stage-head .art { width: clamp(9rem, 27vw, 20rem); height: auto; margin-block: -1.2rem; }
 @media (max-width: 40rem) { .stage-head { min-height: 9rem; gap: .4rem; padding-inline-end: .2rem; } .stage-head .art { width: 32vw; } .page-head.stage-head p { font-size: 1rem; } }
-@view-transition { navigation: auto; }
 ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .24s; animation-timing-function: var(--out); }
-@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
 /* How rich the picture is. */
 #view { width: min(27rem, 100vw - 2rem); padding: 1.4rem; border: 0; border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px rgb(0 0 0 / .5); } #view::backdrop { background: rgb(4 7 12 / .6); } #view[open] { animation: rise .24s var(--out); } @keyframes rise { from { opacity: 0; transform: translateY(.6rem) scale(.98); } }
