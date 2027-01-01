@@ -23,6 +23,7 @@ export function gates(brand) {
     wave.replaceChildren(wave.firstElementChild);
     Object.assign(wave.style, { left: `${size.left}px`, top: `${size.top}px`, width: `${size.width}px`, height: `${size.height}px`, color: ["#43dfd0", "#426dff", "#43dfd0"][index] });
     document.body.append(wave);
+    setTimeout(() => wave.remove(), 1600); // Also on a device too slow to finish the movement in time.
     wave.animate([{ transform: "none", opacity: 0 }, { opacity: 0.9, offset: 0.12 }, { transform: `scale(${2.6 + index * 1.5})`, opacity: 0 }], { duration: 900, delay: index * 130, easing: "cubic-bezier(.16, .8, .3, 1)", fill: "backwards" }).finished.catch(() => {}).then(() => wave.remove());
   }
 }
