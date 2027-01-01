@@ -18,15 +18,16 @@ test.beforeEach(({ page }) => page.route((url) => url.hostname === "localhost" &
 test("visitors see only the coming-soon screen", async ({ page }) => {
   const loaded = [];
   page.on("request", (request) => loaded.push(new URL(request.url()).pathname));
-  for (const [path, words] of [["/", "נפתח בקרוב"], ["/components/gpu/", "נפתח בקרוב"], ["/en/builder/", "open soon"]]) {
+  for (const [path, words] of [["/", "לקנות חומרה בלי לנחש"], ["/components/gpu/", "לקנות חומרה בלי לנחש"], ["/en/builder/", "Buy hardware without the guesswork"]]) {
     await page.goto(SITE + path);
-    await expect(page.getByRole("heading", { name: "Coming soon" })).toBeVisible();
+    await expect(page.getByText("Coming soon", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    await expect(page.locator(".soon-text p")).toContainText(words);
+    await expect(page.locator(".soon h1")).toHaveText(words);
     await expect(page.locator("header.top")).toBeHidden();
     await expect(page).toHaveTitle("EZPC | Coming soon");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     await page.locator(".soon summary").click();
+    await page.evaluate(() => Promise.all(document.getAnimations().map((motion) => motion.finished))); // Contrast is measured on words that have arrived.
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   }
   expect(loaded).not.toContain("/js/main.js");
@@ -36,14 +37,30 @@ test("the videos play on the screen, one at a time", async ({ page, browserName 
   const loaded = [];
   page.on("request", (request) => loaded.push(new URL(request.url()).pathname));
   await page.goto(`${SITE}/`);
-  const videos = page.locator(".soon video");
+  const videos = page.locator(".soon .video video");
   await expect(videos).toHaveCount(3);
   await expect(videos.first()).toBeVisible();
   expect(await videos.evaluateAll((nodes) => nodes.map((node) => node.preload))).toEqual(["none", "none", "none"]);
   // The WebKit build of Playwright asks for the files all the same, so the network is checked in the others.
-  if (browserName !== "webkit") expect(loaded.filter((path) => path.endsWith(".mp4"))).toEqual([]);
+  if (browserName !== "webkit") expect(loaded.filter((path) => path.startsWith("/assets/videos/") && path.endsWith(".mp4"))).toEqual([]);
   const paused = await videos.evaluateAll((nodes) => { nodes[0].dispatchEvent(new Event("play")); const calls = []; for (const node of nodes) node.pause = () => calls.push(node.getAttribute("src")); nodes[1].dispatchEvent(new Event("play")); return calls; });
   expect(paused).toEqual(["/assets/videos/launch.mp4", "/assets/videos/klut.mp4"]);
+});
+
+test("the computer opens once over its picture, and stays a picture for visitors who want less movement", async ({ page }) => {
+  await page.goto(`${SITE}/`);
+  const film = page.locator(".soon-room video");
+  const size = page.viewportSize();
+  const file = size.width <= 640 || (size.width < 992 && size.height >= size.width) ? "phone" : "he";
+  // A browser that cannot play the format removes the film and keeps the picture.
+  const src = await page.evaluate(() => document.querySelector(".soon-room video")?.getAttribute("src") ?? "");
+  expect(["", `/assets/soon/${file}.mp4`]).toContain(src);
+  if (src) await expect(film).toHaveAttribute("aria-hidden", "true");
+  expect(await page.locator(".soon-room img").evaluate(async (img) => { await img.decode(); return img.currentSrc; })).toContain(`/assets/soon/${file}.webp`);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`${SITE}/`);
+  await expect(page.locator(".soon h1")).toBeVisible();
+  await expect(film).toHaveCount(0);
 });
 
 test("the screen also covers the site without JavaScript", async ({ browser }) => {
