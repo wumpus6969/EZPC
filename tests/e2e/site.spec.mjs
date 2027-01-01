@@ -529,14 +529,21 @@ test("an answer that opens with the page does not push the page down", async ({ 
 });
 
 for (const base of ["", "/en"]) test(`contact${base}: the message is ready in the visitor's mail program`, async ({ page }) => {
-  await page.addInitScript(() => addEventListener("click", (event) => event.target.closest?.('a[href^="mailto:"]') && event.preventDefault())); // No mail program here.
+  await page.addInitScript(() => {
+    window.mails = [];
+    addEventListener("click", (event) => { const link = event.target.closest?.('a[href^="mailto:"]'); if (link) { event.preventDefault(); window.mails.push(link.href); } }); // No mail program here.
+  });
   await ready(page, `${base}/contact/?topic=access`);
   await expect(page.locator("#c-topic")).toHaveValue("access");
   await page.locator("form.contact button.primary").click();
-  await expect(page.locator('form.contact a[href^="mailto:"]')).toHaveCount(0); // Not before there is a message.
+  expect(await page.evaluate(() => window.mails)).toEqual([]); // Not before there is a message.
   await page.locator("#c-text").fill("The menu does not open");
   await page.locator("form.contact button.primary").click();
-  await expect(page.locator('form.contact a[href^="mailto:"]')).toHaveAttribute("href", /^mailto:ezpc\.co\.il@gmail\.com\?subject=EZPC.*The%20menu%20does%20not%20open$/);
+  const mails = await page.evaluate(() => window.mails);
+  expect(mails).toHaveLength(1);
+  expect(mails[0]).toMatch(/^mailto:ezpc\.co\.il@gmail\.com\?subject=EZPC.*The%20menu%20does%20not%20open$/);
+  await expect(page.locator("form.contact [role=status]")).toBeEmpty(); // An owner asked for no note under the button.
+  await expect(page.locator('form.contact a[href^="mailto:"]')).toHaveCount(0);
   await page.evaluate(() => scrollTo(0, 0)); // Halfway down, the fixed header covers a part of the search field.
   expect(await axe(page)).toEqual([]);
 });

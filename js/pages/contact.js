@@ -22,9 +22,10 @@ export default async function contact(root) {
     event.preventDefault();
     if (trap.value || send.disabled) return;
     if (!SEND_TO) {
-      const link = mail(t("contact.mail"));
-      status.replaceChildren(h("p", {}, t("contact.opened")), h("p", {}, link));
-      return link.click();
+      const link = mail("");
+      form.append(link); // Safari opens only a link that is on the page.
+      link.click();
+      return link.remove();
     }
     send.disabled = true;
     status.replaceChildren(h("p", {}, t("contact.sending")));
