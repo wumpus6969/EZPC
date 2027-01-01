@@ -23,7 +23,9 @@ export function layout(parts) {
     return known ? stated : typical;
   };
   const boardSize = fact(motherboard, "formFactor");
-  const room = largest(fact(chassis, "motherboardFormFactors")) ?? (BOARD[boardSize] ? boardSize : "ATX");
+  // Some shops list only the smallest board a case takes, so its slot openings and the chosen board count too.
+  const openings = fact(chassis, "expansionSlots") ?? 0;
+  const room = largest([...(fact(chassis, "motherboardFormFactors") ?? (BOARD[boardSize] ? [] : ["ATX"])), boardSize, openings >= 7 ? "ATX" : openings >= 4 ? "Micro-ATX" : null]);
   const [boardWidth, boardHeight] = BOARD[boardSize] ?? BOARD[room];
   const [roomWidth, roomHeight] = BOARD[room];
   const gpuRoom = measure("case", "maxGpuLengthMm", fact(chassis, "maxGpuLengthMm"), 360);
@@ -31,11 +33,17 @@ export function layout(parts) {
   const compact = room === "Mini-ITX";
   // A case with a glass front keeps the power supply in a second chamber behind the board, and fans on its floor.
   const dual = !compact && Boolean(chassis) && look("case", chassis).dual;
-  const behind = dual ? 110 : 24;
-  const floor = compact ? 12 : dual ? 42 : 100; // Elsewhere it lies under a cover, except in a small case.
+  const drive = storage && (DRIVE[fact(storage, "placement")] ? fact(storage, "placement") : look("storage", storage).kind);
+  const behind = dual ? 110 : compact && drive === '3.5"' ? 34 : 24; // A small case keeps a large drive behind the board.
+  // The card is measured first: a small case stands as high and as wide as its card needs.
+  const card = gpu && look("gpu", gpu);
+  const typical = card && { lengthMm: card.fans === 3 ? 305 : card.fans === 2 ? 245 : 270, slots: 2.5, heightMm: 125, ...card.typical };
+  const gpuSize = card && [measure("gpu", "lengthMm", fact(gpu, "lengthMm"), typical.lengthMm), measure("gpu", "slots", fact(gpu, "slots"), typical.slots) * SLOT, measure("gpu", "heightMm", fact(gpu, "heightMm"), typical.heightMm)];
+  const floor = compact ? Math.max(12, gpuSize ? gpuSize[1] - 18 : 0) : dual ? 42 : 100; // Elsewhere the supply lies under a cover.
+  const supply = psu && (PSU[fact(psu, "formFactor")] ?? PSU.ATX);
   // The radiator hangs under the top, so the case is drawn at least as deep as the radiator is long.
   const radiator = cooler && fact(cooler, "type") === "liquid" ? fact(cooler, "radiatorMm") ?? 240 : 0;
-  const inside = { depth: Math.max(gpuRoom + 30, roomWidth + 90, compact ? 360 : dual ? 430 : 0, radiator + 56), height: floor + roomHeight + 72, width: coolerRoom + 28 };
+  const inside = { depth: Math.max(gpuRoom + 30, roomWidth + 90, compact ? 360 : dual ? 430 : 0, radiator + 56), height: floor + roomHeight + 72, width: Math.max(coolerRoom + 28, gpuSize ? gpuSize[2] + 22 : 0, supply && !dual ? (compact ? supply[1] + (radiator ? 54 : 22) : supply[0] + 12) : 0, radiator ? (radiator % 140 === 0 ? 140 : 120) + 8 : 0) };
   const top = inside.height - 66;
   const boardX = 6;
   const boardZ = 9; // Standoffs.
@@ -66,35 +74,34 @@ export function layout(parts) {
       at.cooler = { kind: "liquid", unit, count, long, x: (inside.depth - long) / 2, y: inside.height - 30, z: inside.width / 2 - unit / 2, block: socket };
     } else {
       const style = look("cooler", cooler);
-      const height = measure("cooler", "heightMm", fact(cooler, "heightMm"), style.typicalHeight ?? 155);
+      const height = measure("cooler", "heightMm", fact(cooler, "heightMm"), Math.min(style.typicalHeight ?? 155, chassis ? coolerRoom : Infinity));
       const twin = style.towers === 2 && height > 120;
       at.cooler = { kind: "air", ...socket, height, size: height <= 120 && style.shape !== "tower" ? [95, 95, height] : twin ? [140, 140, height] : height > 100 ? [78, 125, height] : [95, 95, height] };
     }
   }
 
+  // How high the memory stands over the board: fans and hoses pass above it.
+  if (at.cooler && at.memory) at.cooler.clear = Math.round(at.memory.size[2] + 5);
+
   // The first expansion slot, measured from the top of the board.
   const slotY = boardWidth === 170 ? top - 160 : top - 178;
   if (gpu) {
-    const style = look("gpu", gpu);
-    const typical = { lengthMm: style.fans === 3 ? 305 : style.fans === 2 ? 245 : 270, slots: 2.5, heightMm: 125, ...style.typical };
-    const length = measure("gpu", "lengthMm", fact(gpu, "lengthMm"), typical.lengthMm);
-    const slots = measure("gpu", "slots", fact(gpu, "slots"), typical.slots);
-    const height = measure("gpu", "heightMm", fact(gpu, "heightMm"), typical.heightMm);
-    at.gpu = { x: 2, y: slotY - slots * SLOT + 8, z: surface + 6, size: [length, slots * SLOT, height], fans: Math.max(1, Math.min(style.fans ?? 3, length >= 250 ? 3 : length >= 165 ? 2 : 1)), connectors: fact(gpu, "powerConnectors"), over: Math.max(0, length - gpuRoom) };
+    const [length] = gpuSize;
+    at.gpu = { x: 2, y: slotY - gpuSize[1] + 8, z: surface + 6, size: gpuSize, fans: Math.max(1, Math.min(card.fans ?? 3, length >= 250 ? 3 : length >= 165 ? 2 : 1)), connectors: fact(gpu, "powerConnectors"), over: Math.max(0, length - gpuRoom) };
   }
 
   if (storage) {
     const stated = fact(storage, "placement");
-    const kind = DRIVE[stated] ? stated : look("storage", storage).kind;
+    const kind = drive;
     const [x, y, z] = DRIVE[kind];
     measure("storage", "size", DRIVE[stated] ? x : null, x);
-    at.storage = kind === '2.5"' || kind === '3.5"' ? { x: inside.depth - x - (dual ? 150 : 60), y: compact ? 14 : 8, z: dual ? 3 - behind : 26, size: [x, y, z], kind } : { x: socket.x - 36, y: socket.y - 74, z: surface + 2, size: [x, y, z], kind: "M.2" };
+    at.storage = kind === '2.5"' || kind === '3.5"' ? compact ? { x: inside.depth - x - 40, y: 24, z: 4 - behind, size: [x, z, y], kind } : { x: Math.min(inside.depth - x - 28, Math.max(inside.depth - x - (dual ? 150 : 60), supply ? supply[2] + 36 : 0)), y: 8, z: dual ? 3 - behind : 26, size: [x, y, z], kind } : { x: socket.x - 36, y: socket.y - 74, z: surface + 2, size: [x, y, z], kind: "M.2" };
   }
   if (psu) {
     const form = fact(psu, "formFactor");
-    const [z, y, x] = PSU[form] ?? PSU.ATX;
+    const [z, y, x] = supply;
     measure("psu", "size", PSU[form] ? z : null, z);
-    at.psu = compact ? { x: inside.depth - x - 32, y: inside.height - y - 62, z: 16, size: [x, y, z] } : dual ? { x: 6, y: 20, z: 6 - behind, size: [x, z, Math.min(y, behind - 10)] } : { x: 6, y: 5, z: inside.width - z - 8, size: [x, y, z] };
+    at.psu = compact ? { x: inside.depth - x - 32, y: floor + 28, z: 16, size: [x, z, y] } : dual ? { x: 6, y: 20, z: 6 - behind, size: [x, z, Math.min(y, behind - 10)] } : { x: 6, y: 5, z: inside.width - z - 8, size: [x, y, z] };
   }
   return { inside, floor, compact, dual, behind, slotY, room, at: Object.fromEntries(Object.entries(at).filter(([, place]) => place)), sizes };
 }

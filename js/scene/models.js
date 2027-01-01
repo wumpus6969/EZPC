@@ -293,7 +293,7 @@ export function library({ glow = 0x2f7bff } = {}) {
       return group;
     },
 
-    cooler(place, part, { inside }) {
+    cooler(place, part, { inside, compact }) {
       const style = look("cooler", part);
       const own = stated(part);
       const noctua = style.fan !== null;
@@ -347,12 +347,13 @@ export function library({ glow = 0x2f7bff } = {}) {
         const middle = Math.min(height - size / 2 - 1, Math.max(size / 2 + 24, from + (finTop - from) / 2));
         const spots = twin ? [-7, 69].slice(0, style.fans) : style.fans ? [-deep / 2 + 63] : [];
         for (const [index, x] of spots.entries()) {
-          const wheel = fan(twin && index ? 120 : size, 25, fanLook);
+          const across = twin && index ? 120 : size;
+          const wheel = fan(across, 25, fanLook);
           wheel.rotation.y = PI / 2;
-          wheel.position.set(x, 0, twin && index ? Math.min(height - 61, Math.max(middle, 50 + 61)) : middle);
+          wheel.position.set(x, 0, twin && index ? Math.max(Math.min(height - 61, Math.max(middle, 50 + 61)), (place.clear ?? 0) + 61) : middle);
           group.add(wheel);
           const clip = bench();
-          for (const y of [-1, 1]) clip.hose(steel, [[x + 12, y * (size / 2 - 8), middle + size * 0.3], [x - 14, y * (w + 1), middle + size * 0.26], [x - 14, y * (w + 1), middle - size * 0.26], [x + 12, y * (size / 2 - 8), middle - size * 0.3]], 0.8, { steps: 12, sides: 6 });
+          for (const y of [-1, 1]) clip.hose(steel, [[x + 12, y * (across / 2 - 8), wheel.position.z + across * 0.3], [x - 14, y * (w + 1), wheel.position.z + across * 0.26], [x - 14, y * (w + 1), wheel.position.z - across * 0.26], [x + 12, y * (across / 2 - 8), wheel.position.z - across * 0.3]], 0.8, { steps: 12, sides: 6 });
           clip.done(group);
         }
         return group;
@@ -377,7 +378,7 @@ export function library({ glow = 0x2f7bff } = {}) {
       const face = style.screen ? dial(style.pump) : null;
       if (face) b.sign("+z", 0, 0, capTop - 0.2, style.pump === "square" ? 56 : 62, style.pump === "square" ? 56 : 62, face, { lit: true });
       else { b.sign("+z", 0, 0, capTop - 0.2, 42, 10, style.text, { color: "#dfe3ea", lit: style.lit }); if (style.lit && style.pump !== "square") b.ring(light, "z", 0, 0, capTop - 0.6, 27, 0.9, { steps: 56 }); }
-      b.block(shellSkin, 26, -17, 20, 14, 34, 15, { r: 3 });
+      b.block(shellSkin, 26, -17, 40, 14, 34, 15, { r: 3 });
       const { long, unit, count } = place;
       const radiator = new T.Group();
       const r = bench();
@@ -402,16 +403,24 @@ export function library({ glow = 0x2f7bff } = {}) {
       for (const way of [-1, 1]) {
         const y = way * 9;
         const far = [place.x + long - 9 - bx.x, place.y - 3 - bx.y, midZ + way * 15];
-        const out = Math.min(92, inside.width - 52 - bx.z) + way * 3;
-        const points = [[40, y, 28], [56, y, 31], [84, y + 10, out - 14], [(84 + far[0]) / 2 + 12, y + 20 + (far[1] - 40) * 0.25, out - 4], [far[0] - 4, far[1] - 62, (out + far[2]) / 2], [far[0], far[1] - 24, far[2]], far];
+        const out = (compact ? inside.width - 26 - bx.z : Math.min(92, inside.width - 52 - bx.z)) + way * 3;
+        const over = Math.max(56, (place.clear ?? 0) + 9); // Above the memory, not through it.
+        const points = [[40, y, 48], [50, y, 49], [64, y + 2, over], [86, y + 10, Math.max(out - 14, over)], [(84 + far[0]) / 2 + 12, y + 20 + (far[1] - 40) * 0.25, out - 4], ...(compact ? [[far[0] - 30, far[1] - 44, out], [far[0], far[1] - 20, (out + far[2]) / 2]] : [[far[0] - 4, far[1] - 62, (out + far[2]) / 2], [far[0], far[1] - 24, far[2]]]), far];
         b.hose(sleeve, points, 6, { steps: 72, sides: 14 });
-        b.rod(nickel, "x", 42, y, 28, 7.4, 7, { sides: 18 });
+        b.rod(nickel, "x", 42, y, 48, 7.4, 7, { sides: 18 });
         b.rod(metal(0x2a2c31, 0.4), "y", far[0], far[1], far[2], 7.6, 12, { sides: 18 });
       }
       return b.done(group);
     },
 
-    storage({ size: [width, height, depth], kind }, part) {
+    storage(place, part) {
+      const { size: [width, height, depth], kind } = place;
+      if (kind !== "M.2" && height > depth) { // Standing on its side, with the label to the front.
+        const flat = parts.storage({ ...place, size: [width, depth, height] }, part);
+        flat.rotation.x = PI / 2;
+        flat.position.y = height;
+        return new T.Group().add(flat);
+      }
       const style = look("storage", part);
       const b = bench();
       const size = style.size ? (style.size >= 1000 ? `${Number((style.size / 1000).toFixed(1))}TB` : `${style.size}GB`) : "";
@@ -466,7 +475,7 @@ export function library({ glow = 0x2f7bff } = {}) {
       // Sockets for the cables, or a bundle that comes out of the box.
       if (style.sockets === "end") for (const row of range(2)) for (const index of range(6)) { const z = depth * 0.07 + index * depth * 0.147; b.block(dark, length - 0.4, height * 0.16 + row * height * 0.34, z, 1.6, height * 0.24, depth * 0.125, { axis: "x", r: 1 }); for (const i of range(4)) for (const j of range(2)) b.box(rubber, length + 1.1, height * 0.18 + row * height * 0.34 + j * height * 0.1, z + 1.4 + i * depth * 0.028, 0.3, height * 0.07, depth * 0.02); }
       if (style.sockets === "side") for (const index of range(6)) socket(b, length * 0.1 + index * length * 0.135, height * 0.06, depth - 0.2, length * 0.11, 6, 1.2, 4, 1);
-      if (style.sockets === "loose") { b.rod(rubber, "x", length, height * 0.45, depth * 0.3, 15, 3, { sides: 24 }); for (const index of range(6)) b.hose(rubber, [[length, height * 0.45 + Math.sin(index) * 8, depth * 0.3 + Math.cos(index) * 8], [length + 24, height * 0.42 + Math.sin(index) * 8, depth * 0.3 + Math.cos(index) * 9], [length + 40, height * 0.3, depth * 0.24 + Math.cos(index) * 8], [length + 44, 8, 2]], 3, { steps: 12, sides: 7 }); }
+      if (style.sockets === "loose") { b.rod(rubber, "x", length, height * 0.45, depth * 0.3, 15, 3, { sides: 24 }); for (const index of range(6)) b.hose(rubber, [[length, height * 0.45 + Math.sin(index) * 8, depth * 0.3 + Math.cos(index) * 8], [length + 14, height * 0.42 + Math.sin(index) * 8, depth * 0.3 + Math.cos(index) * 9], [length + 22, height * 0.3, depth * 0.24 + Math.cos(index) * 8], [length + 23, 8, 2]], 3, { steps: 12, sides: 7 }); }
       return b.done();
     },
 
@@ -560,9 +569,9 @@ export function library({ glow = 0x2f7bff } = {}) {
       if (style.form === "wood") for (let z = back - wall + 15; z < W - 12; z += 11.5) b.block(wood(plank), fx + thick - 14, 9, z, 14, H - 18, 7.2, { axis: "y", r: 1.6, soft: 0.5 });
       const group = b.done();
       // Panes that belong to the case itself.
-      const pane = (geometry, x, y, z) => { const made = new T.Mesh(geometry, shop.keep(`pane${white}`, () => new T.MeshPhysicalMaterial({ color: white ? 0xe9eef6 : 0xaebccd, transparent: true, opacity: 0.1, roughness: 0.03, metalness: 0, clearcoat: 1, depthWrite: false }))); made.position.set(x, y, z); made.name = "pane"; made.raycast = () => {}; group.add(made); };
-      if (glass && (dual || style.form === "glass")) pane(shop.keep("frontpane", () => new T.BoxGeometry(3, H - 4, dual ? W : faceW - 8)), fx + thick - 1, H / 2, dual ? W / 2 : midZ);
-      if (glass && style.roof) pane(shop.keep("roofpane", () => new T.BoxGeometry(D - 74, 2, whole - 34)), D / 2 - 13, H + 1, back + 16 + (whole - 34) / 2);
+      const pane = (geometry, x, y, z) => { const made = new T.Mesh(geometry, shop.glass("front", [0.93, 0.945, 0.95])); made.position.set(x, y, z); made.name = "pane"; made.raycast = () => {}; group.add(made); };
+      if (glass && (dual || style.form === "glass")) pane(shop.keep(`frontpane${H}|${dual ? W : faceW}`, () => new T.BoxGeometry(3, H - 4, dual ? W : faceW - 8)), fx + thick - 1, H / 2, dual ? W / 2 : midZ);
+      if (glass && style.roof) pane(shop.keep(`roofpane${D}|${whole}`, () => new T.BoxGeometry(D - 74, 2, whole - 34)), D / 2 - 13, H + 1, back + 16 + (whole - 34) / 2);
       // Fans. Those with lights carry them only when the product has them.
       const spin = { frame: color === BLACK ? 0x17191d : color, color: white ? 0xe4e7ec : 0x24272c, lit: style.lit ? "ring" : null, blades: 9 };
       const place3 = (fanSize, x, y, z, axis, name) => { const wheel = fan(fanSize, 25, spin); if (axis === "x") wheel.rotation.y = PI / 2; if (axis === "y") wheel.rotation.x = -PI / 2; wheel.position.set(x, y, z); wheel.name = name; group.add(wheel); };
@@ -579,7 +588,8 @@ export function library({ glow = 0x2f7bff } = {}) {
 
     glass({ inside: { depth, height, width } }) {
       const group = new T.Group();
-      const pane = new T.Mesh(new T.BoxGeometry(depth - 2, height + 1, 3), shop.keep("sidepane", () => new T.MeshPhysicalMaterial({ color: 0xaebccd, transparent: true, opacity: 0.085, roughness: 0.03, metalness: 0, clearcoat: 1, depthWrite: false })));
+      const pane = new T.Mesh(new T.BoxGeometry(depth - 2, height + 1, 3), shop.glass("side", [0.9, 0.915, 0.925]));
+      pane.geometry.userData.own = true;
       shop.keep(pane.geometry, () => pane.geometry);
       pane.position.set(depth / 2 + 1, height / 2, width + 1.6);
       group.add(pane);
@@ -651,5 +661,5 @@ export function library({ glow = 0x2f7bff } = {}) {
   // Words that run along a stick of memory.
   const vertical = (words, color) => Object.assign((pen, w, h) => { pen.translate(w / 2, h / 2); pen.rotate(-PI / 2); pen.fillStyle = color; pen.textAlign = "center"; pen.textBaseline = "middle"; let px = w * 0.8; pen.font = `700 ${px}px 'IBM Plex Sans Hebrew', Arial, sans-serif`; const wide = pen.measureText(words).width; if (wide > h * 0.96) pen.font = `700 ${(px *= (h * 0.96) / wide)}px 'IBM Plex Sans Hebrew', Arial, sans-serif`; pen.fillText(words, 0, 0); }, { key: `vertical${words}${color}` });
 
-  return { ...parts, fan, dispose: shop.dispose };
+  return { ...parts, fan, relight: shop.relight, release: shop.release, dispose: shop.dispose };
 }
