@@ -39,7 +39,7 @@ if (!globalThis.leaving && (!document.querySelector("script[data-key]") || "open
   document.head.append(link);
 }
 // The soft change from one page of the site to the next. A page takes part only while it holds this rule, so it is added
-// for a press on a link (js/main.js) and taken back after it. Back and Forward change at once.
+// while it arrives and for a press on a link (js/main.js), and taken back after that.
 let soft = null, later = 0;
 globalThis.soften = (on, after = 0) => {
   clearTimeout(later);
@@ -53,10 +53,9 @@ globalThis.soften = (on, after = 0) => {
 };
 // A browser may drop the effect, for example in a tab that is not seen. The page is there all the same, so that is no error.
 for (const name of ["pageswap", "pagereveal"]) addEventListener(name, ({ viewTransition: way }) => { for (const step of [way?.ready, way?.finished, way?.updateCallbackDone]) step?.catch(() => {}); });
-if (document.referrer.startsWith(location.origin) && (performance.getEntriesByType("navigation")[0]?.type ?? "navigate") === "navigate") {
-  globalThis.soften(true);
-  addEventListener("load", () => globalThis.soften(false, 800), { once: true }); // The change itself can begin after this event, and it ends when the rule goes.
-}
+// Every page arrives with the rule, also by Back: a page that left with it and meets one without it gets an error.
+globalThis.soften(true);
+addEventListener("load", () => globalThis.soften(false, 800), { once: true }); // The change itself can begin after this event, and it ends when the rule goes.
 
 // Browsers keep script files for some minutes, so right after a release a page can get old files next to new ones and
 // fail. This gets every script of the page again past the browser's cache, then loads the page again. It happens by
