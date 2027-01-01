@@ -1,0 +1,56 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ezpc-design",
+  "owner": { "name": "EZPC" },
+  "metadata": { "description": "The design tools that both EZPC sessions use, each from its maker's repository and pinned to one reviewed commit." },
+  "plugins": [
+    {
+      "name": "taste-skill",
+      "description": "Taste: design and review of original pages.",
+      "source": { "source": "github", "repo": "Leonxlnx/taste-skill", "ref": "v2.6.0", "sha": "7de35f0ae302b709f3d3e402d637288bd0298632" }
+    },
+    {
+      "name": "archify",
+      "description": "Archify and Archify PR: architecture, flow and pull request diagrams.",
+      "source": { "source": "github", "repo": "tt-a1i/archify", "ref": "v3.5.0", "sha": "e34325a0509413d9e69b4c7a51ad7d79e6f28ab8" }
+    },
+    {
+      "name": "impeccable",
+      "description": "Impeccable: design critique, audit and polish of interfaces.",
+      "source": { "source": "git-subdir", "url": "https://github.com/pbakaus/impeccable.git", "path": "plugin", "ref": "skill-v4.13.24", "sha": "3218a373c398ad857585bed1bf3c3ea86576fbc1" }
+    },
+    {
+      "name": "diagram-design",
+      "description": "Diagram Design: editorial diagrams as HTML and SVG.",
+      "source": { "source": "github", "repo": "cathrynlavery/diagram-design", "sha": "d11bed3ec1e1da14d7c35999b493090a4f28f69a" }
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "description": "UI/UX Pro Max: searchable styles, palettes, fonts and UX rules.",
+      "source": { "source": "github", "repo": "nextlevelbuilder/ui-ux-pro-max-skill", "sha": "6232af2d96dd32274d7fbbac67c3ae3f3fffc71d" }
+    },
+    {
+      "name": "frontend-design",
+      "description": "Anthropic Frontend Design.",
+      "source": { "source": "git-subdir", "url": "https://github.com/anthropics/claude-plugins-official.git", "path": "plugins/frontend-design", "sha": "c9308d8f85c0dd11919e9c9620743e5246980241" }
+    },
+    {
+      "name": "emil",
+      "description": "Emil Kowalski's skills: motion, gestures and polish.",
+      "source": { "source": "github", "repo": "emilkowalski/skills", "ref": "v2.1.0", "sha": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717" }
+    },
+    {
+      "name": "web-design-guidelines",
+      "version": "1.1.0",
+      "description": "Vercel Web Design Guidelines: a review of interface code, with accessibility.",
+      "strict": false,
+      "skills": ["./web-design-guidelines"],
+      "source": { "source": "git-subdir", "url": "https://github.com/vercel-labs/agent-skills.git", "path": "skills", "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97" }
+    },
+    {
+      "name": "playwright-mcp",
+      "description": "Microsoft Playwright MCP: a browser that Claude drives to check a page.",
+      "source": "./.claude/design-tools/playwright-mcp"
+    }
+  ]
+}

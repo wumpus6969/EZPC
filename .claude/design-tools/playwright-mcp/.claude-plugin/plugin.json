@@ -1,0 +1,9 @@
+{
+  "name": "playwright-mcp",
+  "version": "0.0.88",
+  "description": "Starts the official @playwright/mcp server from npm, at a fixed version.",
+  "author": { "name": "EZPC" },
+  "mcpServers": {
+    "playwright": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/start.mjs"] }
+  }
+}

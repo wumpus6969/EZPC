@@ -29,6 +29,17 @@ The shared memory is one file here: [`PROJECT.txt`](PROJECT.txt). It is the sour
 - `main` is what the public sees, within minutes. Changes arrive by a pull request with green checks. The price job commits to `main` too, so merge the newest `main` and build again before a pull request.
 - After a merge, open the live site: the change is there, nothing else broke, in Hebrew and English, on a phone too. Write the result in `PROJECT.txt`. The way back is a revert through a pull request.
 
+## Design
+
+Both sessions use the same tools, pinned in [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json): Taste 2.6.0, Archify and Archify PR 3.5.0, Impeccable 4.13.24, Diagram Design 2.6.308, UI/UX Pro Max 2.15.0, Anthropic Frontend Design 1.1.1, Emil Kowalski Skills 2.1.0, Vercel Web Design Guidelines 1.1.0, Playwright MCP 0.0.88.
+
+- **Install, once on each computer or container**: `node scripts/design-tools.mjs`. `--check` only lists. When to use which tool: the skill [`design-tools`](.claude/skills/design-tools/SKILL.md). Load it before any design work.
+- A tool gives advice. The rules of this file, the decisions in `PROJECT.txt` and the existing look (`assets/site.css`) win. No redesign without a task that an owner asked for.
+- The 3D PC builder (`js/scene`) changes only in a task of its own, under the rule of 01.01.2027 21:02 in `PROJECT.txt`, section 10 (approval of both owners). Other design work leaves it alone.
+- Every design change keeps: Hebrew (right to left) and English, light and dark, WCAG 2.2 AA, keyboard, screen reader, `prefers-reduced-motion`, 200% text, and no sideways scroll from 320 px.
+- Check it with the Playwright tests of the repository, which include axe, and look at the page on desktop and phone size. A finding of a detector is a lead, not a fact: look at the page before you change it.
+- No accounts, paid features or usage data: do not sign in to a tool, and leave the telemetry of Impeccable off. Do not commit files that the tools write for themselves.
+
 ## Rules that do not bend
 
 - Never invent or guess a price, stock, warranty, specification, address or partnership. Unknown is shown as unknown.
