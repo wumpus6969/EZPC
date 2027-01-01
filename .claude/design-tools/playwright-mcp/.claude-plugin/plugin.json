@@ -1,6 +1,6 @@
 {
   "name": "playwright-mcp",
-  "version": "0.0.88",
+  "version": "0.0.88-2",
   "description": "Starts the official @playwright/mcp server from npm, at a fixed version.",
   "author": { "name": "EZPC" },
   "mcpServers": {
