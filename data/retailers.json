@@ -569,6 +569,7 @@
      "www.cserv.co.il"
     ],
     "byPartNumber": true,
+    "stockOnRequest": true,
     "stated": { "condition": "new", "shipping": { "amount": 70, "currency": "ILS" } }
    },
    "access": {

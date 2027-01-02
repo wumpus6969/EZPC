@@ -72,8 +72,8 @@ test("the privacy page names everything the site keeps in the browser", async ()
   const folder = new URL("../../js/", import.meta.url);
   const files = (await readdir(folder, { recursive: true })).filter((name) => name.endsWith(".js"));
   const code = (await Promise.all(files.map((name) => readFile(new URL(name, folder), "utf8")))).join("\n");
-  const keys = [...new Set(code.match(/"ezpc-(?:soon|lang|theme|build|saved|compare)[a-z-]*"/g))].map((key) => key.slice(1, -1));
-  assert.ok(keys.length >= 6);
+  const keys = [...new Set(code.match(/"ezpc-[a-z-]+"/g))].map((key) => key.slice(1, -1));
+  assert.ok(keys.length >= 8);
   assert.doesNotMatch(code, /sessionStorage|indexedDB|document\.cookie/);
   for (const file of ["legal.mjs", "legal.en.mjs"]) { const { LEGAL } = await import(`../../content/${file}`); for (const key of keys) assert.ok(LEGAL.privacy.body.includes(`<bdi>${key}</bdi>`), `${file}: ${key}`); }
 });

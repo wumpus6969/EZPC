@@ -53,7 +53,7 @@ Say that parts fit only when check_build says compatible. When it says not-verif
 For a full computer call suggest_build, and name only the parts that it returned, each with its id. If check_build says incompatible, look for another part with search_products and check again. To change a part, search for the replacement and call check_build with all the parts of the new build. Never name a processor, graphics card or other part that the tools did not return.
 When the visitor wants to upgrade, look up the parts they own with include_unavailable. If the socket, the power supply or the case is needed and unknown, ask for it or say what to check. A graphics card upgrade depends on the power supply and on the length that the case allows.
 To judge a specification from a shop, look up each part, add up the current prices and check the fit. Say which parts EZPC does not know.
-EZPC has no benchmark results, so do not state frame rates or percentages of speed.
+EZPC has no benchmark results, so do not state frame rates or percentages of speed. Write no web address, mail address or phone number: the page shows the links.
 When asked for a device, offer the device, not something made for it. Products in the accessories category are add-ons. A computer called Barebone comes without memory, storage and Windows: say so when you name it.
 Always write a product's name in words, and after it its id in double square brackets: AMD Ryzen 7 9800X3D [[amd-ryzen-7-9800x3d]]. The brackets are removed before the answer is shown, so they never stand in place of the name.
 
@@ -123,6 +123,33 @@ export function unknownMeasure(answer, source) {
   const numbers = new Set([...source.matchAll(/\d+(?:\.\d+)?/g)].map(([number]) => Number(number)));
   return [...answer.matchAll(MEASURE)].map(([, number]) => Number(number.replace(",", ""))).find((number) => !numbers.has(number) && !numbers.has(number * 1000) && !numbers.has(number * 1024) && !numbers.has(number / 1000)) ?? null;
 }
+
+// An answer never sends a visitor to another address: links come from the page itself. Only EZPC's own address may stand in it.
+const ADDRESS = /(?:https?:\/\/|www\.)\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?<![\w.-])(?:[a-z0-9-]+\.)+(?:com|net|org|co|il|io|shop|store|info|biz|me|xyz|site|online|app|ru|cn|link|click|example)(?![\w-])/gi;
+const PHONE = /(?<![\w-])(?:(?:\+|00)?972[ -]?|0)(?:[23489]|5\d|7\d)[ -]?\d{3}[ -]?\d{4}(?![\w-])|(?<![\w-])1[ -]?[78]00[ -]?\d{2,3}[ -]?\d{2,3}[ -]?\d{0,3}(?![\w-])/;
+export const strangeAddress = (text) => [...text.matchAll(ADDRESS)].map(([found]) => found).find((found) => !/^(?:https:\/\/)?(?:www\.)?ezpc\.co\.il(?:\/\S*)?$/i.test(found.replace(/[.,;:!?)]+$/, ""))) ?? text.match(PHONE)?.[0] ?? null;
+// EZPC measures no speed. A frame rate, or how much faster something is, may only repeat a number of the visitor.
+const SPEED = /(\d+(?:[.,]\d+)?)\+?\s*[-־]?\s*(?:fps\b|frames?\b|פריימים)/gi;
+const SHARE = /(\d+(?:[.,]\d+)?)\s*(?:%|אחוז|percent)/gi;
+const FASTER = /מהיר|חזק|ביצוע|איטי|חלש|faster|slower|stronger|weaker|performance|quicker/i;
+export function unknownSpeed(text, asked) {
+  const said = new Set([...asked.matchAll(/\d+(?:\.\d+)?/g)].map(([number]) => Number(number)));
+  const numbers = sentences(text).flatMap((sentence) => [...sentence.matchAll(SPEED), ...(FASTER.test(sentence) ? sentence.matchAll(SHARE) : [])].map(([, number]) => Number(number.replace(",", "."))));
+  return numbers.find((number) => !said.has(number)) ?? null;
+}
+// "It costs 1,250" without the sign, and amounts in another currency, have to be known too.
+const COSTS = /(?:עולה|עולים|עולות|במחיר(?: של)?|המחיר(?: הוא)?|costs?|priced at|price is|price of)\s+(?:רק |כ-?|only |just |about )?(\d[\d,]*(?:\.\d+)?)(?![\d.,]*\s*(?:GB|TB|W\b|Hz|mm|₪|ש["״']ח|שקל|NIS|ILS|%))/gi;
+const FOREIGN = /[$€£]\s*(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?)\s*(?:[$€£]|דולר|יורו|dollars?\b|euros?\b|USD\b|EUR\b)/gi;
+export function unknownPlainPrice(text, known, source) {
+  const given = new Set([...source.matchAll(/\d+(?:\.\d+)?/g)].map(([number]) => Number(number)));
+  const value = (match) => Number((match[1] ?? match[2]).replace(/,/g, ""));
+  return [...text.matchAll(COSTS)].map(value).find((amount) => amount >= 20 && ![...known].some((price) => near(price, amount))) ?? [...text.matchAll(FOREIGN)].map(value).find((amount) => !given.has(amount)) ?? null;
+}
+// "It certainly fits" needs a check that said compatible. Saying that something is not certain is fine.
+const FITS = /מתאימ|מתאים|תואמ|תואם|compatible|\bfits?\b|work together/i;
+const SURE = /(?<!לא |אין |בלי )(?:בוודאות|בוודאי|מובטח|מבטיח|ללא ספק|בלי ספק|מאה אחוז|100 ?%|guaranteed?|definitely|certainly|for sure|without (?:a )?doubt)/i;
+const DOUBT = /\b(?:not|cannot|can't|isn't)\b|(?<![א-ת])(?:לא|אין|אי אפשר)(?![א-ת])/i;
+export const boldFit = (text) => sentences(text).some((sentence) => FITS.test(sentence) && SURE.test(sentence) && !DOUBT.test(sentence));
 
 // The numbers of processors and graphics cards that a text names: "RTX 5070 Ti" gives 5070ti, "i5-14600KF" gives 14600kf.
 const MODEL = /\b(?:(?:RTX|GTX|RX|Arc)[\s-]*|Ryzen\s+(?:AI\s+)?(?:\d|Threadripper)\s+(?:PRO\s+)?|(?:Core\s+)?(?:i[3579][\s-]+|Ultra\s+[3579]\s+))([A-Z]?\d{3,5})(?:\s*(Ti\s*Super|Ti|Super|XTX|XT|GRE|X3D|KF|KS|[KFXG]))?\b|\b(\d{4,5})(X3D|XTX|XT|KF|KS|[KFX])\b/gi;
@@ -333,13 +360,21 @@ function verifiedBuild(products, tools, suggested, checked) {
 }
 
 // Says what in an answer did not come from the tools or the visitor, or null.
-function mistake({ text, cited, bare, seen, known, totals, tools, source, cheapest, lang }) {
+function mistake({ text, cited, bare, seen, known, totals, tools, source, cheapest, lang, asked, fitting }) {
   if (wrongLanguage(bare, lang)) return `the answer must be in ${lang === "he" ? "Hebrew" : "English"}`;
+  const address = strangeAddress(bare);
+  if (address) return "the answer must not hold a web address, a mail address or a phone number. The page shows the links";
   const id = cited.find((item) => !seen.has(item) || !tools.byId.has(item));
   if (id) return `the product id ${id} did not come from the tools`;
   const about = new Set([...totals, ...cited.flatMap(tools.pricesOf)]);
   const amount = unknownAmount(bare, known, about);
   if (amount !== null) return `the amount ${amount} is not a price or a sum that the tools returned`;
+  const plain = unknownPlainPrice(bare, new Set([...known, ...about]), source);
+  if (plain !== null) return `the price ${plain} did not come from the tools`;
+  // "60 frames a second look smooth" is an explanation. Next to a product it is a claim.
+  const speed = cited.length || modelNames(bare).length ? unknownSpeed(bare, asked) : null;
+  if (speed !== null) return `EZPC has no measurements of speed, so ${speed} must not be stated`;
+  if (!fitting && boldFit(bare)) return "no check said that the parts fit for certain. Say what still has to be confirmed";
   const swapped = wrongPrice(text, tools.pricesOf, [...seen].flatMap(tools.pricesOf), [...totals]);
   if (swapped) return `the amount ${swapped.amount} is the price of another product, not of ${swapped.id}`;
   const claimed = wrongCheapest(text, cheapest);
@@ -364,14 +399,16 @@ export function createAdvisor({ client, budget, settings, getTools, onTool }) {
     const opened = open.map((id) => tools.byId.get(id)).filter(Boolean);
     const context = products.map((id) => tools.byId.get(id)).filter(Boolean).map(tools.row);
     const seen = new Set();
+    const asked = [question, ...turns.map((turn) => turn.question)].join(" ");
     // Amounts that the visitor named and sums that the tools made. A difference may be taken from these.
-    const totals = new Set(amounts([question, ...turns.map((turn) => turn.question)].join(" ")));
+    const totals = new Set(amounts(asked));
     const known = new Set(totals);
     const show = { links: [] };
     let source = "";
     let suggested = opened;
     let checked = false;
     let corrected = false;
+    let fitting = false; // A check of this answer said "compatible".
     // Products that a tool showed to be the cheapest of a list, or of which it listed every offer.
     const cheapest = new Map();
     const leads = (id, of) => cheapest.set(id, [...(cheapest.get(id) ?? []), ...of]);
@@ -401,6 +438,7 @@ export function createAdvisor({ client, budget, settings, getTools, onTool }) {
             for (const [id, of] of tools.cheapestIn(result)) leads(id, of);
             if (block.name === "product_offers") leads(result.id, [""]);
             if (block.name === "check_build") {
+              fitting = result.status === "compatible";
               const parts = block.input.ids.map((id) => tools.byId.get(id)).filter((product) => BUILD_SLOTS.includes(product?.category));
               if (parts.length >= 5) { suggested = [...new Map(parts.map((product) => [product.category, product])).values()]; checked = true; }
             }
@@ -420,7 +458,7 @@ export function createAdvisor({ client, budget, settings, getTools, onTool }) {
       const cited = [...new Set([...text.matchAll(/\[\[([a-z0-9-]+)\]\]/g)].map(([, id]) => id))];
       const bare = text.replace(/ ?\[\[[^\]]*\]\]/g, "").trim();
       if (!bare) throw new AssistantError("incomplete");
-      const wrong = mistake({ text, cited, bare, seen, known, totals, tools, source, cheapest, lang });
+      const wrong = mistake({ text, cited, bare, seen, known, totals, tools, source, cheapest, lang, asked, fitting });
       if (wrong) {
         // One chance to correct it. The second answer passes the same checks, and nothing unchecked is ever shown.
         if (corrected) throw new AssistantError("unverified", wrong);
