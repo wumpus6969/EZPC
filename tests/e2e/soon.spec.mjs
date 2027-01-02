@@ -38,13 +38,13 @@ test("the videos play on the screen, one at a time", async ({ page, browserName 
   page.on("request", (request) => loaded.push(new URL(request.url()).pathname));
   await page.goto(`${SITE}/`);
   const videos = page.locator(".soon .video video");
-  await expect(videos).toHaveCount(3);
+  await expect(videos).toHaveCount(4);
   await expect(videos.first()).toBeVisible();
-  expect(await videos.evaluateAll((nodes) => nodes.map((node) => node.preload))).toEqual(["none", "none", "none"]);
+  expect(await videos.evaluateAll((nodes) => nodes.map((node) => node.preload))).toEqual(["none", "none", "none", "none"]);
   // The WebKit build of Playwright asks for the files all the same, so the network is checked in the others.
   if (browserName !== "webkit") expect(loaded.filter((path) => path.startsWith("/assets/videos/") && path.endsWith(".mp4"))).toEqual([]);
   const paused = await videos.evaluateAll((nodes) => { nodes[0].dispatchEvent(new Event("play")); const calls = []; for (const node of nodes) node.pause = () => calls.push(node.getAttribute("src")); nodes[1].dispatchEvent(new Event("play")); return calls; });
-  expect(paused).toEqual(["/assets/videos/launch.mp4", "/assets/videos/klut.mp4"]);
+  expect(paused).toEqual(["/assets/videos/launch.mp4", "/assets/videos/in-this-town.mp4", "/assets/videos/klut.mp4"]);
 });
 
 test("the computer opens again and again over its picture, a button stops it, and it stays a picture for visitors who want less movement", async ({ page }) => {

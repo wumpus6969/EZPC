@@ -23,7 +23,7 @@ Ordered by urgency. Record completed launch items in `docs/launch-gates.json`.
 10. Provide the operator's legal name, registration number, address, email and phone.
 11. Answer the messages of the contact form (`js/contact.js`) in the EZPC mailbox. The form sends through `docs/contact-form.gs`, which runs in the Google account of that mailbox (at most 60 messages a day). If it stops, the visitor is offered their own mail program. Ask an accountant whether the business is exempt from an accessibility statement; it was taken down on 31 Dec 2026.
 12. For the assistant: put the API key in the secrets of the host, set a spending limit in the provider account too, and approve the privacy text ([ASSISTANT.md](ASSISTANT.md)).
-13. Send the addresses of the TikTok and Instagram accounts, and of the partner Klut, if you want links to them on the site. The three videos are on the home page (`content/videos.mjs`).
+13. Send the addresses of the TikTok and Instagram accounts, and of the partner Klut, if you want links to them on the site. The four videos are on the home page (`content/videos.mjs`).
 14. Ask makers or shops for permission to use product photos.
 15. Review the "to check" list on the dashboard and the specifications that only a shop stated.
 
