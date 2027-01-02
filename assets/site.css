@@ -410,7 +410,7 @@ kbd { padding: .05rem .4rem; border-radius: 5px; background: var(--sunken); font
 @media (max-width: 24rem) { .checks li { grid-template-columns: 1fr; gap: .1rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @supports selector(:root[data-still]) { [data-still] *, [data-still] *::before, [data-still] *::after { transition: none !important; animation: none !important; } }
-@media (forced-colors: active) { .card, .tile, .slots, .result, .panel, .offers, .option { border: 1px solid; } .toggle[aria-pressed="true"], .versions a[aria-current] { border: 3px solid; } }
+@media (forced-colors: active) { .button, .card, .tile, .slots, .result, .panel, .offers, .option { border: 1px solid; } .toggle[aria-pressed="true"], .versions a[aria-current] { border: 3px solid; } }
 ::placeholder { color: var(--muted); opacity: 1; }
 
 .count + .grid { margin-block-start: .9rem; } .answer section { display: grid; gap: .6rem; }
