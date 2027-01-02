@@ -22,7 +22,7 @@ export function initTour(section, { tour, rules }) {
   const root = document.documentElement;
   const view = section.querySelector(".tour-view"), tags = section.querySelector(".tags"), beats = [...section.querySelectorAll(".beat")];
   const form = section.querySelector("form"), slider = form.querySelector("[name=budget]"), amount = form.querySelector("output"), said = form.querySelector("[role=status]"), sum = section.querySelector("#plan-sum"), list = section.querySelector("#plan-parts"), openIt = section.querySelector("#plan-open"), meter = section.querySelector(".gauge i");
-  const narrow = matchMedia("(max-width: 61.99rem)"), side = document.dir === "rtl" ? -1 : 1;
+  const narrow = matchMedia("(max-width: 61.99rem)"), flat = matchMedia("(orientation: landscape) and (max-height: 34rem)"), side = document.dir === "rtl" ? -1 : 1;
   const priceOf = (product) => bestOffer(product, rules)?.price ?? null;
   const shown = Object.fromEntries(tour.map((product) => [product.category, product]));
   let built = null, stage = null, canvas = null, beat = -1, turn = 0, failed = false, slow = false, on3d = null, near = false;
@@ -93,7 +93,7 @@ export function initTour(section, { tour, rules }) {
   // The labels follow their parts. Two labels never lie on each other.
   function label() {
     if (beat !== 1) return;
-    const wide = canvas.clientWidth, low = canvas.clientHeight - (narrow.matches ? 76 : 8), high = narrow.matches ? canvas.clientHeight * 0.27 : 130, used = [];
+    const wide = canvas.clientWidth, low = Math.min(canvas.clientHeight, innerHeight) - (narrow.matches ? 76 : 8), high = narrow.matches ? canvas.clientHeight * 0.27 : 130, used = [];
     const boxes = [...tags.children].map((item) => ({ item, at: stage.at(item.dataset.slot), half: item.offsetWidth / 2, tall: item.offsetHeight })).filter(({ at }) => at).sort((a, b) => a.at[1] - b.at[1]);
     for (const { item, at, half, tall } of boxes) {
       const x = Math.max(half + 8, Math.min(wide - half - 8, at[0]));
@@ -107,7 +107,7 @@ export function initTour(section, { tour, rules }) {
   tags.addEventListener("focusin", () => reach(1)); beats[2].addEventListener("focusin", () => reach(2));
 
   const calm = () => { turn += 1; stage?.end(); canvas?.remove(); stage = canvas = on3d = null; if (!section.classList.contains("live")) return; const inside = section.getBoundingClientRect().top < 0 && section.getBoundingClientRect().bottom > innerHeight, was = beat; section.classList.remove("live", "lit"); beat = -1; beats.forEach((item) => item.classList.remove("on")); for (const item of tags.children) item.style.transform = ""; if (inside) (beats[was] ?? section).scrollIntoView({ block: "start", behavior: "instant" }); };
-  const can = () => { const choice = mode(); return slots.length === BUILD_SLOTS.length && !failed && !quick() && !(choice === "auto" && (slow || navigator.connection?.saveData)) && able(choice !== "auto"); };
+  const can = () => { const choice = mode(); return slots.length === BUILD_SLOTS.length && !failed && !flat.matches && !quick() && !(choice === "auto" && (slow || navigator.connection?.saveData)) && able(choice !== "auto"); };
   async function start() {
     if (!can()) { calm(); return; }
     section.classList.add("live"); aim(); // The place in the page is set at once, so that nothing moves later.
@@ -134,5 +134,24 @@ export function initTour(section, { tour, rules }) {
   new IntersectionObserver(([entry]) => stage?.shown(entry.isIntersecting)).observe(section);
   new MutationObserver(() => stage?.pale(root.dataset.theme !== "dark")).observe(root, { attributeFilter: ["data-theme"] });
   onChange(() => { slow = failed = false; start(); });
+  // A phone that is turned: held sideways it is too low for the 3D, so the picture and the list take its place.
+  // The visitor stays at the same part of the page: it is written down while the page scrolls, because after the turn it is too late.
+  const blocks = [...section.parentElement.children], head = 80;
+  let place = null, wide = innerWidth, held = flat.matches; // A turn is over only when this part has answered it.
+  const note = () => {
+    if (innerWidth !== wide || flat.matches !== held) return;
+    const node = blocks.find((block) => { const { height, bottom } = block.getBoundingClientRect(); return height && bottom > head; });
+    if (!node) return;
+    const { top, height } = node.getBoundingClientRect();
+    place = { node, part: (head - top) / height, beat: top > head ? 0 : section.classList.contains("live") ? beat : beats[2].getBoundingClientRect().top < innerHeight * .6 ? 2 : 1 };
+  };
+  const back = ({ node, part, beat: was }) => {
+    if (node === section && was > 0) { if (section.classList.contains("live")) { beat = -1; reach(was); } else beats[was].scrollIntoView({ block: "start", behavior: "instant" }); return; }
+    const { top, height } = node.getBoundingClientRect();
+    scrollBy({ top: top + part * height - head, behavior: "instant" });
+  };
+  addEventListener("scroll", () => requestAnimationFrame(note), { passive: true });
+  flat.addEventListener("change", () => { const was = place; start(); if (was) back(was); wide = innerWidth; held = flat.matches; });
+  addEventListener("resize", () => { if (flat.matches === held) wide = innerWidth; });
   start();
 }
