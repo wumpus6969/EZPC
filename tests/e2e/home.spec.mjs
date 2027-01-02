@@ -154,9 +154,12 @@ test("a phone held sideways: the parts stand in a tidy list beside the picture, 
   await page.goto("/");
   await expect(page.locator("#tour .tags li")).toHaveCount(8, { timeout: 15000 });
   const wall = () => page.locator(".wall").evaluate((node) => Math.round(node.getBoundingClientRect().top));
-  await page.locator(".wall").evaluate((node) => scrollBy({ top: node.getBoundingClientRect().top - 80, behavior: "instant" }));
-  await expect.poll(async () => Math.abs((await wall()) - 80)).toBeLessThan(40);
-  await page.waitForTimeout(300); // The place is written down after the scroll.
+  // The page above still grows while it loads, so the visitor scrolls until the place holds.
+  await expect(async () => {
+    await page.locator(".wall").evaluate((node) => scrollBy({ top: node.getBoundingClientRect().top - 80, behavior: "instant" }));
+    await page.waitForTimeout(600);
+    expect(Math.abs((await wall()) - 80)).toBeLessThan(40);
+  }).toPass({ timeout: 15000 });
   await page.setViewportSize({ width: 844, height: 390 });
   await expect(page.locator("#tour")).not.toHaveClass(/live/);
   await expect.poll(async () => Math.abs((await wall()) - 80)).toBeLessThan(60);
