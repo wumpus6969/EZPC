@@ -21,7 +21,7 @@ const between = (from, to, x) => Math.max(0, Math.min(1, (x - from) / (to - from
 export function initTour(section, { tour, rules }) {
   const root = document.documentElement;
   const view = section.querySelector(".tour-view"), tags = section.querySelector(".tags"), beats = [...section.querySelectorAll(".beat")];
-  const form = section.querySelector("form"), slider = form.querySelector("[name=budget]"), amount = form.querySelector("output"), said = form.querySelector("[role=status]"), sum = section.querySelector("#plan-sum"), list = section.querySelector("#plan-parts"), openIt = section.querySelector("#plan-open"), meter = section.querySelector(".gauge i");
+  const form = section.querySelector("form"), slider = form.querySelector("[name=budget]"), amount = form.querySelector("output"), said = form.querySelector("[role=status]"), sum = section.querySelector("#plan-sum"), list = section.querySelector("#plan-parts"), openIt = section.querySelector("#plan-open"), forWhat = section.querySelector("#plan-for"), more = section.querySelector("#tour-more"), meter = section.querySelector(".gauge i");
   const narrow = matchMedia("(max-width: 61.99rem)"), flat = matchMedia("(orientation: landscape) and (max-height: 34rem)"), side = document.dir === "rtl" ? -1 : 1;
   const priceOf = (product) => bestOffer(product, rules)?.price ?? null;
   const shown = Object.fromEntries(tour.map((product) => [product.category, product]));
@@ -35,6 +35,11 @@ export function initTour(section, { tour, rules }) {
     tags.replaceChildren(...slots.map((slot) => row(slot, shown[slot])));
     section.querySelector("#tour-sum").textContent = known.length === slots.length ? t("home.tour.sum", { amount: money(known.reduce((a, b) => a + b, 0)) }) : t("home.tour.part");
   }
+
+  // In the pictures mode both builds stand on one page. On a narrow screen the parts of the example wait behind a button, so that the
+  // parts and the sum beside the budget are those of the visitor's own build. Nothing here changes with 3D, which shows one at a time.
+  more.hidden = !slots.length;
+  more.addEventListener("click", () => more.setAttribute("aria-expanded", String(!tags.classList.toggle("shut"))));
 
   // The budget. The prices load once, when the visitor gets here, and every step of the ladder is worked out once for each use.
   let store = null, asked = 0, wait = 0;
@@ -52,16 +57,19 @@ export function initTour(section, { tour, rules }) {
         if (!plans.has(id)) plans.set(id, planBuild({ use, resolution }, { products, priceOf: (product) => { if (!prices.has(product.id)) prices.set(product.id, priceOf(product)); return prices.get(product.id); } }));
       }
       if (mine !== asked) return;
-      show(plans.get(id)(budget), budget);
-    } catch (error) { console.warn(error); if (mine === asked) { said.textContent = t("home.plan.failed"); openIt.hidden = true; } }
+      show(plans.get(id)(budget), { use, resolution, budget });
+    } catch (error) { console.warn(error); if (mine === asked) { clear(); said.textContent = t("home.plan.failed"); } }
     if (mine === asked) delete section.dataset.busy;
   }
-  function show(result, budget) {
-    if (!result.ok) { built = null; sum.replaceChildren(); list.replaceChildren(); meter.style.width = "0"; said.textContent = t("recommend.none"); openIt.hidden = true; return; }
+  // No parts, sum or link of an earlier choice stay beside a choice that has no answer.
+  const clear = () => { built = null; sum.replaceChildren(); list.replaceChildren(); forWhat.textContent = ""; meter.style.width = "0"; openIt.hidden = true; };
+  function show(result, { use, resolution, budget }) {
+    if (!result.ok) { clear(); said.textContent = t("recommend.none"); return; }
     const old = built, parts = Object.fromEntries(Object.entries(result.parts).filter(([, product]) => product)), open = result.compatibility.checks.filter((check) => ["missing", "unverified"].includes(check.status)).length;
     built = { parts, known: result.known };
     const total = h("strong", {}); sum.replaceChildren(total, h("span", {}, t("builder.shipping"))); run(total, old?.known ?? null, result.known, money);
     const over = result.known > budget;
+    forWhat.textContent = t(over ? "home.plan.over" : "home.plan.for", { wish: [t(`home.plan.use.${use}`), resolution && t(`home.plan.resolution.${resolution}`)].filter(Boolean).join(", "), amount: money(budget) });
     section.toggleAttribute("data-over", over); meter.style.width = `${Math.min(100, (result.known / budget) * 100)}%`;
     said.textContent = `${over ? t("home.plan.low", { amount: money(result.known) }) : t("home.plan.left", { amount: money(budget - result.known) })} ${t(`builder.verdict.${result.compatibility.status}`)}. ${open ? plural("builder.verdict.not-verified.text", open) : ""}`;
     const fresh = Object.keys(parts).filter((slot) => old?.parts[slot]?.id !== parts[slot].id);
