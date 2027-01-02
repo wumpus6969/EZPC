@@ -12,3 +12,7 @@ updates:
     directory: /
     schedule: { interval: weekly }
     cooldown: { default-days: 7 } # A bad release is usually found within days. Security fixes do not wait.
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 } # A bad release is usually found within days. Security fixes do not wait.

@@ -78,6 +78,7 @@ export function createApp(config, { assistant = null, advisor = null, budget = n
   const addressOf = (request) => (config.addressHeader && request.headers[config.addressHeader]) || (config.trustProxy && request.headers["x-forwarded-for"]?.split(",").at(-1).trim()) || request.socket.remoteAddress;
 
   async function route(request, response) {
+    if (!URL.canParse(request.url, "http://localhost")) return json(response, 400, { error: "bad-request" });
     const { pathname } = new URL(request.url, "http://localhost");
     // Only the site itself may read the answers from a browser.
     const cors = config.site && request.headers.origin === config.origin ? { "access-control-allow-origin": config.origin, vary: "origin", "cross-origin-resource-policy": "cross-origin" } : {};

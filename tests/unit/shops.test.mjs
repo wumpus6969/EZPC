@@ -175,10 +175,14 @@ test("two shops with one price list count as one", () => {
 });
 test("visitors see the names of the shops that are read, and nothing about how we read them", async () => {
   const { retailers } = await readJson("retailers");
+  const notes = Object.values((await readJson("retailer-access")).retailers);
+  const published = await readFile(new URL("../../data/retailers.json", import.meta.url), "utf8");
+  assert.doesNotMatch(published, /"(?:access|evidence|needs|terms|robots)":/);
+  assert.match(await readFile(new URL("../../_config.yml", import.meta.url), "utf8"), /^exclude: .*data\/retailer-access\.json/m);
   for (const [path, name] of [["methodology", (shop) => shop.name], ["en/methodology", (shop) => shop.nameEn ?? shop.name]]) {
     const html = await readFile(new URL(`../../${path}/index.html`, import.meta.url), "utf8");
     assert.deepEqual([...html.match(/<ul class="shops">(.*?)<\/ul>/)[1].matchAll(/<bdi>(.*?)<\/bdi>/g)].map((match) => match[1]), retailers.filter((shop) => shop.enabled).map(name), path);
-    for (const { access } of retailers) for (const text of [access.needs, access.needsEn, access.summary]) if (text) assert.ok(!html.includes(text), `${path}: ${text}`);
+    for (const access of notes) for (const text of [access.needs, access.needsEn, access.summary]) if (text) assert.ok(!html.includes(text), `${path}: ${text}`);
     assert.doesNotMatch(html, /robots\.txt|EZPCBot/);
   }
 });

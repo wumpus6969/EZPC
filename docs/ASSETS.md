@@ -14,7 +14,7 @@
 | `assets/fonts/*.woff2` | Google Sans, variable, Hebrew and Latin | SIL Open Font License, `assets/fonts/OFL.txt` | Keep the licence file |
 | Product names | Manufacturers' names, used to identify products | Not affiliated | Lawyer to review |
 | Guides in `content/guides*.mjs` | Written for EZPC, December 2026 | Original text | Owner to review |
-| Videos | None supplied | Not applicable | Owner to supply original files, captions and a transcript |
+| Videos in `assets/videos` | Made for EZPC and supplied by the owners | Owners to record the tools used and their terms, and the source of the sound | Lawyer to review what was made with AI tools |
 
 Product photos and retailer images were removed because no permission was recorded. Add a photo only with a written licence, and record the holder, scope and expiry here.
 

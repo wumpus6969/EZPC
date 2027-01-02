@@ -88,6 +88,10 @@ export function toItem(row, index, all = makersIn(index)) {
   };
 }
 
+// Some shops list a product as available and write on its page that they ask the importer before they confirm an order.
+// That is not "in stock", so the site says that the stock is not known.
+export const stockOf = ({ available }, { stockOnRequest = false }) => (available && stockOnRequest ? null : available);
+
 // A parser's own message can quote the file, and the log is public.
 function read(text) {
   try { return text.trimStart().startsWith("<") ? parseXml(text) : /^\s*[[{]/.test(text) ? [JSON.parse(text)].flat() : parseDelimited(text); } catch { throw new Error("the product file could not be read"); }
@@ -109,7 +113,7 @@ export async function* records(context) {
       // One request brings the whole file, so the short scans use all of it too.
       // What the shop confirmed in writing for its whole file: the delivery price and that everything is new.
       let record = null;
-      try { record = item && shopRecord({ ...item, ...feed.stated }, { brands: context.brands, fetchedAt }); } catch { /* One broken row does not stop the file. */ }
+      try { record = item && shopRecord({ ...item, ...feed.stated, available: stockOf(item, feed) }, { brands: context.brands, fetchedAt }); } catch { /* One broken row does not stop the file. */ }
       yield record;
     }
     return;

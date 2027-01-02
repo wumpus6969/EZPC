@@ -41,6 +41,8 @@ GitHub may delay scheduled jobs or leave them out when it is busy ([docs](https:
 
 ## Static host
 
+On 2 January 2027 the published files were about 1,750, the largest 13.7 MB. The price job publishes more than 500 times a month, so upload the files from the job instead of letting the host build on every commit. The whole browser suite passed on that day against `server/index.mjs`, which sends the same headers as `docs/hosting/_headers`.
+
 Publish the HTML pages and folders, `assets/`, `js/`, `data/`, `robots.txt`, `sitemap.xml`, and `_headers` at the root. The `exclude` list in `_config.yml` names what must stay out.
 
 ## Server

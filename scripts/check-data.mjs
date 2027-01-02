@@ -8,7 +8,7 @@ import { readCatalog, readJson } from "./lib/catalog.mjs";
 import { problem } from "./lib/offers.mjs";
 import { wrongSize } from "./lib/product-text.mjs";
 
-const [files, { retailers }, prices, history, status, rules] = await Promise.all([readCatalog(), readJson("retailers"), readJson("prices"), readJson("price-history"), readJson("status"), readJson("cost-rules")]);
+const [files, { retailers }, { retailers: access }, prices, history, status, rules] = await Promise.all([readCatalog(), readJson("retailers"), readJson("retailer-access"), readJson("prices"), readJson("price-history"), readJson("status"), readJson("cost-rules")]);
 const errors = [];
 const fail = (where, what) => errors.push(`${where}: ${what}`);
 const day = (text) => /^\d{4}-\d{2}-\d{2}$/.test(text) && Date.parse(text) <= Date.now() + 86_400_000;
@@ -21,9 +21,11 @@ let verified = 0;
 let total = 0;
 
 for (const retailer of retailers) {
-  if (retailer.enabled && (!["approved", "open"].includes(retailer.access.status) || !retailer.access.evidence || !retailer.adapter)) fail(retailer.id, "enabled without recorded access and an adapter");
+  if (retailer.access) fail(retailer.id, "its access notes belong in retailer-access.json, which the site does not publish");
+  const { status: allowed, evidence, checkedOn } = access[retailer.id] ?? {};
+  if (retailer.enabled && (!["approved", "open"].includes(allowed) || !evidence || !retailer.adapter)) fail(retailer.id, "enabled without recorded access and an adapter");
   if (retailer.cacheOnly && Object.values(prices.offers).some((offer) => offer.retailerId === retailer.id)) fail(retailer.id, "its prices may not be stored in the repository");
-  if (!retailer.hosts.length || !day(retailer.access.checkedOn)) fail(retailer.id, "hosts or check date");
+  if (!retailer.hosts.length || !day(checkedOn)) fail(retailer.id, "hosts or check date");
 }
 for (const [category, file] of Object.entries(files)) {
   if (file.category !== category) fail(category, "file has another category");

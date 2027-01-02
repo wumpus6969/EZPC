@@ -49,7 +49,7 @@ test("nothing a visitor wrote, and no address, is left in the logs or on the dis
   const today = new Date().toISOString().slice(0, 10);
   for (const usd of [0.1, 0.2]) old.prepare("INSERT INTO spending (day, usd) VALUES (?, ?)").run(today, usd);
   old.close();
-  const budget = createBudget({ path, dailyUsd: 1, monthlyUsd: 10 });
+  const budget = createBudget({ path, hourShare: 1, dailyUsd: 1, monthlyUsd: 10 });
   assert.deepEqual([budget.usage().today.calls, budget.usage().today.usd.toFixed(1)], [2, "0.3"], "the money that was spent is still counted");
   const lines = [];
   const secret = "my-name-is-SECRETWORD 0501234567";
@@ -72,13 +72,13 @@ test("the privacy page names everything the site keeps in the browser", async ()
   const folder = new URL("../../js/", import.meta.url);
   const files = (await readdir(folder, { recursive: true })).filter((name) => name.endsWith(".js"));
   const code = (await Promise.all(files.map((name) => readFile(new URL(name, folder), "utf8")))).join("\n");
-  const keys = [...new Set(code.match(/"ezpc-(?:soon|lang|theme|build|saved|compare)[a-z-]*"/g))].map((key) => key.slice(1, -1));
-  assert.ok(keys.length >= 6);
+  const keys = [...new Set(code.match(/"ezpc-[a-z-]+"/g))].map((key) => key.slice(1, -1));
+  assert.ok(keys.length >= 8);
   assert.doesNotMatch(code, /sessionStorage|indexedDB|document\.cookie/);
   for (const file of ["legal.mjs", "legal.en.mjs"]) { const { LEGAL } = await import(`../../content/${file}`); for (const key of keys) assert.ok(LEGAL.privacy.body.includes(`<bdi>${key}</bdi>`), `${file}: ${key}`); }
 });
 test("the budget is reserved before the call, settled after it, and holds under parallel requests", () => {
-  const budget = createBudget({ dailyUsd: 1, monthlyUsd: 10 });
+  const budget = createBudget({ hourShare: 1, dailyUsd: 1, monthlyUsd: 10 });
   const receipts = [0.4, 0.4, 0.4].map((usd) => budget.reserve(usd));
   assert.equal(receipts.filter(Boolean).length, 2);
   budget.settle(receipts[0], 0.01);
@@ -91,7 +91,7 @@ test("the rate limit is per visitor", () => {
 });
 
 // The real SDK talking to a local stand-in for the provider. No outside request is made.
-async function setup(respond, { budget = createBudget({ dailyUsd: 1, monthlyUsd: 10 }) } = {}) {
+async function setup(respond, { budget = createBudget({ hourShare: 1, dailyUsd: 1, monthlyUsd: 10 }) } = {}) {
   const seen = [];
   const provider = await listen(createServer(async (request, response) => {
     let body = "";
@@ -139,7 +139,7 @@ test("provider failures are reported, and only unbilled ones are refunded", asyn
   }
 });
 test("no call is made when the budget is used up", async () => {
-  const { ask, seen } = await setup(() => [200, answer(FULL)], { budget: createBudget({ dailyUsd: 0.001, monthlyUsd: 1 }) });
+  const { ask, seen } = await setup(() => [200, answer(FULL)], { budget: createBudget({ hourShare: 1, dailyUsd: 0.001, monthlyUsd: 1 }) });
   assert.equal((await ask("מחשב")).status, 503);
   assert.equal(seen.length, 0);
 });
@@ -291,7 +291,7 @@ const sign = { authorization: `Basic ${Buffer.from("owner:correct horse battery"
 const question = (site, headers = {}, body = { question: "hi", lang: "en" }) => fetch(`${site}/api/advise`, { method: "POST", headers: { "content-type": "application/json", origin: ORIGIN, ...headers }, body: JSON.stringify(body) });
 
 test("the owner's switch stops the assistant at once, stays after a restart, and other sites cannot press it", async () => {
-  const budget = createBudget({ dailyUsd: 1, monthlyUsd: 10 });
+  const budget = createBudget({ hourShare: 1, dailyUsd: 1, monthlyUsd: 10 });
   const site = await listen(createApp(CONTROL, { assistant: async () => FULL, advisor: async () => ({ answer: "a", products: [] }), budget, log: () => {} }));
   const press = (state, headers) => fetch(`${site}/admin/?assistant=${state}`, { method: "POST", redirect: "manual", headers: { ...sign, ...headers } });
   assert.equal((await question(site)).status, 200);
@@ -304,7 +304,7 @@ test("the owner's switch stops the assistant at once, stays after a restart, and
   assert.equal((await question(site)).status, 200);
 });
 test("many questions at once: the ones over the limit are told to wait, and the budget is never passed", async () => {
-  const budget = createBudget({ dailyUsd: 1, monthlyUsd: 10 });
+  const budget = createBudget({ hourShare: 1, dailyUsd: 1, monthlyUsd: 10 });
   let release;
   const gate = new Promise((resolve) => { release = resolve; });
   const site = await listen(createApp(CONTROL, { assistant: async () => FULL, advisor: async () => { await gate; return { answer: "a", products: [] }; }, budget, log: () => {} }));
@@ -312,7 +312,7 @@ test("many questions at once: the ones over the limit are told to wait, and the 
   setTimeout(release, 300);
   const codes = await Promise.all(all);
   assert.deepEqual([codes.filter((code) => code === 200).length, codes.filter((code) => code === 503).length], [12, 18]);
-  const tight = await setup(() => say("hello"), { budget: createBudget({ dailyUsd: 0.6, monthlyUsd: 10 }) });
+  const tight = await setup(() => say("hello"), { budget: createBudget({ hourShare: 1, dailyUsd: 0.6, monthlyUsd: 10 }) });
   const paid = await Promise.all(Array.from({ length: 3 }, () => tight.advise({ question: "hi", lang: "en" }).then(({ status }) => status)));
   assert.ok(paid.includes(503), "the third question no longer fits");
   assert.ok(tight.budget.usage().today.usd <= 0.6);
@@ -326,7 +326,7 @@ test("a provider that keeps failing gets a rest", async () => {
   assert.deepEqual([calls, codes.at(0), codes.at(-1)], [5, 502, 503]);
 });
 test("next to the site: only the site may read the answers, and there are no pages", async () => {
-  const site = await listen(createApp({ ...CONTROL, site: "https://ezpc.test", addressHeader: "x-real-ip", ai: { ...SETTINGS, perHour: 1 } }, { assistant: async () => FULL, advisor: async () => ({ answer: "a", products: [] }), budget: createBudget({ dailyUsd: 1, monthlyUsd: 10 }), log: () => {} }));
+  const site = await listen(createApp({ ...CONTROL, site: "https://ezpc.test", addressHeader: "x-real-ip", ai: { ...SETTINGS, perHour: 1 } }, { assistant: async () => FULL, advisor: async () => ({ answer: "a", products: [] }), budget: createBudget({ hourShare: 1, dailyUsd: 1, monthlyUsd: 10 }), log: () => {} }));
   const ask = await question(site, { "x-real-ip": "1.1.1.1" });
   assert.deepEqual([ask.status, ask.headers.get("access-control-allow-origin")], [200, ORIGIN]);
   assert.deepEqual([(await question(site, { "x-real-ip": "1.1.1.1" })).status, (await question(site, { "x-real-ip": "2.2.2.2" })).status], [429, 200]);
@@ -514,6 +514,7 @@ test("the script of the contact form writes to its own mailbox only, checks what
     ContentService: { MimeType: { JSON: 1 }, createTextOutput: (text) => ({ setMimeType: () => JSON.parse(text) }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: (key) => kept[key] ?? null, setProperty: (key, value) => { kept[key] = value; } }) },
+    CacheService: { getScriptCache: () => ({ get: () => null, put() {} }) }, Utilities: { DigestAlgorithm: {}, computeDigest: () => [], base64Encode: () => "" }, // The limits of an hour are in security.test.mjs.
     MailApp: { sendEmail: (mail) => mails.push(mail) }, Session: { getEffectiveUser: () => ({ getEmail: () => "own@example.com" }) },
   };
   runInNewContext(await readFile(new URL("../../docs/contact-form.gs", import.meta.url), "utf8"), context);

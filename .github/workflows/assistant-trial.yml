@@ -1,5 +1,5 @@
 name: Assistant trial
-# Started by hand only. Asks the language model about 60 made-up questions and shows the answers and the cost on the
+# Started by hand only. Asks the language model about 75 made-up questions and shows the answers and the cost on the
 # page of the run. Needs the repository secret ANTHROPIC_API_KEY. Changes nothing on the site. See docs/ASSISTANT.md.
 on:
   workflow_dispatch:

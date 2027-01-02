@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "note": "access.status: approved (written permission) | open (robots.txt and the terms allow reading, no written agreement) | challenge | blocked | forbidden | no-source | needs-key. Only approved or open retailers may be enabled, and the evidence is recorded in access.",
+ "note": "Public: the pages read this file. Who allowed us to read a shop, and how we know, is in retailer-access.json.",
  "retailers": [
   {
    "id": "onepc",
@@ -15,17 +15,7 @@
    ],
    "marketplace": false,
    "enabled": true,
-   "adapter": "onepc",
-   "access": {
-    "status": "open",
-    "checkedOn": "2026-12-30",
-    "summary": "עמודי הקטגוריה והמוצר פתוחים לקריאה אוטומטית בקצב נמוך",
-    "robots": "מתיר את ‎/web/‎ לכל הסורקים",
-    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור. מחיר תקף עד סוף יום העסקים (סעיף 4.11)",
-    "evidence": "https://1pc.co.il/web/page/shipping#terms",
-    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
-    "needsEn": "Recommended: written consent, a product file and permission to use photos"
-   }
+   "adapter": "onepc"
   },
   {
    "id": "avisofer",
@@ -40,17 +30,7 @@
    ],
    "marketplace": false,
    "enabled": true,
-   "adapter": "avisofer",
-   "access": {
-    "status": "open",
-    "checkedOn": "2026-12-30",
-    "summary": "עמודי הקטגוריה והמוצר פתוחים לקריאה אוטומטית בקצב נמוך",
-    "robots": "מתיר הכול מלבד ‎/shop/‎",
-    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
-    "evidence": "https://www.soferavi.co.il/תקנון/",
-    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
-    "needsEn": "Recommended: written consent, a product file and permission to use photos"
-   }
+   "adapter": "avisofer"
   },
   {
    "id": "nvd",
@@ -69,16 +49,6 @@
    "source": {
     "skuIsMaker": true,
     "adds": []
-   },
-   "access": {
-    "status": "open",
-    "checkedOn": "2026-12-30",
-    "summary": "קטלוג ציבורי ומתועד של החנות (WooCommerce Store API)",
-    "robots": "אין קובץ נגיש (הפניה מעגלית), ולכן אין הגבלה לפי RFC 9309",
-    "terms": "לא נמצא באתר תקנון עם הגבלה על קריאה או על ציטוט מחיר",
-    "evidence": "https://www.nvd.co.il/refund_returns/",
-    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
-    "needsEn": "Recommended: written consent, a product file and permission to use photos"
    }
   },
   {
@@ -97,16 +67,6 @@
    "adapter": "woo",
    "source": {
     "adds": []
-   },
-   "access": {
-    "status": "open",
-    "checkedOn": "2026-12-30",
-    "summary": "קטלוג ציבורי ומתועד של החנות (WooCommerce Store API)",
-    "robots": "מתיר הכול",
-    "terms": "לא נמצא באתר תקנון עם הגבלה על קריאה או על ציטוט מחיר",
-    "evidence": "https://digital-house.co.il/refund_returns/",
-    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
-    "needsEn": "Recommended: written consent, a product file and permission to use photos"
    }
   },
   {
@@ -128,16 +88,6 @@
     "priceWithoutVat": true,
     "shipping": 70,
     "adds": []
-   },
-   "access": {
-    "status": "open",
-    "checkedOn": "2026-12-30",
-    "summary": "קטלוג ציבורי ומתועד של החנות (WooCommerce Store API)",
-    "robots": "מתיר הכול",
-    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור. המחיר באתר הוא מחיר אילת; כאן מוצג המחיר כולל מע״מ, כפי שהחנות גובה במשלוח לשאר הארץ",
-    "evidence": "https://aceilat.com/refund_returns/",
-    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
-    "needsEn": "Recommended: written consent, a product file and permission to use photos"
    }
   },
   {
@@ -156,16 +106,6 @@
    "adapter": "woo",
    "source": {
     "adds": []
-   },
-   "access": {
-    "status": "open",
-    "checkedOn": "2026-12-30",
-    "summary": "קטלוג ציבורי ומתועד של החנות (WooCommerce Store API)",
-    "robots": "מתיר את דפי המוצר ואת הקטלוג",
-    "terms": "לא נמצא באתר תקנון עם הגבלה על קריאה או על ציטוט מחיר",
-    "evidence": "https://kobipc.co.il/",
-    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
-    "needsEn": "Recommended: written consent, a product file and permission to use photos"
    }
   },
   {
@@ -187,16 +127,6 @@
      "phone",
      "tablet"
     ]
-   },
-   "access": {
-    "status": "blocked",
-    "checkedOn": "2026-12-31",
-    "summary": "האתר מחזיר שגיאה 403 לגישה אוטומטית מאז 30.12.2026. הקריאה הופסקה",
-    "robots": "מתיר את דפי המוצר ואת הקטלוג",
-    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
-    "evidence": "https://www.tech-talk.co.il/תקנון/",
-    "needs": "אישור לגישה של EZPCBot או קובץ מוצרים",
-    "needsEn": "Access for EZPCBot or a product file"
    }
   },
   {
@@ -221,16 +151,6 @@
      "phone",
      "tablet"
     ]
-   },
-   "access": {
-    "status": "no-source",
-    "checkedOn": "2026-12-30",
-    "summary": "הקטלוג הציבורי פתוח, אבל בלי מחירים",
-    "robots": "מתיר את הקטלוג; אוסר לשנות את מספר המוצרים בעמוד, ולכן קוראים בעמודים רגילים",
-    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
-    "evidence": "https://digitalphone.co.il/15533-2/",
-    "needs": "קובץ מוצרים עם מחירים",
-    "needsEn": "A product file with prices"
    }
   },
   {
@@ -253,16 +173,6 @@
     "idFrom": "sku",
     "adds": [],
     "importerPromise": "כל רכיב ומחשב מסופקים חדשים באריזה מקורית עם אחריות יבואן רשמית"
-   },
-   "access": {
-    "status": "open",
-    "checkedOn": "2026-12-30",
-    "summary": "נתונים מובנים בדפי המוצר, לפי מפת האתר",
-    "robots": "מתיר הכול מלבד ‎/api/‎",
-    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
-    "evidence": "https://nexuspc.co.il/terms",
-    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
-    "needsEn": "Recommended: written consent, a product file and permission to use photos"
    }
   },
   {
@@ -284,16 +194,6 @@
     "path": "\\.htm$",
     "namesInPath": true,
     "adds": []
-   },
-   "access": {
-    "status": "open",
-    "checkedOn": "2026-12-30",
-    "summary": "נתונים מובנים בדפי המוצר, לפי מפת האתר",
-    "robots": "מתיר את דפי המוצר",
-    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
-    "evidence": "https://www.future-rigs.co.il/תקנון.htm",
-    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
-    "needsEn": "Recommended: written consent, a product file and permission to use photos"
    }
   },
   {
@@ -316,16 +216,6 @@
     "idFrom": "sku",
     "namesInPath": true,
     "adds": []
-   },
-   "access": {
-    "status": "blocked",
-    "checkedOn": "2026-12-31",
-    "summary": "האתר מחזיר שגיאה 403 לגישה אוטומטית מאז 30.12.2026. הקריאה הופסקה",
-    "robots": "מתיר את דפי המוצר",
-    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
-    "evidence": "https://labtop.co.il/terms-and-conditions",
-    "needs": "אישור לגישה של EZPCBot או קובץ מוצרים",
-    "needsEn": "Access for EZPCBot or a product file"
    }
   },
   {
@@ -350,16 +240,6 @@
      "phone",
      "tablet"
     ]
-   },
-   "access": {
-    "status": "open",
-    "checkedOn": "2026-12-30",
-    "summary": "נתונים מובנים בדפי המוצר, לפי מפת האתר",
-    "robots": "מתיר את דפי המוצר",
-    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
-    "evidence": "https://www.mobilepoint.co.il/policy.htm",
-    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
-    "needsEn": "Recommended: written consent, a product file and permission to use photos"
    }
   },
   {
@@ -469,16 +349,6 @@
      "/category/908/x",
      "/category/841/x"
     ]
-   },
-   "access": {
-    "status": "open",
-    "checkedOn": "2026-12-30",
-    "summary": "עמודי הקטגוריה פתוחים לקריאה אוטומטית",
-    "robots": "מתיר את דפי הקטגוריה והמוצר",
-    "terms": "בתקנון אין הגבלה על קריאה או על ציטוט מחיר עם קישור",
-    "evidence": "https://bar-digital.co.il/page/32",
-    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
-    "needsEn": "Recommended: written consent, a product file and permission to use photos"
    }
   },
   {
@@ -501,16 +371,6 @@
     "idFrom": "sku",
     "cardFee": 0.025,
     "adds": []
-   },
-   "access": {
-    "status": "open",
-    "checkedOn": "2027-01-01",
-    "summary": "נתונים מובנים בדפי המוצר, לפי מפת האתר. המחיר בחנות הוא למזומן או להעברה, ומוצג כאן המחיר בכרטיס אשראי (2.5% יותר)",
-    "robots": "מתיר הכול",
-    "terms": "לא מצאנו תקנון באתר, ולכן גם לא הגבלה על קריאה או על ציטוט מחיר עם קישור",
-    "evidence": "https://dotpc.co.il/robots.txt",
-    "needs": "מומלץ: אישור בכתב, קובץ מוצרים והרשאה לתמונות",
-    "needsEn": "Recommended: written consent, a product file and permission to use photos"
    }
   },
   {
@@ -534,17 +394,14 @@
      "gamingpc.co.il"
     ],
     "byPartNumber": true,
-    "stated": { "condition": "new", "shipping": { "amount": 70, "currency": "ILS" } }
-   },
-   "access": {
-    "status": "approved",
-    "checkedOn": "2027-01-01",
-    "summary": "קובץ מוצרים של החנות, עם אישור בכתב להציג את הנתונים. רק מוצרים שבמלאי",
-    "robots": null,
-    "terms": "אישור בכתב של בעל החנות",
-    "evidence": "2027-01-01, kept by the owners of EZPC",
-    "needs": "",
-    "needsEn": ""
+    "stockOnRequest": true,
+    "stated": {
+     "condition": "new",
+     "shipping": {
+      "amount": 70,
+      "currency": "ILS"
+     }
+    }
    }
   },
   {
@@ -569,17 +426,14 @@
      "www.cserv.co.il"
     ],
     "byPartNumber": true,
-    "stated": { "condition": "new", "shipping": { "amount": 70, "currency": "ILS" } }
-   },
-   "access": {
-    "status": "approved",
-    "checkedOn": "2027-01-01",
-    "summary": "קובץ מוצרים של החנות, עם אישור בכתב להציג את הנתונים. רק מוצרים שבמלאי. המחירים והמלאי זהים לאלה של GamingPC, ולכן שתיהן נספרות כחנות אחת בהשוואה",
-    "robots": null,
-    "terms": "אישור בכתב של בעל החנות",
-    "evidence": "2027-01-01, kept by the owners of EZPC",
-    "needs": "",
-    "needsEn": ""
+    "stockOnRequest": true,
+    "stated": {
+     "condition": "new",
+     "shipping": {
+      "amount": 70,
+      "currency": "ILS"
+     }
+    }
    }
   },
   {
@@ -602,16 +456,6 @@
      "laptop",
      "monitor"
     ]
-   },
-   "access": {
-    "status": "blocked",
-    "checkedOn": "2027-01-01",
-    "summary": "ב-1.1.2027 האתר החזיר שגיאה 403 לקריאת המחירים. הקריאה הופסקה",
-    "robots": "מתיר עמודי קטגוריה ומוצר",
-    "terms": "אין בתקנון איסור על קריאה אוטומטית. קובץ llms.txt מתיר להציג מפרט, מחיר, זמינות ואחריות עם קישור לעמוד המוצר",
-    "evidence": "https://www.bug.co.il/llms.txt",
-    "needs": "אישור לגישה של EZPCBot או קובץ מוצרים",
-    "needsEn": "Access for EZPCBot or a product file"
    }
   },
   {
@@ -626,17 +470,7 @@
    ],
    "marketplace": false,
    "enabled": false,
-   "adapter": null,
-   "access": {
-    "status": "blocked",
-    "checkedOn": "2026-12-30",
-    "summary": "robots.txt מתיר את הקטלוג, אבל האתר מחזיר שגיאה 403 לגישה אוטומטית",
-    "robots": "מתיר קטלוג, אוסר ‎/item/‎ ועמודי עסקה",
-    "terms": "לא נבדק, האתר חסום",
-    "evidence": "https://ksp.co.il/robots.txt",
-    "needs": "הצטרפות לתוכנית השותפים של KSP, ואישור לגישה או קובץ מוצרים",
-    "needsEn": "Joining KSP's affiliate program, and access approval or a product file"
-   }
+   "adapter": null
   },
   {
    "id": "ivory",
@@ -650,17 +484,7 @@
    ],
    "marketplace": false,
    "enabled": false,
-   "adapter": null,
-   "access": {
-    "status": "forbidden",
-    "checkedOn": "2026-12-30",
-    "summary": "התקנון אוסר סריקה, העתקה, שימוש מסחרי ובניית מאגר בלי אישור בכתב",
-    "robots": "מתיר כמעט הכול",
-    "terms": "סעיפים 2.1.1–2.1.3, 2.1.7, 12.1 ו־15.3 אוסרים",
-    "evidence": "https://www.ivory.co.il/content.php?id=1015",
-    "needs": "אישור בכתב או קובץ מוצרים",
-    "needsEn": "Written consent or a product file"
-   }
+   "adapter": null
   },
   {
    "id": "tms",
@@ -675,16 +499,6 @@
    "marketplace": false,
    "enabled": false,
    "adapter": null,
-   "access": {
-    "status": "forbidden",
-    "checkedOn": "2026-12-30",
-    "summary": "התקנון אוסר להעתיק או להשתמש בתכנים בלי אישור בכתב. הכתובת wellcom.co.il מובילה לאתר הזה",
-    "robots": "מתיר עמודי מוצר, אוסר חיפוש, סינון והשוואה",
-    "terms": "סעיף 9 אוסר העתקה ושימוש ללא הסכמה בכתב",
-    "evidence": "https://tms.co.il/terms_conditions",
-    "needs": "אישור בכתב או קובץ מוצרים",
-    "needsEn": "Written consent or a product file"
-   },
    "alsoKnownAs": [
     "Wellcom"
    ]
@@ -701,17 +515,7 @@
    ],
    "marketplace": false,
    "enabled": false,
-   "adapter": null,
-   "access": {
-    "status": "blocked",
-    "checkedOn": "2026-12-30",
-    "summary": "האתר חוסם גישה אוטומטית, כולל robots.txt",
-    "robots": null,
-    "terms": null,
-    "evidence": null,
-    "needs": "אישור גישה בכתב או קובץ מוצרים",
-    "needsEn": "Written access approval or a product file"
-   }
+   "adapter": null
   },
   {
    "id": "startpc",
@@ -725,17 +529,7 @@
    ],
    "marketplace": false,
    "enabled": false,
-   "adapter": null,
-   "access": {
-    "status": "no-source",
-    "checkedOn": "2026-12-30",
-    "summary": "באתר אין קטלוג מחירים עדכני שאפשר להסתמך עליו: עמוד הבית מציג דגמים ישנים ללא תאריך",
-    "robots": "מתיר",
-    "terms": "לא נמצא תקנון שימוש",
-    "evidence": "https://startpc.co.il/robots.txt",
-    "needs": "קובץ מוצרים מהחנות",
-    "needsEn": "A product file from the store"
-   }
+   "adapter": null
   },
   {
    "id": "payngo",
@@ -750,16 +544,6 @@
    "marketplace": false,
    "enabled": false,
    "adapter": null,
-   "access": {
-    "status": "blocked",
-    "checkedOn": "2026-12-30",
-    "summary": "האתר חוסם גישה אוטומטית, כולל robots.txt",
-    "robots": null,
-    "terms": null,
-    "evidence": null,
-    "needs": "אישור גישה בכתב או קובץ מוצרים",
-    "needsEn": "Written access approval or a product file"
-   },
    "nameEn": "Machsanei Hashmal"
   },
   {
@@ -775,16 +559,6 @@
    "marketplace": true,
    "enabled": false,
    "adapter": "amazon",
-   "access": {
-    "status": "needs-key",
-    "checkedOn": "2026-12-30",
-    "summary": "הדרך המאושרת היא Creators API, לשותפים מאושרים בלבד. החיבור כתוב ונבדק על דוגמאות, לא מול השירות",
-    "robots": "מתיר חלקית",
-    "terms": "מחיר נשמר עד 24 שעות, תמונות לא נשמרות, ובהשוואה מציגים גם את המחיר הנמוך של מוצר משומש",
-    "evidence": "https://affiliate-program.amazon.com/help/operating/policies/",
-    "needs": "חשבון Associates שהתקבל סופית אחרי מכירות מזכות, מפתחות API ושרת פעיל",
-    "needsEn": "An Associates account with final acceptance after qualifying sales, API keys and a running server"
-   },
    "cacheOnly": true
   },
   {
@@ -799,17 +573,7 @@
    ],
    "marketplace": true,
    "enabled": false,
-   "adapter": "rakuten",
-   "access": {
-    "status": "needs-key",
-    "checkedOn": "2026-12-30",
-    "summary": "עמודי האתר מחזירים 403. לתוכנית השותפים יש קטלוג מוצרים דרך Rakuten. החיבור כתוב ונבדק על דוגמאות, לא מול השירות",
-    "robots": "מתיר עמודי מוצר",
-    "terms": null,
-    "evidence": "https://promotions.newegg.com/affiliate_program/affiliate.html",
-    "needs": "אישור לתוכנית השותפים ומפתחות של Rakuten Advertising",
-    "needsEn": "Approval for the affiliate program and Rakuten Advertising keys"
-   }
+   "adapter": "rakuten"
   },
   {
    "id": "bh",
@@ -823,17 +587,7 @@
    ],
    "marketplace": false,
    "enabled": false,
-   "adapter": null,
-   "access": {
-    "status": "blocked",
-    "checkedOn": "2026-12-30",
-    "summary": "האתר מחזיר שגיאה 403 לגישה אוטומטית",
-    "robots": "מתיר עמודי מוצר, אוסר חיפוש וסינון",
-    "terms": null,
-    "evidence": "https://www.bhphotovideo.com/robots.txt",
-    "needs": "הצטרפות לתוכנית השותפים וקובץ מוצרים",
-    "needsEn": "Joining the affiliate program and a product file"
-   }
+   "adapter": null
   },
   {
    "id": "bestbuy",
@@ -847,17 +601,7 @@
    ],
    "marketplace": false,
    "enabled": false,
-   "adapter": "bestbuy",
-   "access": {
-    "status": "needs-key",
-    "checkedOn": "2026-12-30",
-    "summary": "יש API רשמי למוצרים, מחירים ומלאי",
-    "robots": null,
-    "terms": null,
-    "evidence": "https://developer.bestbuy.com/documentation/products-api",
-    "needs": "מפתח API ואישור התנאים. צריך לבדוק משלוח לישראל",
-    "needsEn": "An API key and accepted terms. Shipping to Israel has to be checked"
-   }
+   "adapter": "bestbuy"
   },
   {
    "id": "ebay",
@@ -871,17 +615,7 @@
    ],
    "marketplace": true,
    "enabled": false,
-   "adapter": null,
-   "access": {
-    "status": "needs-key",
-    "checkedOn": "2026-12-30",
-    "summary": "יש Browse API, אבל הרישיון מגביל הצגה לצד מוכרים אחרים",
-    "robots": null,
-    "terms": null,
-    "evidence": "https://developer.ebay.com/develop/api-license-agreement",
-    "needs": "חשבון מפתח, אישור לשימוש מסחרי ובדיקת הרישיון",
-    "needsEn": "A developer account, approval for commercial use and a license review"
-   }
+   "adapter": null
   }
  ]
 }

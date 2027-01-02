@@ -137,7 +137,7 @@ if (!chosen.length) {
   process.exit(2);
 }
 for (const retailer of chosen) if (!options.pages && !retailer.enabled) {
-  console.error(`${retailer.id} is not enabled: ${retailer.access.summary}`);
+  console.error(`${retailer.id} is not enabled: ${(await readJson("retailer-access")).retailers[retailer.id]?.summary}`);
   process.exit(2);
 }
 // The terms of such a shop allow its prices to be kept for a day only. A commit keeps them for good, so they may be

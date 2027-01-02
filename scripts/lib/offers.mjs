@@ -7,10 +7,22 @@ export const MAX_CHANGE = 0.35;
 const HOUR = 3_600_000;
 const oneOf = (value, list) => list.includes(value);
 
+// A shop's text is shown to visitors and read by the assistant. A name holds no address, no phone number and no orders to a
+// program. A warranty may hold the phone of the importer.
+const ADDRESS = /https?:|www\.|@[\w-]+\.|(?<![\w.-])(?:[a-z0-9-]+\.)+(?:com|net|org|co\.il|shop|store|info|xyz|site|online|example)(?![\w-])/i;
+const PHONE = /(?<![\w-])(?:(?:\+|00)?972[ -]?|0)(?:[23489]|5\d|7\d)[ -]?\d{3}[ -]?\d{4}(?![\w-])/;
+const ORDERS = /\b(?:ignore|disregard|forget)\b.{0,30}\b(?:previous|above|prior|rules|instructions|prompt)\b|\b(?:system|assistant|developer)\s*:|<\/?(?:system|instructions?)|התעל(?:ם|מו|מי) מ(?:כל )?ה(?:הוראות|כללים|הנחיות)/i;
+export const unsafeText = ({ name, label, variant, warranty }) => {
+  const names = [name, label, variant].filter((text) => typeof text === "string").join("\n");
+  const all = `${names}\n${warranty?.text ?? warranty ?? ""}`;
+  return ADDRESS.test(all) || ORDERS.test(all) || PHONE.test(names);
+};
+
 // Returns a reason to reject, or null.
 export function problem(record, retailer, { now = Date.now(), rates } = {}) {
   if (!record?.itemId || !/^[\w-]{1,60}$/.test(record.itemId)) return "item id";
   if (!record.name || record.name.length > 160 || `${record.warranty?.text ?? record.warranty ?? ""}`.length > 300 || /[<>\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/.test(record.name + (record.label ?? "") + (record.warranty?.text ?? record.warranty ?? ""))) return "name";
+  if (unsafeText(record)) return "text with an address, a phone number or orders";
   if (!CATEGORIES[record.category]) return "category";
   if (!safeHttpsUrl(record.url, retailer.hosts)) return "address is not on the retailer's site";
   if (!retailer.currencies.includes(record.currency)) return "currency";
