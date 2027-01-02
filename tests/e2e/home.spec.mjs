@@ -109,6 +109,9 @@ test("pictures mode: every part of the opened computer has its full name and pri
   await expect(tour).not.toHaveClass(/live/);
   await page.locator("#plan-parts").scrollIntoViewIfNeeded();
   await expect(page.locator("#plan-parts li")).toHaveCount(8, { timeout: 20000 });
+  const more = page.locator("#tour-more"); // On a narrow screen the parts of the example wait behind a button.
+  if (await more.isVisible()) await more.click();
+  await expect(page.locator(".tags a").first()).toBeVisible();
   const found = await tour.evaluate((node) => {
     const all = [...node.querySelectorAll(".tags a, .bill a, .beat h2, #tour-sum")].map((item) => ({ name: item.textContent, box: item.getBoundingClientRect() }));
     const over = [];
@@ -162,6 +165,8 @@ test("a phone held sideways: the parts stand in a tidy list beside the picture, 
   }).toPass({ timeout: 15000 });
   await page.setViewportSize({ width: 844, height: 390 });
   await expect.poll(async () => Math.abs((await wall()) - 80)).toBeLessThan(60);
+  await page.locator("#tour-more").evaluate((button) => button.click());
+  await expect(page.locator(".tags a").first()).toBeVisible();
   const found = await page.locator("#tour").evaluate((node) => {
     const all = [...node.querySelectorAll(".tags a, .bill a, .beat h2, #tour-sum, .tour-view")].map((item) => item.getBoundingClientRect());
     return { over: all.some((one, i) => all.slice(i + 1).some((two) => Math.min(one.right, two.right) - Math.max(one.left, two.left) > 1 && Math.min(one.bottom, two.bottom) - Math.max(one.top, two.top) > 1)), wide: document.documentElement.scrollWidth - document.documentElement.clientWidth };
@@ -181,4 +186,91 @@ test("a phone held sideways has no 3D in the part that opens, and gets it back w
   test.skip(!(await tour.evaluate((node) => node.classList.contains("live"))), "this browser cannot draw 3D here");
   await page.setViewportSize({ width: 844, height: 390 });
   await expect(tour).not.toHaveClass(/live/, { timeout: 15000 });
+});
+
+// The same scene for every test: only what the page shows beside it matters here.
+const plainScene = (page) => page.route(/js\/hall\/(tour|stage)\.js/, (route) => route.fulfill({ contentType: "text/javascript", body: route.request().url().includes("tour") ? "export const createTour = () => ({ load() {}, go() {}, warm: async () => {}, shown() {}, pale() {}, level() {}, draw() {}, at: () => [200, 300], end() {} });" : "" }));
+const WISHES = [["gaming", "1440p", 8500], ["gaming", "1080p", 5000], ["gaming", "4k", 20000], ["study", null, 4500], ["content", null, 12000], ["gaming", "4k", 2500]];
+// Sets the three choices, waits for their answer and reads what the visitor sees of it.
+async function plan(page, [use, resolution, budget]) {
+  await page.evaluate(([what, sharp, money]) => {
+    const form = document.querySelector("form[data-plan]");
+    form.querySelector(`[name=use][value="${what}"]`).checked = true;
+    if (sharp) form.querySelector(`[name=resolution][value="${sharp}"]`).checked = true;
+    form.elements.budget.value = money;
+    form.dispatchEvent(new Event("input", { bubbles: true }));
+  }, [use, resolution, budget]);
+  await expect(page.locator("#plan-open")).toHaveAttribute("href", new RegExp(`budget=${budget}(&|$)`), { timeout: 20_000 });
+  await page.waitForTimeout(700); // The sum runs to its new value.
+  return page.evaluate(() => ({ parts: [...document.querySelectorAll("#plan-parts li")].map((item) => [item.dataset.slot, new URL(item.querySelector("a").href).searchParams.get("id"), item.querySelector("strong").textContent]), sum: document.querySelector("#plan-sum strong").textContent, text: document.querySelector(".budget [role=status]").textContent, href: document.querySelector("#plan-open").getAttribute("href") }));
+}
+
+test("pictures mode: the example is marked and stands apart, and the sum belongs to the parts beside it", async ({ page }) => {
+  await choose(page, "performance");
+  await page.goto("/");
+  const more = page.locator("#tour-more"), example = page.locator(".tags a").first(), own = page.locator("#plan-for");
+  await page.locator("#plan-budget").scrollIntoViewIfNeeded();
+  await expect(page.locator("#plan-parts li")).toHaveCount(8, { timeout: 20_000 });
+  await expect(page.locator(".sample")).toBeVisible();
+  await expect(own).toContainText("8,500");
+  await expect(own).toContainText("1440p");
+  if (page.viewportSize().width < 1200) { // One list of prices on the screen, until the visitor asks for the other.
+    await expect(example).toBeHidden();
+    await expect(more).toHaveAttribute("aria-expanded", "false");
+    await more.click();
+    await expect(example).toBeVisible();
+    await expect(more).toHaveAttribute("aria-expanded", "true");
+    await more.click();
+    await expect(example).toBeHidden();
+  }
+  for (const wish of WISHES) {
+    const seen = await plan(page, wish);
+    expect(seen.parts.map(([, , price]) => number(price)).reduce((a, b) => a + b, 0), String(wish)).toBe(number(seen.sum));
+    await expect(own).toHaveText(number(seen.sum) > wish[2] ? /^(?!.*₪)/ : new RegExp(wish[2].toLocaleString("en-US")));
+    if (wish[1]) await expect(own).toContainText(wish[1], { ignoreCase: true }); else await expect(own).not.toContainText(/1080p|1440p|4K/);
+  }
+  expect((await new AxeBuilder({ page }).include("#tour").analyze()).violations).toEqual([]);
+});
+
+test("pictures mode: the same choices give the same build as with 3D, and the studio gets its parts and prices", async ({ page, context }) => {
+  await choose(page, "performance");
+  await page.goto("/");
+  await page.locator("#plan-budget").scrollIntoViewIfNeeded();
+  const light = [];
+  for (const wish of WISHES) light.push(await plan(page, wish));
+  expect(new Set(light.map(({ href }) => href)).size).toBe(WISHES.length);
+  // The studio shows the very parts and prices of the last choice.
+  const last = light.at(-1);
+  await page.locator("#plan-open").click();
+  await expect(page).toHaveURL(/\/builder\//);
+  await expect(page.locator(".slot.filled")).toHaveCount(last.parts.length);
+  const there = await page.locator(".slot.filled .slot-main a[href*='id=']").evaluateAll((links) => links.map((link) => new URL(link.href).searchParams.get("id")).sort());
+  expect(there).toEqual(last.parts.map(([, id]) => id).sort());
+  expect(number(await page.locator(".result .sum strong").textContent())).toBe(number(last.sum));
+  // The regular mode. Its home page has neither the mark nor the button: it shows one build at a time.
+  await page.evaluate(() => localStorage.clear());
+  const rich = await context.newPage();
+  await rich.clock.setFixedTime(await page.evaluate(() => Date.now()));
+  await rich.route("**/data/features.json", (route) => route.fulfill({ json: { assistant: false } }));
+  await plainScene(rich);
+  await choose(rich, "balanced");
+  await rich.goto("/");
+  await rich.waitForTimeout(500);
+  test.skip(!(await rich.locator("#tour").evaluate((node) => node.classList.contains("live"))), "this browser cannot draw 3D here");
+  await rich.evaluate(() => { const node = document.querySelector("#tour"); scrollTo({ top: node.offsetTop + (node.offsetHeight - innerHeight) * 0.95, behavior: "instant" }); });
+  for (const name of [".sample", "#tour-more", "#plan-for"]) await expect(rich.locator(name)).toBeHidden();
+  for (const [index, wish] of WISHES.entries()) expect(await plan(rich, wish)).toEqual(light[index]);
+});
+
+test("pictures mode: prices that do not load leave no parts, sum or link of a build behind", async ({ page }, info) => {
+  await choose(page, "performance");
+  await page.route("**/data/**/gpu*.json", (route) => route.abort());
+  await page.goto("/");
+  await page.locator("#plan-budget").scrollIntoViewIfNeeded();
+  await expect(page.locator(".budget [role=status]")).not.toBeEmpty({ timeout: 20_000 });
+  await expect(page.locator(".budget [role=status]")).toHaveText(/לא נטענו/, { timeout: 20_000 });
+  await expect(page.locator("#plan-open")).toBeHidden();
+  await expect(page.locator("#plan-parts li")).toHaveCount(0);
+  await expect(page.locator("#plan-for")).toBeHidden();
+  info.problems.length = 0; // The failed request itself is the test.
 });
