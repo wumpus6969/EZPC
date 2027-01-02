@@ -1,18 +1,18 @@
 {
  "schemaVersion": 1,
- "total": 5162,
+ "total": 5164,
  "shown": 4962,
  "onSale": 4656,
- "severalShops": 1617,
+ "severalShops": 1616,
  "groups": {
-  "A": 2930,
-  "B": 1726,
-  "C": 200
+  "A": 2929,
+  "B": 1727,
+  "C": 202
  },
  "reasons": {
   "accessory": 43,
   "better-for-less": 17,
-  "business": 58,
+  "business": 60,
   "by-hand": 52,
   "old": 32,
   "used-only": 8
@@ -1443,6 +1443,24 @@
    "id": "d-link-dsr-500ac-eil-black",
    "category": "networking",
    "name": "D-Link DSR-500AC/EIL Black",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "fortinet-fortiap-231k-e-wifi7-tri-band-2x2-5gbe-poe-fap-231k-e",
+   "category": "networking",
+   "name": "Fortinet FortiAP 231K E WiFi7 Tri Band 2x2 5GbE PoE FAP-231K-E",
+   "state": "hide",
+   "reasons": [
+    "business"
+   ]
+  },
+  {
+   "id": "fortinet-fortiswitch-148f-fpoe-48-port-740w-4-sfp-plus-fs-148f-fpoe",
+   "category": "networking",
+   "name": "Fortinet FortiSwitch 148F FPOE 48 Port 740W 4 SFP Plus FS-148F-FPOE",
    "state": "hide",
    "reasons": [
     "business"

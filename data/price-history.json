@@ -69439,6 +69439,76 @@
     "price": 49,
     "currency": "ILS"
    }
+  ],
+  "bardigital-20204": [
+   {
+    "at": "2027-01-02T17:03:09.244Z",
+    "price": 2800,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-20393": [
+   {
+    "at": "2027-01-02T17:04:13.162Z",
+    "price": 2850,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-7038": [
+   {
+    "at": "2027-01-02T17:06:01.009Z",
+    "price": 30,
+    "currency": "ILS"
+   }
+  ],
+  "nexus-MOR-25180": [
+   {
+    "at": "2027-01-02T17:08:36.714Z",
+    "price": 2850,
+    "currency": "ILS"
+   }
+  ],
+  "dotpc-25180": [
+   {
+    "at": "2027-01-02T17:17:26.709Z",
+    "price": 2887,
+    "currency": "ILS"
+   }
+  ],
+  "dotpc-611": [
+   {
+    "at": "2027-01-02T17:23:24.735Z",
+    "price": 33,
+    "currency": "ILS"
+   }
+  ],
+  "cserv-127911": [
+   {
+    "at": "2027-01-02T16:59:53.224Z",
+    "price": 2116,
+    "currency": "ILS"
+   }
+  ],
+  "dotpc-24928": [
+   {
+    "at": "2027-01-02T17:25:34.747Z",
+    "price": 2572,
+    "currency": "ILS"
+   }
+  ],
+  "cserv-98253": [
+   {
+    "at": "2027-01-02T16:59:53.224Z",
+    "price": 6949,
+    "currency": "ILS"
+   }
+  ],
+  "bardigital-19394": [
+   {
+    "at": "2027-01-02T17:07:01.078Z",
+    "price": 6490,
+    "currency": "ILS"
+   }
   ]
  }
 }
