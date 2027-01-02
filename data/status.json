@@ -20,13 +20,13 @@
    "lastSuccess": "2026-12-30T12:54:09.488Z"
   },
   "onepc": {
-   "lastAttempt": "2027-01-02T02:49:33.846Z",
-   "result": "ok",
+   "lastAttempt": "2027-01-02T10:12:59.019Z",
+   "result": "refused",
    "mode": "live",
-   "scope": "popular",
-   "discovered": 963,
-   "read": 953,
-   "published": 953,
+   "scope": "known",
+   "discovered": 0,
+   "read": 0,
+   "published": 0,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
@@ -34,16 +34,16 @@
    "held": [],
    "rejected": [],
    "failed": [],
-   "error": null,
+   "error": "1pc.co.il refused the request (HTTP 403)",
    "lastSuccess": "2027-01-02T02:50:36.644Z"
   },
   "avisofer": {
-   "lastAttempt": "2027-01-02T02:49:33.901Z",
+   "lastAttempt": "2027-01-02T10:13:09.234Z",
    "result": "ok",
    "mode": "live",
-   "scope": "popular",
+   "scope": "known",
    "discovered": 42,
-   "read": 61,
+   "read": 42,
    "published": 23,
    "newProducts": 0,
    "matched": 0,
@@ -53,16 +53,16 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-02T02:50:40.819Z"
+   "lastSuccess": "2027-01-02T10:16:22.190Z"
   },
   "futurerigs": {
-   "lastAttempt": "2027-01-02T02:49:33.970Z",
+   "lastAttempt": "2027-01-02T10:14:11.054Z",
    "result": "ok",
    "mode": "live",
-   "scope": "popular",
-   "discovered": 111,
-   "read": 111,
-   "published": 111,
+   "scope": "known",
+   "discovered": 463,
+   "read": 463,
+   "published": 463,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
@@ -71,16 +71,16 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-02T02:53:16.178Z"
+   "lastSuccess": "2027-01-02T10:30:43.238Z"
   },
   "nexus": {
-   "lastAttempt": "2027-01-02T02:49:33.959Z",
+   "lastAttempt": "2027-01-02T10:14:00.597Z",
    "result": "partial",
    "mode": "live",
-   "scope": "popular",
-   "discovered": 132,
-   "read": 130,
-   "published": 130,
+   "scope": "known",
+   "discovered": 344,
+   "read": 340,
+   "published": 340,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
@@ -89,8 +89,16 @@
    "rejected": [],
    "failed": [
     {
+     "itemId": "/product/MOR-22853",
+     "reason": "/product/MOR-22853: HTTP 410"
+    },
+    {
      "itemId": "/product/MOR-21705",
      "reason": "/product/MOR-21705: HTTP 410"
+    },
+    {
+     "itemId": "/product/MOR-23204",
+     "reason": "/product/MOR-23204: HTTP 410"
     },
     {
      "itemId": "/product/MOR-24924",
@@ -98,16 +106,16 @@
     }
    ],
    "error": null,
-   "lastSuccess": "2027-01-02T02:53:58.156Z"
+   "lastSuccess": "2027-01-02T10:26:45.196Z"
   },
   "mobilepoint": {
-   "lastAttempt": "2027-01-02T02:49:33.983Z",
+   "lastAttempt": "2027-01-02T10:14:21.366Z",
    "result": "ok",
    "mode": "live",
-   "scope": "popular",
-   "discovered": 20,
-   "read": 20,
-   "published": 20,
+   "scope": "known",
+   "discovered": 28,
+   "read": 28,
+   "published": 28,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
@@ -116,7 +124,7 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-02T02:50:14.187Z"
+   "lastSuccess": "2027-01-02T10:16:13.190Z"
   },
   "labtop": {
    "lastAttempt": "2026-12-31T16:34:24.518Z",
@@ -137,15 +145,15 @@
    "lastSuccess": "2026-12-30T18:58:12.830Z"
   },
   "nvd": {
-   "lastAttempt": "2027-01-02T02:49:33.915Z",
+   "lastAttempt": "2027-01-02T10:13:19.474Z",
    "result": "partial",
    "mode": "live",
-   "scope": "popular",
+   "scope": "known",
    "discovered": 1506,
-   "read": 1525,
+   "read": 1506,
    "published": 573,
    "newProducts": 0,
-   "matched": 6,
+   "matched": 0,
    "newFacts": 0,
    "skipped": 391,
    "held": [
@@ -168,13 +176,13 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-02T02:51:00.219Z"
+   "lastSuccess": "2027-01-02T10:16:05.979Z"
   },
   "bardigital": {
-   "lastAttempt": "2027-01-02T02:49:33.995Z",
+   "lastAttempt": "2027-01-02T10:14:31.665Z",
    "result": "partial",
    "mode": "live",
-   "scope": "popular",
+   "scope": "known",
    "discovered": 890,
    "read": 750,
    "published": 427,
@@ -227,30 +235,25 @@
     }
    ],
    "error": null,
-   "lastSuccess": "2027-01-02T02:52:28.297Z"
+   "lastSuccess": "2027-01-02T10:18:11.305Z"
   },
   "kobipc": {
-   "lastAttempt": "2027-01-02T02:49:33.950Z",
+   "lastAttempt": "2027-01-02T10:13:50.309Z",
    "result": "partial",
    "mode": "live",
-   "scope": "popular",
+   "scope": "known",
    "discovered": 216,
-   "read": 249,
+   "read": 216,
    "published": 57,
    "newProducts": 0,
-   "matched": 1,
+   "matched": 0,
    "newFacts": 0,
-   "skipped": 32,
+   "skipped": 34,
    "held": [
     {
      "itemId": "1352",
      "name": "ASUS CW100 HEBREW ENGLISH WIRELESS MOUSE And KEYBOARD",
      "reason": "matches 2 products"
-    },
-    {
-     "itemId": "1336",
-     "name": "Logitech M171 Wireless Mouse",
-     "reason": "matched by model but the price is far from the other shops"
     },
     {
      "itemId": "1316",
@@ -263,8 +266,8 @@
      "reason": "matched by model but the price is far from the other shops"
     },
     {
-     "itemId": "1310",
-     "name": "ASUS WT465 V2 Ergonomic design 2.4GHZ",
+     "itemId": "1304",
+     "name": "Logitech Mouse B100",
      "reason": "matched by model but the price is far from the other shops"
     },
     {
@@ -276,28 +279,23 @@
      "itemId": "755",
      "name": "Razer DeathAdder V3 30K Optical Sensor Wired Gaming Mouse",
      "reason": "matched by model words but the price is far from the other shops"
-    },
-    {
-     "itemId": "1304",
-     "name": "Logitech Mouse B100",
-     "reason": "matched by model but the price is far from the other shops"
     }
    ],
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-02T02:49:40.096Z"
+   "lastSuccess": "2027-01-02T10:15:23.177Z"
   },
   "digitalhouse": {
-   "lastAttempt": "2027-01-02T02:49:33.926Z",
+   "lastAttempt": "2027-01-02T10:13:29.774Z",
    "result": "partial",
    "mode": "live",
-   "scope": "popular",
+   "scope": "known",
    "discovered": 4957,
-   "read": 4978,
+   "read": 4957,
    "published": 409,
    "newProducts": 0,
-   "matched": 2,
+   "matched": 0,
    "newFacts": 0,
    "skipped": 1942,
    "held": [
@@ -371,15 +369,15 @@
    ],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-02T02:51:42.497Z"
+   "lastSuccess": "2027-01-02T10:17:35.168Z"
   },
   "aceilat": {
-   "lastAttempt": "2027-01-02T02:49:33.939Z",
+   "lastAttempt": "2027-01-02T10:13:40.036Z",
    "result": "partial",
    "mode": "live",
-   "scope": "popular",
+   "scope": "known",
    "discovered": 1392,
-   "read": 1434,
+   "read": 1392,
    "published": 46,
    "newProducts": 0,
    "matched": 0,
@@ -420,7 +418,7 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-02T02:50:39.301Z"
+   "lastSuccess": "2027-01-02T10:16:32.561Z"
   },
   "techtalk": {
    "lastAttempt": "2026-12-31T16:34:24.510Z",
@@ -441,13 +439,13 @@
    "lastSuccess": "2026-12-30T18:57:23.278Z"
   },
   "dotpc": {
-   "lastAttempt": "2027-01-02T02:49:34.006Z",
+   "lastAttempt": "2027-01-02T10:14:41.944Z",
    "result": "ok",
    "mode": "live",
-   "scope": "popular",
-   "discovered": 85,
-   "read": 85,
-   "published": 85,
+   "scope": "known",
+   "discovered": 285,
+   "read": 285,
+   "published": 285,
    "newProducts": 0,
    "matched": 0,
    "newFacts": 0,
@@ -456,13 +454,13 @@
    "rejected": [],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-02T02:52:24.105Z"
+   "lastSuccess": "2027-01-02T10:24:41.908Z"
   },
   "gamingpc": {
-   "lastAttempt": "2027-01-02T02:49:34.016Z",
+   "lastAttempt": "2027-01-02T10:14:52.315Z",
    "result": "failed",
    "mode": "live",
-   "scope": "popular",
+   "scope": "known",
    "discovered": 0,
    "read": 0,
    "published": 0,
@@ -477,16 +475,16 @@
    "lastSuccess": null
   },
   "cserv": {
-   "lastAttempt": "2027-01-02T02:49:34.030Z",
+   "lastAttempt": "2027-01-02T10:15:02.608Z",
    "result": "partial",
    "mode": "live",
-   "scope": "popular",
+   "scope": "known",
    "discovered": 5793,
-   "read": 6331,
-   "published": 1565,
-   "newProducts": 8,
-   "matched": 0,
-   "newFacts": 0,
+   "read": 5793,
+   "published": 1567,
+   "newProducts": 0,
+   "matched": 2,
+   "newFacts": 1,
    "skipped": 538,
    "held": [
     {
@@ -554,13 +552,13 @@
    ],
    "failed": [],
    "error": null,
-   "lastSuccess": "2027-01-02T02:49:37.657Z"
+   "lastSuccess": "2027-01-02T10:15:15.820Z"
   }
  },
- "generatedAt": "2027-01-02T02:53:58.210Z",
+ "generatedAt": "2027-01-02T10:30:43.247Z",
  "scans": {
   "full": "2027-01-01T18:31:52.212Z",
   "popular": "2027-01-02T02:49:33.845Z",
-  "known": "2027-01-01T15:59:11.262Z"
+  "known": "2027-01-02T10:12:59.018Z"
  }
 }
