@@ -137,9 +137,9 @@ export function initTour(section, { tour, rules }) {
   // A phone that is turned: held sideways it is too low for the 3D, so the picture and the list take its place.
   // The visitor stays at the same part of the page: it is written down while the page scrolls, because after the turn it is too late.
   const blocks = [...section.parentElement.children], head = 80;
-  let place = null, wide = innerWidth;
+  let place = null, wide = innerWidth, held = flat.matches; // A turn is over only when this part has answered it.
   const note = () => {
-    if (innerWidth !== wide) return;
+    if (innerWidth !== wide || flat.matches !== held) return;
     const node = blocks.find((block) => { const { height, bottom } = block.getBoundingClientRect(); return height && bottom > head; });
     if (!node) return;
     const { top, height } = node.getBoundingClientRect();
@@ -151,7 +151,7 @@ export function initTour(section, { tour, rules }) {
     scrollBy({ top: top + part * height - head, behavior: "instant" });
   };
   addEventListener("scroll", () => requestAnimationFrame(note), { passive: true });
-  flat.addEventListener("change", () => { const was = place; start(); if (was) back(was); wide = innerWidth; });
-  addEventListener("resize", () => requestAnimationFrame(() => { wide = innerWidth; }));
+  flat.addEventListener("change", () => { const was = place; start(); if (was) back(was); wide = innerWidth; held = flat.matches; });
+  addEventListener("resize", () => { if (flat.matches === held) wide = innerWidth; });
   start();
 }
