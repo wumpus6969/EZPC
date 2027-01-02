@@ -6,7 +6,7 @@ import { isIP } from "node:net";
 const month = (now) => new Date(now).toISOString().slice(0, 7);
 const day = (now) => new Date(now).toISOString().slice(0, 10);
 
-export function createBudget({ path = ":memory:", dailyUsd, monthlyUsd, now = Date.now }) {
+export function createBudget({ path = ":memory:", dailyUsd, monthlyUsd, hourShare = 0.2, now = Date.now }) {
   const db = new DatabaseSync(path);
   // Totals per day only. Nothing here describes a single question or a single visitor.
   db.exec("CREATE TABLE IF NOT EXISTS totals (day TEXT PRIMARY KEY, usd REAL NOT NULL, calls INTEGER NOT NULL)");
@@ -32,6 +32,9 @@ export function createBudget({ path = ":memory:", dailyUsd, monthlyUsd, now = Da
     const at = (place) => { let seen = 0; return rows.find(({ n }) => (seen += n) > place).seconds; };
     return count ? { median: at(count >> 1), slow: at(Math.floor(count * 0.9)), count } : null;
   };
+  // One hour cannot use up the whole day, however many visitors ask. Money only: nothing about who asked.
+  let pace = { hour: 0, usd: 0 };
+  const thisHour = () => { const hour = Math.floor(now() / 3_600_000); if (pace.hour !== hour) pace = { hour, usd: 0 }; return pace; };
   const usage = () => ({ today: total.get(day(now())), month: total.get(`${month(now())}%`), dailyUsd, monthlyUsd, outcomes: outcomes.all(`${month(now())}%`), seconds: middle("advise") });
   return {
     usage,
@@ -40,15 +43,18 @@ export function createBudget({ path = ":memory:", dailyUsd, monthlyUsd, now = Da
     set stopped(value) { setSwitch.run("stopped", value ? "yes" : "no"); },
     // Whether a usual question still fits in today's and this month's money.
     get spent() { const { today, month: all } = usage(); return today.usd >= dailyUsd * 0.98 || all.usd >= monthlyUsd * 0.98; },
+    // Whether only this hour's share is used up, so that the visitor is told to come back soon and not tomorrow.
+    fast: (usd = 0) => thisHour().usd + usd > dailyUsd * hourShare,
     // Synchronous on purpose: two requests cannot both take the last of the budget.
     reserve(usd) {
       const { today, month: thisMonth } = usage();
-      if (today.usd + usd > dailyUsd || thisMonth.usd + usd > monthlyUsd) return null;
-      const receipt = { day: day(now()), usd };
+      if (today.usd + usd > dailyUsd || thisMonth.usd + usd > monthlyUsd || thisHour().usd + usd > dailyUsd * hourShare) return null;
+      const receipt = { day: day(now()), usd, pace };
+      pace.usd += usd;
       add.run(receipt.day, usd);
       return receipt;
     },
-    settle: (receipt, usd) => { correct.run(usd - receipt.usd, receipt.day); receipt.usd = usd; },
+    settle: (receipt, usd) => { correct.run(usd - receipt.usd, receipt.day); receipt.pace.usd += usd - receipt.usd; receipt.usd = usd; },
     // How requests ended. Never what was asked.
     note: (kind, code, ms) => { note.run(day(now()), kind, code); if (ms !== undefined) time.run(day(now()), kind, Math.round(ms / 1000)); },
     close: () => db.close(),

@@ -42,7 +42,7 @@ function offerRow({ offer, cost, itemIls }, item, rules, { lowest, best }) {
     h("dl", { class: "offer-facts" },
       fact(t("offer.price"), "price", h("strong", { class: fresh ? null : "seen" }, formatMoney(price.price, price.currency)), lowest ? h("small", { class: "good" }, t("offer.lowest")) : gap > 0 ? h("small", {}, t("offer.gap", { amount: formatMoney(gap, "ILS") })) : null, retailer.source?.cardFee ? h("small", {}, t("offer.card")) : null),
       fact(t("offer.shipping"), "shipping", shipping.status === "unknown" ? t("cost.unknown") : shipping.amount === 0 ? t("offer.free") : formatMoney(shipping.amount, cost.currency), total && h("small", {}, `${t("offer.total")} ${formatMoney(cost.ils, "ILS")}`)),
-      fact(t("offer.stock"), "stock", h("span", { class: `stock stock-${stockNow(price)}` }, t(`stock.${stockNow(price)}`))),
+      fact(t("offer.stock"), "stock", h("span", { class: `stock stock-${stockNow(price)}` }, t(`stock.${stockNow(price) === "unknown" && fresh && retailer.feed?.stockOnRequest ? "ask" : stockNow(price)}`))),
       fact(t("offer.warranty"), "warranty", warranty(record)),
       fact(t("offer.checked"), "checked", fresh ? formatWhen(price.fetchedAt) : t("price.seen", { date: formatDate(price.fetchedAt) }))),
     buyLink(offer, item.name, { short: true, ...(fresh ? {} : { class: "button strong buy" }) }),

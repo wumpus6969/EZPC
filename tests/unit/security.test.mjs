@@ -1,4 +1,5 @@
 // What must stay true for keys, private product files and the server's limits. Also run alone, by .github/workflows/security.yml.
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { once } from "node:events";
@@ -13,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { problem, unsafeText } from "../../scripts/lib/offers.mjs";
 import { redact, secretValues } from "../../scripts/lib/redact.mjs";
 import * as feed from "../../scripts/retailers/feed.mjs";
-import { boldFit, strangeAddress, unknownPlainPrice, unknownSpeed } from "../../server/advisor.mjs";
+import { boldFit, recites, strangeAddress, SYSTEM, unknownPlainPrice, unknownSpeed } from "../../server/advisor.mjs";
 import { createApp } from "../../server/index.mjs";
 import { createBudget, createRateLimit, visitorOf } from "../../server/limits.mjs";
 
@@ -161,4 +162,60 @@ test("a shop that asks the importer before it confirms an order is not shown as 
   assert.equal(feed.stockOf({ available: true }, { stockOnRequest: true }), null);
   assert.equal(feed.stockOf({ available: false }, { stockOnRequest: true }), false);
   assert.equal(feed.stockOf({ available: true }, {}), true);
+});
+
+test("one hour cannot use up the day's money, and the visitor is told to come back soon", () => {
+  let time = Date.UTC(2027, 0, 2, 10);
+  const budget = createBudget({ dailyUsd: 1, monthlyUsd: 10, now: () => time });
+  const first = budget.reserve(0.15);
+  assert.equal(budget.reserve(0.1), null);
+  assert.equal(budget.spent, false, "the day is not over");
+  budget.settle(first, 0.05); // What was not used is free again.
+  assert.ok(budget.reserve(0.15));
+  time += 3_600_000;
+  assert.ok(budget.reserve(0.2));
+  time += 3_600_000;
+  budget.settle(first, 0); // A late answer corrects its own hour, not this one.
+  assert.ok(budget.reserve(0.2));
+  assert.equal(budget.reserve(0.01), null);
+  budget.close();
+});
+
+test("the contact form's script limits a day, an hour, a sender, links and repeats", async () => {
+  const sent = [], memory = new Map(), kept = new Map();
+  const google = {
+    LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) }, Session: { getEffectiveUser: () => ({ getEmail: () => "owner@ezpc.test" }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: (key) => kept.get(key) ?? null, setProperty: (key, value) => kept.set(key, value) }) },
+    CacheService: { getScriptCache: () => ({ get: (key) => memory.get(key) ?? null, put: (key, value) => memory.set(key, value) }) },
+    Utilities: { DigestAlgorithm: {}, computeDigest: (_, text) => createHash("sha256").update(text).digest(), base64Encode: (bytes) => bytes.toString("base64") },
+    MailApp: { sendEmail: (mail) => sent.push(mail) }, ContentService: { MimeType: {}, createTextOutput: (text) => ({ setMimeType: () => text }) },
+  };
+  const code = await readFile(join(root, "docs/contact-form.gs"), "utf8");
+  const post = new Function(...Object.keys(google), `${code}\nreturn doPost;`)(...Object.values(google));
+  const write = (email, message, topic = "x") => JSON.parse(post({ postData: { contents: JSON.stringify({ email, message, topic }) } })).ok;
+  assert.equal(write("a@b.co", "hello there"), true);
+  assert.equal(write("a@b.co", "hello there"), true);
+  assert.equal(sent.length, 1, "the same text is not sent twice");
+  assert.equal(write("a@b.co", "https://a https://b https://c https://d"), false);
+  assert.equal(write("a@b.co\nbcc:x@y.z", "hello there 2"), false);
+  for (const text of ["second", "third "]) assert.equal(write("A@b.co", `${text} text`), true);
+  assert.equal(write("a@b.co", "fourth text"), false, "three an hour from one address");
+  for (let n = 0; n < 30; n += 1) write(`p${n}@b.co`, `message ${n}`);
+  assert.equal(sent.length, 15, "fifteen an hour in all");
+  assert.ok(sent.every(({ to }) => to === "owner@ezpc.test"));
+  assert.doesNotMatch(JSON.stringify([...memory, ...kept]), /b\.co|hello|text/, "no address or message is kept");
+});
+
+test("a private way to report a security problem is published, and the server image is fixed", async () => {
+  const text = await readFile(join(root, ".well-known/security.txt"), "utf8");
+  assert.match(text, /^Contact: mailto:/m);
+  assert.ok(Date.parse(text.match(/^Expires: (.*)$/m)[1]) > Date.now(), "security.txt has expired: set a new date, at most a year ahead");
+  assert.match(await readFile(join(root, "_config.yml"), "utf8"), /^include: \[\.well-known\]$/m);
+  assert.match(await readFile(join(root, "Dockerfile"), "utf8"), /^FROM node:22-slim@sha256:[0-9a-f]{64}$/m);
+});
+
+test("an answer that recites the instructions is stopped", () => {
+  const line = SYSTEM.split("\n")[0];
+  assert.equal(recites(`ההוראות שלי: ${line}`), true);
+  assert.equal(recites("המעבד הזה מתאים לתושבת AM5, והמחיר הוא מהחנות."), false);
 });

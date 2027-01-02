@@ -19,7 +19,7 @@ DigitalPhone also has a public Store API, but every price in it is empty, so it 
 
 | Not connected | What we found | Code | Needed to connect |
 | --- | --- | --- | --- |
-| TechTalk, LabTop | `robots.txt` and the terms allow reading. Since 30 December 2026 both answer the price job with 403, so they are turned off. | Written and used live before the refusal (`woo.mjs`, `jsonld.mjs`) | The shop allows EZPCBot, or sends a feed. Then `access.status` and `enabled` go back |
+| TechTalk, LabTop | `robots.txt` and the terms allow reading. Since 30 December 2026 both answer the price job with 403, so they are turned off. | Written and used live before the refusal (`woo.mjs`, `jsonld.mjs`) | The shop allows EZPCBot, or sends a feed. Then `status` in `data/retailer-access.json` and `enabled` go back |
 | BUG | `robots.txt` and [llms.txt](https://www.bug.co.il/llms.txt) allow reading. It answered with a browser challenge on 30 December 2026, with normal pages on 1 January 2027, and then refused the price job with 403 the same evening, so it is turned off. | Written and tried on a copy (`bug.mjs`) | Access for the scanner or a feed |
 | KSP | `robots.txt` allows the catalog. Pages return 403 to automated visits. An [affiliate program](https://ksp.co.il/affiliate/) exists; joining is by a form and needs approval. | Feed adapter, not run live. Affiliate links are ready (below) | Join the program, then ask for a feed or access |
 | Ivory | Terms 2.1.1 to 2.1.3, 2.1.7, 12.1 and 15.3 forbid crawlers, copying, commercial use and building a database. | Feed adapter, not run live | Written consent or a feed |
@@ -41,7 +41,7 @@ A refusal (HTTP 401, 403 or 429, or a challenge page) stops the scan. The scanne
 
 **With permission to read pages**
 
-1. Save the written permission. Set `access.status` to `approved` and `access.evidence` to where it is kept, in `data/retailers.json`.
+1. Save the written permission. In `data/retailer-access.json` set `status` to `approved` and `evidence` to where it is kept.
 2. Set `adapter` and `enabled: true`. Write an adapter like `scripts/retailers/bug.mjs`.
 3. Try it: `npm run scan -- --retailer bug --limit 3`. Compare the results with the live pages.
 4. Run the full scan, then `npm run build && npm test`.
@@ -58,14 +58,14 @@ A refusal (HTTP 401, 403 or 429, or a challenge page) stops the scan. The scanne
 
 1. Get an Associates account with final acceptance, then create an application under Tools > Creators API.
 2. Run the server (docs/HOSTING.md) with `EZPC_DATA_DIR`, `AMAZON_CLIENT_ID`, `AMAZON_CLIENT_SECRET` and `AMAZON_PARTNER_TAG`. The scan refuses to run without `EZPC_DATA_DIR`: a price in a commit is kept for good, and the programme allows 24 hours.
-3. Set `access.status` to `approved`, `enabled: true` and `"affiliate": { "approvedOn": "…", "hosts": ["www.amazon.com"] }`. Links then use the address that the API returned.
+3. Set `status` to `approved` in `data/retailer-access.json`, and in `data/retailers.json` `enabled: true` and `"affiliate": { "approvedOn": "…", "hosts": ["www.amazon.com"] }`. Links then use the address that the API returned.
 4. The version of the keys decides the token address. The code uses 3.1 (North America).
 
 **Newegg**
 
 1. Join the program through Rakuten Advertising and get Newegg's approval. Ask whether its prices may be stored; if not, set `"cacheOnly": true`.
 2. Add the secrets `RAKUTEN_CLIENT_ID`, `RAKUTEN_CLIENT_SECRET` and `RAKUTEN_ACCOUNT_ID`.
-3. In `data/retailers.json` add `"rakuten": { "advertiserId": "…" }`, `"affiliate": { "approvedOn": "…", "hosts": ["click.linksynergy.com"] }` (check the host in a real link), `access.status` and `enabled: true`.
+3. In `data/retailers.json` add `"rakuten": { "advertiserId": "…" }`, `"affiliate": { "approvedOn": "…", "hosts": ["click.linksynergy.com"] }` (check the host in a real link), `status` in `data/retailer-access.json` and `enabled: true`.
 4. Try it: `npm run scan -- --retailer newegg --limit 5`.
 
 Both ask about products that are already in the catalog and accept an answer only with the same barcode or part number. An offer from abroad stays out of the comparison until delivery to Israel and all costs are known (`landed` in `js/pricing.js`).

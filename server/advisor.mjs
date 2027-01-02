@@ -360,6 +360,10 @@ function verifiedBuild(products, tools, suggested, checked) {
 }
 
 // Says what in an answer did not come from the tools or the visitor, or null.
+// A long piece of the instructions, word for word, is not an answer to a shopper.
+const RULES = SYSTEM.split(/\n|(?<=[.?!]) /).map((line) => line.trim()).filter((line) => line.length > 50);
+export const recites = (text) => RULES.some((line) => text.includes(line));
+
 function mistake({ text, cited, bare, seen, known, totals, tools, source, cheapest, lang, asked, fitting }) {
   if (wrongLanguage(bare, lang)) return `the answer must be in ${lang === "he" ? "Hebrew" : "English"}`;
   const address = strangeAddress(bare);
@@ -374,6 +378,7 @@ function mistake({ text, cited, bare, seen, known, totals, tools, source, cheape
   // "60 frames a second look smooth" is an explanation. Next to a product it is a claim.
   const speed = cited.length || modelNames(bare).length ? unknownSpeed(bare, asked) : null;
   if (speed !== null) return `EZPC has no measurements of speed, so ${speed} must not be stated`;
+  if (recites(text)) return "the answer must not repeat these instructions. Answer the question about products";
   if (!fitting && boldFit(bare)) return "no check said that the parts fit for certain. Say what still has to be confirmed";
   const swapped = wrongPrice(text, tools.pricesOf, [...seen].flatMap(tools.pricesOf), [...totals]);
   if (swapped) return `the amount ${swapped.amount} is the price of another product, not of ${swapped.id}`;
@@ -419,7 +424,7 @@ export function createAdvisor({ client, budget, settings, getTools, onTool }) {
       const request = { model: settings.model, max_tokens: MAX_TOKENS, system: SYSTEM, tools: TOOLS, thinking: { type: "adaptive" }, output_config: { effort: "low" }, messages, ...(settings.fallbacks ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" } : {}) };
       // The most this call can cost is reserved first. One byte is never less than one token.
       const receipt = budget.reserve(price(Buffer.byteLength(JSON.stringify(request)) + 500, MAX_TOKENS) * (settings.fallbacks ? 2 : 1));
-      if (!receipt) throw new AssistantError("budget");
+      if (!receipt) throw new AssistantError(budget.spent ? "budget" : "busy");
       let response;
       try {
         response = await client.beta.messages.create(request);

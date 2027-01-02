@@ -35,7 +35,7 @@ export function createAssistant({ client, budget, settings }) {
     const bytes = Buffer.byteLength(text + SYSTEM + JSON.stringify(SCHEMA)) + 500;
     const reserved = price(bytes, MAX_TOKENS) * (settings.fallbacks ? 2 : 1);
     const receipt = budget.reserve(reserved);
-    if (!receipt) throw new AssistantError("budget");
+    if (!receipt) throw new AssistantError(budget.spent ? "budget" : "busy");
     let response;
     try {
       response = await client.beta.messages.create({
