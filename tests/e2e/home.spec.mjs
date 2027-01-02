@@ -147,3 +147,22 @@ test("our own pictures carry a stamp, so a new picture is never hidden behind an
   const plain = await page.evaluate(() => [...document.images].map((image) => image.getAttribute("src")).filter((address) => /^\/assets\/(hall|products|soon|spin)\//.test(address) && !/\?v=\w{8}$/.test(address)));
   expect(plain).toEqual([]);
 });
+
+test("a phone held sideways: the parts stand in a tidy list beside the picture, and a turn keeps the place in the page", async ({ page }) => {
+  await choose(page, "balanced");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator("#tour .tags li")).toHaveCount(8, { timeout: 15000 });
+  const wall = () => page.locator(".wall").evaluate((node) => Math.round(node.getBoundingClientRect().top));
+  await page.locator(".wall").evaluate((node) => scrollBy({ top: node.getBoundingClientRect().top - 80, behavior: "instant" }));
+  await expect.poll(async () => Math.abs((await wall()) - 80)).toBeLessThan(40);
+  await page.waitForTimeout(300); // The place is written down after the scroll.
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.locator("#tour")).not.toHaveClass(/live/);
+  await expect.poll(async () => Math.abs((await wall()) - 80)).toBeLessThan(60);
+  const found = await page.locator("#tour").evaluate((node) => {
+    const all = [...node.querySelectorAll(".tags a, .bill a, .beat h2, #tour-sum, .tour-view")].map((item) => item.getBoundingClientRect());
+    return { over: all.some((one, i) => all.slice(i + 1).some((two) => Math.min(one.right, two.right) - Math.max(one.left, two.left) > 1 && Math.min(one.bottom, two.bottom) - Math.max(one.top, two.top) > 1)), wide: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  expect(found).toEqual({ over: false, wide: 0 });
+});
